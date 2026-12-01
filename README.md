@@ -15,6 +15,9 @@ Illustrative calculations are not current market observations.
 
 [Explore the sports data field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/) for short exercises in report writing, quote freshness, request budgets, World Cup results and broadcast rehearsal.
 
+
+[Diagnose your first API response](https://jacobiusmakes.github.io/parlayapi-notebooks/first-response-recovery/) with eight offline cases and a runnable Python notebook.
+
 ## Focused recipes
 
 [Explore World Cup scores across five tournaments](labs/world-cup-scorelines/). Query 360 men's World Cup matches from 2010 through 2026 in your browser or download CSV and SQLite. Separate the regulation score, the cumulative score after extra time and the penalty shoot-out result.

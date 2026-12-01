@@ -21,6 +21,8 @@ python3 labs/response-triage/triage.py --example
 Compare the [invented input cases](cases.example.json) with the
 [complete expected JSON](expected.example.json).
 
+[Run the first-response notebook](first-response-recovery.ipynb) to distinguish two 403 responses and locate a missing event, book or outcome in a successful board.
+
 ## Work the twelve decisions
 
 Every example starts with an entered total limit of two attempts, including
