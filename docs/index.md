@@ -2,6 +2,7 @@
 layout: default
 title: Sports data field guides
 permalink: /
+description: "Choose from 30 sports data exercises covering fixture identity, quote timing, request budgets, World Cup results and broadcast rehearsals."
 ---
 
 # Sports data field guides

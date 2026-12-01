@@ -2,6 +2,7 @@
 layout: default
 title: Rehearsing a sports broadcast
 permalink: /broadcast-rehearsal/
+description: "Rehearse an OBS ticker with fictional prices, test an eight-second operator cue, and see how the graphic handles an empty update."
 ---
 
 # Rehearsing a sports broadcast

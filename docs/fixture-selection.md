@@ -2,6 +2,7 @@
 layout: default
 title: Picking the right game
 permalink: /fixture-selection/
+description: "Disambiguate two games between the same teams. Choose a fixture and a decision time before including a two-sided price in a pregame report."
 ---
 
 # Picking the right game
