@@ -15,7 +15,10 @@
       "use": "The teams and requested date match.",
       "reject": "The same opponents played on a different day.",
       "hold": "The return fixture cannot be identified without its date or a verified equivalent ID."
-    }
+    },
+    "field_label": "Scheduled match date",
+    "verification": "Obtain the scheduled date or a provider event ID mapped to the April 18 fixture.",
+    "decision_boundary": "the return-fixture report goes to the editor"
   },
   {
     "slug": "two-sides",
@@ -35,7 +38,10 @@
       "use": "Both sides have usable positive decimal prices from the same snapshot.",
       "reject": "Zero is an invalid decimal price.",
       "hold": "Only Harbor has a price. A fair two-sided comparison still needs Valley."
-    }
+    },
+    "field_label": "Opposing decimal price",
+    "verification": "Find a valid Valley decimal price at North in snapshot s14.",
+    "decision_boundary": "the two-way price comparison is calculated"
   },
   {
     "slug": "draw",
@@ -55,7 +61,10 @@
       "use": "All three positive decimal prices belong to the specified regulation market.",
       "reject": "The draw value is outside the valid decimal price range.",
       "hold": "Only home and away are priced. The draw price is missing from the three-way report."
-    }
+    },
+    "field_label": "Regulation draw price",
+    "verification": "Obtain the missing draw price from the same regulation market and snapshot.",
+    "decision_boundary": "the three-way table is released"
   },
   {
     "slug": "roster-id",
@@ -74,7 +83,10 @@
       "use": "The verified roster ID resolves to Jordan.",
       "reject": "R34 identifies Jamie.",
       "hold": "The abbreviation and team cannot distinguish the players."
-    }
+    },
+    "field_label": "Verified player identity",
+    "verification": "Map this source row to roster ID R17 using independent roster evidence.",
+    "decision_boundary": "the player report is attributed to Jordan"
   },
   {
     "slug": "threshold",
@@ -94,7 +106,10 @@
       "use": "The threshold matches the requested 19.5.",
       "reject": "20.5 describes a different selection.",
       "hold": "A price without its threshold cannot identify the offer."
-    }
+    },
+    "field_label": "Points threshold",
+    "verification": "Verify the quoted line for this exact R17 over offer.",
+    "decision_boundary": "the points comparison is saved"
   },
   {
     "slug": "alternate-line",
@@ -112,7 +127,10 @@
       "use": "Both the main designation and declared threshold match.",
       "reject": "The threshold conflicts with the one requested.",
       "hold": "A main-line label does not establish the missing threshold."
-    }
+    },
+    "field_label": "Designated total threshold",
+    "verification": "Read the explicit threshold on the source’s main offer.",
+    "decision_boundary": "the main total is recorded"
   },
   {
     "slug": "period",
@@ -131,7 +149,10 @@
       "use": "The row names the required first half.",
       "reject": "The full-game row settles over a different period.",
       "hold": "The spread value cannot reveal its settlement period."
-    }
+    },
+    "field_label": "Settlement period",
+    "verification": "Get the period designation for this home spread.",
+    "decision_boundary": "the first-half spread is selected"
   },
   {
     "slug": "team-total",
@@ -150,7 +171,10 @@
       "use": "The market and subject identify an Alder team total.",
       "reject": "A game total includes both teams.",
       "hold": "A team label on the row does not establish team-total settlement."
-    }
+    },
+    "field_label": "Entity whose points are totalled",
+    "verification": "Confirm that the market settles on Alder’s score alone.",
+    "decision_boundary": "the team total enters the report"
   },
   {
     "slug": "observation",
@@ -168,7 +192,10 @@
       "use": "The source observation is three seconds old.",
       "reject": "The observed price is fifteen seconds old.",
       "hold": "Recent receipt alone cannot establish source observation age."
-    }
+    },
+    "field_label": "Provider observation time in UTC",
+    "verification": "Get an independently recorded source observation time for Q7.",
+    "decision_boundary": "the 14:00:10 UTC freshness check is made"
   },
   {
     "slug": "suspension",
@@ -186,7 +213,10 @@
       "use": "The source marks this priced selection available.",
       "reject": "The retained price belongs to a suspended selection.",
       "hold": "A price value alone cannot establish current availability."
-    }
+    },
+    "field_label": "Selection availability",
+    "verification": "Confirm the selection status at the point of use.",
+    "decision_boundary": "the available-selection list is published"
   },
   {
     "slug": "rescheduled",
@@ -203,7 +233,10 @@
       "use": "Event ID and the revised schedule match.",
       "reject": "The ID survived the move, but the time belongs to the old schedule.",
       "hold": "Recheck the current start before emitting a time-based alert."
-    }
+    },
+    "field_label": "Revised start in UTC",
+    "verification": "Verify the revised start for E19 with the current schedule.",
+    "decision_boundary": "the alert is scheduled"
   },
   {
     "slug": "venue",
@@ -221,7 +254,10 @@
       "use": "The venue role explicitly establishes neutral-site play.",
       "reject": "The venue is classified as a home ground.",
       "hold": "Nominal home does not identify where the game was played."
-    }
+    },
+    "field_label": "Relationship between game and venue",
+    "verification": "Find explicit neutral-site or venue classification for E21.",
+    "decision_boundary": "the venue split is calculated"
   },
   {
     "slug": "doubleheader",
@@ -242,7 +278,10 @@
       "use": "The later start uniquely identifies the requested game in this pair.",
       "reject": "13:10 identifies the other game.",
       "hold": "Date and clubs match both games. Obtain a start time or a mapped game ID."
-    }
+    },
+    "field_label": "Scheduled UTC start of this game",
+    "verification": "Get the start time or verified second-game ID for the selected clubs.",
+    "decision_boundary": "the evening game is joined"
   },
   {
     "slug": "competition",
@@ -263,7 +302,10 @@
       "use": "LEAGUE-S is the senior competition specified for this example.",
       "reject": "LEAGUE-D identifies the development competition.",
       "hold": "Sport and club labels cannot establish the competition."
-    }
+    },
+    "field_label": "Competition identifier",
+    "verification": "Map the abbreviated fixture to LEAGUE-S or LEAGUE-D.",
+    "decision_boundary": "senior-league rows are exported"
   },
   {
     "slug": "jurisdiction",
@@ -281,7 +323,10 @@
       "use": "Both the brand and regional offer match.",
       "reject": "The West offer is outside the requested region.",
       "hold": "A shared brand name leaves the offer jurisdiction unresolved."
-    }
+    },
+    "field_label": "Offer jurisdiction",
+    "verification": "Verify the East jurisdiction for this specific Northbook offer.",
+    "decision_boundary": "the regional price comparison is released"
   },
   {
     "slug": "cutoff",
@@ -299,7 +344,10 @@
       "use": "The quote was in the collector before the decision.",
       "reject": "The quote arrived after the cutoff.",
       "hold": "An earlier source stamp does not establish when the collector knew the price."
-    }
+    },
+    "field_label": "Collector receipt time in UTC",
+    "verification": "Recover a receipt log tied to this quote and compare it with 15:00:00 UTC.",
+    "decision_boundary": "the 15:00:00 UTC replay is frozen"
   },
   {
     "slug": "closing",
@@ -317,7 +365,10 @@
       "use": "The recorded selection rule implements the declared close.",
       "reject": "Latest in the archive can have different timing and scope.",
       "hold": "A price without a verified close rule is insufficient for the closing study."
-    }
+    },
+    "field_label": "Rule used to select the closing price",
+    "verification": "Verify how the archive selected this quote relative to the start.",
+    "decision_boundary": "the close-price sample is accepted"
   },
   {
     "slug": "stream-gap",
@@ -335,7 +386,10 @@
       "use": "The missing sequence interval was replayed.",
       "reject": "A current snapshot cannot reconstruct intermediate changes.",
       "hold": "Continuity remains unknown until the recovery evidence accounts for the missing interval."
-    }
+    },
+    "field_label": "Evidence of sequence recovery",
+    "verification": "Obtain the actual missing messages or documented replay covering 102 and 103.",
+    "decision_boundary": "the complete change history is exported"
   },
   {
     "slug": "empty-scope",
@@ -353,7 +407,10 @@
       "use": "The checked query returned zero rows. Broader availability remains unknown.",
       "reject": "The empty response came from a different bookmaker.",
       "hold": "Without the effective query, an empty list cannot answer the scoped question."
-    }
+    },
+    "field_label": "Effective request filters",
+    "verification": "Recover the actual event, bookmaker and market filters attached to this empty response.",
+    "decision_boundary": "the scoped availability finding is reported"
   },
   {
     "slug": "projection",
@@ -372,7 +429,10 @@
       "use": "The individual decimal price is present for the requested line.",
       "reject": "Zero is an invalid individual decimal price.",
       "hold": "Only the line and slip multiplier remain. Neither supplies an individual price."
-    }
+    },
+    "field_label": "Individual decimal price",
+    "verification": "Find an individual price for this player and threshold, or preserve the missing price.",
+    "decision_boundary": "the individual-price comparison is made"
   },
   {
     "slug": "settlement",
@@ -394,7 +454,10 @@
       "use": "The specified rule has a settled result.",
       "reject": "A pending grade cannot be used as settled.",
       "hold": "The score alone does not prove settlement under the selected rule."
-    }
+    },
+    "field_label": "Grading status under the requested rule",
+    "verification": "Verify the settled grade for E75 under the full-game rule.",
+    "decision_boundary": "settled results are counted"
   },
   {
     "slug": "market-definition",
@@ -412,7 +475,10 @@
       "use": "Both prices use the same regulation rule.",
       "reject": "Including overtime changes the outcome space.",
       "hold": "The second market name alone cannot establish its settlement treatment."
-    }
+    },
+    "field_label": "South settlement rule",
+    "verification": "Confirm whether the South offer settles on regulation or includes overtime.",
+    "decision_boundary": "the two sources are compared"
   },
   {
     "slug": "report-day",
@@ -430,7 +496,10 @@
       "use": "The reported local match day is Saturday.",
       "reject": "This competition assigns the fixture to Sunday.",
       "hold": "The UTC date alone does not identify the competition’s local reporting day."
-    }
+    },
+    "field_label": "Competition-local reporting date",
+    "verification": "Obtain the competition timezone or verified local match date for E81.",
+    "decision_boundary": "the Saturday report is closed"
   },
   {
     "slug": "text-table",
@@ -448,7 +517,10 @@
       "use": "The text preserves the observed price and states what is missing.",
       "reject": "The text converts missing data into an observed zero.",
       "hold": "The requested text interpretation is missing."
-    }
+    },
+    "field_label": "Text equivalent of the price table",
+    "verification": "Write a caption that names North at 1.95 and explicitly describes South as unavailable.",
+    "decision_boundary": "the accessible price table is handed to the reader"
   },
   {
     "slug": "export-scope",
@@ -468,6 +540,9 @@
       "use": "Fixture, source, date and market reproduce the requested slice.",
       "reject": "The filter targets a different market.",
       "hold": "Recover the original market filter before declaring the export reproducible."
-    }
+    },
+    "field_label": "Exact market filter used for export",
+    "verification": "Recover the original market filter for X90.",
+    "decision_boundary": "the export is reproduced"
   }
 ]

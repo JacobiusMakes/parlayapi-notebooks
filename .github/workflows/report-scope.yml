@@ -1,0 +1,18 @@
+name: Report review sheets
+on:
+  push:
+    branches: [main]
+    paths: ['docs/_data/report_cases.json', 'docs/review-assets/**', 'docs/report-review.html', 'docs/downloads/report-scope-practice.zip', 'docs/downloads/report-review-sheets.zip', 'labs/report-scope/**', '.github/workflows/report-scope.yml']
+  pull_request:
+    paths: ['docs/_data/report_cases.json', 'docs/review-assets/**', 'docs/report-review.html', 'docs/downloads/report-scope-practice.zip', 'docs/downloads/report-review-sheets.zip', 'labs/report-scope/**', '.github/workflows/report-scope.yml']
+permissions:
+  contents: read
+jobs:
+  review-sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: node --test labs/report-scope/test_review.cjs
+      - run: python3 labs/report-scope/build_packet.py --check
+      - run: python3 labs/report-scope/build_sheets.py --check
