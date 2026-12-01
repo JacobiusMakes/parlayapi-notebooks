@@ -30,6 +30,8 @@ That distinction matters for uncertainty. Unknown settlement rules do not prove
 the contracts differ. They mean the available evidence cannot establish that
 the contracts agree.
 
+For an executable SQL example, [join a fictional player prop across two sources](https://jacobiusmakes.github.io/parlayapi-notebooks/player-props-checklist/#join-player-props-across-two-sources). Two players share a display name, and only one side has a comparable price at both sources.
+
 ## Preserve the clock you actually have
 
 A recent retrieval timestamp answers when a system fetched a record. It does
