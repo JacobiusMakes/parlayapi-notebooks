@@ -27,6 +27,8 @@ Choose a task to try with a public dataset or a fictional example. Each field gu
 
 [Rehearse an API setup failure]({{ "/integration-checkpoints/" | relative_url }}) with examples for rate limits, duplicate events, missing fields and stream gaps.
 
+[Take the two-page purchase brief to your team]({{ "/sports-data-purchase-review/" | relative_url }}) to review one priced result, its workload and its intended audience.
+
 For a buyer review, [work through the six-page player-props checklist]({{ "/player-props-checklist/" | relative_url }}) with the engineer and editor who will use the report.
 
 To receive future notebook releases in a feed reader, [subscribe to the release feed](https://github.com/JacobiusMakes/parlayapi-notebooks/releases.atom).
