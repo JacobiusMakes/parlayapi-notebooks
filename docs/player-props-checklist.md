@@ -27,6 +27,8 @@ Suppose a fictional roster has Jordan Lee (roster ID 17) and Jamie Lee (roster I
 
 The smallest missing piece for B is the link between that source row and roster ID 17. A search that returns either abbreviated name has not supplied that link. These local roster IDs belong only to this fictional exercise. They make no claim about which identifiers a provider supplies.
 
+[Try the player identity and price exercises]({{ "/report-scope-practice/" | relative_url }}) to test your team on a matched row, a conflicting row and a missing field.
+
 ## Check the request and its cost
 
 Use a server-side environment variable for your account key. An empty HTTP 200 returned no matching observation. For a 401, check the credential. For a 429, respect the supplied wait and your deadline. If the example says to wait 12 seconds but the report expires in five, end that run.

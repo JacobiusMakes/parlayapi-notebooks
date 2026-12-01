@@ -1,0 +1,473 @@
+[
+  {
+    "slug": "fixture-date",
+    "title": "The return fixture",
+    "section": "Event and identity",
+    "task": "Select Juniper at Alder on April 18 for the report. Both clubs also meet April 11.",
+    "record": {
+      "away": "Juniper",
+      "home": "Alder",
+      "date": "2027-04-18"
+    },
+    "field": "date",
+    "contrary": "2027-04-11",
+    "reason": {
+      "use": "The teams and requested date match.",
+      "reject": "The same opponents played on a different day.",
+      "hold": "The return fixture cannot be identified without its date or a verified equivalent ID."
+    }
+  },
+  {
+    "slug": "two-sides",
+    "title": "A two-way quote",
+    "section": "Market and price",
+    "task": "Produce a two-sided Harbor versus Valley comparison using positive decimal prices from one source and snapshot.",
+    "record": {
+      "fixture": "HV09",
+      "source": "North",
+      "snapshot": "s14",
+      "harbor": 1.92,
+      "valley": 1.98
+    },
+    "field": "valley",
+    "contrary": 0,
+    "reason": {
+      "use": "Both sides have usable positive decimal prices from the same snapshot.",
+      "reject": "Zero is an invalid decimal price.",
+      "hold": "Only Harbor has a price. A fair two-sided comparison still needs Valley."
+    }
+  },
+  {
+    "slug": "draw",
+    "title": "The third outcome",
+    "section": "Market and price",
+    "task": "Report a three-way regulation market for Harbor versus Valley, including the draw price.",
+    "record": {
+      "fixture": "HV09",
+      "market": "regulation_1x2",
+      "home": 2.1,
+      "away": 3.6,
+      "draw": 3.3
+    },
+    "field": "draw",
+    "contrary": -1,
+    "reason": {
+      "use": "All three positive decimal prices belong to the specified regulation market.",
+      "reject": "The draw value is outside the valid decimal price range.",
+      "hold": "Only home and away are priced. The draw price is missing from the three-way report."
+    }
+  },
+  {
+    "slug": "roster-id",
+    "title": "Two players named J. Lee",
+    "section": "Event and identity",
+    "task": "Attach the row to Jordan Lee, roster ID R17. Jamie Lee is R34 on the same team.",
+    "record": {
+      "fixture": "AL17",
+      "label": "J. Lee",
+      "market": "points",
+      "roster_id": "R17"
+    },
+    "field": "roster_id",
+    "contrary": "R34",
+    "reason": {
+      "use": "The verified roster ID resolves to Jordan.",
+      "reject": "R34 identifies Jamie.",
+      "hold": "The abbreviation and team cannot distinguish the players."
+    }
+  },
+  {
+    "slug": "threshold",
+    "title": "The missing threshold",
+    "section": "Market and price",
+    "task": "Use the full-game over 19.5 points offer for R17.",
+    "record": {
+      "roster_id": "R17",
+      "period": "full_game",
+      "side": "over",
+      "price": 1.91,
+      "line": 19.5
+    },
+    "field": "line",
+    "contrary": 20.5,
+    "reason": {
+      "use": "The threshold matches the requested 19.5.",
+      "reject": "20.5 describes a different selection.",
+      "hold": "A price without its threshold cannot identify the offer."
+    }
+  },
+  {
+    "slug": "alternate-line",
+    "title": "Which total is the main line?",
+    "section": "Market and price",
+    "task": "Select the explicitly designated main total at 43.5. An alternate row is 45.5.",
+    "record": {
+      "fixture": "BE04",
+      "offer": "main",
+      "total": 43.5
+    },
+    "field": "total",
+    "contrary": 45.5,
+    "reason": {
+      "use": "Both the main designation and declared threshold match.",
+      "reject": "The threshold conflicts with the one requested.",
+      "hold": "A main-line label does not establish the missing threshold."
+    }
+  },
+  {
+    "slug": "period",
+    "title": "The first half",
+    "section": "Market and price",
+    "task": "Return the first-half home spread for fixture CN08.",
+    "record": {
+      "fixture": "CN08",
+      "side": "home",
+      "line": -1.5,
+      "period": "first_half"
+    },
+    "field": "period",
+    "contrary": "full_game",
+    "reason": {
+      "use": "The row names the required first half.",
+      "reject": "The full-game row settles over a different period.",
+      "hold": "The spread value cannot reveal its settlement period."
+    }
+  },
+  {
+    "slug": "team-total",
+    "title": "One team or the whole game?",
+    "section": "Market and price",
+    "task": "Find a total for Alder alone. A game total is also present in this feed.",
+    "record": {
+      "fixture": "AL21",
+      "subject": "Alder",
+      "line": 23.5,
+      "market": "team_total"
+    },
+    "field": "market",
+    "contrary": "game_total",
+    "reason": {
+      "use": "The market and subject identify an Alder team total.",
+      "reject": "A game total includes both teams.",
+      "hold": "A team label on the row does not establish team-total settlement."
+    }
+  },
+  {
+    "slug": "observation",
+    "title": "Which clock sets freshness?",
+    "section": "Time and continuity",
+    "task": "At 14:00:10 UTC, use a quote only if its source observation is at most five seconds old. The collector received the row at 14:00:09.",
+    "record": {
+      "quote": "Q7",
+      "received_utc": "14:00:09",
+      "source_observed_utc": "14:00:07"
+    },
+    "field": "source_observed_utc",
+    "contrary": "13:59:55",
+    "reason": {
+      "use": "The source observation is three seconds old.",
+      "reject": "The observed price is fifteen seconds old.",
+      "hold": "Recent receipt alone cannot establish source observation age."
+    }
+  },
+  {
+    "slug": "suspension",
+    "title": "A cached price after suspension",
+    "section": "Market and price",
+    "task": "Publish an available selection from fixture CA03. The source keeps its last price during suspension.",
+    "record": {
+      "fixture": "CA03",
+      "price": 2.05,
+      "status": "available"
+    },
+    "field": "status",
+    "contrary": "suspended",
+    "reason": {
+      "use": "The source marks this priced selection available.",
+      "reject": "The retained price belongs to a suspended selection.",
+      "hold": "A price value alone cannot establish current availability."
+    }
+  },
+  {
+    "slug": "rescheduled",
+    "title": "A rescheduled event",
+    "section": "Event and identity",
+    "task": "Build an alert for the rescheduled April 22 19:00 UTC start of E19. The old start was April 21.",
+    "record": {
+      "event_id": "E19",
+      "start_utc": "2027-04-22T19:00:00Z"
+    },
+    "field": "start_utc",
+    "contrary": "2027-04-21T19:00:00Z",
+    "reason": {
+      "use": "Event ID and the revised schedule match.",
+      "reject": "The ID survived the move, but the time belongs to the old schedule.",
+      "hold": "Recheck the current start before emitting a time-based alert."
+    }
+  },
+  {
+    "slug": "venue",
+    "title": "Home label at a neutral site",
+    "section": "Event and identity",
+    "task": "Classify E21 as neutral-site. The competition lists Alder as nominal home even at a neutral site.",
+    "record": {
+      "event_id": "E21",
+      "nominal_home": "Alder",
+      "venue_role": "neutral"
+    },
+    "field": "venue_role",
+    "contrary": "home_ground",
+    "reason": {
+      "use": "The venue role explicitly establishes neutral-site play.",
+      "reject": "The venue is classified as a home ground.",
+      "hold": "Nominal home does not identify where the game was played."
+    }
+  },
+  {
+    "slug": "doubleheader",
+    "title": "The evening game",
+    "section": "Event and identity",
+    "task": "Match the 19:10 UTC game in a pair of games with the same clubs and date.",
+    "record": {
+      "clubs": [
+        "Larch",
+        "Bay"
+      ],
+      "date": "2027-05-02",
+      "start_utc": "19:10"
+    },
+    "field": "start_utc",
+    "contrary": "13:10",
+    "reason": {
+      "use": "The later start uniquely identifies the requested game in this pair.",
+      "reject": "13:10 identifies the other game.",
+      "hold": "Date and clubs match both games. Obtain a start time or a mapped game ID."
+    }
+  },
+  {
+    "slug": "competition",
+    "title": "Senior league or development league?",
+    "section": "Event and identity",
+    "task": "Report senior league matches. Two competitions share the same sport and abbreviated club names.",
+    "record": {
+      "sport": "basketball",
+      "clubs": [
+        "Ald",
+        "Bay"
+      ],
+      "competition_id": "LEAGUE-S"
+    },
+    "field": "competition_id",
+    "contrary": "LEAGUE-D",
+    "reason": {
+      "use": "LEAGUE-S is the senior competition specified for this example.",
+      "reject": "LEAGUE-D identifies the development competition.",
+      "hold": "Sport and club labels cannot establish the competition."
+    }
+  },
+  {
+    "slug": "jurisdiction",
+    "title": "Same brand, different region",
+    "section": "Event and identity",
+    "task": "Select Northbook prices offered in fictional jurisdiction East for game E38.",
+    "record": {
+      "event_id": "E38",
+      "brand": "Northbook",
+      "jurisdiction": "East"
+    },
+    "field": "jurisdiction",
+    "contrary": "West",
+    "reason": {
+      "use": "Both the brand and regional offer match.",
+      "reject": "The West offer is outside the requested region.",
+      "hold": "A shared brand name leaves the offer jurisdiction unresolved."
+    }
+  },
+  {
+    "slug": "cutoff",
+    "title": "A quote available by the cutoff",
+    "section": "Time and continuity",
+    "task": "Rebuild the report at 15:00:00 UTC using only quotes already received by the collector.",
+    "record": {
+      "fixture": "E44",
+      "source_utc": "14:59:58",
+      "received_utc": "14:59:59"
+    },
+    "field": "received_utc",
+    "contrary": "15:00:02",
+    "reason": {
+      "use": "The quote was in the collector before the decision.",
+      "reject": "The quote arrived after the cutoff.",
+      "hold": "An earlier source stamp does not establish when the collector knew the price."
+    }
+  },
+  {
+    "slug": "closing",
+    "title": "What qualifies as closing?",
+    "section": "Time and continuity",
+    "task": "Select the last available pre-start quote for E50 under a documented close rule. A latest archive row is also available.",
+    "record": {
+      "fixture": "E50",
+      "price": 1.95,
+      "selection_rule": "last_available_before_start"
+    },
+    "field": "selection_rule",
+    "contrary": "most_recent_in_archive",
+    "reason": {
+      "use": "The recorded selection rule implements the declared close.",
+      "reject": "Latest in the archive can have different timing and scope.",
+      "hold": "A price without a verified close rule is insufficient for the closing study."
+    }
+  },
+  {
+    "slug": "stream-gap",
+    "title": "The missing messages",
+    "section": "Time and continuity",
+    "task": "Export the complete change history through sequence 105. Messages 102 and 103 were missed during disconnection.",
+    "record": {
+      "last_before_disconnect": 101,
+      "first_after_reconnect": 104,
+      "recovery": "replayed_102_and_103"
+    },
+    "field": "recovery",
+    "contrary": "only_snapshot_105",
+    "reason": {
+      "use": "The missing sequence interval was replayed.",
+      "reject": "A current snapshot cannot reconstruct intermediate changes.",
+      "hold": "Continuity remains unknown until the recovery evidence accounts for the missing interval."
+    }
+  },
+  {
+    "slug": "empty-scope",
+    "title": "One empty query",
+    "section": "Scope and reporting",
+    "task": "Answer whether the checked E60, Northbook, full-game points query returned a row at 09:00. Both empty and positive scoped answers are useful.",
+    "record": {
+      "at_utc": "09:00",
+      "query": "E60/Northbook/full_game_points",
+      "rows": []
+    },
+    "field": "query",
+    "contrary": "E60/Southbook/full_game_points",
+    "reason": {
+      "use": "The checked query returned zero rows. Broader availability remains unknown.",
+      "reject": "The empty response came from a different bookmaker.",
+      "hold": "Without the effective query, an empty list cannot answer the scoped question."
+    }
+  },
+  {
+    "slug": "projection",
+    "title": "A line without a price",
+    "section": "Market and price",
+    "task": "Supply an individual decimal price for R40 over 17.5 points. A DFS projection may contain only a multiplier.",
+    "record": {
+      "roster_id": "R40",
+      "line": 17.5,
+      "individual_decimal_price": 1.93,
+      "slip_multiplier": 2.0
+    },
+    "field": "individual_decimal_price",
+    "contrary": 0,
+    "reason": {
+      "use": "The individual decimal price is present for the requested line.",
+      "reject": "Zero is an invalid individual decimal price.",
+      "hold": "Only the line and slip multiplier remain. Neither supplies an individual price."
+    }
+  },
+  {
+    "slug": "settlement",
+    "title": "A final score with an open result",
+    "section": "Scope and reporting",
+    "task": "Use records settled under the named full-game grading rule for the report.",
+    "record": {
+      "fixture": "E75",
+      "rule": "full_game",
+      "score": [
+        88,
+        84
+      ],
+      "settlement_status": "settled"
+    },
+    "field": "settlement_status",
+    "contrary": "pending",
+    "reason": {
+      "use": "The specified rule has a settled result.",
+      "reject": "A pending grade cannot be used as settled.",
+      "hold": "The score alone does not prove settlement under the selected rule."
+    }
+  },
+  {
+    "slug": "market-definition",
+    "title": "Two books with different rules",
+    "section": "Market and price",
+    "task": "Compare a North regulation winner with a South price under the same regulation settlement rule.",
+    "record": {
+      "fixture": "E70",
+      "north_rule": "regulation_only",
+      "south_rule": "regulation_only"
+    },
+    "field": "south_rule",
+    "contrary": "includes_overtime",
+    "reason": {
+      "use": "Both prices use the same regulation rule.",
+      "reject": "Including overtime changes the outcome space.",
+      "hold": "The second market name alone cannot establish its settlement treatment."
+    }
+  },
+  {
+    "slug": "report-day",
+    "title": "A week spans two time zones",
+    "section": "Scope and reporting",
+    "task": "Include E81 in the Saturday June 5 report, using the competition’s local match date. Its UTC start is already Sunday.",
+    "record": {
+      "fixture": "E81",
+      "start_utc": "2027-06-06T01:00:00Z",
+      "competition_local_date": "2027-06-05"
+    },
+    "field": "competition_local_date",
+    "contrary": "2027-06-06",
+    "reason": {
+      "use": "The reported local match day is Saturday.",
+      "reject": "This competition assigns the fixture to Sunday.",
+      "hold": "The UTC date alone does not identify the competition’s local reporting day."
+    }
+  },
+  {
+    "slug": "text-table",
+    "title": "Describe a missing cell",
+    "section": "Scope and reporting",
+    "task": "Write accessible text for a table with North at 1.95 and a missing South value. Preserve the missing value explicitly.",
+    "record": {
+      "north": 1.95,
+      "south": null,
+      "caption": "North 1.95. South price unavailable."
+    },
+    "field": "caption",
+    "contrary": "North 1.95. South 0.00.",
+    "reason": {
+      "use": "The text preserves the observed price and states what is missing.",
+      "reject": "The text converts missing data into an observed zero.",
+      "hold": "The requested text interpretation is missing."
+    }
+  },
+  {
+    "slug": "export-scope",
+    "title": "Can another analyst reproduce the export?",
+    "section": "Scope and reporting",
+    "task": "Reproduce export X90 for E90, North, first-half totals on October 9 UTC. Retain the exact market filter.",
+    "record": {
+      "export": "X90",
+      "fixture": "E90",
+      "book": "North",
+      "date_utc": "2027-10-09",
+      "market": "first_half_total"
+    },
+    "field": "market",
+    "contrary": "full_game_total",
+    "reason": {
+      "use": "Fixture, source, date and market reproduce the requested slice.",
+      "reject": "The filter targets a different market.",
+      "hold": "Recover the original market filter before declaring the export reproducible."
+    }
+  }
+]
