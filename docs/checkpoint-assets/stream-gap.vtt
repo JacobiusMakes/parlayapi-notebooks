@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+The saved cursor is 20. The received list contains 21 and 23.
+Event 22 is missing. The checkpoint is blocked.
+
+00:00:08.000 --> 00:00:16.000
+The corrected list contains 21, 22 and 23.
+The three events follow the cursor without a gap.
+
+00:00:16.000 --> 00:00:24.000
+The received list is absent. The checkpoint reports incomplete evidence.
+The connection alone cannot establish continuity.
+
+00:00:24.000 --> 00:00:32.000
+The teammate reproduction sheet asks for predicted and observed results.
+Record the event that changed your decision.
