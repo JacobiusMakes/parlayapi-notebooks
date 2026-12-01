@@ -24,13 +24,13 @@ In 2014, eight of 16 knockout matches went beyond 90 minutes. In 2026, nine of 3
 
 ![The share of knockout matches going beyond 90 minutes fell from 8 of 16 in 2014 to 9 of 32 in 2026.]({{ "/images/knockout-shares.png" | relative_url }})
 
-[Download the knockout chart](https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/press/world-cup-knockout-results.png)
+[Download the knockout chart](https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/press/world-cup-knockout-results.png) · [Download the editable SVG](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-knockout-results.svg) · [Download the five chart rows (CSV)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-knockout-results.csv)
 
 ## ¿Cuántas eliminatorias llegaron a los penaltis?
 
 En los cinco Mundiales masculinos de 2010 a 2026, 19 partidos de eliminación directa llegaron a la tanda de penaltis. El gráfico en español desglosa los resultados por torneo e incluye los partidos por el tercer puesto.
 
-[Descargar el gráfico en español](https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/press/eliminatorias-del-mundial.png)
+[Descargar el gráfico en español](https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/press/eliminatorias-del-mundial.png) · [Descargar el gráfico editable (SVG)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/eliminatorias-del-mundial.svg) · [Descargar los datos del gráfico (CSV)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/eliminatorias-del-mundial.csv)
 
 ## Can you trace a final back to its source row?
 
