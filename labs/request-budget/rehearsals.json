@@ -1,0 +1,1200 @@
+[
+  {
+    "slug": "partial-window",
+    "title": "The last partial polling interval",
+    "question": "A seven-minute game monitor starts at 18:00 and polls every five minutes. What changes if the window closes at 18:05?",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 7,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 5,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        2,
+        "2"
+      ],
+      "revision": [
+        1,
+        "1"
+      ]
+    },
+    "missing": "Without an end boundary, the poll at 18:05 cannot be classified.",
+    "decision": "Include the starting poll and exclude the endpoint. At seven minutes the offsets are 0 and 300 seconds. At five minutes only offset 0 fits.",
+    "route": "calculator"
+  },
+  {
+    "slug": "unpriced",
+    "title": "A schedule with an unknown unit cost",
+    "question": "The team knows the ten-minute schedule, but the endpoint fee is blank. A hypothetical receipt supplies 1.5 credits per request in the second pass.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1.5",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        2,
+        null
+      ],
+      "revision": [
+        2,
+        "3"
+      ]
+    },
+    "missing": "An empty unit-cost field leaves the total open even when the number of calls is known.",
+    "decision": "Carry two calls in both briefs. Only the revised fictional rate supports a three-credit estimate.",
+    "route": "cost"
+  },
+  {
+    "slug": "two-shapes",
+    "title": "Two jobs with different unit costs",
+    "question": "The board and detail requests each poll twice. What happens when the detail rate changes from three units to four?",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "0.5",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      },
+      {
+        "job_id": "detail",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "3",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "0.5",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      },
+      {
+        "job_id": "detail",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "4",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        4,
+        "7"
+      ],
+      "revision": [
+        4,
+        "9"
+      ]
+    },
+    "missing": "A blended rate with no job-level breakdown hides which response shape changed.",
+    "decision": "Keep the board subtotal at one credit. Attribute the entire two-credit increase to the detail requests.",
+    "route": "cost"
+  },
+  {
+    "slug": "pages",
+    "title": "A result that spans three pages",
+    "question": "One sport needs three pages on each of two refreshes. A later scope fits its required rows into two pages.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 3,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 2,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        6,
+        "6"
+      ],
+      "revision": [
+        4,
+        "4"
+      ]
+    },
+    "missing": "A first page with no continuation information cannot establish completeness.",
+    "decision": "Budget all returned pages and verify the final page on the actual scoped task before accepting the smaller estimate.",
+    "route": "scope"
+  },
+  {
+    "slug": "retry-reserve",
+    "title": "A reserve smaller than one request",
+    "question": "The base job makes six requests. What reserve is needed if the team changes its allowance from zero to five percent?",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 3,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 3,
+        "active_windows": 1,
+        "retry_percent": 5,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        6,
+        "6"
+      ],
+      "revision": [
+        7,
+        "7"
+      ]
+    },
+    "missing": "Without a retry limit the schedule has no declared upper allowance.",
+    "decision": "Round the 0.3-request reserve up to one. Reserve and observed retries belong in different fields.",
+    "route": "calculator"
+  },
+  {
+    "slug": "shared-readers",
+    "title": "Two widgets consume one snapshot",
+    "question": "Two screens read the same board. Compare a shared fetch with two independent fetch jobs.",
+    "baseline": [
+      {
+        "job_id": "shared",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 2,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "left-widget",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      },
+      {
+        "job_id": "right-widget",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        2,
+        "2"
+      ],
+      "revision": [
+        4,
+        "4"
+      ]
+    },
+    "missing": "Matching refresh timers alone do not prove that both screens share a fetch.",
+    "decision": "Choose the shared estimate only if the same request result reaches both readers. A reader count alone never doubles the request count.",
+    "route": "calculator"
+  },
+  {
+    "slug": "selected-days",
+    "title": "Eight actual match dates",
+    "question": "An editor has eight scheduled dates, two refreshes per date. Two later dates are removed.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 8,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 6,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        16,
+        "16"
+      ],
+      "revision": [
+        12,
+        "12"
+      ]
+    },
+    "missing": "A calendar month label does not say which dates contain an active window.",
+    "decision": "Attach the eight-date or six-date list to the matching estimate. Use the actual active-window count.",
+    "route": "calculator"
+  },
+  {
+    "slug": "midnight",
+    "title": "The clock crosses midnight",
+    "question": "A monitor starts at 23:55 and runs ten minutes. Compare the polls with a fifteen-minute window.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "23:55"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 15,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "23:55"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        2,
+        "2"
+      ],
+      "revision": [
+        3,
+        "3"
+      ]
+    },
+    "missing": "Without a day offset, 00:00 can be mistaken for an earlier observation.",
+    "decision": "The ten-minute run polls at 23:55 and 00:00 on the next day. The extended run adds 00:05.",
+    "route": "calculator"
+  },
+  {
+    "slug": "fractional-day",
+    "title": "A twelve-and-a-quarter-hour window",
+    "question": "A job polls every hour for 12 hours and 15 minutes. Compare it with an exactly 12-hour window.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 735,
+        "interval_seconds": 3600,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 720,
+        "interval_seconds": 3600,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        13,
+        "13"
+      ],
+      "revision": [
+        12,
+        "12"
+      ]
+    },
+    "missing": "Rounding 12.25 hours before converting to minutes discards a scheduled poll.",
+    "decision": "Enter 735 minutes. The 720-minute offset fits inside 735 minutes and falls on the excluded endpoint for 720 minutes.",
+    "route": "calculator"
+  },
+  {
+    "slug": "closed-window",
+    "title": "A scheduled task has zero active time",
+    "question": "The board is closed for this fixture. What changes when a one-minute sample window opens?",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 0,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 1,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        0,
+        "0"
+      ],
+      "revision": [
+        1,
+        "1"
+      ]
+    },
+    "missing": "A missing duration says nothing about whether the board is closed.",
+    "decision": "Keep explicit zero as a valid duration. Opening one minute schedules an initial poll.",
+    "route": "calculator"
+  },
+  {
+    "slug": "free-or-unknown",
+    "title": "An explicit zero price and a blank price",
+    "question": "A fictional provider explicitly waives the sample fee. What can the buyer approve if that waiver is removed from the brief?",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "0",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        2,
+        "0"
+      ],
+      "revision": [
+        2,
+        null
+      ]
+    },
+    "missing": "A missing price is different from a documented fee of zero.",
+    "decision": "Preserve the two requests. Record zero only while the fictional waiver is available; otherwise leave credits unknown.",
+    "route": "cost"
+  },
+  {
+    "slug": "weekly-window",
+    "title": "Seven days instead of thirty",
+    "question": "A dashboard polls twice per active day. The team shortens a thirty-day evaluation to one week.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 30,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 7,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        60,
+        "60"
+      ],
+      "revision": [
+        14,
+        "14"
+      ]
+    },
+    "missing": "A figure without a window can be misread as a monthly commitment.",
+    "decision": "Label both the active-day count and the reporting period. The proposed seven-day run contains 14 calls.",
+    "route": "calculator"
+  },
+  {
+    "slug": "new-sport",
+    "title": "A third sport enters the schedule",
+    "question": "The report covers two sports and adds a third at the same cadence. Each sport gets its own request.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 2,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 3,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        4,
+        "4"
+      ],
+      "revision": [
+        6,
+        "6"
+      ]
+    },
+    "missing": "A list of leagues does not establish how many sport-specific calls are made.",
+    "decision": "The added sport contributes two calls in this fixture. Require the actual sport keys before reusing the estimate.",
+    "route": "calculator"
+  },
+  {
+    "slug": "market-families",
+    "title": "A second market family needs a separate call",
+    "question": "Add a second required response family with its own request cost to the two-refresh game board.",
+    "baseline": [
+      {
+        "job_id": "game",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "game",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      },
+      {
+        "job_id": "props",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "2",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        2,
+        "2"
+      ],
+      "revision": [
+        4,
+        "6"
+      ]
+    },
+    "missing": "A family name without its endpoint and unit cost cannot be priced.",
+    "decision": "Separate the prop job from the game job. The fictional cost difference is four units.",
+    "route": "cost"
+  },
+  {
+    "slug": "transport",
+    "title": "Polling versus an unpriced stream",
+    "question": "Estimate a ten-minute REST plan at one-minute and five-minute cadences. The team also wants a stream estimate. Neither schedule measures stream deliveries.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 60,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        10,
+        "10"
+      ],
+      "revision": [
+        2,
+        "2"
+      ]
+    },
+    "missing": "Stream access, message counts and billing terms are absent from this test.",
+    "decision": "Compare only the two polling schedules numerically. A stream remains a separate, unpriced alternative until the terms and observed delivery are known.",
+    "route": "transport"
+  },
+  {
+    "slug": "first-event",
+    "title": "One event and one market for a first evaluation",
+    "question": "Compare a ten-minute, three-sport, two-call request plan with a single poll for one event and market.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 3,
+        "requests_per_refresh": 2,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 1,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        12,
+        "12"
+      ],
+      "revision": [
+        1,
+        "1"
+      ]
+    },
+    "missing": "A request count alone does not identify the required event, market or result.",
+    "decision": "Use the single call only when its response includes the chosen event and required market. Keep the observed result alongside its request scope.",
+    "route": "scope"
+  },
+  {
+    "slug": "superseded",
+    "title": "An exported brief holds yesterday’s cadence",
+    "question": "A saved brief says five minutes between polls. Its replacement uses two minutes for the same ten-minute window.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 120,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        2,
+        "2"
+      ],
+      "revision": [
+        5,
+        "5"
+      ]
+    },
+    "missing": "An export without the cadence and revision date cannot be safely resumed.",
+    "decision": "Retain the prior five-minute assumption in the original. Recompute the five polls from the revised two-minute cadence.",
+    "route": "calculator"
+  },
+  {
+    "slug": "budget-cap",
+    "title": "A fifteen-credit ceiling",
+    "question": "A five-poll evaluation is priced at three fictional credits per call. An added two-minute interval creates a sixth poll.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 120,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "3",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 12,
+        "interval_seconds": 120,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "3",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        5,
+        "15"
+      ],
+      "revision": [
+        6,
+        "18"
+      ]
+    },
+    "missing": "The ceiling is uninterpretable without a unit, reporting period and price source.",
+    "decision": "The first plan exactly meets the 15-credit cap. The revision exceeds it by three credits, so approval needs a smaller plan or a changed cap.",
+    "route": "cost"
+  },
+  {
+    "slug": "dense-board",
+    "title": "More pages on an event-dense day",
+    "question": "A light day fits one page per refresh. A busier day needs four pages per refresh to capture the same fields.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 4,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        2,
+        "2"
+      ],
+      "revision": [
+        8,
+        "8"
+      ]
+    },
+    "missing": "A page count from the light day says nothing about completeness on the busy day.",
+    "decision": "Track final-page evidence per refresh. Keep eight requests in the dense-day estimate until a scoped test shows fewer pages suffice.",
+    "route": "scope"
+  },
+  {
+    "slug": "off-season",
+    "title": "Inactive weeks inside a calendar period",
+    "question": "The system has four active weekly windows in one projection and just one active window in the next.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 4,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        8,
+        "8"
+      ],
+      "revision": [
+        2,
+        "2"
+      ]
+    },
+    "missing": "A calendar interval with no season calendar cannot establish activity.",
+    "decision": "Budget the active windows. Do not assign requests to the three inactive weeks.",
+    "route": "calculator"
+  },
+  {
+    "slug": "combined",
+    "title": "A smaller request drops a required field",
+    "question": "The baseline uses two response shapes to obtain the event ID and period. A combined sample cuts one call but omits the period.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 2,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        4,
+        "4"
+      ],
+      "revision": [
+        2,
+        "2"
+      ]
+    },
+    "missing": "The combined response lacks the period needed to accept the report.",
+    "decision": "The two-call revision is cheaper under the entered rates but fails the fixture. Keep the four-call baseline until the required period is demonstrated.",
+    "route": "scope"
+  },
+  {
+    "slug": "buyer-handoff",
+    "title": "A buyer inherits an unpriced scope",
+    "question": "The buyer needs one market over two pages per refresh. The handoff asks for a third page but supplies no verified fee.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 2,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 3,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        4,
+        null
+      ],
+      "revision": [
+        6,
+        null
+      ]
+    },
+    "missing": "The handoff has no verified price source for that scope.",
+    "decision": "The buyer can compare four planned requests with six and identify the missing fee. The credit budget stays open.",
+    "route": "cost"
+  },
+  {
+    "slug": "uncertain-cadence",
+    "title": "Two plausible polling intervals",
+    "question": "The schedule has not been chosen. Calculate both a one-minute and a five-minute interval over ten minutes.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 60,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        10,
+        "10"
+      ],
+      "revision": [
+        2,
+        "2"
+      ]
+    },
+    "missing": "A single point estimate hides the unresolved interval choice.",
+    "decision": "Record the pair of scenarios and the trigger that will select one. Do not present their average as a committed schedule.",
+    "route": "calculator"
+  },
+  {
+    "slug": "missing-receipt",
+    "title": "A unit cost outlives its source",
+    "question": "A dated fictional note supplied a two-credit unit cost. The project loses that note when handing the schedule to a new reviewer.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "2",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 300,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        2,
+        "4"
+      ],
+      "revision": [
+        2,
+        null
+      ]
+    },
+    "missing": "An untraceable number cannot serve as the source of an approved charge estimate.",
+    "decision": "The old estimate can be reproduced as four fictional credits. Remove the unit-cost assumption for the current decision until a new receipt exists.",
+    "route": "cost"
+  },
+  {
+    "slug": "useful-report",
+    "title": "Requests complete but the report fails",
+    "question": "A ten-minute job polls every fifteen seconds and later every thirty seconds. Both outputs omit the event identity required by the report.",
+    "baseline": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 15,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "revision": [
+      {
+        "job_id": "board",
+        "active_minutes": 10,
+        "interval_seconds": 30,
+        "sports": 1,
+        "requests_per_refresh": 1,
+        "active_windows": 1,
+        "retry_percent": 0,
+        "credits_per_request": "1",
+        "consumer_count": 1,
+        "start_time": "18:00"
+      }
+    ],
+    "expected": {
+      "baseline": [
+        40,
+        "40"
+      ],
+      "revision": [
+        20,
+        "20"
+      ]
+    },
+    "missing": "Neither sample has an accepted report or the required event identifier.",
+    "decision": "Both scenarios have zero accepted reports in this fixture. Record 40 and 20 planned calls separately from the missing accepted outcome.",
+    "route": "scope"
+  }
+]

@@ -9,6 +9,18 @@ description: "Count actual polls across partial windows, shared widgets, retries
 
 For teams estimating the requests behind a polling schedule. The worked credit rates are invented.
 
+## Try a schedule from your own workflow
+
+[Open the editable notebook in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/request-budget/budget-rehearsals.ipynb) or [download the offline workbook](../downloads/budget-rehearsals.zip). Choose from 25 fictional schedules. Compare the original estimate with a revision, then change a polling interval yourself.
+
+| When you need to… | Start with this case |
+|---|---|
+| Check whether two widgets can share a snapshot | `shared-readers` shows two planned calls with one upstream job and four with two. |
+| Decide whether to approve an unpriced evaluation | `buyer-handoff` compares four requests with six. Both credit totals stay open. |
+| Detect when a cheaper schedule loses a required field | `combined` cuts four calls to two and loses the period needed for the report. |
+
+The download includes both input CSVs for every case, a Python calculator, and editable worksheets for builders, engineering reviewers, budget owners and educators. Open its README to choose a case and role. [Start an evaluation using your own scope](https://parlay-api.com/signup?utm_source=github&utm_medium=workbook&utm_campaign=budget_rehearsals).
+
 ## A seven-minute job on a five-minute timer polls twice
 
 Sketch the first poll at zero and the second at 300 seconds. Now run the Python example and compare the offsets with your sketch before adding sports, pages or retries.
