@@ -1,0 +1,67 @@
+---
+layout: default
+title: Why did my first odds API request fail?
+permalink: /first-response-recovery/
+description: Replay eight fictional Python responses. Distinguish an exhausted allowance from a historical access limit, then find exactly where a successful odds response loses the selection you need.
+---
+
+# Why did my first odds API request fail?
+
+Suppose your dashboard needs one number, the decimal moneyline for Mesa at a particular book. Your first request produces a blank cell. It could mean the account ran out of credits. It could also mean the call succeeded and that bookmaker was absent. Those two failures look identical after a careless `except: return []`. They call for different actions.
+
+[Run the eight cases in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/response-triage/first-response-recovery.ipynb) or [read the Python notebook on GitHub](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/response-triage/first-response-recovery.ipynb). The examples use invented teams and responses. Every cell runs offline with Python’s standard library.
+
+## Two HTTP 403s with different remedies
+
+Compare these response bodies from the exercise. Both have status 403.
+
+```json
+{"detail": {"error": "OUT_OF_USAGE_CREDITS"}}
+```
+
+```json
+{"detail": {"error": "HISTORICAL_LIMIT"}}
+```
+
+In the first case, pause paid reads and inspect the account’s allowance and reset. In the second, check the requested date against the plan’s historical lookback. Changing dates changes the research question. Before collecting another sample, confirm that the new date is relevant and that the requested sport and source have archive rows.
+
+The ParlayAPI Python 0.3.5 client maps these structured refusals to `CreditLimitExceededError` and `TierGatedError`. A generic 403 without a recognized detail gives you less information. Record that uncertainty. [Released client examples](https://github.com/JacobiusMakes/parlay-api-python/tree/v0.3.5/examples/first-response)
+
+## Find the first missing part of a 200 response
+
+The authenticated sport odds route returns an array. The keyless preview wraps its array in an `events` field. Choose the parser for the route you called. Calling `body.get("events", [])` on the authenticated list raises an attribute error. If your error handler returns an empty list, a parser bug now looks like a board with no games.
+
+Work from the fixture toward the price. In this exercise the event ID is `practice-17`. First require one event with that ID and confirm its sport. Within that event, require one matching bookmaker, then the `h2h` market, then the named team. This function checks one level of the chain.
+
+```python
+def exactly_one(rows, field, value, label):
+    if not isinstance(rows, list) or not all(
+        isinstance(row, dict) and field in row for row in rows
+    ):
+        raise ValueError(f"Check the {label} response shape")
+    found = [row for row in rows if row[field] == value]
+    if len(found) != 1:
+        raise ValueError(f"{len(found)} matching {label} rows")
+    return found[0]
+```
+
+Here is what the notebook prints for three successful HTTP responses.
+
+| Fictional response | What the parser can establish |
+| --- | --- |
+| Empty array | `0 matching event rows` |
+| Correct event with an empty bookmaker list | `0 matching book rows` |
+| Correct event, book, market and side with decimal price 1.91 | The selected price is 1.91. Its market clock still needs checking. |
+
+A different bookmaker may have a price for the same team. Substituting it silently would hide the very coverage gap you’re investigating. The notebook also rejects a duplicate fixture and a fixture carrying a different sport key. A prop exercise would need further identity fields such as player, period and line.
+
+## Decide whether another request is warranted
+
+- **401**. Check the selected account key privately. Keep raw request URLs, headers and credentials out of issue trackers.
+- **429**. Pause callers sharing the limit. A supplied `Retry-After` gives a waiting instruction. Check the scope and budget before making another call.
+- **Timeout before a response**. Record the client’s UTC time and route. Server execution and credit use can be unknown even when the client received no response.
+- **200 with an older price**. Compare the timestamp for the selected market or quote with the time your client received it. A current HTTP date cannot tell you when the bookmaker last changed that price.
+
+If the result is still unexplained, give Support a small, reviewed account of one request. The downloadable Python tool accepts selected metadata and omits request IDs by default. The web form accepts a text excerpt. [Private support report](https://github.com/JacobiusMakes/parlay-api-python/releases/tag/support-report-2026-12) · [Support form](https://parlay-api.com/support)
+
+ParlayAPI maintains this guide. For the next exercise, the [first-request walkthrough]({{ "/first-request/" | relative_url }}) shows the public NBA preview and how to save its rows.

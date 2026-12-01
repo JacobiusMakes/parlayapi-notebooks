@@ -178,3 +178,5 @@ document.querySelectorAll("[data-seek]").forEach(link => {
   ]
 }
 </script>
+
+If the first call leaves a blank result, [identify the failed request or missing selection]({{ "/first-response-recovery/" | relative_url }}) with eight offline cases.

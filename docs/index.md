@@ -10,6 +10,7 @@ description: "Choose from 30 sports data exercises covering fixture identity, qu
 Choose a task to try with a public dataset or a fictional example. Each field guide has five exercises and links to the underlying code, data or download.
 
 - [Your first sports odds request in Python]({{ "/first-request/" | relative_url }}) — Watch the captioned walkthrough and run the notebook offline or against the public sample.
+- [Diagnosing your first API response]({{ "/first-response-recovery/" | relative_url }}) — Replay a 403, a timeout and a missing bookmaker in Python.
 - [Picking the right game](https://jacobiusmakes.github.io/parlayapi-notebooks/fixture-selection/) — For editors deciding which prices belong in a pregame report.
 - [Replaying a decision](https://jacobiusmakes.github.io/parlayapi-notebooks/point-in-time-replay/) — For analysts rebuilding a past decision from a log.
 - [Checking quote freshness](https://jacobiusmakes.github.io/parlayapi-notebooks/quote-freshness/) — For spreadsheet users checking two UTC clocks against a fixed review time.
