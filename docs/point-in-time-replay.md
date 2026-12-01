@@ -2,6 +2,10 @@
 layout: default
 title: Replaying a decision
 permalink: /point-in-time-replay/
+description: "Replay six fictional quote messages in base R. Use receipt time to work out which price was available when an analyst made a decision."
+image:
+  path: /images/decision-clocks.png
+  alt: "At 14:00:04 the known price was 1.90. The 2.10 update stamped 14:00:03 arrived at 14:00:06."
 ---
 
 # Replaying a decision
@@ -11,6 +15,8 @@ For analysts rebuilding a past decision from a log. All six source messages in t
 ## Would your backtest give the analyst 2.10 too soon?
 
 At 14:00:04 the analyst had seen 1.90. The 2.10 update carried an earlier source timestamp but arrived two seconds later. Try the cutoff that separates those answers.
+
+![At 14:00:04 the known price was 1.90. The 2.10 update stamped 14:00:03 arrived at 14:00:06.]({{ "/images/decision-clocks.png" | relative_url }})
 
 [Replay 14:00:04 in R](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time)
 

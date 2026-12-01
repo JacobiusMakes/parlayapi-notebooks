@@ -2,6 +2,7 @@
 layout: default
 title: Checking quote freshness
 permalink: /quote-freshness/
+description: "Use a spreadsheet to compare source and receipt times, test a 60-second age limit, and distinguish a missing timestamp from a missing price."
 ---
 
 # Checking quote freshness

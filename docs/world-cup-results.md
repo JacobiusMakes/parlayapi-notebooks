@@ -2,6 +2,10 @@
 layout: default
 title: Working with World Cup results
 permalink: /world-cup-results/
+description: "Compare knockout results using the right denominator, trace a final to its source row, and practice handling missing match data."
+image:
+  path: /images/knockout-shares.png
+  alt: "The share of knockout matches going beyond 90 minutes fell from 8 of 16 in 2014 to 9 of 32 in 2026."
 ---
 
 # Working with World Cup results
@@ -17,6 +21,8 @@ Across the five men’s World Cups from 2010 through 2026, 31 of 96 knockout mat
 ## More matches went past 90 minutes. Was the share bigger?
 
 In 2014, eight of 16 knockout matches went beyond 90 minutes. In 2026, nine of 32 did. Put the tournament bars side by side before writing a headline about the larger count.
+
+![The share of knockout matches going beyond 90 minutes fell from 8 of 16 in 2014 to 9 of 32 in 2026.]({{ "/images/knockout-shares.png" | relative_url }})
 
 [Download the knockout chart](https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/press/world-cup-knockout-results.png)
 

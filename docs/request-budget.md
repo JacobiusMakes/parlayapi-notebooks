@@ -2,6 +2,7 @@
 layout: default
 title: Budgeting API requests
 permalink: /request-budget/
+description: "Count actual polls across partial windows, shared widgets, retries and midnight. Work out what can be estimated when the credit rate is unknown."
 ---
 
 # Budgeting API requests
