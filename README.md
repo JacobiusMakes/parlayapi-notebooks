@@ -121,7 +121,7 @@ are assumptions and examples, not trading recommendations or profit forecasts.
 
 [Try the twelve-case evidence challenge](labs/odds-reality-check/README.md): test whether a betting-data claim is supported, contradicted, or still unknown. Play in the browser or use the local scorer. Fictional records, explained answers and no account or model calls required. This educational challenge is not a commercial-model ranking or a production certification.
 
-[Media brief](press/odds-reality-check.md).
+[Challenge media brief](press/odds-reality-check.md) · [ParlayAPI media kit and editorial contact](https://jacobiusmakes.github.io/parlayapi-notebooks/media-kit/).
 
 ## Interactive synthetic lab
 

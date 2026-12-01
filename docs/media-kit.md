@@ -1,0 +1,43 @@
+---
+layout: default
+permalink: /media-kit/
+title: ParlayAPI media kit
+description: A short founder bio, product facts, downloadable screenshots, captions and interview contact for editors covering sports data and developer tools.
+---
+
+# ParlayAPI media kit
+
+**Updated December 1, 2026.** For an interview, a product question or an image in a different format, email [outreach@parlay-api.com](mailto:outreach@parlay-api.com).
+
+[Download the media kit (ZIP)](parlayapi-media-kit.zip). It contains two screenshots, the channel’s square logo, suggested image captions and a plain-text fact sheet.
+
+## Product and founder
+
+ParlayAPI is a sports data API for developers building tools that work with bookmaker odds, player props and historical records. Developers can inspect a public NBA moneyline sample, then evaluate a specific sport, bookmaker and market with their own account. Coverage varies by fixture and source. [Public demo](https://parlay-api.com/try) · [API documentation](https://parlay-api.com/docs)
+
+Jacob Galperin built ParlayAPI. He maintains open-source tools for working with the service, including the Python SDK and examples for comparing provider responses. His public developer profile also documents his work on the Linagora collaboration stack. [Founder profile](https://github.com/JacobiusMakes) · [Python SDK](https://github.com/JacobiusMakes/parlay-api-python)
+
+## Product screenshots
+
+### Build one NBA moneyline request
+
+![ParlayAPI request builder with NBA, moneyline, US region and American odds selected. The generated curl command refers to a local key variable.](request-builder.png)
+
+**Suggested caption.** The ParlayAPI request builder generates a curl command for one selected sport, market, region and odds format. This screenshot shows an NBA moneyline request before execution. Captured December 1, 2026. [Full-size PNG](request-builder.png) · [Open the request builder](https://parlay-api.com/migrate-from-the-odds-api#request-builder)
+
+### Estimate a polling schedule
+
+![Planning brief showing 24 refreshes and 24 total requests, zero retries and no unit credit cost entered.](request-budget.png)
+
+**Suggested caption.** One request every five minutes for two hours produces 24 planned requests under the entered schedule. The calculator leaves credit usage unknown until the user supplies a unit cost. Captured December 1, 2026. [Full-size PNG](request-budget.png) · [Open the calculator](https://parlay-api.com/tools/api-workload)
+
+For a square brand image, [download the ParlayAPI mark (PNG)](parlayapi-mark.png). Suggested image credit for these assets is **ParlayAPI**.
+
+## Demonstrations and editorial resources
+
+- [Compare two saved moneylines in Python](https://www.youtube.com/watch?v=INrAItf3wjE). The two-minute narrated walkthrough uses fictional teams to show how matching fixtures can have different event IDs.
+- [Make a first request in Python](https://jacobiusmakes.github.io/parlayapi-notebooks/first-request/). A five-minute lesson, runnable notebook and transcript show how to turn a limited NBA sample into a DataFrame.
+- [Read the World Cup results media brief](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/press/world-cup-knockout-results.md). It includes the chart and underlying historical match records. A [Spanish edition](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/press/eliminatorias-del-mundial.md) is also available.
+- [Try the Odds Reality Check](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/press/odds-reality-check.md). Twelve fictional cases test whether a conclusion follows from a sports-data record.
+
+For account or integration help, use [ParlayAPI support](https://parlay-api.com/support). Review [the service terms](https://parlay-api.com/legal/terms) for questions about displaying or redistributing API data.
