@@ -19,11 +19,11 @@ Follow the [quickstart notebook in Colab](https://colab.research.google.com/gith
 
 ### Chapters
 
-- <a href="#offline" data-seek="0">0:00 · Run the notebook offline</a>
-- <a href="#demo" data-seek="60">1:00 · Make one public request</a>
-- <a href="#response" data-seek="120">2:00 · Read the response</a>
-- <a href="#private" data-seek="180">3:00 · Set up a private request</a>
-- <a href="#save" data-seek="240">4:00 · Interpret and save</a>
+- <a href="?t=0#offline" data-seek="0">0:00 · Run the notebook offline</a>
+- <a href="?t=60#demo" data-seek="60">1:00 · Make one public request</a>
+- <a href="?t=120#response" data-seek="120">2:00 · Read the response</a>
+- <a href="?t=180#private" data-seek="180">3:00 · Set up a private request</a>
+- <a href="?t=240#save" data-seek="240">4:00 · Interpret and save</a>
 
 [Open the public NBA response](https://parlay-api.com/v1/try/basketball_nba/odds) or [read the free-plan guide](https://parlay-api.com/free-sports-odds-api). When you are ready to test your own scope, [create a private API key](https://parlay-api.com/signup?utm_source=github_pages&utm_medium=developer_video&utm_campaign=notebook_setup&utm_content=first_request_video).
 
@@ -101,10 +101,20 @@ Start with the fictional example, run one public request and explain one row in 
 
 <script>
 const lesson = document.getElementById("lesson");
+const starts = new URLSearchParams(window.location.search).getAll("t");
+function openRequestedTime() {
+  if (starts.length !== 1 || !/^\d+$/.test(starts[0])) return;
+  const seconds = Number(starts[0]);
+  if (seconds < lesson.duration) lesson.currentTime = seconds;
+}
+if (lesson.readyState) openRequestedTime();
+else lesson.addEventListener("loadedmetadata", openRequestedTime, { once: true });
+
 document.querySelectorAll("[data-seek]").forEach(link => {
   link.addEventListener("click", event => {
     if (!lesson.readyState) return;
     event.preventDefault();
+    window.history.replaceState(null, "", link.href);
     lesson.currentTime = Number(link.dataset.seek);
     lesson.scrollIntoView({ block: "center" });
     lesson.focus();
@@ -120,9 +130,51 @@ document.querySelectorAll("[data-seek]").forEach(link => {
   "description": "A five-minute captioned lesson showing an offline fixture, a real public NBA request and a private-account rehearsal in the ParlayAPI quickstart notebook.",
   "thumbnailUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/first-request-assets/first-request-preview.jpg",
   "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/first-request-assets/first-request.mp4",
-  "uploadDate": "2026-12-01",
+  "uploadDate": "2026-12-01T18:13:10Z",
   "duration": "PT5M",
   "isFamilyFriendly": true,
-  "inLanguage": "en"
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Organization",
+    "name": "ParlayAPI",
+    "url": "https://www.youtube.com/@ParlayAPIDev"
+  },
+  "hasPart": [
+    {
+      "@type": "Clip",
+      "name": "Run the notebook offline",
+      "startOffset": 0,
+      "endOffset": 60,
+      "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/first-request/?t=0"
+    },
+    {
+      "@type": "Clip",
+      "name": "Make one public request",
+      "startOffset": 60,
+      "endOffset": 120,
+      "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/first-request/?t=60"
+    },
+    {
+      "@type": "Clip",
+      "name": "Read the response",
+      "startOffset": 120,
+      "endOffset": 180,
+      "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/first-request/?t=120"
+    },
+    {
+      "@type": "Clip",
+      "name": "Set up a private request",
+      "startOffset": 180,
+      "endOffset": 240,
+      "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/first-request/?t=180"
+    },
+    {
+      "@type": "Clip",
+      "name": "Interpret and save",
+      "startOffset": 240,
+      "endOffset": 300,
+      "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/first-request/?t=240"
+    }
+  ]
 }
 </script>
