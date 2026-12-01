@@ -29,6 +29,27 @@ The smallest missing piece for B is the link between that source row and roster 
 
 [Try the player identity and price exercises]({{ "/report-scope-practice/" | relative_url }}) to test your team on a matched row, a conflicting row and a missing field.
 
+## Join player props across two sources
+
+[Download the SQLite exercise]({{ "/downloads/player-prop-join.sql" | relative_url }}). The file includes two fictional feeds, their local roster mappings and one snapshot of training game 7. With the SQLite command-line tool installed, run it from the download directory.
+
+```sh
+sqlite3 -header -column :memory: < player-prop-join.sql
+```
+
+Jordan's code is `007` at source A and `7` at source B. At B, `007` belongs to Jamie. Keep each code as text and join it with its source before matching the sport, event, market, period, settlement rule, line and side. For Jordan's full-game points including overtime at 22.5, the first result keeps all four expected cells.
+
+| Source | Side | Matching rows | Status | American price |
+|---|---|---:|---|---:|
+| A | over | 1 | priced | -110 |
+| A | under | 1 | priced | -105 |
+| B | over | 1 | priced | +105 |
+| B | under | 0 | missing_side | — |
+
+The second result contains one comparable pair, the over at -110 and +105. Source B has several under prices labeled J. Lee. Each belongs to a different player or contract, or has an unresolved identity. To try the duplicate case, copy B’s matching over row in the insert statement. That cell becomes `ambiguous` and the comparison returns zero pairs. Set the price on its single original row to `NULL` to see `missing_price`.
+
+The [NBA props sandbox](https://parlay-api.com/v1/sandbox/sports/basketball_nba/props?markets=player_points) demonstrates fields such as `player_name`, `bookmaker`, `market_key`, `line`, `over_price` and `under_price`. The sample inspected for this lesson omits a verified roster ID, event ID and period. A real join needs a verified fixture and roster mapping, compatible settlement terms, and observations aligned to the reporting time. Check the [player props guide](https://parlay-api.com/player-props-api) for the request you plan to evaluate.
+
 ## Check the request and its cost
 
 Use a server-side environment variable for your account key. An empty HTTP 200 returned no matching observation. For a 401, check the credential. For a 429, respect the supplied wait and your deadline. If the example says to wait 12 seconds but the report expires in five, end that run.
