@@ -104,6 +104,39 @@ class NotebookPrivacyTests(unittest.TestCase):
         self.assertEqual(kwargs['headers']['X-API-Key'], CANARY)
         self.assertFalse(kwargs['allow_redirects'])
 
+    def test_first_request_uses_one_market_and_distinguishes_failure_from_empty(self):
+        setup, fetch = cells(ROOT / "01-quickstart.ipynb")[1:3]
+        for status in (200, 403):
+            with self.subTest(status=status):
+                out = io.StringIO()
+                namespace = {}
+                response = Response([])
+                response.status_code = status
+                with contextlib.redirect_stdout(out):
+                    run_cell(setup, namespace)
+                    namespace.update(MODE="account", SPORT="basketball_nba")
+                    with patch.object(getpass, "getpass", return_value=CANARY), \
+                         patch.object(requests, "request", return_value=response) as network:
+                        run_cell(fetch, namespace)
+                network.assert_called_once()
+                self.assertEqual(network.call_args.kwargs["params"]["markets"], "h2h")
+                self.assertNotIn(CANARY, out.getvalue())
+                self.assertEqual("Returned 0 basketball_nba events" in out.getvalue(), status == 200)
+                self.assertEqual("HTTP 403" in out.getvalue(), status == 403)
+
+    def test_price_comparison_skips_unidentified_or_unpriced_outcomes(self):
+        compare = cells(ROOT / "01-quickstart.ipynb")[6]
+        row = dict(event_id="fixture", bookmaker="practice", market="h2h",
+                   outcome="Comets", price=-115, home_team="Comets", away_team="Owls")
+        for valid in ([], [row]):
+            with self.subTest(valid=bool(valid)):
+                seen = []
+                invalid = [dict(row, price=p) for p in (None, 0, True, float("inf"), -8, "120")]
+                invalid += [dict(row, **{field: ""}) for field in ("event_id","bookmaker","outcome")]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    run_cell(compare, {"df": pd.DataFrame(invalid + valid), "display": seen.append})
+                self.assertEqual(seen[-1]["price"].tolist(), [-115] if valid else [])
+
     def test_error_messages_do_not_echo_provider_or_key(self):
         namespace = {}
         with contextlib.redirect_stdout(io.StringIO()):
