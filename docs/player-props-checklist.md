@@ -33,12 +33,12 @@ The smallest missing piece for B is the link between that source row and roster 
 
 Use a server-side environment variable for your account key. An empty HTTP 200 returned no matching observation. For a 401, check the credential. For a 429, respect the supplied wait and your deadline. If the example says to wait 12 seconds but the report expires in five, end that run.
 
-The documented props request costs 3 credits per page. The default limit is 5,000 rows and the maximum page limit is 10,000. Four pages per refresh cost 12 credits in this example. Two such refreshes cost 24 before retries. Use the [workload calculator](https://parlay-api.com/tools/api-workload) with your own schedule, and check the [API reference](https://parlay-api.com/docs) for the current rules.
+The documented props request costs 3 credits per page. The default limit is 5,000 rows and the maximum page limit is 10,000. Four pages per refresh cost 12 credits in this example. Two such refreshes cost 24 before retries. Use the [workload calculator](https://parlay-api.com/tools/api-workload?utm_source=field_guide&utm_medium=checklist&utm_campaign=props_buyer_checklist) with your own schedule, and check the [API reference](https://parlay-api.com/docs?utm_source=field_guide&utm_medium=checklist&utm_campaign=props_buyer_checklist) for the current rules.
 
 ## Check time and permission
 
 A quote stamped 14:00:03 and received at 14:00:06 was unavailable at the analyst's 14:00:04 decision. [Run the six-message replay](https://jacobiusmakes.github.io/parlayapi-notebooks/point-in-time-replay/) to see where the answer changes. For actual prop rows, use `last_observed` when a provider observation time is available. The row age can fall back to time since the last write. Keep the receipt time recorded by your own collector.
 
-Write down the intended audience, display or redistribution use, and the permission your project relies on. Check the [applicable terms](https://parlay-api.com/terms) and plan for that use. Retain the report that the intended recipient actually accepted, including missing prices and unresolved fields.
+Write down the intended audience, display or redistribution use, and the permission your project relies on. Check the [applicable terms](https://parlay-api.com/terms?utm_source=field_guide&utm_medium=checklist&utm_campaign=props_buyer_checklist) and plan for that use. Retain the report that the intended recipient actually accepted, including missing prices and unresolved fields.
 
 When you have a specific player, event, book and market to check, [set up your own account](https://parlay-api.com/signup?utm_source=field_guide&utm_medium=checklist&utm_campaign=props_buyer_checklist).
