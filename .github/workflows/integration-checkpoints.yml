@@ -1,0 +1,20 @@
+name: Integration checkpoint exercises
+on:
+  pull_request:
+    paths: ['docs/checkpoint-assets/**', 'docs/integration-checkpoints.html', 'docs/downloads/integration-checkpoints.zip', 'labs/integration-checkpoints/**', '.github/workflows/integration-checkpoints.yml']
+  push:
+    branches: [main]
+    paths: ['docs/checkpoint-assets/**', 'docs/integration-checkpoints.html', 'docs/downloads/integration-checkpoints.zip', 'labs/integration-checkpoints/**', '.github/workflows/integration-checkpoints.yml']
+permissions:
+  contents: read
+jobs:
+  fixture-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: node labs/integration-checkpoints/test.cjs
+      - run: python3 labs/integration-checkpoints/build.py --check
