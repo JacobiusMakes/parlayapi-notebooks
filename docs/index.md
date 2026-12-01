@@ -16,6 +16,8 @@ Choose a task to try with a public dataset or a fictional example. Each field gu
 - [Working with World Cup results](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-results/) — For editors using historical tournament results.
 - [Rehearsing a sports broadcast](https://jacobiusmakes.github.io/parlayapi-notebooks/broadcast-rehearsal/) — For crews preparing a sports-data graphic in OBS.
 
+[Practice 25 report decisions]({{ "/report-scope-practice/" | relative_url }}) with an offline packet covering wrong fixtures, suspended selections, missing prices and late observations.
+
 For a buyer review, [work through the six-page player-props checklist]({{ "/player-props-checklist/" | relative_url }}) with the engineer and editor who will use the report.
 
 To receive future notebook releases in a feed reader, [subscribe to the release feed](https://github.com/JacobiusMakes/parlayapi-notebooks/releases.atom).
