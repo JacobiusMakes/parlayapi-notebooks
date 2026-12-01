@@ -6,8 +6,8 @@ The plugin is free. Live requests require your own ParlayAPI account and use tha
 
 ## Setup and use
 
-1. Follow the local setup in [the integration guide](../README.md) and run `run_demo.py` through the SDK. Before using this in Dify, complete the official remote-debug setup in an authorized private workspace. No installable package is provided yet.
-2. Use **Demo** for a fictional local example. The provider schema marks the key optional and SDK tests verify the no-key path. Actual Dify workspace behavior remains unverified.
+1. Open the [integration guide](https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/integrations/dify-coverage) for the packaged command and a complete fictional request. The Dify CLI can run the package locally over standard input and output.
+2. Select **Demo** to get one fictional selection without a provider credential. The local package checks include the successful demo, a missing live credential, an invalid mode and provider validation with no credential. Hosted workspace installation remains unverified.
 3. For live checks, obtain your own key from https://parlay-api.com/signup and enter it in the provider's secret input. Credential validation sends one no-credit GET to `/v1/meta/api-key-check`. The plugin discards all account details and uses only the `valid` boolean.
 4. Select **Live**, one sport key such as `mma_mixed_martial_arts`, one bookmaker key such as `fanduel`, and one exact prop market key or the `method_of_victory` family.
 5. Inspect the returned status and warnings before using the counts. Keep the workspace and its outputs private.
