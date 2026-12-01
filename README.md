@@ -47,6 +47,8 @@ Use the [Sports Data Project Brief](https://parlayapi-project-brief.jgalperin98.
 
 ## Choose API access explicitly
 
+In the [DataFrame quickstart](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb), Run all displays two fictional team prices. To see a public board instead, change the first setting to `MODE = "demo"` and rerun. The example requests NBA moneylines. If that board is empty, set `SPORT = "icehockey_nhl"` or another supported sport in the same cell.
+
 The configuration cell has three modes:
 
 - `offline`: the default. No network requests, account prompts, polling, or CSV export.
