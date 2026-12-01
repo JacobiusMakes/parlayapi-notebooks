@@ -35,7 +35,7 @@ The documented props request costs 3 credits per page. The default limit is 5,00
 
 ## Check time and permission
 
-A quote stamped 14:00:03 and received at 14:00:06 was unavailable at the analyst's 14:00:04 decision. [Run the six-message replay](https://jacobiusmakes.github.io/parlayapi-notebooks/point-in-time-replay/) to see where the answer changes. For actual prop rows, inspect observation age, original update time and the receipt time your collector recorded.
+A quote stamped 14:00:03 and received at 14:00:06 was unavailable at the analyst's 14:00:04 decision. [Run the six-message replay](https://jacobiusmakes.github.io/parlayapi-notebooks/point-in-time-replay/) to see where the answer changes. For actual prop rows, use `last_observed` when a provider observation time is available. The row age can fall back to time since the last write. Keep the receipt time recorded by your own collector.
 
 Write down the intended audience, display or redistribution use, and the permission your project relies on. Check the [applicable terms](https://parlay-api.com/terms) and plan for that use. Retain the report that the intended recipient actually accepted, including missing prices and unresolved fields.
 
