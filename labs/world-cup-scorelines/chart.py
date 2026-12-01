@@ -36,7 +36,7 @@ COPY = {
 }
 
 
-def draw(language="en"):
+def draw(language="en", output_format="png"):
     copy = COPY[language]
     db = sqlite3.connect((HERE / "worldcup.db").as_uri() + "?mode=ro", uri=True)
     try:
@@ -83,7 +83,15 @@ def draw(language="en"):
              fontsize=10,color=muted)
     fig.text(.047,.042,copy["credit"],fontsize=9,color=muted)
     target = HERE.parents[1] / "press" / copy["filename"]
-    fig.savefig(target,dpi=180,facecolor=paper)
+    if output_format == "svg":
+        target = HERE.parents[1] / "docs" / "downloads" / target.with_suffix(".svg").name
+        with matplotlib.rc_context({"svg.fonttype": "none", "svg.hashsalt": "world-cup-scorelines-v1"}):
+            fig.savefig(target, facecolor=paper, metadata={"Date": None, "Title": copy["title"],
+                        "Description": copy["subtitle"] + " " + copy["credit"]})
+        lines = target.read_text(encoding="utf-8").splitlines()
+        target.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
+    else:
+        fig.savefig(target, dpi=180, facecolor=paper)
     plt.close(fig)
     return target
 
@@ -91,4 +99,6 @@ def draw(language="en"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--language", choices=COPY, default="en")
-    print(draw(parser.parse_args().language))
+    parser.add_argument("--format", choices=("png", "svg"), default="png")
+    args = parser.parse_args()
+    print(draw(args.language, args.format))

@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="489.6pt" viewBox="0 0 792 489.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Cómo se decidieron las eliminatorias del Mundial</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Cómo se decidieron las eliminatorias del Mundial</dc:title>
+    <dc:description>Cada barra representa un Mundial. Las cifras indican el número de partidos. Datos de OpenFootball (CC0). Análisis y gráfico de ParlayAPI.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 489.6
+L 792 489.6
+L 792 0
+L 0 0
+z
+" style="fill: #f8f7f2"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 174.24 374.544
+L 760.32 374.544
+L 760.32 141.984
+L 174.24 141.984
+z
+" style="fill: #f8f7f2"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 174.24 150.35616
+L 613.8 150.35616
+L 613.8 180.12384
+L 174.24 180.12384
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #28516c; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 613.8 150.35616
+L 687.06 150.35616
+L 687.06 180.12384
+L 613.8 180.12384
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #a6c9c7; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 687.06 150.35616
+L 760.32 150.35616
+L 760.32 180.12384
+L 687.06 180.12384
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #d9943a; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 174.24 196.86816
+L 467.28 196.86816
+L 467.28 226.63584
+L 174.24 226.63584
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #28516c; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 467.28 196.86816
+L 613.8 196.86816
+L 613.8 226.63584
+L 467.28 226.63584
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #a6c9c7; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 613.8 196.86816
+L 760.32 196.86816
+L 760.32 226.63584
+L 613.8 226.63584
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #d9943a; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 174.24 243.38016
+L 577.17 243.38016
+L 577.17 273.14784
+L 174.24 273.14784
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #28516c; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 577.17 243.38016
+L 613.8 243.38016
+L 613.8 273.14784
+L 577.17 273.14784
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #a6c9c7; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 613.8 243.38016
+L 760.32 243.38016
+L 760.32 273.14784
+L 613.8 273.14784
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #d9943a; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 174.24 289.89216
+L 577.17 289.89216
+L 577.17 319.65984
+L 174.24 319.65984
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #28516c; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 577.17 289.89216
+L 760.32 289.89216
+L 760.32 319.65984
+L 577.17 319.65984
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #d9943a; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 174.24 336.40416
+L 595.485 336.40416
+L 595.485 366.17184
+L 174.24 366.17184
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #28516c; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 595.485 336.40416
+L 687.06 336.40416
+L 687.06 366.17184
+L 595.485 366.17184
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #a6c9c7; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 687.06 336.40416
+L 760.32 336.40416
+L 760.32 366.17184
+L 687.06 366.17184
+z
+" clip-path="url(#p1fb535ee31)" style="fill: #d9943a; stroke: #f8f7f2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #425864" x="174.24" y="387.141656" transform="rotate(-0 174.24 387.141656)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #425864" x="320.76" y="387.141656" transform="rotate(-0 320.76 387.141656)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #425864" x="467.28" y="387.141656" transform="rotate(-0 467.28 387.141656)">50%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #425864" x="613.8" y="387.141656" transform="rotate(-0 613.8 387.141656)">75%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #425864" x="760.32" y="387.141656" transform="rotate(-0 760.32 387.141656)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #142c39" x="155.48544" y="168.097852" transform="rotate(-0 155.48544 168.097852)">2010   ·   16 partidos</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="394.02" y="168.616953" transform="rotate(-0 394.02 168.616953)">12</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #142c39" x="650.43" y="168.616953" transform="rotate(-0 650.43 168.616953)">2</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #142c39" x="723.69" y="168.616953" transform="rotate(-0 723.69 168.616953)">2</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #142c39" x="155.48544" y="214.609852" transform="rotate(-0 155.48544 214.609852)">2014   ·   16 partidos</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="320.76" y="215.128953" transform="rotate(-0 320.76 215.128953)">8</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #142c39" x="540.54" y="215.128953" transform="rotate(-0 540.54 215.128953)">4</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #142c39" x="687.06" y="215.128953" transform="rotate(-0 687.06 215.128953)">4</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #142c39" x="155.48544" y="261.121852" transform="rotate(-0 155.48544 261.121852)">2018   ·   16 partidos</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="375.705" y="261.640953" transform="rotate(-0 375.705 261.640953)">11</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #142c39" x="595.485" y="261.640953" transform="rotate(-0 595.485 261.640953)">1</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #142c39" x="687.06" y="261.640953" transform="rotate(-0 687.06 261.640953)">4</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #142c39" x="155.48544" y="307.633852" transform="rotate(-0 155.48544 307.633852)">2022   ·   16 partidos</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="375.705" y="308.152953" transform="rotate(-0 375.705 308.152953)">11</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #142c39" x="668.745" y="308.152953" transform="rotate(-0 668.745 308.152953)">5</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #142c39" x="155.48544" y="354.145852" transform="rotate(-0 155.48544 354.145852)">2026   ·   32 partidos</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="384.8625" y="354.664953" transform="rotate(-0 384.8625 354.664953)">23</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #142c39" x="641.2725" y="354.664953" transform="rotate(-0 641.2725 354.664953)">5</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #142c39" x="723.69" y="354.664953" transform="rotate(-0 723.69 354.664953)">4</text>
+   </g>
+  </g>
+  <g id="text_25">
+   <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #142c39" x="35.64" y="46.0224" transform="rotate(-0 35.64 46.0224)">Cómo se decidieron las eliminatorias del Mundial</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #425864" x="37.224" y="72.4608" transform="rotate(-0 37.224 72.4608)">Cada barra representa un Mundial. Las cifras indican el número de partidos.</text>
+  </g>
+  <g id="text_27">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #142c39" x="37.224" y="424.9728" transform="rotate(-0 37.224 424.9728)">31 de 96 partidos llegaron a la prórroga. 19 se decidieron en la tanda.</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #425864" x="37.224" y="449.4528" transform="rotate(-0 37.224 449.4528)">Se incluye el partido por el tercer puesto. En 2026 hubo dieciseisavos de final.</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #425864" x="37.224" y="469.0368" transform="rotate(-0 37.224 469.0368)">Datos de OpenFootball (CC0). Análisis y gráfico de ParlayAPI.</text>
+  </g>
+  <g id="legend_1">
+   <g id="patch_17">
+    <path d="M 40.04 103.774281
+L 53.24 103.774281
+L 53.24 96.074281
+L 40.04 96.074281
+z
+" style="fill: #28516c"/>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #142c39" x="62.04" y="103.774281" transform="rotate(-0 62.04 103.774281)">Tiempo reglamentario</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 203.613438 103.774281
+L 216.813437 103.774281
+L 216.813437 96.074281
+L 203.613438 96.074281
+z
+" style="fill: #a6c9c7"/>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #142c39" x="225.613438" y="103.774281" transform="rotate(-0 225.613438 103.774281)">Prórroga</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 291.927969 103.774281
+L 305.127969 103.774281
+L 305.127969 96.074281
+L 291.927969 96.074281
+z
+" style="fill: #d9943a"/>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #142c39" x="313.927969" y="103.774281" transform="rotate(-0 313.927969 103.774281)">Tanda de penaltis</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1fb535ee31">
+   <rect x="174.24" y="141.984" width="586.08" height="232.56"/>
+  </clipPath>
+ </defs>
+</svg>

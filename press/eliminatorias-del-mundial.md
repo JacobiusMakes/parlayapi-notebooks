@@ -21,3 +21,5 @@ En los cinco Mundiales masculinos disputados entre 2010 y 2026, 31 de los 96 par
 **Nota de edición.** En un ejemplo ficticio, una fuente dice «first-half score, 1–0». Traducirlo como «marcador al final del tiempo reglamentario, 1–0» cambia el período. La traducción que conserva el dato es «marcador al descanso, 1–0». Para publicar el marcador tras los 90 minutos hace falta un registro de ese período.
 
 **Créditos.** Datos de [OpenFootball](https://github.com/openfootball/worldcup.json/tree/516d3825c3bd23fdc298c4014e84bde78f2d4965), publicados bajo CC0. Análisis y gráfico de ParlayAPI. Para reproducirlo, ejecute [chart.py](../labs/world-cup-scorelines/chart.py) con la opción `--language es` junto a la base SQLite del proyecto.
+
+[Descargar el gráfico editable (SVG)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/eliminatorias-del-mundial.svg) · [Descargar los datos del gráfico (CSV)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/eliminatorias-del-mundial.csv)
