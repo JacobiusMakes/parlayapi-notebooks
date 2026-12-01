@@ -121,6 +121,23 @@ class NotebookPrivacyTests(unittest.TestCase):
                 namespace['request_json']('/v1/sports/baseball_mlb/odds', account=True)
         self.assertEqual(network.call_count, 1)
 
+    def test_quickstart_keeps_practice_rows_out_of_the_api_dataframe(self):
+        cell = cells(ROOT / '01-quickstart.ipynb')[4]
+        for mode in ('offline', 'demo', 'account'):
+            with self.subTest(mode=mode):
+                tables = []
+                namespace = {'events': [], 'MODE': mode, 'display': tables.append}
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    run_cell(cell, namespace)
+                self.assertTrue(namespace['df'].empty)
+                self.assertEqual(len(tables), 1)
+                if mode == 'offline':
+                    self.assertIn('Fictional', output.getvalue())
+                    self.assertEqual(tables[0]['outcome'].tolist(), ['Comets', 'Owls'])
+                else:
+                    self.assertTrue(tables[0].empty)
+                    self.assertNotIn('Fictional', output.getvalue())
+
     def test_quickstart_preserves_source_times_and_labels_processing_time(self):
         import ast
         from datetime import datetime, timezone
