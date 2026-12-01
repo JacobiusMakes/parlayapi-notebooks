@@ -1,0 +1,97 @@
+---
+layout: null
+permalink: /sports-data-purchase-review/
+title: Before you buy a sports odds feed
+description: A two-page technical purchase brief for checking one priced result, estimating request costs, and confirming the rights your project needs.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before you buy a sports odds feed | ParlayAPI</title>
+<meta name="description" content="A two-page technical purchase brief for checking one priced result, estimating request costs, and confirming the rights your project needs.">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<style>
+:root{color-scheme:light;--ink:#153d36;--body:#20372f;--quiet:#435c53;--line:#b3c4b8;--wash:#e9f2eb;--paper:#fffdf7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--body);background:#e8ebe6;font:16px/1.48 system-ui,sans-serif}
+main,nav{width:min(100%,51rem);margin:auto}
+nav{padding:1rem 1.7rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+a{color:#10584c;text-underline-offset:.17em}
+.sheet{background:var(--paper);padding:2.4rem 3rem;margin:0 auto 1rem}
+.mast,.foot{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.76rem;color:var(--quiet)}
+.mast{border-bottom:2px solid var(--ink);padding-bottom:.65rem}
+.mast strong{color:var(--ink);font-size:.98rem}
+.notes{display:none}
+.foot{margin-top:1.35rem;border-top:1px solid var(--line);padding-top:.55rem}
+h1,h2{font:normal clamp(2.2rem,5vw,3.15rem)/1.03 Georgia,serif;letter-spacing:-.035em;color:var(--ink);margin:1.5rem 0 .6rem}
+h3{color:var(--ink);font-size:1.06rem;line-height:1.2;margin:1.15rem 0 .38rem}
+p{margin:.42rem 0}
+.lede{font-size:1.13rem;line-height:1.45;color:var(--quiet);max-width:41rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 .65rem;text-align:left;font-size:.92rem}
+th,td{vertical-align:top;padding:.45rem .55rem;border-bottom:1px solid var(--line)}
+th{color:var(--ink);font-weight:650}
+thead{background:var(--wash)}
+.math{background:var(--wash);border-left:3px solid #40886e;margin:.8rem 0;padding:.7rem 1rem}
+.math strong{font-size:1.13rem;color:var(--ink)}
+@media(max-width:560px){.sheet{padding:1.3rem 1.05rem}nav{padding:.8rem 1rem}th,td{padding:.4rem .26rem}.foot,.mast{flex-wrap:wrap;gap:.2rem}.math{padding:.65rem}}
+@page{size:letter;margin:0}
+@media print{
+ html,body{background:var(--paper);font-size:10.75pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ nav{display:none}
+ main{width:auto}
+ .sheet{margin:0;padding:.55in .68in .45in;min-height:10.98in;display:flex;flex-direction:column;break-inside:avoid}
+ .notes{display:block;margin-top:auto;color:var(--quiet);font-size:9pt}.notes div{display:flex;align-items:baseline;gap:.55rem;margin:.55rem 0}.notes span{flex:1;border-bottom:1px solid var(--line)}
+ .sheet+.sheet{break-before:page}
+ h1,h2{font-size:32pt;margin:16pt 0 7pt}
+ h3{margin:13pt 0 4pt;font-size:13pt}
+ .lede{font-size:12pt}
+ table{font-size:10.5pt}
+ .foot{font-size:8.5pt}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Field guides"><a href="{{ '/' | relative_url }}">ParlayAPI Field Guides</a><a href="{{ '/downloads/sports-data-purchase-review.pdf' | relative_url }}">Download the two-page PDF</a></nav>
+<main>
+<article class="sheet">
+<header class="mast"><strong>ParlayAPI</strong><span>Technical purchase review · December 1, 2026</span></header>
+<h1>Before you buy a sports odds feed</h1>
+<p class="lede">Give engineering and procurement the same decision to make. Can the feed supply one result your team needs, at the time you need it, within your budget and permitted use?</p>
+<h3>Describe one report</h3>
+<p>For example, an internal NBA report needs both teams’ pregame moneylines from one named bookmaker. The analyst accepts an observation up to five minutes old at publication. Write down your own sport, market, bookmaker, audience and deadline before running a sample.</p>
+<h3>Check a priced result</h3>
+<table>
+<thead><tr><th scope="col">Test</th><th scope="col">Evidence to keep</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fixture</th><td>Event ID, both teams and scheduled start in UTC. Map identifiers separately when evaluating a second feed.</td></tr>
+<tr><th scope="row">Selection</th><td>Bookmaker, market, named outcome and price for each required side. Include period and threshold for spreads or props.</td></tr>
+<tr><th scope="row">Timing</th><td>Source timestamp when available, local receipt time and report cutoff. An unknown source time leaves the age check unresolved.</td></tr>
+<tr><th scope="row">Result</th><td>Record each missing, stale or ambiguous field. Save the HTTP status and a redacted request ID if supplied.</td></tr>
+</tbody></table>
+<p><a href="https://parlay-api.com/try">Open the keyless preview</a> for a bounded example. For an actual purchase decision, test your required fixture, book and market using the planned account and route. Archive counts alone cannot establish that a price exists for a particular game.</p>
+<h3>Keep the test private</h3>
+<p>Use the key for your own account on the server. Remove keys, authorization headers and personal information before sharing any excerpt. Customers with a failed request can <a href="https://parlay-api.com/support">contact Support</a> with the route, UTC time and a short redacted description.</p>
+<div class="notes"><div>Project and required scope <span></span></div><div>Sample result and open items <span></span></div></div>
+<footer class="foot"><span>parlay-api.com/try · parlay-api.com/support</span><span>1 / 2</span></footer>
+</article>
+<article class="sheet">
+<header class="mast"><strong>ParlayAPI</strong><span>Technical purchase review · December 1, 2026</span></header>
+<h2>What will it cost, and who can use it?</h2>
+<p class="lede">Give the budget owner a request count they can reproduce and the person approving publication a written description of the audience.</p>
+<h3>Estimate a month of polling</h3>
+<p>A fictional internal report polls one market in one region for two sports, once every ten minutes during a three-hour window, on 20 days. Each sport needs one request per poll. The window includes the opening poll and ends before a poll at minute 180.</p>
+<div class="math"><strong>18 polls × 2 sports × 20 days = 720 requests</strong><p>At one billable market and one region per successful game-line odds request, the example budgets 720 credits. Two billable markets per request would bring the estimate to 1,440 credits for the same 720 requests.</p></div>
+<p>Add any pages, diagnostic calls and permitted retries your integration actually makes. Look up the route’s <a href="https://parlay-api.com/v1/meta/credit-costs">credit rules</a>, check the <a href="https://parlay-api.com/pricing">current plan limits</a> and enter your own schedule in the <a href="https://parlay-api.com/tools/api-workload">workload calculator</a>.</p>
+<h3>Identify who receives the output</h3>
+<p>Free access covers personal evaluation and non-commercial research. Paid self-serve access covers internal analysis within the customer’s legal entity. For customer-facing display, resale, redistribution, a commercial derived product or a service-level commitment, document the scope in a separate signed agreement with ParlayAPI. Review <a href="https://parlay-api.com/terms">the current terms</a> and any existing signed agreement.</p>
+<h3>Record the decision</h3>
+<p>Engineering records the sample date and pass or open items. The budget owner records the expected credits and chosen plan. The person responsible for data use records the audience and applicable permission. Give each open item an owner before moving to paid use.</p>
+<p><a href="https://parlay-api.com/signup?utm_source=field_guide&amp;utm_medium=procurement_brief&amp;utm_campaign=sports_data_preview&amp;utm_content=purchase_review">Create an account for the scoped test</a> or <a href="https://parlay-api.com/support">ask about a separate license</a>.</p>
+<div class="notes"><div>Budget owner and expected credits <span></span></div><div>Use approval and next review <span></span></div></div>
+<footer class="foot"><span>parlay-api.com/pricing · parlay-api.com/terms</span><span>2 / 2</span></footer>
+</article>
+</main>
+</body>
+</html>

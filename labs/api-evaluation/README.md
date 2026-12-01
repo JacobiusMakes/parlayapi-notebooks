@@ -9,6 +9,8 @@ to build a requirements brief, compare entered fields and draw a polling window.
 No account or API key is needed. The workbench checks the fields you enter; it
 does not make an API request or authenticate a response.
 
+For an internal buying review, [share the two-page technical purchase brief](https://jacobiusmakes.github.io/parlayapi-notebooks/sports-data-purchase-review/). It includes an example monthly budget and the evidence engineering and procurement each need.
+
 ## Work one polling window
 
 Suppose a fictional job runs for seven minutes and refreshes every five minutes.
