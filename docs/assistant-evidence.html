@@ -1,0 +1,88 @@
+---
+layout: null
+title: Can an assistant report zero events?
+description: Review two fictional sports API responses. Decide when a blank board supports a count and compare your answer with the evidence.
+permalink: /assistant-evidence/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | ParlayAPI field guides</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/assistant-evidence/">
+  <style>
+    :root { color-scheme: light; font: 17px/1.55 system-ui,sans-serif; color: #182f39; background: #f6f8f8; }
+    * { box-sizing: border-box; }
+    body { max-width: 48rem; margin: 0 auto; padding: 1.25rem clamp(1rem,4vw,3rem) 3rem; }
+    h1,h2,h3 { line-height: 1.18; } h1 { font-size: clamp(2.1rem,6vw,3.5rem); letter-spacing: -.035em; margin: 1.5rem 0 1rem; }
+    h2 { margin: 2rem 0 .65rem; } h3 { font-size: 1.12rem; margin: .4rem 0; }
+    a { color: #075e68; text-underline-offset: .19em; }
+    .sample { padding: 1rem 1.2rem; border: 1px solid #bfcfd1; border-left: 4px solid #057b77; background: white; border-radius: .25rem; }
+    pre { font: 1rem/1.5 ui-monospace,monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    fieldset { border: 0; margin: 1rem 0; padding: 0; } legend { font-weight: 700; }
+    label { display: block; padding: .45rem 0; } input { accent-color: #08695f; }
+    button { background: #104d50; color: white; padding: .65rem 1rem; border: 0; border-radius: .3rem; font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #bb5900; outline-offset: 3px; }
+    [role=status]:not(:empty) { background: #e4eeee; padding: .75rem; } summary { cursor: pointer; font-weight: 650; }
+    footer { margin-top: 2rem; padding-top: .75rem; border-top: 1px solid #c4d0d2; }
+  </style>
+</head>
+<body>
+<nav><a href="{{ '/' | relative_url }}">Sports data field guides</a></nav>
+<main>
+  <h1>Can an assistant report zero events?</h1>
+  <p>An editor asks how many matching games a request returned. In each fictional observation, the board on screen is blank. Read the response before deciding what the editor can publish.</p>
+
+  <section aria-labelledby="first-title">
+    <h2 id="first-title">The first request</h2>
+    <div class="sample"><pre>HTTP 503 Service Unavailable</pre><p>The client displays an empty table after the request fails.</p></div>
+    <div id="first-interactive" hidden>
+      <fieldset><legend>Which answer belongs in the report?</legend>
+        <label><input type="radio" name="first" value="zero"> The request found zero matching events.</label>
+        <label><input type="radio" name="first" value="unknown"> The request failed. The count is unknown.</label>
+      </fieldset>
+      <button type="button" id="check-first">Check first answer</button>
+      <p role="status" id="first-feedback"></p>
+    </div>
+  </section>
+
+  <details id="second">
+    <summary>Reveal the second response</summary>
+    <h2>The second request</h2>
+    <div class="sample"><pre>HTTP 200 OK
+{"events": []}</pre><p>The client received the entire response. It again displays an empty table.</p></div>
+    <div id="second-interactive" hidden>
+      <fieldset><legend>What can the editor report now?</legend>
+        <label><input type="radio" name="second" value="league"> The league has no scheduled games.</label>
+        <label><input type="radio" name="second" value="request"> This successful request returned zero events.</label>
+      </fieldset>
+      <button type="button" id="check-second">Check second answer</button>
+      <p role="status" id="second-feedback"></p>
+    </div>
+  </details>
+  <details><summary>Read both worked answers</summary><p>The 503 left the event count unknown. The complete 200 response contained an empty array, so zero is supported for that specific request. Neither observation establishes how many games the league scheduled.</p></details>
+
+  <h2>Try the check in your own workflow</h2>
+  <p>The <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/releases/tag/assistant-evidence-workshop-2026-12">downloadable Python workshop</a> includes this review, a local grader and exercises about missing prices, wrong events and request budgets. The <a href="https://github.com/JacobiusMakes/parlay-api-mcp/blob/main/docs/first-board-check.md">one-request board example</a> reads a real public sport count without an account.</p>
+  <p>If you need odds for a specific bookmaker and outcome, <a href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=mcp_example&amp;utm_campaign=answer_evidence">create an account for a private evaluation</a>.</p>
+</main>
+<footer>Published by ParlayAPI. Exercise answers stay in this page.</footer>
+<script>
+  const steps = [
+    { name: 'first', answer: 'unknown', correct: 'Correct. HTTP 503 supplies no event count.', retry: 'Check the HTTP status. A blank display after a failure supplies no event count.' },
+    { name: 'second', answer: 'request', correct: 'Correct. The complete events array has length zero for this request.', retry: 'The response describes the requested list. Inferring the league schedule would require more evidence.' }
+  ];
+  for (const step of steps) {
+    const feedback = document.getElementById(step.name + '-feedback');
+    const button = document.getElementById('check-' + step.name);
+    button.addEventListener('click', () => {
+      const selected = document.querySelector('input[name="' + step.name + '"]:checked');
+      feedback.textContent = selected ? (selected.value === step.answer ? step.correct : step.retry) : 'Choose an answer first.';
+    });
+    document.getElementById(step.name + '-interactive').hidden = false;
+  }
+</script>
+</body>
+</html>

@@ -25,6 +25,8 @@ Choose a task to try with a public dataset or a fictional example. Each field gu
 
 [Choose between polling and streaming]({{ "/polling-or-streaming/" | relative_url }}) by comparing two readers across the same 20 seconds of price changes.
 
+[Can an assistant report zero events?]({{ "/assistant-evidence/" | relative_url }}) Read two responses and check what an editor can publish.
+
 [Rehearse an API setup failure]({{ "/integration-checkpoints/" | relative_url }}) with examples for rate limits, duplicate events, missing fields and stream gaps.
 
 [Take the two-page purchase brief to your team]({{ "/sports-data-purchase-review/" | relative_url }}) to review one priced result, its workload and its intended audience.
