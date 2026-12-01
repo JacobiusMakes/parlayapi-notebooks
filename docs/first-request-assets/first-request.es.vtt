@@ -1,0 +1,203 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.000
+Abre el cuaderno enlazado bajo el vídeo. En
+Colab, crea una copia privada antes de
+introducir credenciales o guardar resultados.
+
+2
+00:00:10.000 --> 00:00:20.000
+Deja la primera celda en modo offline y
+ejecuta las celdas en orden. Así puedes
+revisar la tabla antes de hacer una consulta.
+
+3
+00:00:20.000 --> 00:00:30.000
+Los equipos, la casa de apuestas y las dos
+cuotas americanas son ficticios. Cada
+resultado ocupa una fila del mismo partido de
+prueba.
+
+4
+00:00:30.000 --> 00:00:40.000
+La tabla de práctica está separada del
+DataFrame que guarda las observaciones de la
+API. En modo offline, ese DataFrame queda
+vacío.
+
+5
+00:00:40.000 --> 00:00:50.000
+Al aplanar los datos, conserva el partido y
+la casa de apuestas en cada fila. Así evitas
+comparar cuotas de encuentros distintos.
+
+6
+00:00:50.000 --> 00:01:00.000
+Para un hándicap o un total, conserva también
+la línea. En este ejemplo solo hay dos
+posibles ganadores y no hay umbral.
+
+7
+00:01:00.000 --> 00:01:10.000
+Elige el modo demo y la NBA. Ejecuta de nuevo
+la celda de configuración y después la de
+consulta. El sondeo periódico sigue
+desactivado.
+
+8
+00:01:10.000 --> 00:01:20.000
+La muestra pública es limitada. Los datos de
+una cuenta pueden variar según el deporte, el
+partido, la casa, el mercado, el plan y la
+hora.
+
+9
+00:01:20.000 --> 00:01:30.000
+El 1 de diciembre de 2026 hicimos una
+consulta pública. Antes de usar los partidos,
+la celda comprobó el estado HTTP y el
+deporte.
+
+10
+00:01:30.000 --> 00:01:40.000
+La API devuelve hasta cinco partidos por
+consulta pública. Si la ejecutas más tarde,
+pueden cambiar el número de partidos y las
+cuotas.
+
+11
+00:01:40.000 --> 00:01:50.000
+Convierte la respuesta en filas. Cuenta por
+separado las filas y las casas distintas. Una
+casa puede aportar varios resultados por
+partido.
+
+12
+00:01:50.000 --> 00:02:00.000
+Estos totales corresponden a la muestra
+grabada. Algunas filas pueden carecer de
+precio. Comprueba la fila antes de usar su
+cuota.
+
+13
+00:02:00.000 --> 00:02:10.000
+Lee la hora del mercado junto con la casa y
+el partido. Puedes recibir la hora del
+mercado, la de la casa, ambas o ninguna.
+
+14
+00:02:10.000 --> 00:02:20.000
+El cuaderno genera processed_at al crear la
+tabla. Esa hora indica cuándo procesaste la
+fila. La cuota puede seguir siendo antigua.
+
+15
+00:02:20.000 --> 00:02:30.000
+Para comparar ganadores, identifica el
+partido, la casa y el resultado. Aquí usamos
+la fila del equipo Comets en los datos
+ficticios.
+
+16
+00:02:30.000 --> 00:02:40.000
+Excluye las cuotas americanas ausentes o
+inválidas. Si algo difiere de lo esperado,
+conserva la respuesta original en privado
+para revisarla.
+
+17
+00:02:40.000 --> 00:02:50.000
+El cuaderno agrupa el mismo resultado dentro
+de cada partido. El filtro de ejemplo
+descarta cuotas decimales muy superiores a la
+mediana.
+
+18
+00:02:50.000 --> 00:03:00.000
+El filtro no demuestra disponibilidad,
+ejecución ni vigencia. Revisa la fuente y las
+horas disponibles antes de usar la
+comparación.
+
+19
+00:03:00.000 --> 00:03:10.000
+Usa una copia privada del cuaderno. Comprueba
+tu plan y el coste de la ruta, y elige el
+deporte y el mercado que quieres evaluar.
+
+20
+00:03:10.000 --> 00:03:20.000
+La primera consulta del cuaderno pide un solo
+mercado. En el vídeo probamos las consultas
+de cuenta con un transporte y una clave de
+prueba.
+
+21
+00:03:20.000 --> 00:03:30.000
+El cuaderno solo pide la clave si la consulta
+elegida la necesita. Introdúcela en privado
+al ejecutar la celda. Evita guardarla en
+celdas, URL o resultados compartidos.
+
+22
+00:03:30.000 --> 00:03:40.000
+La prueba registró una consulta a un servidor
+fijo. Con tu cuenta, esta celda puede
+consumir créditos. Hay un tiempo límite y se
+bloquean las redirecciones.
+
+23
+00:03:40.000 --> 00:03:50.000
+El transporte de prueba devuelve el mismo
+partido ficticio. Así puedes revisar la
+consulta privada sin usar una cuenta real ni
+exponer datos de clientes.
+
+24
+00:03:50.000 --> 00:04:00.000
+Una evaluación real puede devolver otros
+datos o ninguna fila. Anota el deporte, el
+mercado, el alcance solicitado y la hora de
+observación.
+
+25
+00:04:00.000 --> 00:04:10.000
+En ambas pruebas la tabla queda vacía. Solo
+la respuesta HTTP 200 confirma que la muestra
+solicitada devolvió cero partidos.
+
+26
+00:04:10.000 --> 00:04:20.000
+Un 403 indica acceso denegado. Comprueba los
+permisos y los créditos disponibles de tu
+cuenta antes de decidir si repites la
+consulta.
+
+27
+00:04:20.000 --> 00:04:30.000
+La exportación CSV está desactivada al
+principio. En tu copia privada, revisa las
+filas y los campos necesarios antes de
+activarla.
+
+28
+00:04:30.000 --> 00:04:40.000
+Si hay observaciones, la celda de exportación
+crea un archivo temporal. Guarda los datos
+privados fuera de cuadernos públicos y
+repositorios.
+
+29
+00:04:40.000 --> 00:04:50.000
+Empieza con el ejemplo ficticio, haz una
+consulta pública y explica una fila con tus
+propias palabras. ¿Qué hora de la fuente
+puedes ver?
+
+30
+00:04:50.000 --> 00:05:00.000
+Si la muestra encaja con tu proyecto, usa la
+documentación y la guía de cuenta para probar
+una consulta privada. Anota su alcance y
+resultado para tu equipo.

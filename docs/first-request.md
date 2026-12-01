@@ -12,6 +12,7 @@ Follow the [quickstart notebook in Colab](https://colab.research.google.com/gith
 <video id="lesson" tabindex="-1" controls playsinline preload="metadata" width="1280" height="720" aria-label="Your first sports odds request in Python, five-minute captioned walkthrough" poster="{{ '/first-request-assets/first-request-preview.jpg' | relative_url }}" style="max-width:100%;height:auto;display:block">
   <source src="{{ '/first-request-assets/first-request.mp4' | relative_url }}" type="video/mp4">
   <track kind="captions" srclang="en" label="English" src="{{ '/first-request-assets/first-request.vtt' | relative_url }}">
+  <track kind="subtitles" srclang="es" label="Español" src="{{ '/first-request-assets/first-request.es.vtt' | relative_url }}">
   <a href="{{ '/first-request-assets/first-request.mp4' | relative_url }}">Download the walkthrough</a>.
 </video>
 
