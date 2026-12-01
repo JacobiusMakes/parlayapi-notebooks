@@ -1,3 +1,9 @@
+---
+layout: default
+title: Working with World Cup results
+permalink: /world-cup-results/
+---
+
 # Working with World Cup results
 
 For editors using historical tournament results. The first four activities use the published OpenFootball-based dataset. The report-desk activity uses a separately labelled fictional exercise.
@@ -34,4 +40,4 @@ At the exercise’s first deadline, you have a regulation score and a halftime s
 
 Adding odds to a private research project? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=world-cup-results).
 
-[All six field guides](README.md)
+[All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)

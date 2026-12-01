@@ -1,3 +1,9 @@
+---
+layout: default
+title: Replaying a decision
+permalink: /point-in-time-replay/
+---
+
 # Replaying a decision
 
 For analysts rebuilding a past decision from a log. All six source messages in the replay are fictional.
@@ -34,4 +40,4 @@ Start before the first observation arrives. Move through the six cutoffs and wri
 
 Ready to record updates from your own account? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=point-in-time-replay).
 
-[All six field guides](README.md)
+[All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)

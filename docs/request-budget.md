@@ -1,3 +1,9 @@
+---
+layout: default
+title: Budgeting API requests
+permalink: /request-budget/
+---
+
 # Budgeting API requests
 
 For teams estimating the requests behind a polling schedule. The worked credit rates are invented.
@@ -34,4 +40,4 @@ The pregame job starts with 96 base requests and a five-percent retry allowance.
 
 Ready to test a request against your own allowance? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=request-budget).
 
-[All six field guides](README.md)
+[All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)

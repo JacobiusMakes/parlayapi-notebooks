@@ -1,3 +1,9 @@
+---
+layout: default
+title: Picking the right game
+permalink: /fixture-selection/
+---
+
 # Picking the right game
 
 For editors deciding which prices belong in a pregame report. The teams, bookmakers and prices in these exercises are fictional.
@@ -34,4 +40,4 @@ Run the sample with base R and redirect the output to report.csv. The away row k
 
 Need API access for your own fixtures? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=fixture-selection).
 
-[All six field guides](README.md)
+[All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)

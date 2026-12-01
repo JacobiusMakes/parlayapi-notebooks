@@ -1,3 +1,9 @@
+---
+layout: default
+title: Checking quote freshness
+permalink: /quote-freshness/
+---
+
 # Checking quote freshness
 
 For spreadsheet users checking two UTC clocks against a fixed review time. All six quotes are invented.
@@ -34,4 +40,4 @@ Jump to A17, enter a fictional source, price and two UTC times, then tab across.
 
 Connecting a workbook to your own account? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=quote-freshness).
 
-[All six field guides](README.md)
+[All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)

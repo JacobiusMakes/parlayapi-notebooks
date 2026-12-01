@@ -1,3 +1,9 @@
+---
+layout: default
+title: Rehearsing a sports broadcast
+permalink: /broadcast-rehearsal/
+---
+
 # Rehearsing a sports broadcast
 
 For crews preparing a sports-data graphic in OBS. The downloadable rehearsal uses fictional teams and prices.
@@ -34,4 +40,4 @@ Save rehearsal.html with the show files. Have the backup operator open it locall
 
 Evaluating a feed for your own production? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=broadcast-rehearsal).
 
-[All six field guides](README.md)
+[All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)
