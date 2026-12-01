@@ -41,4 +41,6 @@ Run the sample with base R and redirect the output to report.csv. The away row k
 
 Need API access for your own fixtures? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=fixture-selection).
 
+When two players share an abbreviated name, [try the player identity example]({{ "/player-props-checklist/" | relative_url }}#resolve-the-player-before-selecting-a-price).
+
 [All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)
