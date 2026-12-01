@@ -16,7 +16,7 @@ For editors using historical tournament results. The first four activities use t
 
 Across the five men’s World Cups from 2010 through 2026, 31 of 96 knockout matches were level after regulation. Open the table to see how many ended in extra time and how many went to penalties.
 
-[Explore the knockout results](https://parlay-api.com/tools/world-cup-scorelines)
+[Explore the knockout results](https://parlay-api.com/tools/world-cup-scorelines?utm_source=github&utm_medium=field_guide&utm_campaign=world-cup-results)
 
 ## More matches went past 90 minutes. Was the share bigger?
 
