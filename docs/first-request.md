@@ -7,6 +7,8 @@ description: Run the free NBA preview, turn nested odds into a pandas DataFrame 
 
 # Your first sports odds request in Python
 
+<a href="{{ '/es/cuotas-nba-python/' | relative_url }}" lang="es" hreflang="es">Leer la guía y ejecutar el cuaderno en español</a>.
+
 Follow the [quickstart notebook in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb) from a fictional two-row example to one public NBA request. The recording shows the counts returned on December 1, 2026. The private-account chapter uses a fixture.
 
 <video id="lesson" tabindex="-1" controls playsinline preload="metadata" width="1280" height="720" aria-label="Your first sports odds request in Python, five-minute captioned walkthrough" poster="{{ '/first-request-assets/first-request-preview.jpg' | relative_url }}" style="max-width:100%;height:auto;display:block">
