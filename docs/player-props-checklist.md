@@ -31,6 +31,13 @@ The smallest missing piece for B is the link between that source row and roster 
 
 ## Join player props across two sources
 
+<video controls playsinline preload="none" width="288" height="512" style="max-width:100%;height:auto" aria-label="How to join player props when two players share a name" poster="{{ "/downloads/player-prop-join-poster.jpg" | relative_url }}">
+  <source src="{{ "/downloads/player-prop-join.mp4" | relative_url }}" type="video/mp4">
+  <track kind="captions" srclang="en" label="English" src="{{ "/downloads/player-prop-join.vtt" | relative_url }}" default>
+</video>
+
+[Watch the 41-second SQL walkthrough on YouTube](https://www.youtube.com/shorts/F15B-Af1irk) or [download the English captions]({{ "/downloads/player-prop-join.vtt" | relative_url }}).
+
 [Download the SQLite exercise]({{ "/downloads/player-prop-join.sql" | relative_url }}). The file includes two fictional feeds, their local roster mappings and one snapshot of training game 7. With the SQLite command-line tool installed, run it from the download directory.
 
 ```sh
