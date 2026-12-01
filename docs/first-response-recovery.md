@@ -13,6 +13,14 @@ Suppose your dashboard needs one number, the decimal moneyline for Mesa at a par
 
 ## Two HTTP 403s with different remedies
 
+<video controls playsinline preload="none" width="270" height="480" aria-label="Why two HTTP 403 responses need different fixes, 38 seconds" poster="{{ '/first-response-assets/two-403-responses.jpg' | relative_url }}" style="max-width:100%;height:auto;display:block">
+  <source src="{{ '/first-response-assets/two-403-responses.mp4' | relative_url }}" type="video/mp4">
+  <track kind="captions" srclang="en" label="English" src="{{ '/first-response-assets/two-403-responses.vtt' | relative_url }}" default>
+  <a href="{{ '/first-response-assets/two-403-responses.mp4' | relative_url }}">Download the 38-second video</a>.
+</video>
+
+[Watch the captioned Short on YouTube](https://www.youtube.com/shorts/qBW9WsjAJzo).
+
 Compare these response bodies from the exercise. Both have status 403.
 
 ```json
@@ -64,4 +72,8 @@ A different bookmaker may have a price for the same team. Substituting it silent
 
 If the result is still unexplained, give Support a small, reviewed account of one request. The downloadable Python tool accepts selected metadata and omits request IDs by default. The web form accepts a text excerpt. [Private support report](https://github.com/JacobiusMakes/parlay-api-python/releases/tag/support-report-2026-12) · [Support form](https://parlay-api.com/support)
 
-ParlayAPI maintains this guide. For the next exercise, the [first-request walkthrough]({{ "/first-request/" | relative_url }}) shows the public NBA preview and how to save its rows.
+## Try it with a public response
+
+[Open the keyless odds preview](https://parlay-api.com/try?utm_source=github_pages&utm_medium=developer_guide&utm_campaign=notebook_setup&utm_content=first_response_preview). Select a sport and load its sample. Pick one event and look for the book and outcome you need. A missing book tells you about that sample only. The [first-request walkthrough]({{ "/first-request/" | relative_url }}) shows how to save the returned rows in Python.
+
+When you need to run an authenticated request for your own project, [create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github_pages&utm_medium=developer_guide&utm_campaign=notebook_setup&utm_content=first_response_signup).
