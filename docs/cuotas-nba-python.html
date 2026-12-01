@@ -1,0 +1,85 @@
+---
+layout: null
+permalink: /es/cuotas-nba-python/
+title: Cómo consultar una API de cuotas deportivas con Python
+description: Aprende a leer cuotas de la NBA en pandas. Ejecuta un ejemplo sin conexión, prueba una consulta pública sin clave y comprueba la hora de cada precio.
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | ParlayAPI</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <style>
+    :root { color-scheme: light; font: 17px/1.6 system-ui, sans-serif; color: #17332e; background: #fbfcf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100%, 52rem); margin: 0 auto; padding: 1.25rem clamp(1rem, 4vw, 3rem) 4rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    h1 { font: 500 clamp(2.45rem, 6vw, 4.5rem)/1.05 Georgia, serif; letter-spacing: -.045em; margin: .65em 0 .3em; }
+    h2 { font-size: 1.45rem; line-height: 1.25; margin: 2rem 0 .45rem; }
+    p { max-width: 69ch; }
+    a { color: #095948; text-underline-offset: .15em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #a15908; outline-offset: 3px; }
+    .abrir { display: inline-block; padding: .55rem 1rem; background: #145747; color: white; border-radius: .3rem; font-weight: 650; }
+    video { width: 100%; height: auto; display: block; background: #132920; margin: 1.2rem 0 .6rem; }
+    table { width: 100%; max-width: 39rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: .48rem .35rem; border-bottom: 1px solid #bdccc5; }
+    caption { text-align: left; color: #465e56; padding-bottom: .4em; }
+    code { overflow-wrap: anywhere; font-size: .94em; }
+    summary { cursor: pointer; }
+    footer { border-top: 1px solid #bdccc5; margin-top: 2rem; padding-top: .5rem; }
+  </style>
+</head>
+<body><main>
+  <nav aria-label="Idiomas y guías"><a href="{{ '/' | relative_url }}">Índice de guías</a> <a href="{{ '/first-request/' | relative_url }}" lang="en" hreflang="en">English walkthrough</a></nav>
+  <h1>Cuotas de la NBA con Python</h1>
+  <p>¿Qué representa una fila de una API de apuestas deportivas? En este cuaderno de pandas empezarás con dos cuotas ficticias y luego podrás hacer una consulta pública de la NBA. Ambos ejercicios funcionan sin clave.</p>
+  <p><a class="abrir" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/primera-consulta-nba.ipynb">Abrir el cuaderno en Colab</a></p>
+
+  <h2>Leer una fila sin conexión</h2>
+  <p>Deja <code>MODO = "ejemplo"</code> y ejecuta las celdas en orden. La casa ficticia ofrece dos precios para el mismo partido y el mismo mercado de ganador.</p>
+  <table><caption>Partido ficticio <code>demo-001</code> · Mercado <code>h2h</code></caption>
+    <thead><tr><th scope="col">Equipo</th><th scope="col">Cuota americana</th><th scope="col">Hora del mercado (UTC)</th></tr></thead>
+    <tbody><tr><td>Comets</td><td>−120</td><td>12 ene 2026, 18:00</td></tr><tr><td>Waves</td><td>+110</td><td>12 ene 2026, 18:00</td></tr></tbody>
+  </table>
+  <p>Las dos filas comparten la hora del mercado. La casa omitió su propia hora de actualización, así que la columna <code>hora_casa</code> queda vacía.</p>
+
+  <h2>Consultar la muestra pública</h2>
+  <p>Cambia el modo a <code>"muestra"</code> y ejecuta el cuaderno desde el principio. Hará una consulta de hasta cinco partidos y identificará cada fila por partido, casa, mercado y equipo. También puedes <a href="https://parlay-api.com/v1/try/basketball_nba/odds">abrir la respuesta JSON</a> para contrastar una fila.</p>
+  <p>Comprueba por separado cuántos partidos llegaron y cuántas filas tienen un equipo identificado. Una respuesta vacía puede ser válida. Si recibes HTTP 429, la muestra alcanzó su límite de consultas. El cuaderno muestra el error y te deja decidir cuándo volver a intentarlo.</p>
+
+  <h2>Ver el recorrido completo</h2>
+  <video controls playsinline preload="metadata" width="1280" height="720" poster="{{ '/first-request-assets/first-request-preview.jpg' | relative_url }}" aria-label="Primera consulta de la NBA con Python, con subtítulos en español">
+    <source src="{{ '/first-request-assets/first-request.mp4' | relative_url }}" type="video/mp4">
+    <track kind="subtitles" srclang="es" label="Español" default src="{{ '/first-request-assets/first-request.es.vtt' | relative_url }}">
+    <track kind="captions" srclang="en" label="English" src="{{ '/first-request-assets/first-request.vtt' | relative_url }}">
+  </video>
+  <p>El vídeo de cinco minutos sigue el cuaderno completo en inglés y añade una prueba privada simulada. <a href="https://www.youtube.com/watch?v=y-OUqORA8wo">Ver en YouTube con subtítulos</a>.</p>
+  <details><summary>Leer las instrucciones del vídeo en español</summary>
+    <h3>0:00 · Ejecutar el cuaderno sin conexión</h3>
+    <p>Abre el cuaderno enlazado bajo el vídeo. En Colab, crea una copia privada antes de introducir credenciales o guardar resultados. Deja la primera celda en modo offline y ejecuta las celdas en orden. Así puedes revisar la tabla antes de hacer una consulta.</p>
+    <p>Los equipos, la casa de apuestas y las dos cuotas americanas son ficticios. Cada resultado ocupa una fila del mismo partido de prueba. La tabla de práctica está separada del DataFrame que guarda las observaciones de la API. En modo offline, ese DataFrame queda vacío.</p>
+    <p>Al aplanar los datos, conserva el partido y la casa de apuestas en cada fila. Así evitas comparar cuotas de encuentros distintos. Para un hándicap o un total, conserva también la línea. En este ejemplo solo hay dos posibles ganadores y no hay umbral.</p>
+    <h3>1:00 · Hacer una consulta pública</h3>
+    <p>Elige el modo demo y la NBA. Ejecuta de nuevo la celda de configuración y después la de consulta. El sondeo periódico sigue desactivado. La muestra pública es limitada. Los datos de una cuenta pueden variar según el deporte, el partido, la casa, el mercado, el plan y la hora.</p>
+    <p>El 1 de diciembre de 2026 hicimos una consulta pública. Antes de usar los partidos, la celda comprobó el estado HTTP y el deporte. La API devuelve hasta cinco partidos por consulta pública. Si la ejecutas más tarde, pueden cambiar el número de partidos y las cuotas.</p>
+    <p>Convierte la respuesta en filas. Cuenta por separado las filas y las casas distintas. Una casa puede aportar varios resultados por partido. Estos totales corresponden a la muestra grabada. Algunas filas pueden carecer de precio. Comprueba la fila antes de usar su cuota.</p>
+    <h3>2:00 · Interpretar una fila</h3>
+    <p>Lee la hora del mercado junto con la casa y el partido. Puedes recibir la hora del mercado, la de la casa, ambas o ninguna. El cuaderno genera processed_at al crear la tabla. Esa hora indica cuándo procesaste la fila. La cuota puede seguir siendo antigua.</p>
+    <p>Para comparar ganadores, identifica el partido, la casa y el resultado. Aquí usamos la fila del equipo Comets en los datos ficticios. Excluye las cuotas americanas ausentes o inválidas. Si algo difiere de lo esperado, conserva la respuesta original en privado para revisarla.</p>
+    <p>El cuaderno agrupa el mismo resultado dentro de cada partido. El filtro de ejemplo descarta cuotas decimales muy superiores a la mediana. El filtro no demuestra disponibilidad, ejecución ni vigencia. Revisa la fuente y las horas disponibles antes de usar la comparación.</p>
+    <h3>3:00 · Preparar una consulta privada</h3>
+    <p>Usa una copia privada del cuaderno. Comprueba tu plan y el coste de la ruta, y elige el deporte y el mercado que quieres evaluar. La primera consulta del cuaderno pide un solo mercado. En el vídeo probamos las consultas de cuenta con un transporte y una clave de prueba.</p>
+    <p>El cuaderno solo pide la clave si la consulta elegida la necesita. Introdúcela en privado al ejecutar la celda. Evita guardarla en celdas, URL o resultados compartidos. La prueba registró una consulta a un servidor fijo. Con tu cuenta, esta celda puede consumir créditos. Hay un tiempo límite y se bloquean las redirecciones.</p>
+    <p>El transporte de prueba devuelve el mismo partido ficticio. Así puedes revisar la consulta privada sin usar una cuenta real ni exponer datos de clientes. Una evaluación real puede devolver otros datos o ninguna fila. Anota el deporte, el mercado, el alcance solicitado y la hora de observación.</p>
+    <h3>4:00 · Interpretar y guardar los resultados</h3>
+    <p>En ambas pruebas la tabla queda vacía. Solo la respuesta HTTP 200 confirma que la muestra solicitada devolvió cero partidos. Un 403 indica acceso denegado. Comprueba los permisos y los créditos disponibles de tu cuenta antes de decidir si repites la consulta.</p>
+    <p>La exportación CSV está desactivada al principio. En tu copia privada, revisa las filas y los campos necesarios antes de activarla. Si hay observaciones, la celda de exportación crea un archivo temporal. Guarda los datos privados fuera de cuadernos públicos y repositorios.</p>
+    <p>Empieza con el ejemplo ficticio, haz una consulta pública y explica una fila con tus propias palabras. ¿Qué hora de la fuente puedes ver? Si la muestra encaja con tu proyecto, usa la documentación y la guía de cuenta para probar una consulta privada. Anota su alcance y resultado para tu equipo.</p>
+  </details>
+  <footer><p>Para probar otro deporte o mercado con tu propia cuenta, consulta primero <a href="https://parlay-api.com/free-sports-odds-api">los límites del plan</a>. Si la cobertura te sirve, <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=notebook_setup&amp;utm_content=cuotas_nba_es">crea una cuenta para tu proyecto</a>.</p></footer>
+</main></body>
+</html>
