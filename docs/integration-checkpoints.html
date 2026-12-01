@@ -22,6 +22,7 @@ description: Rehearse 25 API setup and recovery cases, inspect the evidence, and
 <nav aria-label="Field guides"><a href="{{ '/' | relative_url }}">Sports data field guides</a><a href="{{ '/downloads/integration-checkpoints.zip' | relative_url }}" download>Download the offline kit</a></nav>
 <h1>API integration checkpoints</h1>
 <p>Try a failure you might see while connecting an API. Compare the original input with a correction, then remove a field to see which conclusion the evidence supports. All examples use invented data.</p>
+<p><a href="#stream-lesson">Watch a 32-second example of finding a missing event</a></p>
 <p id="status" role="status">Loading the examples. You can also download the offline kit.</p>
 <fieldset id="workbench" disabled>
 <div class="controls"><div><label for="scenario">Setup problem</label><select id="scenario"></select></div><div><label for="variant">Fixture</label><select id="variant"><option value="initial">Original input</option><option value="corrected">Corrected input</option><option value="missing">Missing evidence</option></select></div></div>
@@ -31,5 +32,26 @@ description: Rehearse 25 API setup and recovery cases, inspect the evidence, and
 <div class="controls"><div><label for="format">Worksheet</label><select id="format"></select></div><div><label for="role">Your role</label><select id="role"></select></div></div>
 <p id="assignment"></p><dl id="sections"></dl><button type="button" id="download">Download this worksheet</button></section>
 </fieldset>
+<section id="stream-lesson" aria-labelledby="stream-lesson-heading">
+  <h2 id="stream-lesson-heading">Did the stream resume without a gap?</h2>
+  <video controls playsinline preload="none" width="1280" height="720" style="display:block;max-width:100%;width:52rem;height:auto" aria-label="Stream recovery walkthrough using invented event numbers" poster="{{ '/checkpoint-assets/stream-gap-preview.jpg' | relative_url }}">
+    <source src="{{ '/checkpoint-assets/stream-gap.mp4' | relative_url }}" type="video/mp4">
+    <track kind="captions" srclang="en" label="English" src="{{ '/checkpoint-assets/stream-gap.vtt' | relative_url }}">
+    <a href="{{ '/checkpoint-assets/stream-gap.mp4' | relative_url }}">Download the walkthrough</a>
+  </video>
+  <details><summary>Read the transcript</summary>
+    <p><strong>0–8 seconds.</strong> The client last saved event 20. It receives 21 and 23. Event 22 is missing, so the continuity check is blocked.</p>
+    <p><strong>8–16 seconds.</strong> Restore event 22. The list now contains 21, 22 and 23 in order, and the checkpoint passes.</p>
+    <p><strong>16–24 seconds.</strong> Remove the received list. The evidence is incomplete. An open connection alone cannot show which events arrived.</p>
+    <p><strong>24–32 seconds.</strong> The teammate reproduction sheet gives a second reader the same three inputs. Record the decision for each one and the event that changed your answer.</p>
+  </details>
+  <h3>Try it with a teammate in five minutes</h3>
+  <ol>
+    <li>Download the <strong>Teammate reproduction</strong> worksheet. Spend one minute writing your prediction for each input.</li>
+    <li>Spend two minutes switching between the original, corrected and missing inputs. Compare the observed decisions with your predictions.</li>
+    <li>In the last two minutes, hand over the worksheet with all three results and one sentence explaining what event 22 establishes. Ask your teammate to reproduce the result from the same fictional inputs.</li>
+  </ol>
+  <p><a href="?lesson=stream-gap#scenario=stream-gap&amp;variant=initial&amp;format=reproduce&amp;role=reviewer">Open the stream exercise with the teammate worksheet selected</a></p>
+</section>
 <footer><p>Run or modify the fixtures locally with the <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/integration-checkpoints">Node.js runner</a>. Ready to evaluate your own sports-data request? <a href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=integration_checkpoints">Create a ParlayAPI account</a>.</p></footer>
 </main></body></html>
