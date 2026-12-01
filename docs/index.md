@@ -18,6 +18,8 @@ Choose a task to try with a public dataset or a fictional example. Each field gu
 
 [Practice 25 report decisions]({{ "/report-scope-practice/" | relative_url }}) with an offline packet covering wrong fixtures, suspended selections, missing prices and late observations.
 
+[Build a report review sheet]({{ "/report-review/" | relative_url }}) for the analyst, report builder, writer or owner making the decision.
+
 For a buyer review, [work through the six-page player-props checklist]({{ "/player-props-checklist/" | relative_url }}) with the engineer and editor who will use the report.
 
 To receive future notebook releases in a feed reader, [subscribe to the release feed](https://github.com/JacobiusMakes/parlayapi-notebooks/releases.atom).

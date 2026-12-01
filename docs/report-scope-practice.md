@@ -11,6 +11,8 @@ A price can look plausible and still belong to the wrong game. Start with the re
 
 [Download the 75-record practice packet]({{ "/downloads/report-scope-practice.zip" | relative_url }}). It includes a blank answer sheet, a Python grader that runs offline and an answer key. For a blind review, start with the packet. The examples below show the reference decision for each variation.
 
+[Build a review sheet for your role]({{ "/report-review/" | relative_url }}). Choose a case, compare its records and download the matching rubric, diagram or handoff.
+
 {% assign sections = site.data.report_cases | group_by: "section" %}
 {% for section in sections %}
 ## {{ section.name }}
