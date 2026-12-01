@@ -1,0 +1,35 @@
+---
+layout: null
+permalink: /integration-checkpoints/
+title: API integration checkpoints
+description: Rehearse 25 API setup and recovery cases, inspect the evidence, and download a reproducible troubleshooting sheet.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }} | ParlayAPI field guides</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/integration-checkpoints/">
+<style>
+:root{color-scheme:light;--ink:#18312d;--muted:#475e59;--line:#b9cbc5;--paper:#fbfcf8;--accent:#105e50}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.6 system-ui,sans-serif}main{max-width:70rem;margin:0 auto;padding:1.4rem clamp(1rem,4vw,3rem) 3rem}nav{display:flex;gap:1.5rem;flex-wrap:wrap}a{color:var(--accent);text-underline-offset:.17em}h1,h2,h3{line-height:1.15}h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.4rem,6vw,4.4rem);margin:.5em 0 .25em;letter-spacing:-.045em}h2{font-size:1.3rem}h3{font-size:1rem}p{max-width:65ch}label{display:block;font-weight:650;margin-bottom:.25rem}select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:.35rem;padding:.55rem .7rem;background:white;max-width:100%}select{width:100%}button{cursor:pointer;color:white;background:var(--accent);font-weight:650}button:disabled{opacity:.65;cursor:wait}:focus-visible{outline:3px solid #b5710e;outline-offset:2px}.controls{display:grid;gap:1rem;grid-template-columns:2fr 1fr;margin:1.7rem 0}.panels{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.panel{min-width:0;padding:1.1rem 1.25rem;background:#fff;border:1px solid var(--line);border-radius:.6rem}pre,dd{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}pre{font: .91rem/1.5 ui-monospace,monospace}.value{font-weight:700;font-size:1.3rem}.note{color:var(--muted)}.sheet{border-top:1px solid var(--line);margin-top:2rem}dt{margin:.75rem 0 .1rem;font-weight:700}dl{max-width:69ch}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}#status{min-height:1.2em}fieldset{border:0;margin:0;padding:0;min-inline-size:0}@media(max-width:640px){.controls,.panels{grid-template-columns:1fr}.panel{padding:.9rem}h1{font-size:2.5rem}}
+</style>
+<script defer src="{{ '/checkpoint-assets/checkpoints.js' | relative_url }}"></script>
+<script defer src="{{ '/checkpoint-assets/ui.js' | relative_url }}"></script>
+</head>
+<body><main>
+<nav aria-label="Field guides"><a href="{{ '/' | relative_url }}">Sports data field guides</a><a href="{{ '/downloads/integration-checkpoints.zip' | relative_url }}" download>Download the offline kit</a></nav>
+<h1>API integration checkpoints</h1>
+<p>Try a failure you might see while connecting an API. Compare the original input with a correction, then remove a field to see which conclusion the evidence supports. All examples use invented data.</p>
+<p id="status" role="status">Loading the examples. You can also download the offline kit.</p>
+<fieldset id="workbench" disabled>
+<div class="controls"><div><label for="scenario">Setup problem</label><select id="scenario"></select></div><div><label for="variant">Fixture</label><select id="variant"><option value="initial">Original input</option><option value="corrected">Corrected input</option><option value="missing">Missing evidence</option></select></div></div>
+<h2 id="task">Fixture result</h2>
+<div class="panels"><section class="panel"><h3>Input record</h3><pre id="record"></pre></section><section class="panel" aria-live="polite"><h3>Decision</h3><div id="outcome" class="value"></div><p id="detail"></p><p id="limit" class="note"></p></section></div>
+<section class="sheet"><h2>Take this checkpoint to your team</h2>
+<div class="controls"><div><label for="format">Worksheet</label><select id="format"></select></div><div><label for="role">Your role</label><select id="role"></select></div></div>
+<p id="assignment"></p><dl id="sections"></dl><button type="button" id="download">Download this worksheet</button></section>
+</fieldset>
+<footer><p>Run or modify the fixtures locally with the <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/integration-checkpoints">Node.js runner</a>. Ready to evaluate your own sports-data request? <a href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=integration_checkpoints">Create a ParlayAPI account</a>.</p></footer>
+</main></body></html>

@@ -23,6 +23,8 @@ Illustrative calculations are not current market observations.
 
 [Find closing odds for one football match](labs/historical-match/README.md). Match a fixture by division, date and teams, then check all three closing outcomes. Start with the offline exercise or load a historical Premier League CSV from its publisher.
 
+[Troubleshoot an API integration](https://jacobiusmakes.github.io/parlayapi-notebooks/integration-checkpoints/) with 25 fictional setup problems and a downloadable Node.js runner.
+
 [Budget several API jobs](labs/request-budget/README.md): an offline CSV-to-JSON command and self-contained notebook for mixed request costs, unknown rates, shared readers and windows crossing midnight. Start with the invented example, then retain your own assumptions privately.
 
 [Plan and check a small API evaluation](labs/api-evaluation/README.md): a worked polling window, portable requirements brief and exact field-check examples, with free browser tools and JSON downloads. No key or live request is needed for the teaching exercise.

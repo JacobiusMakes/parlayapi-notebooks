@@ -1,0 +1,458 @@
+[
+  {
+    "id": "credential-example",
+    "title": "Use a placeholder in a shared quickstart",
+    "task": "Share an environment-variable name a teammate can set locally.",
+    "field": "credential_source",
+    "context": {
+      "variable_name": "PARLAY_API_KEY"
+    },
+    "before": "literal-demo",
+    "after": "environment-variable",
+    "next": "Replace the invented inline value with the environment-variable reference.",
+    "ready": "The published example contains only the agreed variable name.",
+    "limit": "The exercise cannot verify anyone’s credential or entitlement."
+  },
+  {
+    "id": "required-row",
+    "title": "Interpret an empty first response",
+    "task": "Find one priced observation for the requested report.",
+    "field": "priced_rows",
+    "context": {
+      "http_status": 200
+    },
+    "before": 0,
+    "after": 2,
+    "next": "Inspect the result count and select a fixture that contains the required observation.",
+    "ready": "The fictional response contains a priced row.",
+    "limit": "A successful HTTP status alone does not establish useful data."
+  },
+  {
+    "id": "market-scope",
+    "title": "Request the intended market",
+    "task": "Read the market that the evaluation brief names.",
+    "field": "requested_market",
+    "context": {
+      "brief_market": "h2h",
+      "sport": "basketball_nba"
+    },
+    "before": "totals",
+    "after": "h2h",
+    "next": "Match the market parameter to the recorded brief before continuing.",
+    "ready": "The requested market matches the brief.",
+    "limit": "This does not establish that a particular book priced the event."
+  },
+  {
+    "id": "rate-limit",
+    "title": "Respect a rate-limit wait",
+    "task": "Choose a retry time within the allowed retry and wait budgets.",
+    "field": "planned_wait_seconds",
+    "context": {
+      "retry_after_seconds": 30,
+      "max_wait_seconds": 60,
+      "attempts_left": 1
+    },
+    "before": 5,
+    "after": 30,
+    "next": "Use the stated wait only when the wait ceiling and remaining attempts permit it.",
+    "ready": "The proposed single retry respects the fixture’s wait instruction and budget.",
+    "limit": "The fixture schedules no real request and predicts no response."
+  },
+  {
+    "id": "write-timeout",
+    "title": "Reconcile an ambiguous write",
+    "task": "Resolve the first write’s outcome before considering another write.",
+    "field": "ledger_receipt",
+    "context": {
+      "operation_id": "demo-order-31",
+      "receipt_operation_id": "demo-order-31",
+      "planned_writes": 0
+    },
+    "before": "unknown",
+    "after": "committed",
+    "next": "Look up the receipt for this operation. Keep additional writes at zero while its state is unknown.",
+    "ready": "A matching receipt shows the original write committed and no duplicate is planned.",
+    "limit": "A client timeout cannot establish whether the server committed."
+  },
+  {
+    "id": "last-page",
+    "title": "Stop at the end of a result set",
+    "task": "Stop pagination when the response supplies its terminal marker.",
+    "field": "requested_followups",
+    "context": {
+      "next_cursor": null,
+      "rows_seen": 12
+    },
+    "before": 1,
+    "after": 0,
+    "next": "Save the completed page and stop when the next cursor is null.",
+    "ready": "The terminal page produces zero extra page requests.",
+    "limit": "A short page alone is not the contract for this fixture."
+  },
+  {
+    "id": "date-boundary",
+    "title": "Convert the requested window to UTC",
+    "task": "Assign a timestamp with an explicit offset to its UTC calendar day.",
+    "field": "selected_utc_day",
+    "context": {
+      "observed_at": "2026-03-08T23:30:00-04:00"
+    },
+    "before": "2026-03-08",
+    "after": "2026-03-09",
+    "next": "Convert the offset-bearing timestamp to UTC before selecting a UTC day.",
+    "ready": "The selected day includes the supplied instant in UTC.",
+    "limit": "A calendar date without a time zone is ambiguous."
+  },
+  {
+    "id": "missing-field",
+    "title": "Detect a changed response shape",
+    "task": "Check that the response contains the documented observation field.",
+    "field": "returned_fields",
+    "context": {
+      "required_field": "observed_at"
+    },
+    "before": [
+      "event_id",
+      "price"
+    ],
+    "after": [
+      "event_id",
+      "price",
+      "observed_at"
+    ],
+    "next": "Check the documented field against the raw fixture before consuming the wrapper output.",
+    "ready": "The required field is present in the supplied shape.",
+    "limit": "Presence does not establish whether a timestamp is current."
+  },
+  {
+    "id": "dated-snippet",
+    "title": "Check a snippet’s schema version",
+    "task": "Use a fragment written against the declared schema.",
+    "field": "snippet_version",
+    "context": {
+      "documented_version": "demo-v2"
+    },
+    "before": "demo-v1",
+    "after": "demo-v2",
+    "next": "Select the versioned snippet for this schema and rerun the saved example.",
+    "ready": "The snippet and documentation name the same version.",
+    "limit": "Version agreement alone does not prove compatibility on real packets."
+  },
+  {
+    "id": "timeout-budget",
+    "title": "Choose a bounded timeout",
+    "task": "Allow the expected local response while staying within the task deadline.",
+    "field": "timeout_ms",
+    "context": {
+      "fixture_response_ms": 900,
+      "task_deadline_ms": 1500
+    },
+    "before": 250,
+    "after": 1100,
+    "next": "Choose a timeout at least as long as the fixture response and within the deadline.",
+    "ready": "The fixture response fits inside the timeout and task deadline.",
+    "limit": "This local timing example does not measure network latency."
+  },
+  {
+    "id": "resume-step",
+    "title": "Resume the first failed step",
+    "task": "Keep completed setup work and restart at the recorded failure.",
+    "field": "resume_at",
+    "context": {
+      "completed_steps": [
+        "configure"
+      ],
+      "first_failed_step": "read-board"
+    },
+    "before": "configure",
+    "after": "read-board",
+    "next": "Keep the completed configuration and resume at read-board.",
+    "ready": "The next step is the first failure and has not already completed.",
+    "limit": "The remaining steps still require their own evidence."
+  },
+  {
+    "id": "shell-example",
+    "title": "Check the shell named by a command",
+    "task": "Run a copied example only under the shell it documents.",
+    "field": "chosen_shell",
+    "context": {
+      "example_shell": "bash",
+      "example_uses": "named-placeholder"
+    },
+    "before": "fish",
+    "after": "bash",
+    "next": "Select the documented shell or translate the example before running it.",
+    "ready": "The example and the selected shell have the same declared assumptions.",
+    "limit": "The exercise executes no shell commands."
+  },
+  {
+    "id": "safe-handoff",
+    "title": "Share a credential-free setup handoff",
+    "task": "Share the scope and setup-variable name required for reproduction.",
+    "field": "shared_fields",
+    "context": {
+      "permitted_fields": [
+        "sport",
+        "market",
+        "variable_name"
+      ]
+    },
+    "before": [
+      "sport",
+      "market",
+      "variable_name",
+      "demo_secret_field"
+    ],
+    "after": [
+      "sport",
+      "market",
+      "variable_name"
+    ],
+    "next": "Remove fields outside the agreed handoff before sharing.",
+    "ready": "The handoff contains only the three agreed field names.",
+    "limit": "The fixture contains field names and invented observations only."
+  },
+  {
+    "id": "help-context",
+    "title": "Explain a failure with enough context",
+    "task": "Send a minimal reproducible description to the existing help owner.",
+    "field": "attached_fields",
+    "context": {
+      "needed_fields": [
+        "sdk_version",
+        "http_status",
+        "market"
+      ]
+    },
+    "before": [
+      "sdk_version",
+      "http_status"
+    ],
+    "after": [
+      "sdk_version",
+      "http_status",
+      "market"
+    ],
+    "next": "Add the missing market scope and leave unrelated account details out.",
+    "ready": "The support packet has the exact agreed reproduction fields.",
+    "limit": "Completeness does not mean that a support request was sent."
+  },
+  {
+    "id": "notebook-replay",
+    "title": "Keep replay cells read-only",
+    "task": "Rerun the analysis without repeating a send cell.",
+    "field": "replay_cells",
+    "context": {
+      "read_only_cells": [
+        "load-fixture",
+        "format-report"
+      ]
+    },
+    "before": [
+      "load-fixture",
+      "format-report",
+      "send-report"
+    ],
+    "after": [
+      "load-fixture",
+      "format-report"
+    ],
+    "next": "Select only the two read-only cells for the replay.",
+    "ready": "The replay includes all required read-only cells and excludes delivery.",
+    "limit": "No notebook cell or external delivery runs in the exercise."
+  },
+  {
+    "id": "runtime-boundary",
+    "title": "Keep a server example on the server",
+    "task": "Use the runtime approved for an authenticated example.",
+    "field": "chosen_runtime",
+    "context": {
+      "required_runtime": "server",
+      "credential_source": "server environment"
+    },
+    "before": "browser",
+    "after": "server",
+    "next": "Move the fixture to its documented server runtime before adding credentials.",
+    "ready": "The chosen runtime matches the authenticated example.",
+    "limit": "The handoff contains no key and establishes no account access."
+  },
+  {
+    "id": "callback-verdict",
+    "title": "Respect the callback verification result",
+    "task": "Reject a callback the test verifier marked invalid.",
+    "field": "accepted",
+    "context": {
+      "verifier_result": "invalid",
+      "fixture_id": "callback-03"
+    },
+    "before": true,
+    "after": false,
+    "next": "Keep the rejected fixture out of processing and inspect the recorded verifier result.",
+    "ready": "The handling matches the invented verifier decision.",
+    "limit": "This fixture exercises disposition only. It does not implement or test cryptography."
+  },
+  {
+    "id": "duplicate-event",
+    "title": "Process a duplicate event once",
+    "task": "Produce one downstream effect per distinct delivered event ID.",
+    "field": "downstream_effects",
+    "context": {
+      "delivery_ids": [
+        "demo-a",
+        "demo-b",
+        "demo-a"
+      ]
+    },
+    "before": 3,
+    "after": 2,
+    "next": "Count distinct event IDs before creating a downstream effect.",
+    "ready": "Downstream effect count matches the number of distinct delivered IDs.",
+    "limit": "This fixture does not prove durable deduplication across process restarts."
+  },
+  {
+    "id": "stream-gap",
+    "title": "Check a resumed event sequence",
+    "task": "Verify the observed sequence immediately after the saved cursor.",
+    "field": "received",
+    "context": {
+      "last_cursor": 20
+    },
+    "before": [
+      21,
+      23
+    ],
+    "after": [
+      21,
+      22,
+      23
+    ],
+    "next": "Recover the missing segment from the source or start again from an accepted snapshot.",
+    "ready": "The supplied events follow the saved cursor consecutively.",
+    "limit": "A connected socket alone cannot establish continuity."
+  },
+  {
+    "id": "initial-snapshot",
+    "title": "Require an initial snapshot",
+    "task": "Start a fresh stream consumer from the agreed initial state.",
+    "field": "frame_types",
+    "context": {
+      "requested_scope": "demo-board"
+    },
+    "before": [
+      "delta",
+      "delta"
+    ],
+    "after": [
+      "snapshot",
+      "delta"
+    ],
+    "next": "Wait for the initial snapshot before applying later deltas.",
+    "ready": "A snapshot precedes the deltas in this fresh subscription.",
+    "limit": "A fixture snapshot does not establish live subscription access."
+  },
+  {
+    "id": "wrapper-fields",
+    "title": "Keep the observation timestamp",
+    "task": "Expose the price and its observation time in the returned wrapper.",
+    "field": "wrapper_fields",
+    "context": {
+      "raw_fields": [
+        "price",
+        "observed_at",
+        "event_id"
+      ],
+      "required_fields": [
+        "price",
+        "observed_at"
+      ]
+    },
+    "before": [
+      "price"
+    ],
+    "after": [
+      "price",
+      "observed_at"
+    ],
+    "next": "Carry the required fields through the wrapper and compare them with the raw shape.",
+    "ready": "The required fields are visible in both the source and the wrapper.",
+    "limit": "Field names alone do not validate the timestamp value."
+  },
+  {
+    "id": "minimal-reproducer",
+    "title": "Remove unrelated account context",
+    "task": "Create a reproducer with only the fields needed for this error.",
+    "field": "export_fields",
+    "context": {
+      "minimum_fields": [
+        "shape",
+        "http_status"
+      ]
+    },
+    "before": [
+      "shape",
+      "http_status",
+      "demo_contact_field"
+    ],
+    "after": [
+      "shape",
+      "http_status"
+    ],
+    "next": "Drop the unrelated field and retain the error shape and status.",
+    "ready": "The reproducer has exactly the two agreed fields.",
+    "limit": "The fixture shows field names and contains no personal information."
+  },
+  {
+    "id": "environment-diff",
+    "title": "Compare two local configurations",
+    "task": "Check that both teammates used the specified mode and schema.",
+    "field": "teammate_settings",
+    "context": {
+      "expected_settings": {
+        "mode": "sandbox",
+        "schema": "demo-v2"
+      }
+    },
+    "before": {
+      "mode": "live",
+      "schema": "demo-v2"
+    },
+    "after": {
+      "mode": "sandbox",
+      "schema": "demo-v2"
+    },
+    "next": "Align the mode and schema before comparing the resulting records.",
+    "ready": "Both named settings agree.",
+    "limit": "Agreement on these two keys does not establish identical machines."
+  },
+  {
+    "id": "fallback-identity",
+    "title": "Reject a nearby fallback subject",
+    "task": "Preserve the requested event identity across a fallback.",
+    "field": "returned_subject",
+    "context": {
+      "required_subject": "demo-harbor-senior",
+      "display_label": "Harbor"
+    },
+    "before": "demo-harbor-u21",
+    "after": "demo-harbor-senior",
+    "next": "Check the stable subject identifier before accepting a fallback result.",
+    "ready": "The returned identifier matches the exact requested subject.",
+    "limit": "Similar display names are insufficient to establish identity."
+  },
+  {
+    "id": "serving-evidence",
+    "title": "Distinguish local checks from serving evidence",
+    "task": "Require a matching served version and a completed reader path.",
+    "field": "reader_path_passed",
+    "context": {
+      "local_fixture_passed": true,
+      "expected_version": "demo-3",
+      "served_version": "demo-3"
+    },
+    "before": false,
+    "after": true,
+    "next": "Check the stated served version and exercise the intended reader path.",
+    "ready": "All three pieces of invented evidence support the stated checkpoint.",
+    "limit": "This demonstration records no real deployment or customer evaluation."
+  }
+]

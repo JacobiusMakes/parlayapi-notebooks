@@ -20,6 +20,8 @@ Choose a task to try with a public dataset or a fictional example. Each field gu
 
 [Build a report review sheet]({{ "/report-review/" | relative_url }}) for the analyst, report builder, writer or owner making the decision.
 
+[Rehearse an API setup failure]({{ "/integration-checkpoints/" | relative_url }}) with examples for rate limits, duplicate events, missing fields and stream gaps.
+
 For a buyer review, [work through the six-page player-props checklist]({{ "/player-props-checklist/" | relative_url }}) with the engineer and editor who will use the report.
 
 To receive future notebook releases in a feed reader, [subscribe to the release feed](https://github.com/JacobiusMakes/parlayapi-notebooks/releases.atom).
