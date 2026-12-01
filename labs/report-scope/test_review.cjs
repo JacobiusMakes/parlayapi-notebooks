@@ -38,3 +38,17 @@ test("every role and worksheet produces a reproducible, task-specific sheet", ()
   assert.throws(() => render(cases[0],"unknown","rubric"));
   assert.throws(() => render(cases[0],"builder","unknown"));
 });
+
+
+test("the weekend schedule and archived export preserve their time boundaries", () => {
+  const schedule = cases.find(c => c.slug === "report-day");
+  const instant = new Date(schedule.record.start_utc);
+  const localDay = timeZone => new Intl.DateTimeFormat("en-US",{timeZone,day:"numeric"}).format(instant);
+  assert.equal(localDay("America/New_York"),"5");
+  assert.equal(localDay("Europe/Paris"),"6");
+  assert.ok(schedule.record.local_schedule.includes("America/New_York, June 5"));
+  assert.ok(schedule.record.local_schedule.includes("Europe/Paris, June 6"));
+  const example = cases.find(c => c.slug === "export-scope");
+  assert.ok(Date.parse(example.record.received_utc) < Date.parse(example.record.cutoff_utc));
+  assert.equal(example.field,"market");
+});
