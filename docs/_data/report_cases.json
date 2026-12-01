@@ -484,22 +484,25 @@
     "slug": "report-day",
     "title": "A week spans two time zones",
     "section": "Scope and reporting",
-    "task": "Include E81 in the Saturday June 5 report, using the competition’s local match date. Its UTC start is already Sunday.",
+    "task": "Assign two fictional competitions to the correct local reporting days for the weekend of June 5 and 6. Coast and Metro both start at 01:00 UTC on June 6. Coast reports in New York and Metro reports in Paris. Require the export to retain both timezone identifiers and dates.",
     "record": {
-      "fixture": "E81",
       "start_utc": "2027-06-06T01:00:00Z",
-      "competition_local_date": "2027-06-05"
+      "competitions": [
+        "Coast",
+        "Metro"
+      ],
+      "local_schedule": "Coast: America/New_York, June 5. Metro: Europe/Paris, June 6."
     },
-    "field": "competition_local_date",
-    "contrary": "2027-06-06",
+    "field": "local_schedule",
+    "contrary": "Coast: America/New_York, June 6. Metro: Europe/Paris, June 6.",
     "reason": {
-      "use": "The reported local match day is Saturday.",
-      "reject": "This competition assigns the fixture to Sunday.",
-      "hold": "The UTC date alone does not identify the competition’s local reporting day."
+      "use": "The Coast event falls on Saturday evening in New York. The Metro event falls on Sunday morning in Paris. Both timezone identifiers and local dates were retained.",
+      "reject": "The Coast event is assigned to Sunday although its stated UTC instant is Saturday evening in New York.",
+      "hold": "The export lacks its competition-local schedule. Calculate and retain both dated entries with their named timezones before accepting it."
     },
-    "field_label": "Competition-local reporting date",
-    "verification": "Obtain the competition timezone or verified local match date for E81.",
-    "decision_boundary": "the Saturday report is closed"
+    "field_label": "Competition, timezone and local date for both slots",
+    "verification": "Rebuild and retain the Coast and Metro local dates from the UTC instant and the two competition timezones.",
+    "decision_boundary": "the two-competition weekend report is closed"
   },
   {
     "slug": "text-table",
@@ -526,20 +529,22 @@
     "slug": "export-scope",
     "title": "Can another analyst reproduce the export?",
     "section": "Scope and reporting",
-    "task": "Reproduce export X90 for E90, North, first-half totals on October 9 UTC. Retain the exact market filter.",
+    "task": "Reproduce export X90 for E90 at North. Include first-half totals received by 18:00:00 UTC on October 9. Retain the exact market filter and receipt-time cutoff alongside the export.",
     "record": {
       "export": "X90",
       "fixture": "E90",
       "book": "North",
       "date_utc": "2027-10-09",
-      "market": "first_half_total"
+      "market": "first_half_total",
+      "cutoff_utc": "2027-10-09T18:00:00Z",
+      "received_utc": "2027-10-09T17:59:46Z"
     },
     "field": "market",
     "contrary": "full_game_total",
     "reason": {
-      "use": "Fixture, source, date and market reproduce the requested slice.",
+      "use": "The receipt precedes the saved cutoff and the retained first-half market matches the export brief.",
       "reject": "The filter targets a different market.",
-      "hold": "Recover the original market filter before declaring the export reproducible."
+      "hold": "The receipt is eligible by time, but the missing market filter prevents reproducibility."
     },
     "field_label": "Exact market filter used for export",
     "verification": "Recover the original market filter for X90.",
