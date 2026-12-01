@@ -1,0 +1,8 @@
+title: ParlayAPI Field Guides
+description: Practical sports-data exercises for analysts, developers and editors.
+url: https://jacobiusmakes.github.io
+baseurl: /parlayapi-notebooks
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag

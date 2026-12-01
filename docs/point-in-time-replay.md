@@ -1,0 +1,43 @@
+---
+layout: default
+title: Replaying a decision
+permalink: /point-in-time-replay/
+---
+
+# Replaying a decision
+
+For analysts rebuilding a past decision from a log. All six source messages in the replay are fictional.
+
+## Would your backtest give the analyst 2.10 too soon?
+
+At 14:00:04 the analyst had seen 1.90. The 2.10 update carried an earlier source timestamp but arrived two seconds later. Try the cutoff that separates those answers.
+
+[Replay 14:00:04 in R](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time)
+
+## The last message in the queue can be older
+
+At 14:00:07 a late packet carries 1.85. A fresher source update already put the home price at 2.10. Run both selection rules on the same six messages and compare their answers.
+
+[Compare the two rules](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time)
+
+## Ask the room what to print at 14:00:09
+
+Give everyone the six-message log. Have them write down a price or a state before revealing the withdrawal. Then advance to 14:00:11 and see who can explain why a price returns.
+
+[Open the six-message lesson](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time)
+
+## What should a replay do when two updates disagree?
+
+Give two observations the same source timestamp and different prices. The test file includes this tie and checks that the result carries a conflict state and an unknown price.
+
+[Inspect the replay tests](https://raw.githubusercontent.com/JacobiusMakes/parlayapiR/refs/heads/main/tutorials/point-in-time/test_replay.R)
+
+## Try all six deadlines in your browser
+
+Start before the first observation arrives. Move through the six cutoffs and write down the first moment you can use 2.10. Compare your answer with the receipt time in the log.
+
+[Launch the replay from the tutorial](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time)
+
+Ready to record updates from your own account? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=point-in-time-replay).
+
+[All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)
