@@ -9,6 +9,15 @@ description: "Disambiguate two games between the same teams. Choose a fixture an
 
 For editors deciding which prices belong in a pregame report. The teams, bookmakers and prices in these exercises are fictional.
 
+## Which event and market should I request first?
+
+Choose one scheduled game, bookmaker, market and period. Write down the time at which you will make your decision. In the fictional Harbour League report, the brief calls for North Dock–East Bank on October 3 at 19:00 UTC, priced by Pier Desk for the full game including overtime.
+
+- **Identify the game.** October 3 has fixture ID `HL-103`. The same teams play again on October 10 under `HL-110`. [Compare the two fixture records](https://github.com/JacobiusMakes/parlayapiR/blob/7462d8079d4c4e2131a6c2352fc559e96819a4fb/tutorials/fixture-report/fixtures.csv).
+- **Check what the desk could see.** At the 18:55:00 UTC cutoff, the home price is 1.91. The matching away price, 2.02, first reaches the desk at 18:55:06. Leave the away cell empty in the earlier report. The apparent 2.25 belongs to the rematch. [Inspect the timestamped observations](https://github.com/JacobiusMakes/parlayapiR/blob/7462d8079d4c4e2131a6c2352fc559e96819a4fb/tutorials/fixture-report/observations.csv).
+
+For your own event, [get an API key to check its coverage](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=fixture-selection&utm_content=worked_answer).
+
 ## Which game owns that 2.25?
 
 North Dock plays East Bank twice. The away price of 2.25 belongs to next week’s game. Use the two start times to find what an editor could publish about tonight.

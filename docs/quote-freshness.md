@@ -9,6 +9,20 @@ description: "Use a spreadsheet to compare source and receipt times, test a 60-s
 
 For spreadsheet users checking two UTC clocks against a fixed review time. All six quotes are invented.
 
+## Which timestamp tells me how old a quote is?
+
+Subtract the source’s last update time from your review time. A receipt time tells you when your system saw the record. In this fictional example, all three clocks use UTC.
+
+| Question at 18:00:00 | Calculation | Answer |
+| --- | --- | --- |
+| How old is East’s quoted price? | Review minus source update at 17:58:35 | 85 seconds |
+| How much time elapsed before receipt? | Receipt at 17:59:59 minus source update at 17:58:35 | 84 seconds |
+| How long has the row been in the sheet? | Review minus receipt at 17:59:59 | 1 second |
+
+A 60-second source-age limit excludes East. If the source update field is empty or its meaning is undocumented, source age stays unknown. You can still report the receipt time. [Check the six fictional rows and formulas in the workbook](https://github.com/JacobiusMakes/parlayapi-sheets/blob/22e1e641f504a1827caab0ce8bd8db0ac9dfa287/workbooks/quote-freshness/quote-freshness.xlsx).
+
+To inspect the timestamp fields on a response for your project, [get a ParlayAPI key](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=quote-freshness&utm_content=worked_answer).
+
 ## It arrived one second ago. How old is it?
 
 East reached the sheet at 17:59:59. Its source last changed at 17:58:35. At 18:00:00, calculate its age and its time in transit, then check the workbook’s two answers.

@@ -9,6 +9,14 @@ description: "Count actual polls across partial windows, shared widgets, retries
 
 For teams estimating the requests behind a polling schedule. The worked credit rates are invented.
 
+## How many calls will this schedule use?
+
+The example plans **117 requests**. Its first job runs for seven minutes and polls every five, so it polls at the start and again at minute five. Two polls × two sports × three requests per sport × eight windows gives 96 scheduled requests. A 5% retry allowance rounds up to five extra requests. A separate detail job adds 16, giving 101 + 16 = 117. [Read the two input schedules](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/aae55d039d59b1bb77672ec3df6070d566dd1b95/labs/request-budget/example-jobs.csv).
+
+A request is one call. A credit is a unit charged for that call. At the invented rate of 0.1 credit per call, the first job contributes 10.1 credits. The second job has no rate recorded, so the full credit estimate is unknown. If both widgets read one saved response, count the upstream request once. [Inspect the calculator output, including the unpriced job](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/aae55d039d59b1bb77672ec3df6070d566dd1b95/labs/request-budget/example-report.json).
+
+When you have a schedule to try, [get a key for your own requests](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=request-budget&utm_content=worked_answer).
+
 ## Try a schedule from your own workflow
 
 [Open the editable notebook in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/request-budget/budget-rehearsals.ipynb) or [download the offline workbook](../downloads/budget-rehearsals.zip). Choose from 25 fictional schedules. Compare the original estimate with a revision, then change a polling interval yourself.
