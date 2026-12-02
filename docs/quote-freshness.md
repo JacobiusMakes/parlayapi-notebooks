@@ -16,16 +16,34 @@ Subtract the source’s last update time from your review time. A receipt time t
 | Question at 18:00:00 | Calculation | Answer |
 | --- | --- | --- |
 | How old is East’s quoted price? | Review minus source update at 17:58:35 | 85 seconds |
-| How much time elapsed before receipt? | Receipt at 17:59:59 minus source update at 17:58:35 | 84 seconds |
+| How old was the update when the sheet received it? | Receipt at 17:59:59 minus source update at 17:58:35 | 84 seconds |
 | How long has the row been in the sheet? | Review minus receipt at 17:59:59 | 1 second |
 
-A 60-second source-age limit excludes East. If the source update field is empty or its meaning is undocumented, source age stays unknown. You can still report the receipt time. [Check the six fictional rows and formulas in the workbook](https://github.com/JacobiusMakes/parlayapi-sheets/blob/22e1e641f504a1827caab0ce8bd8db0ac9dfa287/workbooks/quote-freshness/quote-freshness.xlsx).
+A 60-second source-age limit excludes East. If the source update field is empty or its meaning is undocumented, source age stays unknown. You can still report the receipt time. [Check the six fictional rows and formulas in the workbook](https://github.com/JacobiusMakes/parlayapi-sheets/blob/5858106d3f75414917d2236ef97353027e11cd2b/workbooks/quote-freshness/quote-freshness.xlsx).
 
 To inspect the timestamp fields on a response for your project, [get a ParlayAPI key](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=quote-freshness&utm_content=worked_answer).
 
+## Can I tell whether the API took 84 seconds?
+
+East’s source update and your receipt are 84 seconds apart. That interval includes any time the price was already sitting in a feed or cache before your request. To time the request itself, start a monotonic timer on the client immediately before sending it and stop it after reading the full response body.
+
+Suppose the client log adds a request start and the server supplies a documented timestamp for when it prepared this response. For this fictional timeline, the UTC clocks are synchronized.
+
+| Observation | Time (UTC) | What it measures |
+| --- | --- | --- |
+| Source records the price update | 17:58:35.000 | Start of the quote-age calculation |
+| Client starts the request | 17:59:58.500 | Start of this client's request timer |
+| Server prepares the response | 17:59:58.800 | The update is already 83.8 seconds old |
+| Client finishes reading the body | 17:59:59.000 | End of the request timer, 0.500 seconds after it started |
+| Analyst reviews the row | 18:00:00.000 | The quote is 85 seconds old |
+
+The half-second includes work by the client, server and network. Measuring network time alone would take additional instrumentation. If the source timestamp is absent, you can still measure the half-second request but quote age stays unknown. If the response has a generic HTTP date, check what it means before treating it as a server observation of the price.
+
+[Download the corrected workbook](https://github.com/JacobiusMakes/parlayapi-sheets/releases/download/quote-freshness-v1.1/quote-freshness.xlsx)
+
 ## It arrived one second ago. How old is it?
 
-East reached the sheet at 17:59:59. Its source last changed at 17:58:35. At 18:00:00, calculate its age and its time in transit, then check the workbook’s two answers.
+East reached the sheet at 17:59:59. Its source last changed at 17:58:35. At 18:00:00, calculate its age at review and the lag from update to receipt, then check the workbook’s two answers.
 
 [Open the freshness workbook](https://github.com/JacobiusMakes/parlayapi-sheets/tree/main/workbooks/quote-freshness)
 
@@ -49,7 +67,7 @@ Compare South and Coastal in the six-row sheet. South needs a source update time
 
 ## Make row 17 your first test case
 
-Jump to A17, enter a fictional source, price and two UTC times, then tab across. The formulas calculate age and transit against the same review time as the six worked rows.
+Jump to A17, enter a fictional source, price and two UTC times, then tab across. Column E calculates age at the fixed review time. Column F subtracts the source update from the time the sheet received the row.
 
 [Add a quote to the workbook](https://github.com/JacobiusMakes/parlayapi-sheets/tree/main/workbooks/quote-freshness)
 
