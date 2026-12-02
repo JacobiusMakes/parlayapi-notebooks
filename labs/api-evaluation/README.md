@@ -72,5 +72,9 @@ notebooks. These public examples are intentionally invented. A real task needs
 its own source evidence and the intended recipient's acceptance. A download,
 signup or HTTP success is a separate observation.
 
+## Review the project a week later
+
+[Open the first-week project review](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/first-week-review.html) and choose your downloaded requirements brief. If your team changed the requested market, load the revised brief too. The tool compares the six requirements and lets the intended reader record a decision against today's scope. Save the JSON for your next review. Reopening it shows the prior decision and starts a fresh review. The tool also runs from a saved HTML file.
+
 If you are ready for your own integration,
 [create an account](https://parlay-api.com/signup?utm_source=github&utm_medium=recipe&utm_campaign=api-evaluation).

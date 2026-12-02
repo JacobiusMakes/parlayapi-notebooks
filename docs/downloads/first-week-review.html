@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare two ParlayAPI evaluation briefs, review what changed in a sports data project, and save the evidence for your next review. Runs in your browser or offline.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/first-week-review.html">
+<title>First-week sports data project review | ParlayAPI</title>
+<style>
+:root {color-scheme:light;font:17px/1.55 system-ui,sans-serif;color:#19362e;background:#fafbf7}
+* {box-sizing:border-box}
+body {margin:0}
+main {max-width:64rem;margin:auto;padding:1.3rem clamp(1rem,5vw,4rem) 3rem}
+nav,.actions {display:flex;flex-wrap:wrap;gap:.6rem 1.15rem;align-items:center}
+h1 {font:500 clamp(2.6rem,6vw,4.8rem)/1.03 Georgia,serif;letter-spacing:-.045em;max-width:17ch;margin:1.5rem 0 1rem}
+h2 {font:600 1.4rem/1.22 system-ui,sans-serif;margin:1.4rem 0 .6rem}
+p {max-width:68ch}
+a,label {color:#125744}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer;background:#175942;color:white;border:1px solid #175942;border-radius:.35rem;padding:.52rem .9rem}
+button.secondary {background:transparent;color:#175942}
+button:disabled {opacity:.55;cursor:default}
+input,textarea,select {max-width:100%;border:1px solid #a7b9ad;border-radius:.3rem;padding:.45rem;background:white;color:#19362e}
+textarea {width:100%;min-height:4rem}
+label {display:block;font-weight:650;margin:.75rem 0 .25rem}
+:focus-visible {outline:3px solid #a05a08;outline-offset:3px}
+fieldset {min-width:0;border:0;margin:0;padding:0}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+table {width:100%;border-collapse:collapse;table-layout:fixed}
+th,td {overflow-wrap:anywhere;text-align:left;vertical-align:top;padding:.48rem .55rem;border-bottom:1px solid #ced7ce}
+th:first-child {width:23%}
+tr.changed {background:#fff3d7}
+#status {min-height:1.5em;color:#154a39}
+#past {border-left:3px solid #929f96;padding-left:.8rem}
+section,footer {border-top:1px solid #b8c9bb;margin-top:1.5rem;padding-top:.25rem}
+@media(max-width:620px) {.grid {grid-template-columns:1fr;gap:.1rem}main {padding-inline:1rem}th,td {font-size:.88rem;padding:.4rem .25rem}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Field guides"><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/">ParlayAPI field guides</a><a href="first-week-review.html" download="first-week-review.html">Save this tool for offline use</a></nav>
+<h1>Did your first report answer the question?</h1>
+<p>Bring the requirements you started with. Compare them with what the team needs today, then record whether the intended reader accepted the result. Files and notes stay in this tab until you download a copy.</p>
+<p><a href="https://parlay-api.com/tools/evaluation-lab?utm_source=github&amp;utm_medium=recipe&amp;utm_campaign=api-evaluation&amp;utm_content=first_week_review">Create a requirements brief</a> in the evaluation workbench and download its JSON. You can also start with a fictional report below.</p>
+<noscript><p>Enable JavaScript to compare files. For a manual review, write down the original and current output, scope and acceptance rule. Record the reader’s decision and the evidence that supports it.</p></noscript>
+<fieldset id="inputs" disabled>
+<div class="actions"><button id="example" type="button">Try a fictional report</button><button id="reset" type="button" class="secondary">Clear this review</button></div>
+<p>Loading a valid file starts a fresh decision. Download any decision you want to keep first.</p>
+<div class="grid">
+<div><label for="original">Original brief or saved review</label><input type="file" accept=".json,application/json" id="original"></div>
+<div><label for="current">Revised requirements brief (optional)</label><input type="file" accept=".json,application/json" id="current" disabled></div>
+</div>
+</fieldset>
+<p id="status" role="status" aria-live="polite">Waiting for the local review tool.</p>
+<section id="compare" hidden>
+<h2>What changed?</h2>
+<p id="summary"></p>
+<table><thead><tr><th scope="col">Requirement</th><th scope="col">Original</th><th scope="col">Current</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="past" hidden></p>
+</section>
+<section id="decision" hidden>
+<h2>Record the reader’s decision</h2>
+<p>Use a short private reference to the report and explain the result or blocker. Leave credentials, raw API responses and personal details out of the file.</p>
+<label for="outcome">Review status</label><select id="outcome"><option value="pending">Awaiting review</option><option value="blocked">Blocked</option><option value="accepted">Accepted by the intended reader</option></select>
+<label for="artifact">Report reference</label><input id="artifact" maxlength="160" placeholder="e.g. Morning report, edition 2">
+<label for="note">Evidence, blocker or next check</label><textarea id="note" maxlength="500"></textarea>
+<p id="confirmed-wrap" hidden><label><input type="checkbox" id="confirmed"> The intended reader confirmed this report meets the current acceptance rule.</label></p>
+<button id="save" type="button">Download review JSON</button>
+<p id="save-status" role="status" aria-live="polite"></p>
+</section>
+<footer><p>When a required price is missing, <a href="https://jacobiusmakes.github.io/parlayapi-notebooks/first-response-recovery/">trace the request to its first missing field</a>. A follow-up review can start from the JSON file you save here.</p></footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const labels = {intended_output:'Intended output', sport:'Sport', event_id:'Event', bookmaker:'Bookmaker', market:'Market', acceptance_rule:'Acceptance rule'};
+  const credential = /(?:api[_ -]?key|authorization|password|secret|token)\s*[:=]|\bBearer\s+\S+|\b(?:pk_live_|sk-(?:proj-)?)[A-Za-z0-9_-]{8,}/i;
+  const titles = {pending:'Awaiting review', blocked:'Blocked', accepted:'Accepted by the intended reader'};
+  let original, current, previous, generation = 0;
+  function text(value, limit, required = true) {
+    if (typeof value !== 'string' || value.length > limit || (required && !value.trim()) || credential.test(value) || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)) {
+      throw new Error('Use short, credential-free text for the required fields.');
+    }
+    return value.trim();
+  }
+  function brief(input) {
+    if (input?.kind !== 'api_evaluation_brief' || input.format_version !== 1 || input.status !== 'requirements_only') {
+      throw new Error('Choose a version 1 requirements brief from the evaluation workbench.');
+    }
+    const scope = {};
+    for (const key of ['sport','event_id','bookmaker','market']) scope[key] = text(input.scope?.[key],120,key !== 'sport');
+    return {kind:input.kind,format_version:1,status:'requirements_only',teaching_fixture:input.teaching_fixture === true,
+      intended_output:text(input.intended_output,400),scope,acceptance_rule:text(input.acceptance_rule,400)};
+  }
+  function reviewDecision(input) {
+    if (!input || !Object.hasOwn(titles,input.status)) throw new Error('Choose a review status.');
+    const artifact = text(input.artifact,160,input.status === 'accepted');
+    const note = text(input.note,500,input.status !== 'pending');
+    if (input.status === 'accepted' && input.reader_confirmed !== true) throw new Error('Confirm the intended reader accepted the current report.');
+    return {status:input.status,artifact,note,reader_confirmed:input.status === 'accepted'};
+  }
+  function clearDecision() {
+    byId('outcome').value = 'pending'; byId('artifact').value = ''; byId('note').value = '';
+    byId('confirmed').checked = false; byId('confirmed-wrap').hidden = true; byId('save-status').textContent = '';
+  }
+  function show() {
+    byId('compare').hidden = !current; byId('decision').hidden = !current; byId('current').disabled = !original;
+    byId('rows').replaceChildren(); byId('past').hidden = !previous;
+    byId('past').textContent = previous ? 'Previous decision recorded in this file at ' + previous.recorded_at + ': ' + titles[previous.status] + '. ' + [previous.artifact,previous.note].filter(Boolean).join(' · ') : '';
+    clearDecision();
+    if (!current) return;
+    let changed = 0;
+    for (const [key,label] of Object.entries(labels)) {
+      const oldValue = original[key] ?? original.scope[key], newValue = current[key] ?? current.scope[key];
+      const tr = document.createElement('tr'), th = document.createElement('th');
+      const different = oldValue !== newValue;
+      if (different) { changed++; tr.className = 'changed'; }
+      th.scope = 'row'; th.textContent = label + (different ? ' (changed)' : ''); tr.append(th);
+      for (const value of [oldValue,newValue]) { const td = document.createElement('td'); td.textContent = value || 'Unspecified'; tr.append(td); }
+      byId('rows').append(tr);
+    }
+    byId('summary').textContent = changed + ' of 6 requirements changed.' + (original.teaching_fixture || current.teaching_fixture ? ' This review includes fictional data.' : '');
+  }
+  function reset() {
+    generation++; original = current = previous = null; byId('save').disabled = false;
+    byId('original').value = byId('current').value = ''; show();
+    byId('status').textContent = 'Choose your brief or try the fictional report.';
+  }
+  async function load(which) {
+    const file = byId(which).files[0]; if (!file) return;
+    const token = ++generation;
+    byId('save').disabled = true;
+    if (which === 'original') byId('current').disabled = true;
+    byId('status').textContent = 'Reading the selected file locally.';
+    try {
+      if (file.size > 131072) throw new Error('Choose a JSON brief or review up to 128 KiB.');
+      const input = JSON.parse(await file.text());
+      if (token !== generation) return;
+      if (which === 'original' && input?.kind === 'first_week_project_review') {
+        if (input.format_version !== 1) throw new Error('This review version is unsupported.');
+        const base = brief(input.original), now = brief(input.current), last = reviewDecision(input.decision);
+        const recorded = new Date(input.recorded_at);
+        if (typeof input.recorded_at !== 'string' || !Number.isFinite(recorded.getTime()) || recorded.toISOString() !== input.recorded_at) throw new Error('The saved review needs a valid UTC save time.');
+        original = base; current = now; previous = {...last, recorded_at:input.recorded_at};
+      } else {
+        const chosen = brief(input);
+        if (which === 'original') { original = chosen; previous = null; }
+        current = chosen;
+      }
+      if (which === 'original') byId('current').value = '';
+      show(); byId('status').textContent = 'File loaded. A new decision starts as awaiting review.';
+    } catch (err) {
+      if (token !== generation) return;
+      byId(which).value = '';
+      const reason = err instanceof SyntaxError ? 'Choose a valid JSON file.' : err.message;
+      byId('status').textContent = reason + (current ? ' Your previous review is still displayed.' : '');
+    } finally {
+      if (token === generation) { byId('save').disabled = false; byId('current').disabled = !original; }
+    }
+  }
+  byId('original').addEventListener('change',() => load('original'));
+  byId('current').addEventListener('change',() => load('current'));
+  byId('reset').addEventListener('click',reset);
+  byId('example').addEventListener('click',() => {
+    reset();
+    original = brief({kind:'api_evaluation_brief',format_version:1,status:'requirements_only',teaching_fixture:true,
+      intended_output:'Morning report for the sports desk',scope:{sport:'Demo basketball',event_id:'game-7',bookmaker:'East',market:'moneyline'},
+      acceptance_rule:'The editor can identify the team, price and source update time.'});
+    current = brief({...original,scope:{...original.scope,market:'player points'},acceptance_rule:'The editor can verify the player, line, price and source update time.'});
+    show(); byId('status').textContent = 'Fictional case: the editor now needs player points. The earlier moneyline report needs a fresh review.';
+  });
+  byId('outcome').addEventListener('change',() => {byId('confirmed').checked = false; byId('confirmed-wrap').hidden = byId('outcome').value !== 'accepted'; byId('save-status').textContent = '';});
+  for (const id of ['artifact','note']) byId(id).addEventListener('input',() => {byId('confirmed').checked = false; byId('save-status').textContent = '';});
+  byId('save').addEventListener('click',() => {
+    try {
+      if (!original || !current) throw new Error('Load the requirements before saving.');
+      const decision = reviewDecision({status:byId('outcome').value,artifact:byId('artifact').value,note:byId('note').value,reader_confirmed:byId('confirmed').checked});
+      const record = {kind:'first_week_project_review',format_version:1,recorded_at:new Date().toISOString(),original,current,decision};
+      const blob = new Blob([JSON.stringify(record,null,2)+'\n'],{type:'application/json'});
+      const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'first-week-project-review.json';
+      document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(link.href),30000);
+      byId('save-status').textContent = 'Download requested. Keep the file for your next review.';
+    } catch (err) { byId('save-status').textContent = err.message; }
+  });
+  reset(); byId('inputs').disabled = false;
+})();
+</script>
+</body>
+</html>

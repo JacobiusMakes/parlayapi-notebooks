@@ -183,3 +183,5 @@ document.querySelectorAll("[data-seek]").forEach(link => {
 </script>
 
 If the first call leaves a blank result, [identify the failed request or missing selection]({{ "/first-response-recovery/" | relative_url }}) with eight offline cases.
+
+When your team returns to the project, [compare the original brief with this week's requirements]({{ '/downloads/first-week-review.html' | relative_url }}) and record whether the intended reader accepted the report.
