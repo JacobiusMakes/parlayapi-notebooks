@@ -25,6 +25,8 @@ Choose a task to try with a public dataset or a fictional example. Each field gu
 
 [Build a report review sheet]({{ "/report-review/" | relative_url }}) for the analyst, report builder, writer or owner making the decision.
 
+[Review your first week of API data]({{ '/downloads/first-week-review.html' | relative_url }}) by comparing the original report requirements with the ones your team uses today.
+
 [Choose between polling and streaming]({{ "/polling-or-streaming/" | relative_url }}) by comparing two readers across the same 20 seconds of price changes.
 
 [Can an assistant report zero events?]({{ "/assistant-evidence/" | relative_url }}) Read two responses and check what an editor can publish.
