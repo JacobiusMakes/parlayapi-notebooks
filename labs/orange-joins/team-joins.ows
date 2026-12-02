@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Who played for which team?" description="Compare three ways to attach a roster to five fictional observations.">
+  <nodes>
+    <node id="0" name="CSV File Import" qualified_name="Orange.widgets.data.owcsvimport.OWCSVFileImport" project_name="Orange3" version="" title="Observations (5 rows)" position="(110.0, 85.0)" />
+    <node id="1" name="CSV File Import" qualified_name="Orange.widgets.data.owcsvimport.OWCSVFileImport" project_name="Orange3" version="" title="Rosters (4 rows)" position="(110.0, 280.0)" />
+    <node id="2" name="Merge Data" qualified_name="Orange.widgets.data.owmergedata.OWMergeData" project_name="Orange3" version="" title="Merge Data" position="(380.0, 175.0)" />
+    <node id="3" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="Inspect joined teams" position="(640.0, 175.0)" />
+  </nodes>
+  <links>
+    <link id="0" source_node_id="0" sink_node_id="2" source_channel="Data" source_channel_id="data" sink_channel="Data" sink_channel_id="data" enabled="true" />
+    <link id="1" source_node_id="1" sink_node_id="2" source_channel="Data" source_channel_id="data" sink_channel="Extra Data" sink_channel_id="extra_data" enabled="true" />
+    <link id="2" source_node_id="2" sink_node_id="3" source_channel="Data" source_channel_id="data" sink_channel="Data" sink_channel_id="data" enabled="true" />
+  </links>
+  <annotations>
+    <text id="0" type="text/plain" rect="(230.0, 335.0, 500.0, 110.0)" font-size="13">Open Merge Data. Compare matching by row index, name and the pair of event and player ID. Use observation IDs to check your results.</text>
+  </annotations>
+  <node_properties>
+    <properties node_id="0" format="literal">{'__version__': 3, '_session_items_v2': [({'type': 'VarPath', 'name': 'basedir', 'relpath': 'observations.csv'}, {'encoding': 'utf-8', 'delimiter': ',', 'quotechar': '"', 'doublequote': True, 'quoting': 0, 'skipinitialspace': False, 'columntypes': [{'start': 0, 'stop': 5, 'value': 'Text'}, {'start': 5, 'stop': 6, 'value': 'Numeric'}], 'rowspec': [{'start': 0, 'stop': 1, 'value': 'Header'}], 'decimal_separator': '.', 'group_separator': ''})]}</properties>
+    <properties node_id="1" format="literal">{'__version__': 3, '_session_items_v2': [({'type': 'VarPath', 'name': 'basedir', 'relpath': 'rosters.csv'}, {'encoding': 'utf-8', 'delimiter': ',', 'quotechar': '"', 'doublequote': True, 'quoting': 0, 'skipinitialspace': False, 'columntypes': [{'start': 0, 'stop': 4, 'value': 'Text'}], 'rowspec': [{'start': 0, 'stop': 1, 'value': 'Header'}], 'decimal_separator': '.', 'group_separator': ''})]}</properties>
+    <properties node_id="2" format="literal">{'__version__': 2, 'merging': 0}</properties>
+  </node_properties>
+</scheme>
