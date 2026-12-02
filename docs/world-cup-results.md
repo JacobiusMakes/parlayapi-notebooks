@@ -24,6 +24,8 @@ In 2014, eight of 16 knockout matches went beyond 90 minutes. In 2026, nine of 3
 
 ![The share of knockout matches going beyond 90 minutes fell from 8 of 16 in 2014 to 9 of 32 in 2026.]({{ "/images/knockout-shares.png" | relative_url }})
 
+[Switch between match counts and percentages in Vega Editor](https://vega.github.io/editor/#/gist/4bf48d0b0a2da5652c956cf2249ad7e1/world-cup-knockouts.vl.json/view). Select **Matches** to see each tournament’s denominator. Select **Share** to compare the fraction that went past 90 minutes. **Edit Visualization** opens the five data rows and chart settings.
+
 [Download the knockout chart](https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/press/world-cup-knockout-results.png) · [Download the editable SVG](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-knockout-results.svg) · [Download the five chart rows (CSV)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-knockout-results.csv)
 
 ## ¿Cuántas eliminatorias llegaron a los penaltis?

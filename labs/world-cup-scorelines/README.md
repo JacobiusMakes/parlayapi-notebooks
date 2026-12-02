@@ -14,6 +14,8 @@ The explorer loads SQLite in your browser. You can search, filter and run SQL wi
 | 2022 | 16 | 11 | 0 | 5 |
 | 2026 | 32 | 23 | 5 | 4 |
 
+[Compare knockout counts and percentages in Vega Editor](https://vega.github.io/editor/#/gist/4bf48d0b0a2da5652c956cf2249ad7e1/world-cup-knockouts.vl.json/view). Switch between **Matches** and **Share**, or use **Edit Visualization** to adapt the chart for your own report.
+
 For a report or class presentation, [download the editorial chart, caption and data credit](../../press/world-cup-knockout-results.md). [Gráfico y datos en español](../../press/eliminatorias-del-mundial.md).
 
 ## Read one final
