@@ -19,7 +19,7 @@ Choose a task to try with a public dataset or a fictional example. Each field gu
 - [Working with World Cup results](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-results/) — For editors using historical tournament results.
 - [Rehearsing a sports broadcast](https://jacobiusmakes.github.io/parlayapi-notebooks/broadcast-rehearsal/) — For crews preparing a sports-data graphic in OBS.
 
-[Watch three one-minute debugging lessons](https://www.youtube.com/playlist?list=PLQU1m_nPkWa0) on HTTP 403 responses, matching player IDs in SQL and measuring quote age. The companion field guides offer English and Spanish captions.
+[Watch three one-minute debugging lessons](https://www.youtube.com/playlist?list=PLQU1m_nPkWa0) on HTTP 403 responses, matching player IDs in SQL and measuring quote age. The companion field guides offer English and Spanish captions. <a href="{{ '/es/depurar-cuotas/' | relative_url }}" lang="es" hreflang="es">Resolver los tres casos en español</a>.
 
 [Practice 25 report decisions]({{ "/report-scope-practice/" | relative_url }}) with an offline packet covering wrong fixtures, suspended selections, missing prices and late observations.
 
