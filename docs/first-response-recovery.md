@@ -20,7 +20,7 @@ Suppose your dashboard needs one number, the decimal moneyline for Mesa at a par
   <a href="{{ '/first-response-assets/two-403-responses.mp4' | relative_url }}">Download the 38-second video</a>.
 </video>
 
-[Watch the captioned Short on YouTube](https://www.youtube.com/shorts/qBW9WsjAJzo).
+[Download the captioned video]({{ '/first-response-assets/two-403-responses.mp4' | relative_url }}).
 
 Compare these response bodies from the exercise. Both have status 403.
 
