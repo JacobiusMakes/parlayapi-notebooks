@@ -53,7 +53,7 @@ The smallest missing piece for B is the link between that source row and roster 
   <track kind="captions" srclang="es" label="Español" src="{{ "/downloads/player-prop-join.es.vtt" | relative_url }}">
 </video>
 
-[Watch the 41-second SQL walkthrough on YouTube](https://www.youtube.com/shorts/F15B-Af1irk) or [download the English captions]({{ "/downloads/player-prop-join.vtt" | relative_url }}).
+[Download the 41-second SQL walkthrough]({{ '/downloads/player-prop-join.mp4' | relative_url }}) or [download the English captions]({{ "/downloads/player-prop-join.vtt" | relative_url }}).
 
 [Download the SQLite exercise]({{ "/downloads/player-prop-join.sql" | relative_url }}). The file includes two fictional feeds, their local roster mappings and one snapshot of training game 7. With the SQLite command-line tool installed, run it from the download directory.
 

@@ -45,7 +45,7 @@ The half-second includes work by the client, server and network. Measuring netwo
   <track kind="captions" srclang="es" label="Español" src="{{ "/downloads/quote-age-and-request-time.es.vtt" | relative_url }}">
 </video>
 
-[Watch the 43-second walkthrough on YouTube](https://www.youtube.com/shorts/qUUoI-QQAvU) or [download the English captions]({{ "/downloads/quote-age-and-request-time.vtt" | relative_url }}).
+[Download the 43-second walkthrough]({{ '/downloads/quote-age-and-request-time.mp4' | relative_url }}) or [download the English captions]({{ "/downloads/quote-age-and-request-time.vtt" | relative_url }}).
 
 [Download the corrected workbook](https://github.com/JacobiusMakes/parlayapi-sheets/releases/download/quote-freshness-v1.1/quote-freshness.xlsx)
 
