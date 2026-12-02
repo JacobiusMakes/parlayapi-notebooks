@@ -34,6 +34,7 @@ The smallest missing piece for B is the link between that source row and roster 
 <video controls playsinline preload="none" width="288" height="512" style="max-width:100%;height:auto" aria-label="How to join player props when two players share a name" poster="{{ "/downloads/player-prop-join-poster.jpg" | relative_url }}">
   <source src="{{ "/downloads/player-prop-join.mp4" | relative_url }}" type="video/mp4">
   <track kind="captions" srclang="en" label="English" src="{{ "/downloads/player-prop-join.vtt" | relative_url }}" default>
+  <track kind="captions" srclang="es" label="Español" src="{{ "/downloads/player-prop-join.es.vtt" | relative_url }}">
 </video>
 
 [Watch the 41-second SQL walkthrough on YouTube](https://www.youtube.com/shorts/F15B-Af1irk) or [download the English captions]({{ "/downloads/player-prop-join.vtt" | relative_url }}).

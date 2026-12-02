@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+¿Hay una celda vacía en tu panel de cuotas?
+
+2
+00:00:03.400 --> 00:00:06.800
+Examina la respuesta antes de reintentar.
+
+3
+00:00:06.800 --> 00:00:10.800
+En este ejemplo ficticio, el 403 indica
+que se agotaron los créditos.
+
+4
+00:00:10.800 --> 00:00:14.800
+Pausa las consultas de pago y comprueba
+cuándo se renuevan los créditos.
+
+5
+00:00:14.800 --> 00:00:18.800
+Aquí el mismo 403 indica que la fecha
+queda fuera del historial de tu plan.
+
+6
+00:00:18.800 --> 00:00:22.867
+Repetir la consulta no amplía ese intervalo.
+
+7
+00:00:22.867 --> 00:00:26.700
+Ahora recibes un 200. Está el partido,
+pero falta la casa de apuestas elegida.
+
+8
+00:00:26.700 --> 00:00:30.750
+Si eliges otra casa, cambias la pregunta.
+
+9
+00:00:30.750 --> 00:00:34.400
+Prueba los ocho casos en el cuaderno
+de Python del perfil del canal.
+
+10
+00:00:34.400 --> 00:00:38.023
+Funciona sin clave y sin llamar a la API.

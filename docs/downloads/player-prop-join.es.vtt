@@ -1,0 +1,51 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+Hay dos jugadores con el nombre Jay Lee.
+¿A quién corresponde la cuota?
+
+2
+00:00:03.600 --> 00:00:07.333
+Si unes las filas por nombre, puedes
+asignársela al jugador equivocado.
+
+3
+00:00:07.333 --> 00:00:11.400
+Hasta el código 007 identifica a jugadores
+distintos según la fuente.
+
+4
+00:00:11.400 --> 00:00:16.135
+Combina fuente y código para buscar el ID
+verificado en tu lista de jugadores.
+
+5
+00:00:16.135 --> 00:00:20.300
+Para Jordan, comprueba el partido, los puntos
+del partido completo y la regla de prórroga.
+
+6
+00:00:20.300 --> 00:00:24.884
+La línea es 22,5 puntos. Compara por separado
+las cuotas de más y de menos puntos.
+
+7
+00:00:24.884 --> 00:00:28.700
+Ambas fuentes ofrecen más de 22,5.
+Solo A ofrece menos para ese jugador.
+
+8
+00:00:28.700 --> 00:00:32.818
+Deja vacía la cuota que falta en B,
+aunque el otro Jay Lee tenga una.
+
+9
+00:00:32.818 --> 00:00:37.100
+Abre «Player-prop SQL» en el perfil
+y descarga el ejercicio de SQLite.
+
+10
+00:00:37.100 --> 00:00:41.284
+Duplica la fila de más de 22,5:
+la comparación deja de ser válida.
