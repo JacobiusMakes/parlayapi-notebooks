@@ -1,0 +1,69 @@
+---
+layout: default
+title: Which World Cup scorelines became more common?
+description: "Query 360 men's World Cup matches in DuckDB, compare scorelines across five tournaments and download the match-level Parquet data."
+permalink: /world-cup-scorelines-duckdb/
+field_note_updated: "2026-12-02T18:40:42Z"
+---
+
+# Which World Cup scorelines became more common?
+
+Seven group games finished 0–0 in 2026. Six did in 2022. Scoreless draws were **less common** in 2026 because the group stage grew from 48 to 72 games. Their share fell from 12.5% to 9.7%.
+
+Try 1–0 to count narrow wins. Choose the knockout stage to see which matches were level at 90 minutes, even when a team went on to win in extra time or on penalties. Either team can have the higher score.
+
+<form id="scoreline-form">
+  <fieldset>
+    <legend>Compare a regulation score</legend>
+    <p><label>First score <input name="goals1" type="number" min="0" max="15" step="1" value="0" required style="width:4.5rem"></label>
+    <label>Second score <input name="goals2" type="number" min="0" max="15" step="1" value="0" required style="width:4.5rem"></label></p>
+    <p><label>Stage <select name="stage"><option value="group">Group</option><option value="knockout">Knockout, including third-place games</option></select></label></p>
+    <button type="submit" disabled>Compare scorelines</button>
+  </fieldset>
+</form>
+<p id="scoreline-status" role="status"></p>
+<noscript>Download the Parquet and SQL files below to compare other scores in DuckDB.</noscript>
+<table id="scoreline-results">
+<caption>Group matches at 0–0 after regulation</caption>
+<thead><tr><th scope="col">World Cup</th><th scope="col">At this score</th><th scope="col">Matches played</th><th scope="col">Share</th></tr></thead>
+<tbody>
+<tr><td>2010</td><td>6</td><td>48</td><td>12.5%</td></tr>
+<tr><td>2014</td><td>5</td><td>48</td><td>10.4%</td></tr>
+<tr><td>2018</td><td>1</td><td>48</td><td>2.1%</td></tr>
+<tr><td>2022</td><td>6</td><td>48</td><td>12.5%</td></tr>
+<tr><td>2026</td><td>7</td><td>72</td><td>9.7%</td></tr>
+</tbody></table>
+<script type="module" src="{{ '/scoreline-assets/explorer.js' | relative_url }}"></script>
+
+## Run the comparison in DuckDB
+
+Download the [match-level Parquet file]({{ '/downloads/world-cup-matches.parquet' | relative_url }}) and the [SQL query]({{ '/downloads/scoreless-groups.sql' | relative_url }}) to the same directory. Open a DuckDB shell there and enter `.read scoreless-groups.sql`. To trace a result, try this query for the 2018 group's only scoreless draw.
+
+```sql
+SELECT match_date, team1, team2
+FROM 'world-cup-matches.parquet'
+WHERE tournament = 2018 AND stage = 'Group'
+  AND regulation1 = 0 AND regulation2 = 0;
+```
+
+## What one row represents
+
+The file contains all 360 matches in the five men's World Cups from 2010 through 2026. Tournament and source row identify each match. Team order follows the source. Regulation includes stoppage time. Extra-time columns contain the cumulative score when that phase was played. Shoot-out columns contain converted kicks. A missing phase stays null.
+
+Match data comes from [OpenFootball’s CC0 records](https://github.com/openfootball/worldcup.json/tree/516d3825c3bd23fdc298c4014e84bde78f2d4965). ParlayAPI prepared this edition. [Inspect the column definitions and source](https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/world-cup-scorelines) or [explore the five finals and their shoot-outs]({{ '/world-cup-results/' | relative_url }}).
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Men's World Cup match scorelines, 2010–2026",
+  "description": "360 match records from five men's World Cups with separate regulation, cumulative extra-time and shoot-out scores, team order, stage, date and result.",
+  "url": "{{ page.url | absolute_url }}",
+  "creator": {"@type": "Organization", "name": "OpenFootball", "url": "https://github.com/openfootball"},
+  "publisher": {"@type": "Organization", "name": "ParlayAPI", "url": "https://parlay-api.com"},
+  "isBasedOn": "https://github.com/openfootball/worldcup.json/tree/516d3825c3bd23fdc298c4014e84bde78f2d4965",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "isAccessibleForFree": true,
+  "distribution": {"@type": "DataDownload", "encodingFormat": "application/vnd.apache.parquet", "contentUrl": "{{ '/downloads/world-cup-matches.parquet' | absolute_url }}"}
+}
+</script>

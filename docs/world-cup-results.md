@@ -1,5 +1,6 @@
 ---
 layout: default
+field_note_updated: "2026-12-02T18:40:42Z"
 title: Working with World Cup results
 permalink: /world-cup-results/
 description: "Compare knockout results using the right denominator, trace a final to its source row, and practice handling missing match data."
@@ -49,3 +50,5 @@ At the exercise’s first deadline, you have a regulation score and a halftime s
 Adding odds to a private research project? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=world-cup-results).
 
 [All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)
+
+[Compare regulation scorelines in DuckDB or download all 360 matches as Parquet]({{ '/world-cup-scorelines-duckdb/' | relative_url }}).

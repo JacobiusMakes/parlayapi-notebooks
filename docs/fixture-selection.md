@@ -1,5 +1,6 @@
 ---
 layout: default
+field_note_updated: "2026-12-01T03:54:35Z"
 title: Picking the right game
 permalink: /fixture-selection/
 description: "Disambiguate two games between the same teams. Choose a fixture and a decision time before including a two-sided price in a pregame report."
