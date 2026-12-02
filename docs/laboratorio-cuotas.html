@@ -1,0 +1,99 @@
+---
+layout: null
+permalink: /es/depurar-cuotas/
+title: Tres ejercicios para depurar una API de cuotas deportivas
+description: Practica con dos errores HTTP 403, identifica al jugador correcto en SQLite y mide la antigüedad de una cuota en una hoja de cálculo. Incluye soluciones y vídeos subtitulados en español.
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | ParlayAPI</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <style>
+    :root { color-scheme: light; font: 17px/1.6 system-ui,sans-serif; color: #17332e; background: #fbfcf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100%,56rem); margin: auto; padding: 1.2rem clamp(1rem,4vw,3rem) 3rem; }
+    h1 { max-width: 18ch; font: 500 clamp(2.4rem,6vw,4.4rem)/1.04 Georgia,serif; letter-spacing: -.04em; margin: .65em 0 .3em; }
+    h2 { font: 600 clamp(1.45rem,3vw,2rem)/1.2 system-ui,sans-serif; margin: 0 0 .75rem; }
+    p { max-width: 68ch; }
+    a, summary { color: #095948; text-underline-offset: .16em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #a15908; outline-offset: 3px; }
+    nav ul { display: flex; gap: .4rem 1.4rem; flex-wrap: wrap; list-style: none; padding: 0; }
+    section, footer { border-top: 1px solid #bdccc5; padding-top: 1.5rem; margin-top: 1.8rem; }
+    section { display: grid; grid-template-columns: minmax(0,1fr) 11rem; gap: 1.4rem; align-items: start; }
+    video { width: 100%; height: auto; border-radius: .35rem; background: #132920; }
+    video:focus-visible { outline: 3px solid #a15908; }
+    details { padding: .65rem .9rem; border-left: 3px solid #377a69; background: #eaf2ed; }
+    summary { cursor: pointer; font-weight: 650; }
+    code { font-size: .92em; overflow-wrap: anywhere; }
+    pre { overflow-x: auto; white-space: pre-wrap; background: #eaf2ed; padding: .65rem; }
+    @media (max-width: 600px) { section { grid-template-columns: 1fr; } video { width: min(100%,14rem); } }
+  </style>
+</head>
+<body><main>
+  <a href="{{ '/es/cuotas-nba-python/' | relative_url }}">Cuaderno de la NBA en Python</a>
+  <h1>¿Por qué falta la cuota que buscas?</h1>
+  <p>Una celda vacía puede esconder un error de acceso, una selección que pertenece a otro jugador o un precio demasiado antiguo. Elige un caso y contrasta tu respuesta con la solución. Los datos de los tres ejercicios son ficticios.</p>
+  <nav aria-label="Ejercicios"><ul><li><a href="#acceso">Acceso y HTTP 403</a></li><li><a href="#jugador">Identidad en SQL</a></li><li><a href="#tiempo">Antigüedad de la cuota</a></li></ul></nav>
+
+  <section id="acceso" aria-labelledby="titulo-acceso"><div>
+    <h2 id="titulo-acceso">Dos respuestas 403</h2>
+    <p>Un informe de partidos de mayo recibe un HTTP 403. En el cuerpo lees <code>HISTORICAL_LIMIT</code>. Tu compañera recibe el mismo estado HTTP con <code>OUT_OF_USAGE_CREDITS</code>. ¿Qué comprobarías antes de repetir cada consulta?</p>
+    <details><summary>Comprobar mi respuesta sobre acceso</summary>
+      <p>Para el informe de mayo, contrasta la fecha solicitada con el período histórico del plan. Cambiar la fecha también cambia la pregunta del informe. Para el segundo error, pausa las consultas de pago y comprueba el saldo y el próximo reinicio de créditos si está disponible.</p>
+      <p>Un HTTP 200 con el partido correcto y sin la casa solicitada deja esa cuota sin observar en la muestra. Conserva el estado y el alcance de la consulta para distinguir los tres casos.</p>
+    </details>
+    <p><a href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/response-triage/first-response-recovery.ipynb">Ejecutar los ocho casos ficticios en Colab</a> (cuaderno en inglés).</p>
+  </div>
+  <video controls playsinline preload="none" width="288" height="512" aria-label="Dos respuestas HTTP 403" poster="{{ '/first-response-assets/two-403-responses.jpg' | relative_url }}">
+    <source src="{{ '/first-response-assets/two-403-responses.mp4' | relative_url }}" type="video/mp4">
+    <track kind="captions" srclang="es" label="Español" src="{{ '/first-response-assets/two-403-responses.es.vtt' | relative_url }}" default>
+    <track kind="captions" srclang="en" label="English" src="{{ '/first-response-assets/two-403-responses.vtt' | relative_url }}">
+    <a href="{{ '/first-response-assets/two-403-responses.mp4' | relative_url }}">Descargar el vídeo</a>.
+  </video>
+  </section>
+
+  <section id="jugador" aria-labelledby="titulo-jugador"><div>
+    <h2 id="titulo-jugador">Dos jugadores aparecen como J. Lee</h2>
+    <p>Buscas los puntos de Jordan Lee en el partido 7, a partido completo con prórroga, con una línea de 22,5. La fuente A identifica a Jordan como <code>007</code>. En la fuente B, <code>7</code> es Jordan y <code>007</code> es Jamie. ¿Qué precios de las dos fuentes puedes comparar?</p>
+    <p><a href="{{ '/downloads/player-prop-join.sql' | relative_url }}" download>Descargar el ejercicio SQL</a>. Con SQLite instalado, abre una terminal en la carpeta de descarga y ejecuta</p>
+    <pre><code>sqlite3 -header -column :memory: &lt; player-prop-join.sql</code></pre>
+    <details><summary>Verificar el resultado de la unión</summary>
+      <p>Conserva cada código como texto y busca la combinación de fuente y código en <code>roster_map</code>. Para Jordan, el mercado de más de 22,5 puntos tiene una cuota americana de −110 en A y +105 en B. La fila de menos puntos en A vale −105. En B falta esa selección, así que el único par comparable es <code>over</code>.</p>
+    </details>
+  </div>
+  <video controls playsinline preload="none" width="288" height="512" aria-label="Unir cuotas de jugadores en SQLite" poster="{{ '/downloads/player-prop-join-poster.jpg' | relative_url }}">
+    <source src="{{ '/downloads/player-prop-join.mp4' | relative_url }}" type="video/mp4">
+    <track kind="captions" srclang="es" label="Español" src="{{ '/downloads/player-prop-join.es.vtt' | relative_url }}" default>
+    <track kind="captions" srclang="en" label="English" src="{{ '/downloads/player-prop-join.vtt' | relative_url }}">
+    <a href="{{ '/downloads/player-prop-join.mp4' | relative_url }}">Descargar el vídeo</a>.
+  </video>
+  </section>
+
+  <section id="tiempo" aria-labelledby="titulo-tiempo"><div>
+    <h2 id="titulo-tiempo">Una respuesta rápida con una cuota antigua</h2>
+    <p>East actualiza su precio a las 17:58:35 UTC. El cliente empieza la consulta a las 17:59:58,500 y termina de leer la respuesta a las 17:59:59. Revisas el precio a las 18:00:00. Los relojes del ejemplo están sincronizados. ¿Pasa la cuota un límite de 60 segundos? ¿Y uno de 90?</p>
+    <details><summary>Comprobar los tres intervalos</summary>
+      <p>La petición dura 500 ms. Desde la actualización hasta la recepción pasan 84 segundos. Al revisarlo, el precio tiene 85 segundos de antigüedad. East supera el límite de 60 segundos y entra al ampliarlo a 90. Una fila sin hora de actualización conserva una antigüedad desconocida.</p>
+    </details>
+    <p><a href="https://github.com/JacobiusMakes/parlayapi-sheets/releases/download/quote-freshness-v1.1/quote-freshness.xlsx">Descargar la hoja de cálculo</a> (XLSX). Cambia D5 de 60 a 90. Con las seis filas ficticias, el número de cuotas que cumplen el límite pasa de dos a tres.</p>
+  </div>
+  <video controls playsinline preload="none" width="288" height="512" aria-label="Medir la antigüedad de una cuota" poster="{{ '/downloads/quote-age-poster.jpg' | relative_url }}">
+    <source src="{{ '/downloads/quote-age-and-request-time.mp4' | relative_url }}" type="video/mp4">
+    <track kind="captions" srclang="es" label="Español" src="{{ '/downloads/quote-age-and-request-time.es.vtt' | relative_url }}" default>
+    <track kind="captions" srclang="en" label="English" src="{{ '/downloads/quote-age-and-request-time.vtt' | relative_url }}">
+    <a href="{{ '/downloads/quote-age-and-request-time.mp4' | relative_url }}">Descargar el vídeo</a>.
+  </video>
+  </section>
+
+  <footer>
+    <h2>Compruébalo con una muestra de la NBA</h2>
+    <p><a href="https://parlay-api.com/try?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=notebook_setup&amp;utm_content=depurar_cuotas_es">Abrir la vista previa sin clave</a>. Carga el tablero y busca el partido, la casa, el mercado, el equipo y su precio. Anota la hora de actualización del mercado si aparece. La muestra puede devolver cero partidos.</p>
+    <p><a href="https://www.youtube.com/playlist?list=PLQU1m_nPkWa0">Ver los tres vídeos en YouTube</a> con subtítulos en español.</p>
+  </footer>
+</main></body>
+</html>
