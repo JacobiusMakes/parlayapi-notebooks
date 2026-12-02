@@ -35,6 +35,8 @@ For a square brand image, [download the ParlayAPI mark (PNG)](parlayapi-mark.png
 
 ## Demonstrations and editorial resources
 
+[Download the Python collector rehearsal](collector-rehearsal.zip) or [read the host’s run sheet](https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/press/collector-rehearsal). The first scene shows when an empty response and a measured zero require different reporting. The second cancels a simulated connection while reading and while waiting to reconnect. Both run offline.
+
 - [Compare two saved moneylines in Python](https://www.youtube.com/watch?v=INrAItf3wjE). The two-minute narrated walkthrough uses fictional teams to show how matching fixtures can have different event IDs.
 - [Make a first request in Python](https://jacobiusmakes.github.io/parlayapi-notebooks/first-request/). A five-minute lesson, runnable notebook and transcript show how to turn a limited NBA sample into a DataFrame.
 - [Read the World Cup results media brief](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/press/world-cup-knockout-results.md). It includes the chart and underlying historical match records. A [Spanish edition](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/press/eliminatorias-del-mundial.md) is also available.
