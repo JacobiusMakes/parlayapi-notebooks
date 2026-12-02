@@ -17,6 +17,10 @@ ParlayAPI is a sports data API for developers building tools that work with book
 
 Jacob Galperin built ParlayAPI. He maintains open-source tools for working with the service, including the Python SDK and examples for comparing provider responses. His public developer profile also documents his work on the Linagora collaboration stack. [Founder profile](https://github.com/JacobiusMakes) · [Python SDK](https://github.com/JacobiusMakes/parlay-api-python)
 
+## Embed a moneyline table
+
+[Preview the branded NBA table on a publisher page]({{ '/publisher-widget/' | relative_url }}). Copy the two HTML elements into an article and check the team, bookmaker, price and attribution in the published layout.
+
 ## Product screenshots
 
 ### Build one NBA moneyline request
