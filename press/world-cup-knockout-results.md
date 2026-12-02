@@ -14,4 +14,6 @@ Across the five men's World Cups from 2010 through 2026, 31 of 96 knockout match
 
 **Reproduction.** The [chart script](../labs/world-cup-scorelines/chart.py) reads the published SQLite comparison. Run it with Python and Matplotlib to regenerate the image. The [source manifest](../labs/world-cup-scorelines/README.md#find-the-original-record) identifies the pinned tournament files used for the count.
 
+[Edit the five-tournament comparison in your browser](https://vega.github.io/editor/#/gist/4bf48d0b0a2da5652c956cf2249ad7e1/world-cup-knockouts.vl.json/view) · [Get the Vega-Lite chart source](https://gist.github.com/JacobiusMakes/4bf48d0b0a2da5652c956cf2249ad7e1)
+
 [Download the editable SVG](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-knockout-results.svg) · [Download the five chart rows (CSV)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-knockout-results.csv)
