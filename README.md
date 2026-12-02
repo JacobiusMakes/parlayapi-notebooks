@@ -24,7 +24,7 @@ Illustrative calculations are not current market observations.
 
 [Choose a next check after an API response](labs/response-triage/README.md): rehearse twelve invented authentication, access, rate-limit and transport cases with explicit attempt and wait budgets. The Python command makes no requests and keeps useful output unverified.
 
-[Find closing odds for one football match](labs/historical-match/README.md). Match a fixture by division, date and teams, then check all three closing outcomes. Start with the offline exercise or load a historical Premier League CSV from its publisher.
+[Find closing odds for one football match](labs/historical-match/README.md). Match a fixture by division, date and teams, then check all three closing outcomes. Start with the offline exercise or load an authorized local season CSV.
 
 [Check a sports data assistant’s answer](https://jacobiusmakes.github.io/parlayapi-notebooks/assistant-evidence/) in the browser. Compare a failed request with a complete empty result, then grade another case with the downloadable workshop.
 

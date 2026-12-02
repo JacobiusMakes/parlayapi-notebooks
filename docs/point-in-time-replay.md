@@ -1,5 +1,6 @@
 ---
 layout: default
+field_note_updated: "2026-12-02T20:48:51+00:00"
 title: Replaying a decision
 permalink: /point-in-time-replay/
 description: "Replay six fictional quote messages in base R. Use receipt time to work out which price was available when an analyst made a decision."
@@ -43,6 +44,12 @@ Give two observations the same source timestamp and different prices. The test f
 Start before the first observation arrives. Move through the six cutoffs and write down the first moment you can use 2.10. Compare your answer with the receipt time in the log.
 
 [Launch the replay from the tutorial](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time)
+
+## Can I calculate a parlay return from two historical singles?
+
+In the fictional replay, both legs won. Their separate decimal prices multiply to 3.42, but the book accepted the ticket at 3.20. A $10 winning ticket returned $32 including stake. Another case moves the decision time five seconds before a quote reached the desk.
+
+[Run the six ticket cases and inspect the missing prices](https://jacobiusmakes.github.io/awesome-sports-betting-data/historical-parlay-replay/).
 
 Ready to record updates from your own account? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=point-in-time-replay).
 
