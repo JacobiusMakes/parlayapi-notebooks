@@ -25,6 +25,15 @@ Quote age is the review time minus the source update time. The fixture assigns V
 
 The known full mean lets you measure the distortion in this exercise. In a real response you can count received rows, but their timestamps alone cannot tell you the ages of quotes you never received. Record the requested scope and an independent expected count when you have one. [Compare source time with receipt time]({{ '/quote-freshness/' | relative_url }}) or [inspect the public odds preview](https://parlay-api.com/try?utm_source=github&utm_medium=field_guide&utm_campaign=quote-freshness&utm_content=missing_rows).
 
+## Watch the 35-second example
+
+<video controls playsinline preload="none" width="288" height="512" style="max-width:100%;height:auto" aria-label="How selective missing quotes change the average age">
+  <source src="{{ '/downloads/missing-quotes.mp4' | relative_url }}" type="video/mp4">
+  <track kind="captions" srclang="en" label="English" src="{{ '/downloads/missing-quotes.vtt' | relative_url }}">
+</video>
+
+The video compares three samples of 12 fictional quotes. Balanced removal leaves a mean age of 22 seconds. Losing Venue B leaves 16 seconds. Removing the oldest half leaves 14.5 seconds. [Download the captioned MP4]({{ '/downloads/missing-quotes.mp4' | relative_url }}) or [read the timed captions]({{ '/downloads/missing-quotes.vtt' | relative_url }}).
+
 ## Embed the exercise
 
 Paste this into an article or teaching page that permits HTML embeds. The file contains the controls and dataset, so it can also be saved and opened offline.
