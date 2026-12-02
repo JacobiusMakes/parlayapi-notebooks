@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Both venues report 12 quotes at the same review time. Their average age is 22 seconds.
+
+00:00:06.000 --> 00:00:13.000
+Remove the youngest and oldest quotes in pairs at each venue. The visible average is still 22 seconds.
+
+00:00:13.000 --> 00:00:19.000
+Venue B drops out. Venue A’s 12 remaining quotes average 16 seconds old.
+
+00:00:19.000 --> 00:00:28.000
+The remaining quotes now average 14.5 seconds. No timestamp changed. Seven and a half seconds of apparent improvement came from selection.
+
+00:00:28.000 --> 00:00:35.000
+With no observations, the mean is unknown. When reviewing a feed, report which venues and how many rows contributed.
