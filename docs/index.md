@@ -40,3 +40,5 @@ For a buyer review, [work through the six-page player-props checklist]({{ "/play
 To receive future notebook releases in a feed reader, [subscribe to the release feed](https://github.com/JacobiusMakes/parlayapi-notebooks/releases.atom).
 
 Editors can [download the ParlayAPI media kit]({{ "/media-kit/" | relative_url }}) for product screenshots, captions and an interview contact.
+
+[Explore how missing observations change average quote age]({{ '/missing-observations/' | relative_url }}). Adjust a two-venue example or embed it in a methods note.
