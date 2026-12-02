@@ -1,0 +1,52 @@
+[
+  {
+    "sport_key": "basketball_demo",
+    "event_id": "fictional-game",
+    "player": "Fictional guard",
+    "period": "FULL",
+    "market_key": "player_points",
+    "line": 18.5,
+    "books": [
+      {
+        "bookmaker": "demo_book",
+        "over_price": -110,
+        "under_price": 105
+      },
+      {
+        "bookmaker": "other_demo",
+        "over_price": 110,
+        "under_price": -115
+      }
+    ]
+  },
+  {
+    "sport_key": "basketball_demo",
+    "event_id": "fictional-game",
+    "player": "Fictional center",
+    "period": "FULL",
+    "market_key": "player_points",
+    "line": 0,
+    "books": [
+      {
+        "bookmaker": "demo_book",
+        "over_price": 140,
+        "under_price": null
+      }
+    ]
+  },
+  {
+    "sport_key": "basketball_demo",
+    "event_id": "fictional-game",
+    "player": "Fictional forward",
+    "period": "FULL",
+    "market_key": "player_points",
+    "line": 12.5,
+    "books": [
+      {
+        "bookmaker": "demo_book",
+        "over_price": null,
+        "under_price": null
+      }
+    ]
+  }
+]

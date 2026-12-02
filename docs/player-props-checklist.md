@@ -13,6 +13,22 @@ description: Test a sports data API against one player-points report. Check iden
 
 [Open the keyless NBA player-points sample](https://parlay-api.com/v1/sandbox/sports/basketball_nba/props?markets=player_points). In the December 1, 2026 check, the synthetic response contained a row for Sandbox Tatum, bookmaker key `fanduel`, market `player_points`, and a line of 37.5. The sandbox demonstrates how to parse the response. To evaluate a real report, verify a matching row on your own account.
 
+## How many rows contain prices on both sides?
+
+A passing book-coverage check describes a group of observations for a sport and source. A threshold can appear in that group even when neither side has a price. To answer a narrower question, count the over and under fields for one book and market in a saved response.
+
+Download the [local Python checker]({{ "/downloads/prop-page-audit.py" | relative_url }}) and the [fictional three-entry page]({{ "/downloads/prop-page-example.json" | relative_url }}) to the same folder. Run this with Python 3:
+
+```sh
+python3 prop-page-audit.py prop-page-example.json --book demo_book --market player_points --odds-format american
+```
+
+Of four book rows in the example, three match the filter. One has both side prices, one has only an over, and one has neither. The over-only row has a zero line. The checker counts its supplied price and leaves the under missing.
+
+For your project, substitute a saved HTTP 200 body from the keyed `/v1/sports/{sport_key}/props` route and the exact request format, bookmaker and market. Both flat arrays and grouped `books` arrays work. The script reads one local file and prints counts. Keep the file on your machine. The sandbox's wrapped teaching response has a different shape.
+
+The keyed response identifies the player in `player`. The checker reports recognized DFS or entry-payout records, withdrawals and invalid numeric fields separately. Each count describes rows on that page. Duplicate observations count separately. Check the original response headers for `x-result-has-more` and `x-result-truncated`. Confirm the event, player, period, threshold, timestamp and settlement terms before using a price. A missing under gives no basis for inferring it. To report a mismatch, send a short redacted excerpt through [Support](https://parlay-api.com/support).
+
 ## Resolve the player before selecting a price
 
 Suppose a fictional roster has Jordan Lee (roster ID 17) and Jamie Lee (roster ID 34). The editor asks for Jordan's full-game points. Both display names abbreviate to J. Lee.
