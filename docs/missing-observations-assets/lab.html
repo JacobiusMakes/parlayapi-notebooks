@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missing observations and average quote age</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3eb;color:#182b2a;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
+h1{font:600 clamp(1.65rem,4.4vw,2.75rem)/1.08 Georgia,serif;margin:0 0 .6rem;letter-spacing:-.035em}
+p{margin:.6rem 0 1rem}
+fieldset{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.9rem 1.4rem;margin:1.2rem 0;padding:1rem 0;border:0;border-block:1px solid #a9aaa0}
+label{font-weight:650}
+select{display:block;width:100%;font:inherit;color:inherit;background:white;border:1px solid #697877;border-radius:.25rem;padding:.45rem}
+input[type=range]{display:block;width:100%;margin:.85rem 0;accent-color:#006c61}
+select:focus-visible,input:focus-visible{outline:3px solid #ad4d13;outline-offset:3px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0}
+dl>div{padding:.1rem .65rem .1rem 0}dt{font-size:.86rem}dd{font:600 clamp(1.3rem,4vw,2.1rem)/1.3 Georgia,serif;margin:.25rem 0 0}
+figure{margin:1rem 0}figcaption{font-size:.9rem;margin:.65rem 0}
+.row{display:grid;align-items:center;grid-template-columns:4.5rem 1fr;gap:.3rem;margin:.45rem 0}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.tile{aspect-ratio:1.5;background:#087569;border:1px solid #075b52;border-radius:2px}
+.tile.missing{background:linear-gradient(145deg,transparent 46%,#a5ada7 47% 53%,transparent 54%);border-color:#89978c}
+#reading{border-left:3px solid #c36b37;padding-left:.8rem;min-height:2.5rem;font-weight:550}
+@media(max-width:32rem){fieldset{grid-template-columns:1fr}dt{font-size:.78rem}.row{grid-template-columns:4rem 1fr}.tile{aspect-ratio:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>Can missing rows make a feed look fresher?</h1>
+<p>Two fictional venues contribute 12 quotes each at one review time. The 24 quotes average 22 seconds old. Choose which rows disappear and compare the average you would report.</p>
+<fieldset id="controls" disabled aria-label="Sampling settings">
+  <div><label for="pattern">Which rows go missing?</label>
+  <select id="pattern"><option value="balanced">Balanced across venues and ages</option><option value="venue">Venue B first</option><option value="oldest" selected>Oldest quotes first</option></select></div>
+  <div><label for="removed">Rows to remove <output id="count" for="removed">12 of 24</output></label>
+  <input type="range" id="removed" min="0" max="24" step="4" value="12"></div>
+</fieldset>
+<noscript><p>Interactive controls require JavaScript. Removing the 12 oldest observations leaves nine from Venue A and three from Venue B. Their mean age is 14.5 s, compared with 22 s for the full dataset.</p></noscript>
+<section id="result" hidden aria-label="Sampling result">
+  <dl><div><dt>Full mean age</dt><dd>22 s</dd></div><div><dt>Visible mean age</dt><dd id="observed"></dd></div><div><dt>Rows retained</dt><dd id="retained"></dd></div></dl>
+  <figure aria-label="Fictional quotes ordered by age within venue">
+    <div class="row"><span>Venue A</span><div id="strip-a" class="strip" aria-hidden="true"></div></div>
+    <div class="row"><span>Venue B</span><div id="strip-b" class="strip" aria-hidden="true"></div></div>
+    <figcaption>Filled cells are visible. Slashed cells are missing. Each venue runs from youngest on the left to oldest on the right.</figcaption>
+  </figure>
+  <p id="reading" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script>
+(() => {
+  const rows = [];
+  for (const venue of ['A', 'B']) {
+    for (let index = 0; index < 12; index++) {
+      rows.push({venue, index, age: (venue === 'A' ? 5 : 17) + 2 * index});
+    }
+  }
+  // A venue's youngest and oldest are paired so their average stays fixed.
+  const pairs = Array.from({length: 6}, (_, i) => [i, 11 - i]);
+  const a = rows.slice(0, 12), b = rows.slice(12);
+  const outsideIn = group => pairs.flatMap(pair => pair.map(i => group[i]));
+  const order = {
+    balanced: pairs.flatMap(([lo, hi]) => [a[lo], a[hi], b[lo], b[hi]]),
+    venue: [...outsideIn(b), ...outsideIn(a)],
+    oldest: [...rows].sort((x, y) => y.age - x.age || x.venue.localeCompare(y.venue))
+  };
+  const byId = id => document.getElementById(id);
+  const format = value => Number(value.toFixed(2)).toString();
+  function update() {
+    const n = Number(byId('removed').value);
+    const missing = new Set(order[byId('pattern').value].slice(0, n));
+    const seen = rows.filter(row => !missing.has(row));
+    const mean = seen.length ? seen.reduce((total, row) => total + row.age, 0) / seen.length : null;
+    byId('count').textContent = n + ' of 24';
+    byId('retained').textContent = seen.length + ' / 24';
+    byId('observed').textContent = mean === null ? 'Unknown' : format(mean) + ' s';
+    for (const [group, strip] of [[a, 'strip-a'], [b, 'strip-b']]) {
+      byId(strip).replaceChildren(...group.map(row => {
+        const tile = document.createElement('span');
+        tile.className = missing.has(row) ? 'tile missing' : 'tile';
+        return tile;
+      }));
+    }
+    const venueCounts = ['A', 'B'].map(v => seen.filter(row => row.venue === v).length);
+    const coverage = 'Visible rows: ' + venueCounts[0] + ' from Venue A and ' + venueCounts[1] + ' from Venue B. ';
+    const difference = mean === null ? 'There is no visible row to average.' :
+      mean === 22 ? 'The visible mean equals the full mean.' :
+      'The visible mean is ' + format(Math.abs(mean - 22)) + ' s ' + (mean < 22 ? 'lower' : 'higher') + ' than the full mean.';
+    byId('reading').textContent = coverage + difference;
+  }
+  byId('pattern').addEventListener('change', update);
+  byId('removed').addEventListener('input', update);
+  update();
+  byId('result').hidden = false;
+  byId('controls').disabled = false;
+})();
+</script>
+</body>
+</html>

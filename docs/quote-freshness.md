@@ -23,6 +23,8 @@ A 60-second source-age limit excludes East. If the source update field is empty 
 
 To inspect the timestamp fields on a response for your project, [get a ParlayAPI key](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=quote-freshness&utm_content=worked_answer).
 
+If only some venues appear in a response, [compare the visible average age with a complete fictional feed]({{ '/missing-observations/' | relative_url }}). You can remove the oldest rows or an entire venue.
+
 ## Can I tell whether the API took 84 seconds?
 
 East’s source update and your receipt are 84 seconds apart. That interval includes any time the price was already sitting in a feed or cache before your request. To time the request itself, start a monotonic timer on the client immediately before sending it and stop it after reading the full response body.
