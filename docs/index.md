@@ -2,13 +2,15 @@
 layout: default
 title: Sports data field guides
 permalink: /
-description: "Choose from 30 sports data exercises covering fixture identity, quote timing, request budgets, World Cup results and broadcast rehearsals."
+description: "Choose sports data exercises covering fixture identity, quote timing, request budgets, World Cup results and broadcast rehearsals."
 ---
 
 # Sports data field guides
 
-Choose a task to try with a public dataset or a fictional example. Each field guide has five exercises and links to the underlying code, data or download.
+Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Compare World Cup scorelines in DuckDB]({{ '/world-cup-scorelines-duckdb/' | relative_url }}) or download all 360 matches as Parquet.
+- [Clear a sports graphic for air]({{ '/sports-data-quiz/' | relative_url }}) with eight scored questions for editors and students.
 - [Your first sports odds request in Python]({{ "/first-request/" | relative_url }}) — Watch the captioned walkthrough and run the notebook offline or against the public sample.
 - <a href="{{ '/es/cuotas-nba-python/' | relative_url }}" lang="es" hreflang="es">Cuotas de la NBA con Python</a> — Ejecuta el cuaderno en español con dos filas ficticias y una muestra pública.
 - [Diagnosing your first API response]({{ "/first-response-recovery/" | relative_url }}) — Replay a 403, a timeout and a missing bookmaker in Python.
@@ -42,3 +44,6 @@ To receive future notebook releases in a feed reader, [subscribe to the release 
 Editors can [download the ParlayAPI media kit]({{ "/media-kit/" | relative_url }}) for product screenshots, captions and an interview contact.
 
 [Explore how missing observations change average quote age]({{ '/missing-observations/' | relative_url }}). Adjust a two-venue example or embed it in a methods note.
+
+
+[Subscribe to Field Notes in your feed reader]({{ '/field-notes.atom.xml' | relative_url }}) for new and updated exercises.

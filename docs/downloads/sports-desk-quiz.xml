@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="multichoice">
+    <name>
+      <text>Quote clock</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>A Dallas price carries a source update of 20:14:02 UTC and arrives at your desk at 20:14:19. At 20:14:30, how old is the source observation?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Subtract the source clock from the review clock. Eleven seconds measures time since receipt, and 17 seconds separates source and receipt.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>11 seconds</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>17 seconds</text>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>28 seconds</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>30 seconds</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Missing selection</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>At 19:00 a full snapshot lists Lee over 22.5 points. At 19:01 the same book’s full snapshot omits that selection. What can the desk establish?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>The snapshots bracket a change in what the feed showed. They do not supply the exact withdrawal time or its cause.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>The book suspended Lee at exactly 19:01.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>The over lost.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Lee’s price became zero.</text>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>19:01 is the first observed absence in these two snapshots.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>The two sides</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>One row is Ortiz over 7.5 rebounds at −110. A second is Ortiz under 7.5 at +105 for the same game and book. What should your join do?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Over and under share the player, game, market and line. Side is part of the identity. Preserve period and source selection ID when supplied.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="plain_text">
+      <text>Retain separate selections using the outcome side.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Average the two prices into one observation.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Deduplicate on player, market and threshold.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Prefer the positive price.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Score at 90 minutes</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>The 2022 men's World Cup final was 2–2 after regulation, 3–3 after extra time and 4–2 on penalties. Which value belongs in a regulation-score graphic?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Regulation ends before extra time. The shoot-out tally records converted kicks separately.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>3–3</text>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>2–2</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>7–5</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>4–2</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Denominators</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>Eight of 16 knockout games were level after regulation in 2014. Nine of 32 were level in 2026. Which headline can the numbers support?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>Eight of 16 is 50%. Nine of 32 is 28.125%. The larger tournament had one more such game and a lower share.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>The share nearly doubled in 2026.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Both editions had the same share.</text>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>One more game went past 90 minutes in 2026, but the share fell.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Fewer games went past 90 minutes in 2026.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Rate-limited sample</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>The preview returns HTTP 429 with Retry-After: 60. Your widget has no rows. What can you record for that request?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>There is no successful board to count. Respect the indicated delay before making another request.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>Zero available games.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>The dataset has expired.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>No book priced the league.</text>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>The request was rate limited; the game count is unknown.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Archive bounds</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>A sport/source lookup reports 400 archive rows, with game dates spanning March 1 to March 31. Can you promise a priced player-total row on March 12?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>A range can contain gaps and result-only rows. An aggregate gives neither the contents of a particular day nor a specific market.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>Yes, because March 12 is inside the range.</text>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>Only after checking a priced sample for that market and date.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Yes, because there are more rows than days.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Only if you round the average row count up.</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>Two games on Saturday</text>
+    </name>
+    <questiontext format="plain_text">
+      <text>A team plays twice on Saturday. Two records share the team name and UTC date. What would justify attaching the second game's price to a report?</text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text>A team/date join can cross games. Event identity plus the fixture details lets the editor verify which contest the price describes.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text">
+      <text>The shared name and date suffice.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Use whichever record arrived last.</text>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>Use the shorter team label.</text>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>Match the event ID and check the opponent and scheduled start.</text>
+    </answer>
+  </question>
+</quiz>

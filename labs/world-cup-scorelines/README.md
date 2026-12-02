@@ -18,6 +18,8 @@ The explorer loads SQLite in your browser. You can search, filter and run SQL wi
 
 For a report or class presentation, [download the editorial chart, caption and data credit](../../press/world-cup-knockout-results.md). [Gráfico y datos en español](../../press/eliminatorias-del-mundial.md).
 
+[Compare group and knockout scorelines in DuckDB](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-scorelines-duckdb/) or [download the complete match table as Parquet](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-matches.parquet). To rebuild the file from the SQLite snapshot, install DuckDB for Python and run `python build_parquet.py` from this directory.
+
 ## Read one final
 
 Argentina and France were level **2-2 after regulation** in 2022. Their cumulative score after extra time was **3-3**. Argentina won the separate shoot-out **4-2**. To retrieve the three score pairs in team order, run this query in the browser's SQL editor or in a local SQLite client.

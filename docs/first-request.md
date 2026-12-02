@@ -1,5 +1,6 @@
 ---
 layout: default
+field_note_updated: "2026-12-02T02:35:31Z"
 permalink: /first-request/
 title: Your first sports odds request in Python
 description: Run the free NBA preview, turn nested odds into a pandas DataFrame and rehearse a private account request in a five-minute captioned walkthrough.

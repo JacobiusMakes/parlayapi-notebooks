@@ -1,5 +1,6 @@
 ---
 layout: default
+field_note_updated: "2026-12-02T18:40:42Z"
 title: Checking quote freshness
 permalink: /quote-freshness/
 description: "Use a spreadsheet to compare source and receipt times, test a 60-second age limit, and distinguish a missing timestamp from a missing price."
@@ -86,3 +87,5 @@ Jump to A17, enter a fictional source, price and two UTC times, then tab across.
 Connecting a workbook to your own account? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=quote-freshness).
 
 [All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)
+
+[Test your clock and fixture decisions in the sports desk quiz]({{ '/sports-data-quiz/' | relative_url }}).
