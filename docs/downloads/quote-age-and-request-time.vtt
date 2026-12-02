@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.133
+A request took half a second. The price it returned was already eighty-five seconds old when the analyst reviewed it. How can both be true?
+
+2
+00:00:08.133 --> 00:00:16.219
+The source updated the price at seventeen fifty-eight and thirty-five seconds. The client started its request eighty-three and a half seconds later.
+
+3
+00:00:16.219 --> 00:00:25.153
+At full receipt, the client timer reads half a second. That includes server and network work. Eighty-four seconds have elapsed since the source update.
+
+4
+00:00:25.153 --> 00:00:33.153
+One second later, East's quote is eighty-five seconds old. It misses a sixty-second age limit and passes a ninety-second limit.
+
+5
+00:00:33.153 --> 00:00:43.105
+In the quote freshness workbook, change cell D five from sixty to ninety. Two qualifying quotes become three. If the source time is missing, leave age unknown.
+

@@ -39,7 +39,16 @@ Suppose the client log adds a request start and the server supplies a documented
 
 The half-second includes work by the client, server and network. Measuring network time alone would take additional instrumentation. If the source timestamp is absent, you can still measure the half-second request but quote age stays unknown. If the response has a generic HTTP date, check what it means before treating it as a server observation of the price.
 
+<video controls playsinline preload="none" width="288" height="512" style="max-width:100%;height:auto" aria-label="Quote age and request duration walkthrough" poster="{{ "/downloads/quote-age-poster.jpg" | relative_url }}">
+  <source src="{{ "/downloads/quote-age-and-request-time.mp4" | relative_url }}" type="video/mp4">
+  <track kind="captions" srclang="en" label="English" src="{{ "/downloads/quote-age-and-request-time.vtt" | relative_url }}" default>
+</video>
+
+[Watch the 43-second walkthrough on YouTube](https://www.youtube.com/shorts/qUUoI-QQAvU) or [download the English captions]({{ "/downloads/quote-age-and-request-time.vtt" | relative_url }}).
+
 [Download the corrected workbook](https://github.com/JacobiusMakes/parlayapi-sheets/releases/download/quote-freshness-v1.1/quote-freshness.xlsx)
+
+To inspect an actual response, [open the public NBA preview](https://parlay-api.com/try?utm_source=github&utm_medium=field_guide&utm_campaign=quote-freshness&utm_content=video_preview) and load one board. Record a named bookmaker’s moneyline price and its available market update time. Report missing timestamps as unknown.
 
 ## It arrived one second ago. How old is it?
 
