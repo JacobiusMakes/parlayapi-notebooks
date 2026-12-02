@@ -16,6 +16,7 @@ Suppose your dashboard needs one number, the decimal moneyline for Mesa at a par
 <video controls playsinline preload="none" width="270" height="480" aria-label="Why two HTTP 403 responses need different fixes, 38 seconds" poster="{{ '/first-response-assets/two-403-responses.jpg' | relative_url }}" style="max-width:100%;height:auto;display:block">
   <source src="{{ '/first-response-assets/two-403-responses.mp4' | relative_url }}" type="video/mp4">
   <track kind="captions" srclang="en" label="English" src="{{ '/first-response-assets/two-403-responses.vtt' | relative_url }}" default>
+  <track kind="captions" srclang="es" label="Español" src="{{ '/first-response-assets/two-403-responses.es.vtt' | relative_url }}">
   <a href="{{ '/first-response-assets/two-403-responses.mp4' | relative_url }}">Download the 38-second video</a>.
 </video>
 

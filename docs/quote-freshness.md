@@ -42,6 +42,7 @@ The half-second includes work by the client, server and network. Measuring netwo
 <video controls playsinline preload="none" width="288" height="512" style="max-width:100%;height:auto" aria-label="Quote age and request duration walkthrough" poster="{{ "/downloads/quote-age-poster.jpg" | relative_url }}">
   <source src="{{ "/downloads/quote-age-and-request-time.mp4" | relative_url }}" type="video/mp4">
   <track kind="captions" srclang="en" label="English" src="{{ "/downloads/quote-age-and-request-time.vtt" | relative_url }}" default>
+  <track kind="captions" srclang="es" label="Español" src="{{ "/downloads/quote-age-and-request-time.es.vtt" | relative_url }}">
 </video>
 
 [Watch the 43-second walkthrough on YouTube](https://www.youtube.com/shorts/qUUoI-QQAvU) or [download the English captions]({{ "/downloads/quote-age-and-request-time.vtt" | relative_url }}).
