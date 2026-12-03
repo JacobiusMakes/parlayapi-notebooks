@@ -1,6 +1,6 @@
 ---
 layout: default
-field_note_updated: "2026-12-02T02:35:31Z"
+field_note_updated: "2026-12-03T13:39:20Z"
 permalink: /first-request/
 title: Your first sports odds request in Python
 description: Run the free NBA preview, turn nested odds into a pandas DataFrame and rehearse a private account request in a five-minute captioned walkthrough.
@@ -30,6 +30,18 @@ Follow the [quickstart notebook in Colab](https://colab.research.google.com/gith
 - <a href="?t=240#save" data-seek="240">4:00 · Interpret and save</a>
 
 [Open the public NBA response](https://parlay-api.com/v1/try/basketball_nba/odds) or [read the free-plan guide](https://parlay-api.com/free-sports-odds-api). When you are ready to test your own scope, [create a private API key](https://parlay-api.com/signup?utm_source=github_pages&utm_medium=developer_video&utm_campaign=notebook_setup&utm_content=first_request_video).
+
+## Read a first CSV by bookmaker
+
+[Open the fictional NBA report]({{ '/downloads/fictional-nba-moneylines.html' | relative_url }}). North supplied both team prices. South supplied the Owls price but has no Foxes price or market time in this file. Each bookmaker has its own row so you can see exactly which comparison is supported.
+
+To make the same report from your local NBA export, [download the Python reader](https://github.com/JacobiusMakes/parlay-api-python/releases/download/nba-csv-report-v1/nba-csv-report.zip). Extract it beside your CSV and run:
+
+```sh
+python3 report.py odds.csv > nba-report.html
+```
+
+Open the HTML in your browser. A header-only file gives an empty report. Check the original export’s diagnostics for skipped observations.
 
 ## Transcript
 
