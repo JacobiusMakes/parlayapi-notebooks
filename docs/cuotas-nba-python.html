@@ -82,5 +82,10 @@ description: Aprende a leer cuotas de la NBA en pandas. Ejecuta un ejemplo sin c
   </details>
   <p>Si falta una cuota en tu informe, <a href="{{ '/es/depurar-cuotas/' | relative_url }}">practica con un error 403, una unión en SQLite y una cuota antigua</a>.</p>
   <footer><p>Para probar otro deporte o mercado con tu propia cuenta, consulta primero <a href="https://parlay-api.com/free-sports-odds-api">los límites del plan</a>. Si la cobertura te sirve, <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=notebook_setup&amp;utm_content=cuotas_nba_es">crea una cuenta para tu proyecto</a>.</p></footer>
+<section aria-labelledby="informe-csv">
+  <h2 id="informe-csv">Lee tu CSV por partido y casa de apuestas</h2>
+  <p><a href="{{ '/downloads/fictional-nba-moneylines.html' | relative_url }}">Abrir el informe de ejemplo en inglés</a>. En el partido ficticio, North ofrece cuotas para ambos equipos. En la fila de South falta la cuota de los Foxes y también la hora de actualización del mercado. El guion indica un dato ausente o una cuota que no se puede usar.</p>
+  <p>Para leer tu propio CSV de la NBA, <a href="https://github.com/JacobiusMakes/parlay-api-python/releases/download/nba-csv-report-v1/nba-csv-report.zip">descarga el lector de Python</a>. Extrae los archivos junto a <code>odds.csv</code> y ejecuta <code>python3 report.py odds.csv &gt; nba-report.html</code>. El informe se abre en tu navegador y tus datos se quedan en tu equipo.</p>
+</section>
 </main></body>
 </html>

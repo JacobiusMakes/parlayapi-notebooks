@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA moneyline CSV report</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf5;color:#162d37;font:16px/1.5 system-ui,sans-serif}
+main{max-width:58rem;margin:auto;padding:2.5rem 1rem}h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:0 0 .7rem}
+h2{margin-bottom:.25rem;line-height:1.2}p{max-width:68ch}section{margin-top:2rem;border-top:3px solid #286251}
+table{width:100%;border-collapse:collapse;background:white}caption,p.id{text-align:left;color:#43565b}
+caption{padding:0 0 .6rem}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #c8d4ce;padding:.65rem;overflow-wrap:anywhere}
+.id{font: .86rem ui-monospace,monospace;overflow-wrap:anywhere}thead{background:#e3eee7}th[scope=row]{font-family:ui-monospace,monospace}
+@media(max-width:580px){main{padding:1.2rem .75rem}th,td{padding:.35rem;font-size:.85rem}.market{display:block}}
+</style></head><body><main>
+<h1>NBA moneyline report</h1>
+<p>American prices from the supplied CSV, grouped by event and bookmaker. The clock comes from the market’s update field.</p>
+<p><strong>Fictional example.</strong> The teams, bookmakers and prices below are for rehearsal.</p>
+<section><h2>Valley Foxes at Harbor Owls</h2><p class="id">Event fictional-final</p>
+<table><caption>One bookmaker per row</caption><thead><tr><th scope="col">Book</th>
+<th scope="col">Valley Foxes</th><th scope="col">Harbor Owls</th>
+<th scope="col">Price check and market time</th></tr></thead><tbody>
+<tr><th scope="row">north</th><td>+105</td><td>-115</td><td>Both prices<br>2026-10-01T14:00:01Z</td></tr>
+<tr><th scope="row">south</th><td>—</td><td>+110</td><td>Missing or invalid price<br>Market time missing</td></tr>
+</tbody></table></section>
+<p>This report covers the supplied rows. An omitted selection, book or event leaves its status unknown. The market clock alone cannot establish delivery time.</p></main></body></html>
