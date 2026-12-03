@@ -53,7 +53,7 @@ In the fictional replay, both legs won. Their separate decimal prices multiply t
 
 ## Replay a local CSV at a millisecond cutoff
 
-[Download the base-R log reader](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1/decision-log-kit.zip). In the kit’s separate fictional example, North receives the 2.10 update at 14:00:06.050 UTC. Run the two commands in the extracted directory. Watch only North’s Harbor Owls row. South’s price belongs to a different book.
+[Download the base-R log reader](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1.1/decision-log-kit.zip). In the kit’s separate fictional example, North receives the 2.10 update at 14:00:06.050 UTC. Run the two commands in the extracted directory. Watch only North’s Harbor Owls row. South’s price belongs to a different book.
 
 ```sh
 Rscript replay-log.R example-log.csv 2026-10-01T14:00:06.049Z
