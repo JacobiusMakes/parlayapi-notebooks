@@ -19,6 +19,7 @@ test('keeps receipt and deadline distinct',()=>{
   assert.match(result({},{received:'bad'}).detail,/desk receipt/);
   assert.match(result({},{received:'2026-01-12T19:59:29Z'}).detail,/later than the recorded receipt/);
   assert.match(result({},{updated:brief.deadline,received:brief.deadline}).detail,/0 seconds old.*0 seconds/);
+  assert.match(result({deadline:'2026-01-12T19:59:54Z'}).detail,/1 second after/);
 });
 test('handles day rollover and leap dates',()=>{
   assert.equal(utcSeconds('2024-03-01T00:00:00Z')-utcSeconds('2024-02-29T23:59:59Z'),1);

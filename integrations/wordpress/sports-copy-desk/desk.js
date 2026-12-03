@@ -8,6 +8,10 @@
     return ms / 1000;
   }
 
+  function secondsText(value) {
+    return value + (value === 1 ? ' second' : ' seconds');
+  }
+
   function check(brief, quote) {
     const hold = detail => ({status: 'Hold the quote', detail});
     for (const [key, label] of [['event', 'source event ID'], ['team', 'team to win'], ['book', 'bookmaker']]) {
@@ -22,10 +26,10 @@
     if (received === null) return hold('The desk receipt needs a valid UTC timestamp.');
     if (deadline === null) return hold('The copy deadline needs a valid UTC timestamp.');
     if (updated > received) return hold('The market update is later than the recorded receipt. Check the two clocks.');
-    if (received > deadline) return hold('This record reached the desk ' + (received - deadline) + ' seconds after the deadline.');
+    if (received > deadline) return hold('This record reached the desk ' + secondsText(received - deadline) + ' after the deadline.');
     return {status: 'Matched by the deadline', detail: quote.team + ' at ' + quote.book + ': ' + quote.price +
-      '. At deadline, the market timestamp was ' + (deadline - updated) + ' seconds old. The desk had the record for ' +
-      (deadline - received) + ' seconds. This check covers the supplied record only.'};
+      '. At deadline, the market timestamp was ' + secondsText(deadline - updated) + ' old. The desk had the record for ' +
+      secondsText(deadline - received) + '. This check covers the supplied record only.'};
   }
 
   const brief = {event:'harbor-0041', team:'Metro Owls', book:'Example Book A', deadline:'2026-01-12T20:00:00Z'};
