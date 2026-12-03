@@ -7,13 +7,15 @@ description: "Rehearse an OBS ticker with fictional prices, test an eight-second
 
 # Rehearsing a sports broadcast
 
-For crews preparing a sports-data graphic in OBS. The downloadable rehearsal uses fictional teams and prices.
+The Harbor Owls are about to tip off. Put their fictional matchup over your rehearsal scene and check that the team names, prices and scorebug can all be read together.
 
 ## Run the ticker before the first live game
 
-Download the rehearsal HTML, add it as a local Browser source and cue the scene. The fictional teams rotate even when the production machine is offline.
+[Drag the fictional ticker into OBS](https://jacobiusmakes.github.io/parlayapi-notebooks/broadcast-assets/rehearsal.html?layer-name=Fictional%20sports%20ticker&layer-width=1920&layer-height=1080). Drop the link onto the scene preview. The link supplies the source name and a 1920 × 1080 canvas. If dragging is unavailable, add a **Browser** source, paste the link address into **URL**, and set the width to **1920** and height to **1080**.
 
-[Download the rehearsal file](https://github.com/JacobiusMakes/parlayapi-obs-overlay/releases/tag/rehearsal-v1.0)
+To check the timing first, [preview the ticker on a dark background](https://jacobiusmakes.github.io/parlayapi-notebooks/broadcast-assets/rehearsal.html?bg=1) in a desktop browser. The OBS link keeps the background transparent. Once loaded, the three fictional matchups rotate locally without an odds request.
+
+For an offline venue, [download rehearsal.html](https://github.com/JacobiusMakes/parlayapi-obs-overlay/releases/download/rehearsal-v1.0/rehearsal.html) ahead of time. In the Browser source properties select **Local file** and choose the download.
 
 ## Give the operator an eight-second cue
 
