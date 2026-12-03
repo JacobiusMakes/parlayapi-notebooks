@@ -1,0 +1,77 @@
+giornata,data,squadra,avversaria,campo,gol_fatti,gol_subiti,punti_partita,punti_totali,fonte_risultato
+1,2024-08-17,Inter,Genoa CFC,trasferta,2,2,1,1,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+1,2024-08-18,Napoli,Hellas Verona FC,trasferta,0,3,0,0,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+2,2024-08-24,Inter,US Lecce,casa,2,0,3,4,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+2,2024-08-25,Napoli,Bologna FC 1909,casa,3,0,3,3,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+3,2024-08-30,Inter,Atalanta BC,casa,4,0,3,7,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+3,2024-08-31,Napoli,Parma Calcio 1913,casa,2,1,3,6,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+4,2024-09-15,Inter,AC Monza,trasferta,1,1,1,8,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+4,2024-09-15,Napoli,Cagliari Calcio,trasferta,4,0,3,9,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+5,2024-09-21,Napoli,Juventus FC,trasferta,0,0,1,10,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+5,2024-09-22,Inter,AC Milan,casa,1,2,0,8,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+6,2024-09-28,Inter,Udinese Calcio,trasferta,3,2,3,11,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+6,2024-09-29,Napoli,AC Monza,casa,2,0,3,13,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+7,2024-10-04,Napoli,Como 1907,casa,3,1,3,16,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+7,2024-10-05,Inter,Torino FC,casa,3,2,3,14,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+8,2024-10-20,Inter,AS Roma,trasferta,1,0,3,17,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+8,2024-10-20,Napoli,Empoli FC,trasferta,1,0,3,19,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+9,2024-10-26,Napoli,US Lecce,casa,1,0,3,22,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+9,2024-10-27,Inter,Juventus FC,casa,4,4,1,18,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+10,2024-10-29,Napoli,AC Milan,trasferta,2,0,3,25,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+10,2024-10-30,Inter,Empoli FC,trasferta,3,0,3,21,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+11,2024-11-03,Inter,Venezia FC,casa,1,0,3,24,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+11,2024-11-03,Napoli,Atalanta BC,casa,0,3,0,25,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+12,2024-11-10,Inter,SSC Napoli,casa,1,1,1,25,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+12,2024-11-10,Napoli,FC Internazionale Milano,trasferta,1,1,1,26,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+13,2024-11-23,Inter,Hellas Verona FC,trasferta,5,0,3,28,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+13,2024-11-24,Napoli,AS Roma,casa,1,0,3,29,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+14,2024-12-01,Napoli,Torino FC,trasferta,1,0,3,32,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+14,2025-02-06,Inter,ACF Fiorentina,trasferta,0,3,0,28,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+15,2024-12-06,Inter,Parma Calcio 1913,casa,3,1,3,31,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+15,2024-12-08,Napoli,SS Lazio,casa,0,1,0,32,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+16,2024-12-14,Napoli,Udinese Calcio,trasferta,3,1,3,35,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+16,2024-12-16,Inter,SS Lazio,trasferta,6,0,3,34,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+17,2024-12-21,Napoli,Genoa CFC,trasferta,2,1,3,38,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+17,2024-12-23,Inter,Como 1907,casa,2,0,3,37,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+18,2024-12-28,Inter,Cagliari Calcio,trasferta,3,0,3,40,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+18,2024-12-29,Napoli,Venezia FC,casa,1,0,3,41,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+19,2025-01-04,Napoli,ACF Fiorentina,trasferta,3,0,3,44,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+19,2025-01-15,Inter,Bologna FC 1909,casa,2,2,1,41,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+20,2025-01-12,Napoli,Hellas Verona FC,casa,2,0,3,47,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+20,2025-01-12,Inter,Venezia FC,trasferta,1,0,3,44,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+21,2025-01-18,Napoli,Atalanta BC,trasferta,3,2,3,50,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+21,2025-01-19,Inter,Empoli FC,casa,3,1,3,47,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+22,2025-01-25,Napoli,Juventus FC,casa,2,1,3,53,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+22,2025-01-26,Inter,US Lecce,trasferta,4,0,3,50,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+23,2025-02-02,Inter,AC Milan,trasferta,1,1,1,51,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+23,2025-02-02,Napoli,AS Roma,trasferta,1,1,1,54,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+24,2025-02-09,Napoli,Udinese Calcio,casa,1,1,1,55,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+24,2025-02-10,Inter,ACF Fiorentina,casa,2,1,3,54,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+25,2025-02-15,Napoli,SS Lazio,trasferta,2,2,1,56,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+25,2025-02-16,Inter,Juventus FC,trasferta,0,1,0,54,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+26,2025-02-22,Inter,Genoa CFC,casa,1,0,3,57,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+26,2025-02-23,Napoli,Como 1907,trasferta,1,2,0,56,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+27,2025-03-01,Napoli,FC Internazionale Milano,casa,1,1,1,57,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+27,2025-03-01,Inter,SSC Napoli,trasferta,1,1,1,58,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+28,2025-03-08,Inter,AC Monza,casa,3,2,3,61,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+28,2025-03-09,Napoli,ACF Fiorentina,casa,2,1,3,60,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+29,2025-03-16,Inter,Atalanta BC,trasferta,2,0,3,64,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+29,2025-03-16,Napoli,Venezia FC,trasferta,0,0,1,61,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+30,2025-03-30,Inter,Udinese Calcio,casa,2,1,3,67,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+30,2025-03-30,Napoli,AC Milan,casa,2,1,3,64,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+31,2025-04-05,Inter,Parma Calcio 1913,trasferta,2,2,1,68,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+31,2025-04-07,Napoli,Bologna FC 1909,trasferta,1,1,1,65,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+32,2025-04-12,Inter,Cagliari Calcio,casa,3,1,3,71,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+32,2025-04-14,Napoli,Empoli FC,casa,3,0,3,68,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+33,2025-04-19,Napoli,AC Monza,trasferta,1,0,3,71,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+33,2025-04-20,Inter,Bologna FC 1909,trasferta,0,1,0,71,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+34,2025-04-27,Inter,AS Roma,casa,0,1,0,71,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+34,2025-04-27,Napoli,Torino FC,casa,2,0,3,74,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+35,2025-05-03,Inter,Hellas Verona FC,casa,1,0,3,74,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+35,2025-05-03,Napoli,US Lecce,trasferta,1,0,3,77,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+36,2025-05-11,Napoli,Genoa CFC,casa,2,2,1,78,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+36,2025-05-11,Inter,Torino FC,trasferta,2,0,3,77,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+37,2025-05-18,Inter,SS Lazio,casa,2,2,1,78,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+37,2025-05-18,Napoli,Parma Calcio 1913,trasferta,0,0,1,79,https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json
+38,2025-05-23,Inter,Como 1907,trasferta,2,0,3,81,https://github.com/openfootball/italy/blob/e21d2f8d288dae9c906d174ef49b16a62eda534b/2024-25/1-seriea.txt
+38,2025-05-23,Napoli,Cagliari Calcio,casa,2,0,3,82,https://github.com/openfootball/italy/blob/e21d2f8d288dae9c906d174ef49b16a62eda534b/2024-25/1-seriea.txt

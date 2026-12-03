@@ -1,0 +1,80 @@
+---
+layout: null
+title: "Napoli e Inter, lo scudetto 2025 in un punto"
+description: "Ricostruisci l’ultima giornata della Serie A 2024/25. Prova i nove scenari di Napoli e Inter e scarica i risultati che hanno prodotto l’82 a 81 finale."
+permalink: /it/corsa-scudetto-2025/
+field_note_updated: "2026-12-03T20:10:00Z"
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · ParlayAPI</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/it/corsa-scudetto-2025/corsa-scudetto.png' | absolute_url }}">
+  <meta property="og:image:alt" content="Napoli e Inter a pari punti alla 33ª giornata. Dopo la 38ª il Napoli è a 82, l’Inter a 81.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/atom+xml" title="ParlayAPI Field Notes" href="{{ '/field-notes.atom.xml' | relative_url }}">
+  <link rel="stylesheet" href="scudetto.css">
+  <script defer src="scudetto.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Navigazione"><a href="{{ '/' | relative_url }}">ParlayAPI / Field Notes</a><a href="{{ '/serie-a-draws/' | relative_url }}" lang="en">Season explorer in English</a></nav>
+  <header>
+    <p class="season">Serie A maschile · 2024/25</p>
+    <h1>Novanta minuti per lo scudetto</h1>
+    <p class="lead">Il 23 maggio 2025, Napoli e Inter scendono in campo alla stessa ora. Il Napoli parte da 79 punti, l’Inter da 78. A Como i nerazzurri possono vincere e arrivare comunque secondi. È proprio quello che succede.</p>
+  </header>
+  <section aria-labelledby="scenario">
+    <h2 id="scenario">E se il Napoli avesse pareggiato?</h2>
+    <p>Prova a cambiare i due risultati dell’ultima giornata. Una vittoria vale tre punti, un pareggio uno. Se le due squadre chiudono in testa a pari punti, il regolamento 2024/25 prevede uno spareggio.</p>
+    <div id="controls" class="controls" hidden>
+      <label for="napoli">Napoli contro Cagliari
+        <select id="napoli"><option value="3">Il Napoli vince</option><option value="1">Il Napoli pareggia</option><option value="0">Il Napoli perde</option></select>
+      </label>
+      <label for="inter">Inter in casa del Como
+        <select id="inter"><option value="3">L’Inter vince</option><option value="1">L’Inter pareggia</option><option value="0">L’Inter perde</option></select>
+      </label>
+    </div>
+    <div class="board" aria-live="polite" aria-atomic="true">
+      <p id="mode">Risultato storico</p>
+      <div class="score"><span>Napoli <strong id="np">82</strong></span><span>Inter <strong id="ip">81</strong></span></div>
+      <p id="verdict">Il Napoli vince lo scudetto.</p>
+    </div>
+    <p>Quella sera il Napoli batte il Cagliari 2–0. Anche l’Inter vince 2–0, in trasferta a Como. Il punto di vantaggio resta al Napoli.</p>
+    <details><summary>Tutti e nove gli scenari</summary>
+      <table>
+        <caption>Verdetto finale in base al risultato di ciascuna squadra</caption>
+        <thead><tr><th scope="col">Napoli ↓ / Inter →</th><th scope="col">Vince</th><th scope="col">Pareggia</th><th scope="col">Perde</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vince</th><td>Napoli</td><td>Napoli</td><td>Napoli</td></tr>
+          <tr><th scope="row">Pareggia</th><td>Inter</td><td>Napoli</td><td>Napoli</td></tr>
+          <tr><th scope="row">Perde</th><td>Inter</td><td>Spareggio</td><td>Napoli</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+  <section aria-labelledby="chart">
+    <h2 id="chart">Dove cambia la corsa</h2>
+    <p>Alla 32ª giornata l’Inter ha tre punti di vantaggio. Alla 33ª si ritrovano a 71. Una giornata dopo il Napoli sale a 74 e l’Inter resta a 71.</p>
+    <figure><img src="corsa-scudetto.png" width="1200" height="630" alt="Punti dalla 32ª alla 38ª giornata. Napoli: 68, 71, 74, 77, 78, 79, 82. Inter: 71, 71, 71, 74, 77, 78, 81."></figure>
+    <p class="downloads"><a href="corsa-scudetto.png" download>Scarica il grafico (PNG)</a><a href="napoli-inter.csv" download>Scarica le partite e i punti (CSV)</a></p>
+    <p>Il CSV contiene 38 righe per squadra. I gol sono indicati dal punto di vista della squadra scelta. Il totale dei punti segue l’ordine delle giornate di calendario, anche in caso di recupero.</p>
+  </section>
+  <section aria-labelledby="sources">
+    <h2 id="sources">Come verificare i numeri</h2>
+    <p>Per le prime 37 giornate puoi usare il <a href="https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json">JSON di OpenFootball</a>. In questa versione mancano i dieci punteggi dell’ultimo turno. Li trovi nel <a href="https://github.com/openfootball/italy/blob/e21d2f8d288dae9c906d174ef49b16a62eda534b/2024-25/1-seriea.txt">file italiano Football.TXT</a>. Ogni riga del CSV indica la fonte del risultato. <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/serie-a-title-race">Riproduci il calcolo in Python</a>.</p>
+    <p>Per il riscontro ufficiale, consulta la <a href="https://www.inter.it/it/notizie/programma-ultima-giornata-serie-a-24-25">classifica prima dell’ultima giornata</a>, i resoconti di <a href="https://sscnapoli.it/news/siamo-c4mpioni-ditalia">Napoli–Cagliari</a> e <a href="https://www.inter.it/it/notizie/como-inter-serie-a-2024-25">Como–Inter</a>, e il <a href="https://www.figc.it/media/233508/214-deroga-art-51-noif-determinazione-classifica-campionato-serie-a-ss-2024-2025.pdf">regolamento FIGC sullo spareggio</a>.</p>
+    <p class="project">Stai affiancando le quote ai risultati? <a href="https://parlay-api.com/historical-coverage">Controlla la copertura dell’archivio per sport e fonte</a>. Per fare richieste con una chiave personale, <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=serie_a_scudetto">crea un account ParlayAPI</a>.</p>
+  </section>
+</main>
+</body>
+</html>
