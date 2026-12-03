@@ -16,7 +16,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/7ecac0f7c2fc1e03f53e7e05a6ae5f81050465e6/docs/downloads/sports-copy-desk-1.0.0.zip"
+				"url": "https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/058bedd8a03269c6919e0d9863961e1ebe316dee/docs/downloads/sports-copy-desk-1.0.0.zip"
 			},
 			"options": {
 				"activate": true
