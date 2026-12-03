@@ -1,9 +1,9 @@
 ---
 layout: default
-field_note_updated: "2026-12-02T18:40:42Z"
+field_note_updated: "2026-12-03T19:56:03Z"
 title: Working with World Cup results
 permalink: /world-cup-results/
-description: "Compare knockout results using the right denominator, trace a final to its source row, and practice handling missing match data."
+description: "Look up every match for a team in Excel or your browser. Compare regulation, extra-time and shoot-out scores across five men’s World Cups."
 image:
   path: /images/knockout-shares.png
   alt: "The share of knockout matches going beyond 90 minutes fell from 8 of 16 in 2014 to 9 of 32 in 2026."
@@ -12,6 +12,12 @@ image:
 # Working with World Cup results
 
 For editors using historical tournament results. The first four activities use the published OpenFootball-based dataset. The report-desk activity uses a separately labelled fictional exercise.
+
+## Follow your team from the group stage to its last match
+
+[Download the Excel match finder]({{ '/downloads/world-cup-team-finder.xlsx' | relative_url }}) and choose a team and tournament in cell B4. Start with **2022 / Argentina**. Against Saudi Arabia, the 90-minute score reads 1–2. Against France, read across the final row to see 2–2 after regulation, 3–3 after extra time and 4–2 on penalties. Switch to **2022 / France** to see the same shoot-out from the other side.
+
+[Look up a team in your browser][team-lookup]. The query opens with Argentina selected. Change the edition and team to follow another run.
 
 ## How often did 90 minutes leave a knockout match level?
 
@@ -52,3 +58,5 @@ Adding odds to a private research project? [Create a ParlayAPI account](https://
 [All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)
 
 [Compare regulation scorelines in DuckDB or download all 360 matches as Parquet]({{ '/world-cup-scorelines-duckdb/' | relative_url }}).
+
+[team-lookup]: https://lite.datasette.io/?url=https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/fe652a5fa1f8f2f58fada6678f8dc55e55c3fcca/labs/world-cup-scorelines/worldcup.db#/worldcup?sql=WITH+picked+AS+%28%0A++SELECT+%2A%2C+team1+%3D+trim%28%3Ateam%29+AS+first_side%0A++FROM+matches%0A++WHERE+CAST%28tournament+AS+TEXT%29+%3D+trim%28%3Aedition%29%0A++++AND+trim%28%3Ateam%29+IN+%28team1%2C+team2%29%0A%29%0ASELECT+match_date%2C%0A+++++++coalesce%28group_name%2C+stage%29+AS+round%2C%0A+++++++CASE+WHEN+first_side+THEN+team2+ELSE+team1+END+AS+opponent%2C%0A+++++++CASE+WHEN+first_side+THEN+regulation1+%7C%7C+%27-%27+%7C%7C+regulation2%0A++++++++++++ELSE+regulation2+%7C%7C+%27-%27+%7C%7C+regulation1+END+AS+regulation%2C%0A+++++++CASE+WHEN+first_side+THEN+extra_time1+%7C%7C+%27-%27+%7C%7C+extra_time2%0A++++++++++++ELSE+extra_time2+%7C%7C+%27-%27+%7C%7C+extra_time1+END+AS+after_extra_time%2C%0A+++++++CASE+WHEN+first_side+THEN+shootout1+%7C%7C+%27-%27+%7C%7C+shootout2%0A++++++++++++ELSE+shootout2+%7C%7C+%27-%27+%7C%7C+shootout1+END+AS+penalties%2C%0A+++++++CASE+WHEN+winner+IS+NULL+THEN+%27Draw%27%0A++++++++++++WHEN+winner+%3D+trim%28%3Ateam%29+THEN+%27Won%27+ELSE+%27Lost%27+END+AS+result%2C%0A+++++++source_row%0AFROM+picked%0AORDER+BY+match_date%2C+source_row&edition=2022&team=Argentina
