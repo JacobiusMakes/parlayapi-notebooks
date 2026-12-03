@@ -18,6 +18,8 @@ En los cinco Mundiales masculinos disputados entre 2010 y 2026, 31 de los 96 par
 
 **Cómo citar un marcador.** Argentina y Francia terminaron los 90 minutos de la final de 2022 con un 2–2. Al acabar la prórroga iban 3–3. Argentina ganó la tanda por 4–2. Los goles de la tanda se registran por separado. El tiempo reglamentario incluye el descuento.
 
+[Consultar los partidos de una selección en Excel](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-team-finder.xlsx). En la celda amarilla B4, elige el torneo y la selección. La hoja está en inglés. En cada marcador aparece primero la selección elegida. En la final de 2022, la columna **Penalties** muestra 2–4 para Francia y 4–2 para Argentina.
+
 **Nota de edición.** En un ejemplo ficticio, una fuente dice «first-half score, 1–0». Traducirlo como «marcador al final del tiempo reglamentario, 1–0» cambia el período. La traducción que conserva el dato es «marcador al descanso, 1–0». Para publicar el marcador tras los 90 minutos hace falta un registro de ese período.
 
 **Créditos.** Datos de [OpenFootball](https://github.com/openfootball/worldcup.json/tree/516d3825c3bd23fdc298c4014e84bde78f2d4965), publicados bajo CC0. Análisis y gráfico de ParlayAPI. Para reproducirlo, ejecute [chart.py](../labs/world-cup-scorelines/chart.py) con la opción `--language es` junto a la base SQLite del proyecto.

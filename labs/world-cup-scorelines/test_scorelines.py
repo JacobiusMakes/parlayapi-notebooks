@@ -48,6 +48,18 @@ class ScoreTests(unittest.TestCase):
                    shootout1, shootout2, winner FROM finals WHERE tournament = 2022
         """).fetchone(), ("Argentina", "France", 2, 2, 3, 3, 4, 2, "Argentina"))
 
+    def test_team_results_follow_the_selected_side(self):
+        directory = Path(__file__).resolve().parent
+        db = sqlite3.connect((directory / "worldcup.db").as_uri() + "?mode=ro", uri=True)
+        self.addCleanup(db.close)
+        query = (directory / "team-results.sql").read_text()
+        argentina = db.execute(query, {"edition": "2022", "team": "Argentina"}).fetchall()
+        france = db.execute(query, {"edition": "2022", "team": "France"}).fetchall()
+        self.assertEqual(argentina[0][2:7], ("Saudi Arabia", "1-2", None, None, "Lost"))
+        self.assertEqual(argentina[-1][2:], ("France", "2-2", "3-3", "4-2", "Won", 64))
+        self.assertEqual(france[-1][2:], ("Argentina", "2-2", "3-3", "2-4", "Lost", 64))
+        self.assertEqual(db.execute(query, {"edition": "2000", "team": "France"}).fetchall(), [])
+
 
 if __name__ == "__main__":
     unittest.main()
