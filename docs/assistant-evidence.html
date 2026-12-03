@@ -1,7 +1,8 @@
 ---
 layout: null
 title: Can an assistant report zero events?
-description: Review two fictional sports API responses. Decide when a blank board supports a count and compare your answer with the evidence.
+description: Read two empty boards, then fact-check a late basketball moneyline. See which claims an editor can publish from the prices and timestamps.
+field_note_updated: 2026-12-03T06:36:00Z
 permalink: /assistant-evidence/
 ---
 <!doctype html>
@@ -64,6 +65,26 @@ permalink: /assistant-evidence/
   </details>
   <details><summary>Read both worked answers</summary><p>The 503 left the event count unknown. The complete 200 response contained an empty array, so zero is supported for that specific request. Neither observation establishes how many games the league scheduled.</p></details>
 
+  <section aria-labelledby="desk-title">
+    <h2 id="desk-title">A tie game. Two prices. One headline.</h2>
+    <p>The fictional Harbor Owls tie the Valley Foxes with 18 seconds left. Your editor wants to write that both books now list the Owls as favorites. These are the only two observations in the file.</p>
+    <div class="sample">
+      <p><strong>North Book · market updated 02:14:10 UTC</strong><br>Owls −115 &nbsp;·&nbsp; Foxes +105</p>
+      <p><strong>South Book · market updated 02:14:04 UTC</strong><br>Owls +110 &nbsp;·&nbsp; Foxes price missing</p>
+    </div>
+    <div id="third-interactive" hidden>
+      <fieldset><legend>Which line can go to press?</legend>
+        <label><input type="radio" name="third" value="both"> Both books made the Owls favorites after the tying basket.</label>
+        <label><input type="radio" name="third" value="north"> North quoted the Owls at −115 and the Foxes at +105 at 02:14:10 UTC.</label>
+        <label><input type="radio" name="third" value="split"> South offered Owls +110 and Foxes +105 in the same market.</label>
+      </fieldset>
+      <button type="button" id="check-third">Check the headline</button>
+      <p role="status" id="third-feedback"></p>
+    </div>
+    <details><summary>Read the editor’s reasoning</summary><p>North supplied both prices. South supplied only the Owls price. The +105 belongs to North. Neither book has an earlier observation here to establish when a price moved or why.</p></details>
+    <p><a href="https://jacobiusmakes.github.io/parlayapi-collections/">Check a real NBA response in your browser</a>. Find one bookmaker’s <code>h2h</code> market and write a one-sentence caption using its two named outcomes and available market timestamp. If the response lacks a side or a clock, say what is missing.</p>
+  </section>
+
   <h2>Try the check in your own workflow</h2>
   <p>The <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/releases/tag/assistant-evidence-workshop-2026-12">downloadable Python workshop</a> includes this review, a local grader and exercises about missing prices, wrong events and request budgets. The <a href="https://github.com/JacobiusMakes/parlay-api-mcp/blob/main/docs/first-board-check.md">one-request board example</a> reads a real public sport count without an account.</p>
   <p>If you need odds for a specific bookmaker and outcome, <a href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=mcp_example&amp;utm_campaign=answer_evidence">create an account for a private evaluation</a>.</p>
@@ -72,7 +93,8 @@ permalink: /assistant-evidence/
 <script>
   const steps = [
     { name: 'first', answer: 'unknown', correct: 'Correct. HTTP 503 supplies no event count.', retry: 'Check the HTTP status. A blank display after a failure supplies no event count.' },
-    { name: 'second', answer: 'request', correct: 'Correct. The complete events array has length zero for this request.', retry: 'The response describes the requested list. Inferring the league schedule would require more evidence.' }
+    { name: 'second', answer: 'request', correct: 'Correct. The complete events array has length zero for this request.', retry: 'The response describes the requested list. Inferring the league schedule would require more evidence.' },
+    { name: 'third', answer: 'north', correct: 'Correct. Both prices and the timestamp belong to North’s market.', retry: 'Check which bookmaker supplied each side. A single observation per book cannot establish movement after the basket.' }
   ];
   for (const step of steps) {
     const feedback = document.getElementById(step.name + '-feedback');

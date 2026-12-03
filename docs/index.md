@@ -33,7 +33,7 @@ Watch the short lessons on [HTTP 403 responses]({{ '/first-response-recovery/' |
 
 [Choose between polling and streaming]({{ "/polling-or-streaming/" | relative_url }}) by comparing two readers across the same 20 seconds of price changes.
 
-[Can an assistant report zero events?]({{ "/assistant-evidence/" | relative_url }}) Read two responses and check what an editor can publish.
+[Can an assistant report zero events?]({{ "/assistant-evidence/" | relative_url }}) Read two empty boards, then fact-check a late basketball moneyline from two bookmakers.
 
 [Rehearse an API setup failure]({{ "/integration-checkpoints/" | relative_url }}) with examples for rate limits, duplicate events, missing fields and stream gaps.
 
