@@ -1,0 +1,13 @@
+#parlayapi-scd { max-width: 64rem }
+#parlayapi-scd .scd-lead { max-width: 56ch; font-size: 1.13rem; line-height: 1.55 }
+#parlayapi-scd p { max-width: 77ch }
+#scd-edit[hidden] { display: none }
+#scd-edit { margin: 1.5rem 0 }
+#scd-edit label { display: block; font-weight: 600; margin: .7rem 0 .2rem }
+.scd-columns { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 1rem; margin: 1rem 0 }
+#scd-edit fieldset { min-width: 0; border: 1px solid #adb9c0; padding: .7rem 1rem 1.2rem; background: #fff }
+#scd-edit legend { font-size: 1rem; font-weight: 650; padding: 0 .35rem }
+#scd-edit input { width: 100%; max-width: 28rem }
+#scd-verdict { padding: .6rem 1rem; background: #eaf3f4; border-left: 4px solid #126473 }
+#scd-verdict h2 { margin: .5rem 0; font-size: 1.2rem }
+#scd-detail { overflow-wrap: anywhere }

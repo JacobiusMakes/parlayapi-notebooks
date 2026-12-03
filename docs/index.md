@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Check a basketball quote in the WordPress copy desk]({{ '/sports-copy-desk/' | relative_url }}). Catch a rematch mix-up and a quote that arrived nine seconds after deadline.
+
 - [Find the missing draw in a soccer odds feed]({{ '/serie-a-draws/' | relative_url }}). Explore 380 Serie A fixtures and grade three fictional price boards.
   [Napoli e Inter, la corsa scudetto in italiano]({{ '/it/corsa-scudetto-2025/' | relative_url }}).
 
