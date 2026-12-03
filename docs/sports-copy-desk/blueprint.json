@@ -1,0 +1,26 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Sports Copy Desk",
+		"author": "JacobiusMakes",
+		"description": "Check whether a basketball quote belongs to the game a reporter is covering and arrived before the copy deadline.",
+		"categories": [
+			"Education",
+			"Publishing"
+		]
+	},
+	"landingPage": "/wp-admin/tools.php?page=sports-copy-desk",
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/7ecac0f7c2fc1e03f53e7e05a6ae5f81050465e6/docs/downloads/sports-copy-desk-1.0.0.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		}
+	]
+}
