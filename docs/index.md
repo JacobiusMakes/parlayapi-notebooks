@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Find the missing draw in a soccer odds feed]({{ '/serie-a-draws/' | relative_url }}). Explore 380 Serie A fixtures and grade three fictional price boards.
+
 - [Compare World Cup scorelines in DuckDB]({{ '/world-cup-scorelines-duckdb/' | relative_url }}) or download all 360 matches as Parquet.
 - [Clear a sports graphic for air]({{ '/sports-data-quiz/' | relative_url }}) with eight scored questions for editors and students.
 - [Your first sports odds request in Python]({{ "/first-request/" | relative_url }}) — Watch the captioned walkthrough and run the notebook offline or against the public sample.

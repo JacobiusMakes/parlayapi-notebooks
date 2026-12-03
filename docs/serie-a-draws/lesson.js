@@ -1,0 +1,72 @@
+(() => {
+  "use strict";
+  const season = JSON.parse(document.querySelector("#season").textContent);
+  const round = document.querySelector("#round");
+  const filter = document.querySelector("#filter");
+  for (let i = 1; i <= season.length; i++) round.add(new Option(String(i), String(i)));
+  const query = new URLSearchParams(location.search);
+  if ([...round.options].some(o => o.value === query.get("round"))) round.value = query.get("round");
+  if ([...filter.options].some(o => o.value === query.get("result"))) filter.value = query.get("result");
+
+  function result(home, away) {
+    if (home === null || away === null) return "unknown";
+    if (home === away) return "draw";
+    return home > away ? "home" : "away";
+  }
+
+  function renderRound() {
+    const matches = season[Number(round.value) - 1];
+    const rows = document.querySelector("#rows");
+    rows.replaceChildren();
+    for (const [, home, away, h, a] of matches) {
+      if (filter.value !== "all" && filter.value !== result(h, a)) continue;
+      const row = rows.insertRow();
+      const score = result(h, a) === "unknown" ? "Missing" : h + "–" + a;
+      for (const value of [home, score, away]) row.insertCell().textContent = value;
+    }
+    document.querySelector("#count").textContent = "Matchday " + round.value + " · " +
+      rows.rows.length + " of " + matches.length + " fixtures shown";
+  }
+  function changeRound() {
+    renderRound();
+    if (location.protocol === "https:" || location.protocol === "http:") {
+      const url = new URL(location.href);
+      url.searchParams.set("round", round.value);
+      url.searchParams.set("result", filter.value);
+      history.replaceState(null, "", url);
+    }
+  }
+  round.addEventListener("change", changeRound);
+  filter.addEventListener("change", changeRound);
+  renderRound();
+  document.querySelector("#selectors").hidden = false;
+
+  const cases = [
+    {prices: [120, null, 120], verdict: "missing", reason: "The draw has no price. The two team quotes alone cannot establish a three-way total."},
+    {prices: [120, 300, 120], verdict: "above", reason: "The three prices imply 115.91% in total. The separate two-outcome book does not qualify."},
+    {prices: [220, 220, 220], verdict: "below", reason: "The three prices imply 93.75% in total. This is a mathematical candidate using fictional quotes."}
+  ];
+  const board = document.querySelector("#board");
+  const feedback = document.querySelector("#verdict");
+  const buttons = [...document.querySelectorAll("[data-verdict]")];
+  function renderBoard() {
+    const current = cases[Number(board.value)];
+    ["home", "draw", "away"].forEach((side, index) => {
+      const price = current.prices[index];
+      document.getElementById(side + "-price").textContent = price === null ? "Missing" : "+" + price;
+    });
+    feedback.textContent = "";
+    for (const button of buttons) button.setAttribute("aria-pressed", "false");
+  }
+  board.addEventListener("change", renderBoard);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const current = cases[Number(board.value)];
+      for (const choice of buttons) choice.setAttribute("aria-pressed", String(choice === button));
+      const correct = button.dataset.verdict === current.verdict;
+      feedback.textContent = (correct ? "Correct. " : "Look again. ") + current.reason;
+    });
+  }
+  renderBoard();
+  document.querySelector("#game").hidden = false;
+})();

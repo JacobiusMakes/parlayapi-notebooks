@@ -15,6 +15,8 @@ Illustrative calculations are not current market observations.
 
 [Explore the sports data field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/) for short exercises in report writing, quote freshness, request budgets, World Cup results and broadcast rehearsal.
 
+[Explore Serie A results and test a soccer moneyline feed](https://jacobiusmakes.github.io/parlayapi-notebooks/serie-a-draws/). Choose a matchday, inspect missing scores, then decide which of three fictional markets can be compared.
+
 
 [Diagnose your first API response](https://jacobiusmakes.github.io/parlayapi-notebooks/first-response-recovery/) with eight offline cases and a runnable Python notebook.
 
