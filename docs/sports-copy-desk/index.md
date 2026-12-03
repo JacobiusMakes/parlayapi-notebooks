@@ -3,7 +3,7 @@ layout: default
 title: Check a basketball quote at the WordPress copy desk
 permalink: /sports-copy-desk/
 description: "Work four fictional newsroom assignments in WordPress. Match a basketball quote to the right game, then check what the desk knew at deadline."
-field_note_updated: 2026-12-03T20:45:00Z
+field_note_updated: "2026-12-03T20:45:00Z"
 ---
 
 # Can this price go in tonight’s story?
