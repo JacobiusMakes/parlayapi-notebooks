@@ -1,0 +1,159 @@
+---
+layout: null
+field_note_updated: "2026-12-04T19:32:53Z"
+title: Read a sportsbook source report
+permalink: /source-quality-reader/
+description: Compare poll, latest-state and archive-write ages in a ParlayAPI source report. Open a saved MCP Inspector result locally or explore a fictional example.
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <title>Read a sportsbook source report | ParlayAPI Field Guides</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    pre { overflow-x: auto; background: #e8ede6; padding: .9rem; }
+    body { margin: 0; background: #f5f4ed; color: #172b29; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+    a { color: #075a51; text-underline-offset: .18em; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -.04em; margin: 2rem 0 .75rem; }
+    h2 { margin: 0 0 .3rem; font-size: 1.45rem; }
+    p { max-width: 68ch; }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    input, button { font: inherit; max-width: 100%; }
+    button { background: #fff; border: 1px solid #788c83; border-radius: .35rem; padding: .35rem .7rem; color: inherit; }
+    #result { background: #fff; border: 1px solid #bbc8be; border-top: .3rem solid #137d67; border-radius: .5rem; padding: 1.25rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 1rem 0; }
+    th, td { text-align: left; overflow-wrap: anywhere; vertical-align: top; padding: .65rem .45rem; border-bottom: 1px solid #d6dfd8; }
+    th { font-size: .9rem; }
+    td { font-variant-numeric: tabular-nums; }
+    td small { display: block; color: #445e55; }
+    #message:empty { display: none; }
+    @media (max-width: 420px) { main { padding: 1rem .75rem 2rem; } #result { padding: .8rem; } th, td { padding: .5rem .2rem; } }
+  </style>
+</head>
+<body><main>
+  <a href="{{ '/' | relative_url }}">ParlayAPI Field Guides</a>
+  <h1>Read a sportsbook source report</h1>
+  <p>A collector can poll a source while its prices stay the same. Compare the latest source signal with the latest priced archive write. Both ages are measured at the time the report was generated.</p>
+  <div class="controls" id="controls" hidden>
+    <label for="report"><strong>Open an Inspector JSON file</strong></label>
+    <input id="report" type="file" accept=".json,application/json" disabled>
+    <button id="reset" type="button" disabled>Show fictional example</button>
+  </div>
+  <p id="privacy" hidden>Your file stays in this tab. Maximum file size is 2 MiB.</p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="result" aria-label="Source report">
+    <h2 id="origin">Fictional example</h2>
+    <p id="time">Generated at 18:00 UTC · 2 of 5 sources shown.</p>
+    <table><thead><tr><th scope="col">Source</th><th scope="col">Latest signal</th><th scope="col">Priced archive write</th></tr></thead>
+    <tbody id="rows">
+      <tr><td>Harbor</td><td>2 s<small>Poll pulse</small></td><td>81 s</td></tr>
+      <tr><td>Valley</td><td>0 s<small>Latest state</small></td><td>Unknown</td></tr>
+    </tbody></table>
+    <p id="note">Harbor’s poll was recent. Its last priced archive write was 81 seconds old when this report was built. Valley’s zero is a measured age. Its missing archive age stays unknown.</p>
+  </section>
+  <noscript><p>Enable JavaScript to read your own file. The fictional example above works without it.</p></noscript>
+  <details>
+    <summary>Capture a report with MCP Inspector</summary>
+    <p>With Node.js 24.22.1 or later in the 24.x series and npm installed, run this command in a terminal. Inspector makes one public tool call over HTTPS and writes its response to <code>quality.json</code>.</p>
+    <pre><code>npm exec --yes --package=@modelcontextprotocol/inspector@2.17.0 -- \
+  mcp-inspector --cli https://parlay-api.com/mcp/http --transport http \
+  --method tools/call --tool-name parlayapi_source_quality \
+  --tool-arg minutes=10 --tool-arg limit=8 &gt; quality.json</code></pre>
+    <p>Open the saved file above. For other clients, see the <a href="https://github.com/JacobiusMakes/parlay-api-mcp#first-connection">ParlayAPI MCP setup guide</a>.</p>
+  </details>
+  <p>To assess one game, <a href="https://parlay-api.com/try?utm_source=field_notes&amp;utm_medium=reader&amp;utm_campaign=mcp_source_quality">open the public odds preview</a> and inspect the event, bookmaker, selection and available timestamps.</p>
+</main>
+<script>
+  const input = document.getElementById('report');
+  const result = document.getElementById('result');
+  const example = result.cloneNode(true);
+  const message = document.getElementById('message');
+  const reset = document.getElementById('reset');
+  let generation = 0;
+
+  function payload(envelope) {
+    if (!envelope || typeof envelope !== 'object' || envelope.isError) throw new Error('The file does not contain a successful tool result.');
+    if (envelope.structuredContent != null) return envelope.structuredContent;
+    const blocks = envelope.content;
+    if (Array.isArray(blocks) && blocks.length === 1 && blocks[0]?.type === 'text') return JSON.parse(blocks[0].text);
+    throw new Error('Choose the JSON output of the source-quality tool.');
+  }
+
+  function age(value) {
+    if (value == null) return 'Unknown';
+    if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error('A reported age is invalid.');
+    if (value < 0) return 'Clock ahead (' + value + ' s)';
+    return value + ' s';
+  }
+
+  function render(body) {
+    if (!body || !Array.isArray(body.sources)) throw new Error('The result contains no source list.');
+    const total = body.source_count_total;
+    if (!Number.isSafeInteger(total) || total < body.sources.length || body.source_count_returned !== body.sources.length)
+      throw new Error('The reported counts do not match the source list.');
+    const date = new Date(body.generated_at_ms);
+    if (!Number.isSafeInteger(body.generated_at_ms) || body.generated_at_ms <= 0 || !Number.isFinite(date.getTime()))
+      throw new Error('The report has no valid generation time.');
+    const rows = document.createDocumentFragment();
+    const labels = new Map([['pulse', 'Poll pulse'], ['write', 'Archive write'], ['latest_state', 'Latest state']]);
+    for (const source of body.sources) {
+      if (!source || typeof source.source !== 'string' || !source.source.trim()) throw new Error('A row has no source name.');
+      const tr = document.createElement('tr');
+      tr.insertCell().textContent = source.source;
+      const signal = tr.insertCell();
+      signal.textContent = age(source.age_s);
+      const label = document.createElement('small');
+      label.textContent = labels.get(source.freshness_signal) ?? 'Signal unspecified';
+      signal.append(label);
+      tr.insertCell().textContent = age(source.price_write_age_s);
+      rows.append(tr);
+    }
+    const status = new Map([
+      ['ok', 'Archive lookup completed.'],
+      ['degraded', 'Archive lookup was degraded. Missing archive ages leave write times unknown.'],
+      ['skipped_hot', 'The server skipped the archive lookup for this report.']
+    ]);
+    document.getElementById('origin').textContent = 'Your saved report';
+    document.getElementById('time').textContent = 'Generated ' + date.toISOString() + ' · ' + body.sources.length + ' of ' + total + ' sources shown.';
+    document.getElementById('rows').replaceChildren(rows);
+    document.getElementById('note').textContent = (status.get(body.archive_fetch_status) ?? 'Archive lookup status is unavailable.') + ' A source-level age cannot establish when a particular game’s price changed.';
+  }
+
+  input.addEventListener('change', async () => {
+    const current = ++generation;
+    const file = input.files[0];
+    if (!file) return;
+    result.hidden = true;
+    message.textContent = 'Reading report…';
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error('Choose a file of 2 MiB or less.');
+      const text = await file.text();
+      if (current !== generation) return;
+      render(payload(JSON.parse(text)));
+      result.hidden = false;
+      message.textContent = 'Report loaded.';
+    } catch (error) {
+      if (current !== generation) return;
+      message.textContent = error instanceof SyntaxError ? 'The file contains invalid JSON.' : error.message;
+    }
+  });
+  reset.addEventListener('click', () => {
+    generation++;
+    input.value = '';
+    result.replaceChildren(...Array.from(example.cloneNode(true).childNodes));
+    result.hidden = false;
+    message.textContent = 'Fictional example restored.';
+  });
+  document.getElementById('controls').hidden = false;
+  document.getElementById('privacy').hidden = false;
+  input.disabled = false;
+  reset.disabled = false;
+</script>
+</body></html>
