@@ -55,8 +55,13 @@ class NotebookPrivacyTests(unittest.TestCase):
                 self.assertEqual(network.call_count, 0)
                 self.assertEqual(prompt.call_count, 0)
                 self.assertNotIn(CANARY, output.getvalue())
-                self.assertIsNone(namespace['_runtime_key'])
-                self.assertFalse(namespace['SAVE_PRIVATE_CSV'])
+                if path.name == 'primera-consulta-nba.ipynb':
+                    self.assertEqual(namespace['MODO'], 'ejemplo')
+                    self.assertNotIn('_runtime_key', namespace)
+                    self.assertNotIn('SAVE_PRIVATE_CSV', namespace)
+                else:
+                    self.assertIsNone(namespace['_runtime_key'])
+                    self.assertFalse(namespace['SAVE_PRIVATE_CSV'])
 
     def test_demo_is_explicit_anonymous_and_ignores_environment_key(self):
         for path in NOTEBOOKS:
@@ -134,7 +139,8 @@ class NotebookPrivacyTests(unittest.TestCase):
                 invalid = [dict(row, price=p) for p in (None, 0, True, float("inf"), -8, "120")]
                 invalid += [dict(row, **{field: ""}) for field in ("event_id","bookmaker","outcome")]
                 with contextlib.redirect_stdout(io.StringIO()):
-                    run_cell(compare, {"df": pd.DataFrame(invalid + valid), "display": seen.append})
+                    run_cell(compare, {"comparison_rows": pd.DataFrame(invalid + valid),
+                                       "MODE": "demo", "display": seen.append})
                 self.assertEqual(seen[-1]["price"].tolist(), [-115] if valid else [])
 
     def test_error_messages_do_not_echo_provider_or_key(self):
@@ -166,10 +172,31 @@ class NotebookPrivacyTests(unittest.TestCase):
                 self.assertEqual(len(tables), 1)
                 if mode == 'offline':
                     self.assertIn('Fictional', output.getvalue())
-                    self.assertEqual(tables[0]['outcome'].tolist(), ['Comets', 'Owls'])
+                    self.assertEqual(tables[0]['outcome'].tolist(), ['Comets', 'Owls'] * 2)
                 else:
                     self.assertTrue(tables[0].empty)
                     self.assertNotIn('Fictional', output.getvalue())
+
+                run_cell(cells(ROOT / '01-quickstart.ipynb')[6], namespace)
+                if mode == 'offline':
+                    best = namespace['best'][['outcome', 'bookmaker', 'price', 'books_compared']]
+                    self.assertEqual(list(best.itertuples(index=False, name=None)), [
+                        ('Comets', 'south-book', -110, 2), ('Owls', 'north-book', 105, 2)
+                    ])
+                else:
+                    self.assertNotIn('best', namespace)
+                self.assertTrue(namespace['df'].empty)
+
+    def test_quickstart_keeps_tied_books_and_excludes_conflicting_quotes(self):
+        compare = cells(ROOT / '01-quickstart.ipynb')[6]
+        row = dict(event_id='game', home_team='Comets', away_team='Owls', market='h2h', outcome='Owls')
+        quotes = [('a', 100), ('a', 100), ('b', -100), ('c', 115), ('c', 125), ('d', 900)]
+        frame = pd.DataFrame([dict(row, bookmaker=b, price=p) for b, p in quotes])
+        ns = dict(comparison_rows=frame, MODE='demo', display=lambda _: None)
+        with contextlib.redirect_stdout(io.StringIO()):
+            run_cell(compare, ns)
+        self.assertEqual(ns['best']['bookmaker'].tolist(), ['a', 'b'])
+        self.assertEqual(ns['best']['books_compared'].tolist(), [2, 2])
 
     def test_quickstart_preserves_source_times_and_labels_processing_time(self):
         import ast

@@ -1,6 +1,6 @@
 ---
 layout: default
-field_note_updated: "2026-12-03T13:39:20Z"
+field_note_updated: "2026-12-04T00:14:00Z"
 permalink: /first-request/
 title: Your first sports odds request in Python
 description: Run the free NBA preview, turn nested odds into a pandas DataFrame and rehearse a private account request in a five-minute captioned walkthrough.
@@ -10,7 +10,9 @@ description: Run the free NBA preview, turn nested odds into a pandas DataFrame 
 
 <a href="{{ '/es/cuotas-nba-python/' | relative_url }}" lang="es" hreflang="es">Leer la guía y ejecutar el cuaderno en español</a>.
 
-Follow the [quickstart notebook in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb) from a fictional two-row example to one public NBA request. The recording shows the counts returned on December 1, 2026. The private-account chapter uses a fixture.
+Open the [basketball quickstart in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb) and choose **Run all**. The Comets and Owls each have two fictional moneyline prices. South Book offers the better price on the Comets (−110), and North Book on the Owls (+105). Change North Book’s Comets price to −110 and rerun the two comparison cells to see both books tie.
+
+The recording below uses the earlier two-row exercise and shows the public NBA sample returned on December 1, 2026. The private-account chapter uses a fixture.
 
 <video id="lesson" tabindex="-1" controls playsinline preload="metadata" width="1280" height="720" aria-label="Your first sports odds request in Python, five-minute captioned walkthrough" poster="{{ '/first-request-assets/first-request-preview.jpg' | relative_url }}" style="max-width:100%;height:auto;display:block">
   <source src="{{ '/first-request-assets/first-request.mp4' | relative_url }}" type="video/mp4">
