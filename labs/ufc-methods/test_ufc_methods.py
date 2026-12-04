@@ -80,7 +80,7 @@ class CoverageTests(unittest.TestCase):
                 self.more, self.body = more, io.BytesIO(body)
 
             def getheader(self, key):
-                return self.more if key == "x-result-has-more" else "application/json"
+                return {"x-result-has-more": self.more, "Content-Type": "application/json"}.get(key)
 
             def read1(self, size):
                 return self.body.read(size)
