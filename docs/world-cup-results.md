@@ -1,6 +1,6 @@
 ---
 layout: default
-field_note_updated: "2026-12-03T19:56:03Z"
+field_note_updated: "2026-12-04T07:42:50Z"
 title: Working with World Cup results
 permalink: /world-cup-results/
 description: "Look up every match for a team in Excel or your browser. Compare regulation, extra-time and shoot-out scores across five men’s World Cups."
@@ -11,7 +11,7 @@ image:
 
 # Working with World Cup results
 
-For editors using historical tournament results. The first four activities use the published OpenFootball-based dataset. The report-desk activity uses a separately labelled fictional exercise.
+Explore results from five men’s World Cups using the published OpenFootball records. [Load the matches in Python]({{ '/world-cup-scorelines-duckdb/#load-the-matches-in-python' | relative_url }}) to check the three scores in the 2022 final, or look up a team below. The report-desk exercise uses fictional records.
 
 ## Follow your team from the group stage to its last match
 

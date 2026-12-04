@@ -18,6 +18,8 @@ The explorer loads SQLite in your browser. You can search, filter and run SQL wi
 
 For a report or class presentation, [download the editorial chart, caption and data credit](../../press/world-cup-knockout-results.md). [Gráfico y datos en español](../../press/eliminatorias-del-mundial.md).
 
+[Load all 360 matches in Python with Croissant](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-scorelines-duckdb/#load-the-matches-in-python) and reproduce the three scoring phases of the 2022 final.
+
 [Compare group and knockout scorelines in DuckDB](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-scorelines-duckdb/) or [download the complete match table as Parquet](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-matches.parquet). To rebuild the file from the SQLite snapshot, install DuckDB for Python and run `python build_parquet.py` from this directory.
 
 ## Follow one team's tournament
