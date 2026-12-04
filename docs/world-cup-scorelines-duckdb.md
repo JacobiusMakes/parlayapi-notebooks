@@ -3,7 +3,7 @@ layout: default
 title: Which World Cup scorelines became more common?
 description: "Query 360 men's World Cup matches in DuckDB, compare scorelines across five tournaments and download the match-level Parquet data."
 permalink: /world-cup-scorelines-duckdb/
-field_note_updated: "2026-12-04T07:42:50Z"
+field_note_updated: "2026-12-04T14:00:48Z"
 croissant: /downloads/world-cup-matches.croissant.json
 ---
 
@@ -48,6 +48,8 @@ WHERE tournament = 2018 AND stage = 'Group'
 ```
 
 ## Load the matches in Python
+
+Download the 360 matches as [CSV](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/world-cup-scorelines-v1/matches.csv) for a spreadsheet or [Parquet]({{ '/downloads/world-cup-matches.parquet' | relative_url }}) for DuckDB or pandas. Each row is one match. Use `tournament` and `source_row` together to identify it across both files.
 
 Was the 2022 final a 4–2 win in regulation? The [Croissant dataset description]({{ page.croissant | relative_url }}) gives regulation, extra time and shoot-outs their own fields. The following example downloads the match table and looks up Argentina–France by its tournament and OpenFootball row number.
 
