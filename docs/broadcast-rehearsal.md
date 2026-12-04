@@ -2,8 +2,8 @@
 layout: default
 title: Rehearsing a sports broadcast
 permalink: /broadcast-rehearsal/
-description: "Drag a 1920 × 1080 fictional sports ticker into OBS. Cue the Owls–Foxes matchup, watch the eight-second change and check that the prices clear your scorebug."
-field_note_updated: "2026-12-03T23:38:22Z"
+description: "Rehearse an eight-second sports ticker in landscape or portrait. Check the fictional matchup and prices against a scorebug, phone captions and reaction buttons."
+field_note_updated: "2026-12-04T00:43:05Z"
 ---
 
 # Rehearsing a sports broadcast
@@ -17,6 +17,12 @@ The Harbor Owls are about to tip off. Put their fictional matchup over your rehe
 To check the timing first, [preview the ticker on a dark background](https://jacobiusmakes.github.io/parlayapi-notebooks/broadcast-assets/rehearsal.html?bg=1) in a desktop browser. The OBS link keeps the background transparent. Once loaded, the three fictional matchups rotate locally without an odds request.
 
 For an offline venue, [download rehearsal.html](https://github.com/JacobiusMakes/parlayapi-obs-overlay/releases/download/rehearsal-v1.0/rehearsal.html) ahead of time. In the Browser source properties select **Local file** and choose the download.
+
+## Rehearse a vertical scene
+
+For a 9:16 clip, [drag the portrait ticker into OBS](https://jacobiusmakes.github.io/parlayapi-notebooks/broadcast-assets/portrait-rehearsal.html?layer-name=Portrait%20sports%20rehearsal&layer-width=1080&layer-height=1920). Use a **1080 × 1920** scene and Browser source. If you add the source manually, paste the link into its URL field and enter the same dimensions.
+
+[Preview the portrait layout](https://jacobiusmakes.github.io/parlayapi-notebooks/broadcast-assets/portrait-rehearsal.html?bg=1) or [download the offline file](https://github.com/JacobiusMakes/parlayapi-obs-overlay/releases/download/portrait-rehearsal-v1/portrait-rehearsal.html). With captions and player controls visible on your phone, read both teams, both prices and the fictional-data label. The card sits left of the reaction rail and leaves the bottom quarter open. Check each app you plan to publish to.
 
 ## Give the operator an eight-second cue
 
