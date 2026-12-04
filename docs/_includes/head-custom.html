@@ -1,2 +1,5 @@
 {% include head-custom-google-analytics.html %}
 <link rel="alternate" type="application/atom+xml" title="ParlayAPI Field Notes" href="{{ '/field-notes.atom.xml' | relative_url }}">
+{% if page.croissant %}
+<link rel="alternate" type="application/ld+json" href="{{ page.croissant | absolute_url }}">
+{% endif %}

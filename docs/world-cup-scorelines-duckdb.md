@@ -3,7 +3,8 @@ layout: default
 title: Which World Cup scorelines became more common?
 description: "Query 360 men's World Cup matches in DuckDB, compare scorelines across five tournaments and download the match-level Parquet data."
 permalink: /world-cup-scorelines-duckdb/
-field_note_updated: "2026-12-02T18:40:42Z"
+field_note_updated: "2026-12-04T07:42:50Z"
+croissant: /downloads/world-cup-matches.croissant.json
 ---
 
 # Which World Cup scorelines became more common?
@@ -46,6 +47,28 @@ WHERE tournament = 2018 AND stage = 'Group'
   AND regulation1 = 0 AND regulation2 = 0;
 ```
 
+## Load the matches in Python
+
+Was the 2022 final a 4–2 win in regulation? The [Croissant dataset description]({{ page.croissant | relative_url }}) gives regulation, extra time and shoot-outs their own fields. The following example downloads the match table and looks up Argentina–France by its tournament and OpenFootball row number.
+
+[Open the Python notebook in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/match-phases.ipynb) to count the knockout matches in each edition that went beyond 90 minutes and choose a final to inspect.
+
+To use your own Python environment, install the reader with `python -m pip install mlcroissant==1.1.1`, then run the example below.
+
+```python
+import mlcroissant as mlc
+
+url = "https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-matches.croissant.json"
+matches = mlc.Dataset(url).records(record_set="matches")
+final = next(row for row in matches
+             if (row["matches/tournament"], row["matches/source_row"]) == (2022, 64))
+
+for phase in ("regulation", "extra_time", "shootout"):
+    print(phase, final[f"matches/{phase}1"], final[f"matches/{phase}2"])
+```
+
+The output reads `regulation 2 2`, `extra_time 3 3` and `shootout 4 2`. The extra-time score includes regulation. The last pair counts converted penalties. In matches that ended in regulation, the two later phases have missing values (`None`).
+
 ## What one row represents
 
 The file contains all 360 matches in the five men's World Cups from 2010 through 2026. Tournament and source row identify each match. Team order follows the source. Regulation includes stoppage time. Extra-time columns contain the cumulative score when that phase was played. Shoot-out columns contain converted kicks. A missing phase stays null.
@@ -64,6 +87,9 @@ Match data comes from [OpenFootball’s CC0 records](https://github.com/openfoot
   "isBasedOn": "https://github.com/openfootball/worldcup.json/tree/516d3825c3bd23fdc298c4014e84bde78f2d4965",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "isAccessibleForFree": true,
-  "distribution": {"@type": "DataDownload", "encodingFormat": "application/vnd.apache.parquet", "contentUrl": "{{ '/downloads/world-cup-matches.parquet' | absolute_url }}"}
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "application/vnd.apache.parquet", "contentUrl": "{{ '/downloads/world-cup-matches.parquet' | absolute_url }}"},
+    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/world-cup-scorelines-v1/matches.csv"}
+  ]
 }
 </script>

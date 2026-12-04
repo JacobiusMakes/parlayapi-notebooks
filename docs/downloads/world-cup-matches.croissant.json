@@ -1,0 +1,332 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "Men’s World Cup match scorelines, 2010–2026",
+  "description": "One match per row for all 360 matches in the 2010, 2014, 2018, 2022 and 2026 men’s World Cups. The table separates regulation goals, cumulative goals after extra time and converted shoot-out kicks. Tournament and source row identify a match in the pinned OpenFootball files.",
+  "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-scorelines-duckdb/",
+  "version": "1.0.0",
+  "datePublished": "2026-11-26",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "OpenFootball",
+    "url": "https://github.com/openfootball"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "ParlayAPI",
+    "url": "https://parlay-api.com"
+  },
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "isBasedOn": "https://github.com/openfootball/worldcup.json/tree/516d3825c3bd23fdc298c4014e84bde78f2d4965",
+  "citeAs": "OpenFootball, World Cup match records (CC0 1.0). Match-level scorelines compiled by ParlayAPI, version 1.0.0, 2026.",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "matches.csv",
+      "name": "matches.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/world-cup-scorelines-v1/matches.csv",
+      "contentSize": "27062 B",
+      "sha256": "5ca1ab5128925628e34b6def00b0530ee16d1b393a55720f6727e20199e42d4f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "world-cup-matches.parquet",
+      "name": "world-cup-matches.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-matches.parquet",
+      "contentSize": "8518 B",
+      "sha256": "63fdfce4b79105f4cda1a0ed053d3bb8d765a95a4d608eaa655b51ab881f3cc5"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "matches",
+      "name": "matches",
+      "description": "One row per match, in OpenFootball source order within each tournament.",
+      "key": [
+        {
+          "@id": "matches/tournament"
+        },
+        {
+          "@id": "matches/source_row"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "matches/tournament",
+          "name": "tournament",
+          "description": "Year of the tournament.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "tournament"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/source_row",
+          "name": "source_row",
+          "description": "One-based match position within the pinned tournament JSON file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "source_row"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/match_date",
+          "name": "match_date",
+          "description": "Calendar date recorded for the match by OpenFootball.",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "match_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/stage",
+          "name": "stage",
+          "description": "Tournament stage, normalized across the five source files.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "stage"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/group_name",
+          "name": "group_name",
+          "description": "Group label from the source. Empty in knockout matches.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "group_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/team1",
+          "name": "team1",
+          "description": "First team in the original match record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "team1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/team2",
+          "name": "team2",
+          "description": "Second team in the original match record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "team2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/regulation1",
+          "name": "regulation1",
+          "description": "Team 1 goals at the end of regulation, including stoppage time.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "regulation1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/regulation2",
+          "name": "regulation2",
+          "description": "Team 2 goals at the end of regulation, including stoppage time.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "regulation2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/extra_time1",
+          "name": "extra_time1",
+          "description": "Team 1 cumulative goals at the end of extra time, including regulation. Empty when that phase was not played.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "extra_time1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/extra_time2",
+          "name": "extra_time2",
+          "description": "Team 2 cumulative goals at the end of extra time, including regulation. Empty when that phase was not played.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "extra_time2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/shootout1",
+          "name": "shootout1",
+          "description": "Team 1 converted kicks in the separate penalty shoot-out. Empty when that phase was not played.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "shootout1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/shootout2",
+          "name": "shootout2",
+          "description": "Team 2 converted kicks in the separate penalty shoot-out. Empty when that phase was not played.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "shootout2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/decision",
+          "name": "decision",
+          "description": "Phase that decided the match, or Draw for a tied group match.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "decision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "matches/winner",
+          "name": "winner",
+          "description": "Winning team across the phases played. Empty for a group-stage draw.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "matches.csv"
+            },
+            "extract": {
+              "column": "winner"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
