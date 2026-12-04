@@ -4,11 +4,13 @@
 import argparse
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+import getpass
 import http.client
 import json
 import os
 import sys
 import time
+import warnings
 from urllib.parse import urlencode
 
 HOST = "parlay-api.com"
@@ -24,8 +26,12 @@ METHODS = {
 }
 
 
+class IncompleteCoverage(ValueError):
+    """The response cannot establish complete coverage counts."""
+
+
 def fetch(key):
-    if not key or any(ord(c) < 32 or ord(c) > 126 for c in key):
+    if not key or not key.strip() or any(ord(c) < 32 or ord(c) > 126 for c in key):
         raise ValueError("Set PARLAY_API_KEY to your own API key.")
     query = urlencode(
         dict(
@@ -49,11 +55,18 @@ def fetch(key):
                 f"API returned HTTP {response.status}; no redirect or retry attempted."
             )
         if (response.getheader("x-result-has-more") or "").lower() != "false":
-            raise ValueError(
+            raise IncompleteCoverage(
                 "Incomplete or unconfirmed result set. Refusing coverage counts."
             )
         if "application/json" not in (response.getheader("Content-Type") or "").lower():
             raise ValueError("Expected JSON response.")
+        length = response.getheader("Content-Length")
+        if length is not None:
+            if not length.isascii() or not length.isdecimal():
+                raise ValueError("Invalid response length.")
+            length = int(length)
+            if length > MAX_BYTES:
+                raise ValueError("Response exceeds 2 MiB.")
         chunks, total = [], 0
         while True:
             remaining = deadline - time.monotonic()
@@ -68,6 +81,8 @@ def fetch(key):
             if total > MAX_BYTES:
                 raise ValueError("Response exceeds 2 MiB.")
             chunks.append(chunk)
+        if length is not None and total != length:
+            raise IncompleteCoverage("Response ended before the declared length.")
         return json.loads(b"".join(chunks))
     finally:
         connection.close()
@@ -175,10 +190,16 @@ def demo(now):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--demo",
         action="store_true",
         help="Synthetic local examples; no network or key used.",
+    )
+    mode.add_argument(
+        "--prompt-key",
+        action="store_true",
+        help="Make one private request with a key entered at a hidden terminal prompt.",
     )
     parser.add_argument(
         "--player", help="Exact case-sensitive fighter name; filters locally."
@@ -191,9 +212,19 @@ def main():
     args = parser.parse_args()
     try:
         now = datetime.now(timezone.utc)
-        payload = (
-            demo(now) if args.demo else fetch(os.environ.get("PARLAY_API_KEY", ""))
-        )
+        if args.demo:
+            payload = demo(now)
+        else:
+            if args.prompt_key:
+                if not sys.stdin.isatty():
+                    print("Open an interactive terminal to use --prompt-key.", file=sys.stderr)
+                    return 1
+                with warnings.catch_warnings():
+                    warnings.simplefilter("error", getpass.GetPassWarning)
+                    key = getpass.getpass("ParlayAPI key (hidden): ")
+            else:
+                key = os.environ.get("PARLAY_API_KEY", "")
+            payload = fetch(key)
         summary = summarize(
             payload, now=datetime.now(timezone.utc), player=args.player, day=args.date
         )
@@ -210,6 +241,12 @@ def main():
             )
         )
         return 0
+    except (IncompleteCoverage, http.client.IncompleteRead):
+        print("Incomplete or unconfirmed response. No coverage counts available.", file=sys.stderr)
+        return 1
+    except (EOFError, getpass.GetPassWarning):
+        print("Hidden key entry unavailable or cancelled.", file=sys.stderr)
+        return 1
     except (ValueError, OSError, http.client.HTTPException):
         # Never print server bodies, headers, keys, URLs, or exception text.
         print(

@@ -1,41 +1,42 @@
 # Which UFC method-of-victory markets can I actually get?
 
-Check your own account for pre-fight fighter-to-win-by-decision, submission and knockout selections across FanDuel, DraftKings and Novig. This recipe makes **one request**, then prints a private count by sportsbook and exact method, with the youngest and oldest collector observation ages. It does not print or save prices.
+Check your own account for pre-fight fighter-to-win-by-decision, submission and knockout selections across FanDuel, DraftKings and Novig. In account mode the recipe makes one request and counts returned selections for events with a future scheduled start. It groups them by sportsbook and exact method, with the youngest and oldest collector observation ages. It does not print or save prices.
 
 FanDuel and DraftKings pre-match delivery was verified on September 9, 2026. Novig is included in the same request. Availability changes by event and sportsbook; an empty result is not evidence that a sportsbook itself has no markets. Fanatics and theScore Bet method coverage is unverified and is not claimed here.
 
 ## Try the code without an account
 
-Requires Python 3.10 or newer, no packages:
+[Download the Python recipe](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/ufc-methods-reader-v1/ufc_methods.py). Open a terminal in the folder containing `ufc_methods.py`. The file runs with Python 3.10 or newer and uses only the standard library.
 
 ```sh
-python3 labs/ufc-methods/ufc_methods.py --demo
+python3 ufc_methods.py --demo
 ```
 
-The demo uses invented fighters and timestamps, never current odds. It ignores account keys and makes no network requests.
+On Windows, use `py` in place of `python3`. The demo uses invented fighters and clocks and runs offline.
+
+| Book in the fictional card | Method returned for Example Fighter A | Selections |
+|---|---|---:|
+| DraftKings | KO/TKO/DQ | 1 |
+| FanDuel | KO/TKO | 1 |
+| Novig | Submission | 1 |
+
+Example Fighter B is on the same card. Does that tell you whether the sample contains a submission selection for B? Run the filter and check the `coverage` list.
+
+```sh
+python3 ufc_methods.py --demo --player "Example Fighter B"
+```
+
+The list is empty. Every fictional selection names Fighter A. Switch the filter to `"Example Fighter A"` to see all three groups, including the two distinct knockout rules.
 
 ## Check your own coverage
 
-Create or use your [ParlayAPI account](https://parlay-api.com/signup), then find your key in the dashboard. Consult [endpoint access and documentation](https://parlay-api.com/docs) and [plan allowances](https://parlay-api.com/pricing).
-
-Set `PARLAY_API_KEY` in your private shell environment. Avoid putting the key in saved code or shell history. In Bash, this hidden prompt sets it for this session:
-
-```bash
-read -r -s -p 'ParlayAPI key: ' PARLAY_API_KEY
-printf '\n'
-export PARLAY_API_KEY
-python3 labs/ufc-methods/ufc_methods.py
-unset PARLAY_API_KEY
-```
-
-Optional filters operate locally, without extra API requests:
+For a private check, [create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=coverage_recipe&utm_campaign=ufc_methods_first_run) or sign in to your existing dashboard. Review [plan allowances](https://parlay-api.com/pricing) and the [endpoint documentation](https://parlay-api.com/docs) before using a key. Each private run attempts one account request after you enter your key. The route can consume credits, including when a local filter finds no matches.
 
 ```sh
-python3 labs/ufc-methods/ufc_methods.py --player 'Your Exact Fighter Name'
-python3 labs/ufc-methods/ufc_methods.py --date 2026-09-12
+python3 ufc_methods.py --prompt-key
 ```
 
-The date is a UTC event date, not a card label. The example date is the September 2026 Noche weekend; change it for your event.
+Enter your own key at the hidden prompt. To narrow the report, add `--player "Your Exact Fighter Name"` or `--date YYYY-MM-DD` to that command. The date is the UTC event date. Both filters run on the response already received. For existing private automation, the default invocation continues to read `PARLAY_API_KEY` from its environment.
 
 ## Keep different settlement rules separate
 
@@ -50,15 +51,9 @@ The script never merges KO/TKO with KO/TKO/DQ. Check each sportsbook's settlemen
 
 ## The underlying request
 
-If you prefer curl, this equivalent request returns the **full private props response, including prices**:
+The recipe sends a GET to `/v1/sports/mma_mixed_martial_arts/props` with your key in the `X-API-Key` header. It sets `bookmakers=fanduel,draftkings,novig`, `markets=method_of_victory`, `oddsFormat=american` and `limit=500`. The API response can contain prices. The report prints aggregate counts, label mismatches and observation ages. A count alone cannot establish that a selection has a usable price.
 
-```bash
-curl --fail --silent --show-error --max-time 15 \
-  'https://parlay-api.com/v1/sports/mma_mixed_martial_arts/props?bookmakers=fanduel,draftkings,novig&markets=method_of_victory&oddsFormat=american&limit=500' \
-  -H "X-API-Key: ${PARLAY_API_KEY}"
-```
-
-Use the Python script for bounded coverage counts: it caps the body at 2 MiB, uses a 15-second socket timeout and body-read deadline, makes no retries or redirects, and refuses a truncated or unconfirmed `x-result-has-more` header. It validates timestamps and required labels, and reports exact fighter-label disagreements alongside counts. It does not paginate, poll, or export results.
+Use the Python script for bounded coverage counts: it caps the body at 2 MiB, uses a 15-second socket timeout and body-read deadline, makes no retries or redirects, and requires `x-result-has-more: false` and checks the received byte count when the server supplies a content length. It validates timestamps and required labels, and reports exact fighter-label disagreements alongside counts. A short transfer or an unconfirmed final page exits with an error and withholds the counts. The script makes no additional page requests.
 
 Keep your account responses and executed outputs private. Do not publish live data, screenshots of account results, or keys in shared notebooks, repositories or websites. This is a bring-your-own-key client recipe, not a public odds feed or permission to redistribute data.
 
