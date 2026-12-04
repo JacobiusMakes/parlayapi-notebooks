@@ -4,9 +4,27 @@ This notebook checks whether a single fixture has a complete set of closing home
 
 [Download the classroom worksheet and answer key (2-page PDF)](https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/labs/historical-match/match-worksheet.pdf). Print the first page for participants and keep the second for discussion.
 
-1. Run all cells with the default `SOURCE = "practice"`. Two matches share the same teams on different dates. The first is missing its closing draw price.
-2. To use your own file, set `SOURCE = "local"`, point `LOCAL_CSV` at your UTF-8 CSV, and enter its division, date, home team and away team in `LOCAL_MATCH`. Keep private data on your own machine by running Jupyter locally.
-3. Compare the output to the three Bet365 closing columns in the source row. The report preserves missing prices and flags ambiguous matches. The notebook includes an answer key for the practice exercise.
+## Try both modes with one download
+
+[Download the football fixture workshop](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/football-fixture-workshop-v1/football-fixture-workshop.zip). Extract the ZIP and open `closing-odds.ipynb` in a local Python 3 Jupyter notebook. The ZIP includes the worksheet and six invented rows in `season.csv`. The notebook uses Python's standard library and reads the CSV beside it. If you cloned the repository, copy [fictional-season.csv](fictional-season.csv) to `season.csv` beside the notebook before running local mode.
+
+1. Run all cells in **practice** mode. For Harbor FC at home to Valley FC on 16 August, the closing draw is missing.
+2. In the first code cell, change only `SOURCE = "practice"` to `SOURCE = "local"`. Run all cells again. The same fixture now has all three prices in the separate teaching file. Check that the source printed is `season.csv`.
+3. Keep the home and away teams fixed. Change the division or date in `LOCAL_MATCH` and predict the report before rerunning. The file uses day/month/year.
+
+| Division | Date | Answer for Harbor FC at home to Valley FC |
+| --- | --- | --- |
+| T0 | 16/08/2024 | One row. Closing home 2.30, draw 3.25, away 3.10. |
+| T1 | 16/08/2024 | One row in a different division. Prices are 1.95, 3.55 and 4.00. |
+| T0 | 23/08/2024 | One row with a missing closing draw. The 3.40 draw is from before the close. |
+| T0 | 30/08/2024 | Two conflicting rows match. The report says `ambiguous` and leaves prices unresolved. |
+| T0 | 06/09/2024 | Zero matching rows. This file contains no record for that fixture. |
+
+The practice rows and the local CSV are separate fictional datasets. Their price differences teach source selection. They describe no real match or price movement.
+
+## Use a CSV from your project
+
+Run Jupyter locally for a private file. Set `SOURCE = "local"`, point `LOCAL_CSV` at your authorized UTF-8 CSV and enter its division, date, home team and away team in `LOCAL_MATCH`. The report reads the three closing columns from the matching fixture. Keep the pre-closing observations separate.
 
 The practice data is invented. The field names follow [Football-Data.co.uk’s column definitions](https://www.football-data.co.uk/notes.txt). The publisher describes its free data as intended for private individuals and restricts commercial and automated uses. Check [its data-use notice](https://www.football-data.co.uk/data.php) for your project.
 
