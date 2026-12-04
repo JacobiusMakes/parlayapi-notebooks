@@ -51,6 +51,8 @@ WHERE tournament = 2018 AND stage = 'Group'
 
 Download the 360 matches as [CSV](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/world-cup-scorelines-v1/matches.csv) for a spreadsheet or [Parquet]({{ '/downloads/world-cup-matches.parquet' | relative_url }}) for DuckDB or pandas. Each row is one match. Use `tournament` and `source_row` together to identify it across both files.
 
+[Play the five-finals quiz]({{ '/world-cup-finals-quiz/' | relative_url }}). Pick the one men's World Cup final since 2010 that was settled in regulation, then open its scorecard.
+
 Was the 2022 final a 4–2 win in regulation? The [Croissant dataset description]({{ page.croissant | relative_url }}) gives regulation, extra time and shoot-outs their own fields. The following example downloads the match table and looks up Argentina–France by its tournament and OpenFootball row number.
 
 [Open the Python notebook in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/match-phases.ipynb) to count the knockout matches in each edition that went beyond 90 minutes and choose a final to inspect.
