@@ -1,0 +1,51 @@
+---
+layout: default
+title: Which World Cup final finished in 90 minutes?
+description: "Five men's World Cup finals. Only one was settled in regulation. Pick a match and reveal its score at 90 minutes, after extra time and on penalties."
+permalink: /world-cup-finals-quiz/
+field_note_updated: "2026-12-04T14:48:00Z"
+---
+<style>
+  .finals { max-width: 43rem; }
+  .finals h1 { line-height: 1.1; }
+  .finals details { margin: .65rem 0; border: 1px solid #b9c7c2; border-radius: .45rem; overflow: hidden; }
+  .finals summary { cursor: pointer; padding: .9rem 1rem; background: #f0f6f3; color: #183d30; font-weight: 650; }
+  .finals summary:focus-visible { outline: 3px solid #135eac; outline-offset: -4px; }
+  .finals summary time { display: inline-block; min-width: 3rem; font-variant-numeric: tabular-nums; }
+  .finals .answer { padding: 1rem; }
+  .finals .phases { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0 0 .8rem; }
+  .finals .phases div { min-width: 5rem; }
+  .finals .phases dt { font-size: .85rem; color: #46554d; font-style: normal; }
+  .finals .phases dd { padding: 0; margin: .15rem 0; font-size: 1.25rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+  .finals .source { font-size: .9rem; }
+</style>
+<div class="finals">
+<h1>Which World Cup final finished in 90 minutes?</h1>
+<p>Five men's finals, five trophies. Only one of these matches had a winner at the end of regulation, including stoppage time. Pick a final to check your call.</p>
+
+{% for match in site.data.world_cup_finals %}
+<details id="final-{{ match.tournament }}">
+  <summary><time datetime="{{ match.tournament }}">{{ match.tournament }}</time> {{ match.team1 }} vs {{ match.team2 }}</summary>
+  <div class="answer">
+    {% case match.decision %}
+    {% when 'Regulation' %}
+    <p><strong>That's the one.</strong> {{ match.winner }} lifted the trophy after a {{ match.regulation1 }}–{{ match.regulation2 }} win in regulation.</p>
+    {% when 'Extra time' %}
+    <p><strong>This one went to extra time.</strong> The teams were level after 90 minutes. {{ match.winner }} scored the winner in extra time.</p>
+    {% when 'Shoot-out' %}
+    <p><strong>This one went to penalties.</strong> The teams were level twice. {{ match.winner }} won the shoot-out.</p>
+    {% endcase %}
+    <dl class="phases" aria-label="Score in team order">
+      <div><dt>90 minutes</dt><dd>{{ match.regulation1 }}–{{ match.regulation2 }}</dd></div>
+      <div><dt>After extra time</dt><dd>{% if match.extra_time1 and match.extra_time1 != empty %}{{ match.extra_time1 }}–{{ match.extra_time2 }}{% else %}Unplayed{% endif %}</dd></div>
+      <div><dt>Penalties</dt><dd>{% if match.shootout1 and match.shootout1 != empty %}{{ match.shootout1 }}–{{ match.shootout2 }}{% else %}Unplayed{% endif %}</dd></div>
+    </dl>
+    <a class="source" href="https://github.com/openfootball/worldcup.json/blob/516d3825c3bd23fdc298c4014e84bde78f2d4965/{{ match.tournament }}/worldcup.json">OpenFootball match {{ match.source_row }} in {{ match.tournament }}</a>
+  </div>
+</details>
+{% endfor %}
+
+<h2>Check the match sheet</h2>
+<p>Scores follow the team order shown. The extra-time score includes goals from regulation. Penalty kicks get their own column. <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/world-cup-scorelines-v1/matches.csv">Download all 360 matches as CSV</a> and filter <code>stage</code> to <code>Final</code> to reproduce the five scorecards.</p>
+<p><a href="{{ '/world-cup-scorelines-duckdb/#load-the-matches-in-python' | relative_url }}">Work with the match data in Python</a>. For a project that also tracks bookmaker prices, <a href="https://parlay-api.com/try">inspect the public odds preview</a> or <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=football_quiz&amp;utm_campaign=world_cup_finals_quiz">create a ParlayAPI account</a>.</p>
+</div>
