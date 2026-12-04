@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Sports data reading desk</title>
+  </head>
+  <body>
+    <outline text="Sports data reading desk">
+      <outline text="nba_api releases" type="rss" xmlUrl="https://github.com/swar/nba_api/releases.atom" htmlUrl="https://github.com/swar/nba_api/releases"/>
+      <outline text="R Weekly" type="rss" xmlUrl="https://rweekly.org/atom.xml" htmlUrl="https://rweekly.org/"/>
+      <outline text="ParlayAPI changelog" type="rss" xmlUrl="https://parlay-api.com/changelog.rss" htmlUrl="https://parlay-api.com/changelog"/>
+      <outline text="ParlayAPI Field Notes" type="rss" xmlUrl="https://jacobiusmakes.github.io/parlayapi-notebooks/field-notes.atom.xml" htmlUrl="https://jacobiusmakes.github.io/parlayapi-notebooks/"/>
+    </outline>
+  </body>
+</opml>

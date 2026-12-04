@@ -52,3 +52,5 @@ Editors can [download the ParlayAPI media kit]({{ "/media-kit/" | relative_url }
 
 
 [Subscribe to Field Notes in your feed reader]({{ '/field-notes.atom.xml' | relative_url }}) for new and updated exercises.
+
+[Import the sports data reading list]({{ "/sports-data-reading-desk/" | relative_url }}) to follow NBA client releases, R Weekly, the service changelog and Field Notes together.
