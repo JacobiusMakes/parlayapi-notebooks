@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [How long was Game 7 tied?]({{ '/nhl-game-seven-clock/' | relative_url }}) Rebuild the four score intervals from Florida’s 2024 Stanley Cup clincher.
+
 - [What if Portugal’s shot had gone in?]({{ '/womens-world-cup-group-e/' | relative_url }}) Change the final score and replay who advanced from Group E at the 2023 Women’s World Cup.
 
 - [Find the NFL games that got close in the fourth quarter]({{ '/nfl-fourth-quarter/' | relative_url }}). Look up all 272 games from the 2025 regular season.

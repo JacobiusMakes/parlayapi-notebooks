@@ -1,0 +1,48 @@
+{
+  "game_id": 2023030417,
+  "away": "EDM",
+  "home": "FLA",
+  "final_goals": [
+    1,
+    2
+  ],
+  "intervals": [
+    {
+      "from_s": 0,
+      "to_s": 267,
+      "away_goals": 0,
+      "home_goals": 0,
+      "leader": "tied",
+      "seconds": 267
+    },
+    {
+      "from_s": 267,
+      "to_s": 404,
+      "away_goals": 0,
+      "home_goals": 1,
+      "leader": "FLA",
+      "seconds": 137
+    },
+    {
+      "from_s": 404,
+      "to_s": 2111,
+      "away_goals": 1,
+      "home_goals": 1,
+      "leader": "tied",
+      "seconds": 1707
+    },
+    {
+      "from_s": 2111,
+      "to_s": 3600,
+      "away_goals": 1,
+      "home_goals": 2,
+      "leader": "FLA",
+      "seconds": 1489
+    }
+  ],
+  "seconds_by_leader": {
+    "tied": 1974,
+    "EDM": 0,
+    "FLA": 1626
+  }
+}
