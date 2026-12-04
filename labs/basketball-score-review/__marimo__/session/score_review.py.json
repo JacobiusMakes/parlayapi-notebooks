@@ -1,0 +1,126 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.1",
+    "script_metadata_hash": "151ba675cf3bb8f947bc1afbea86dcf2"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "24a04552133a3d7653292c0a1c7ee8f1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "6c9d5b74b8eea000ccbec1fbad4a3334",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "3409c0329e4137a1e4f233ce3ad52ec3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "e75662e9d78500b95248b5a972420c2e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"a-three-becomes-a-two\">A three becomes a two</h1>\n<span class=\"paragraph\">In a fictional women's pro basketball game, Harbor guard Mara Vale has 22 points after regulation\nand scores four in overtime. The next morning, the scorer changes a third-quarter three to a two.</span>\n<span class=\"paragraph\"><strong>Try it.</strong> Start with Over 25.5 including overtime. Switch from <strong>First final</strong> to\n<strong>Corrected final</strong> and watch the result change. Then choose <strong>Regulation only</strong>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "90f5ae59f666745a1f3980f303e956a7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><div style='display: flex;flex: 1;flex-direction: row;justify-content: flex-start;align-items: normal;flex-wrap: wrap;gap: 0.5rem'><marimo-ui-element object-id='PKri-0' random-id='92df5fde-1c9b-6d48-ae84-40319d6a2661'><marimo-dropdown data-initial-value='&#91;&quot;First final&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eScoring record&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;First final&quot;,&quot;Corrected final&quot;,&quot;Overtime in progress&quot;,&quot;Overtime points missing&quot;,&quot;Played, scored zero&quot;,&quot;Did not play&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='PKri-1' random-id='73ce6f72-fc3b-78ef-7815-f3480262e0fc'><marimo-radio data-initial-value='&quot;Include overtime&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ePeriod scope&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;Include overtime&quot;,&quot;Regulation only&quot;&#93;' data-inline='true' data-disabled='false'></marimo-radio></marimo-ui-element></div><div style='display: flex;flex: 1;flex-direction: row;justify-content: flex-start;align-items: normal;flex-wrap: wrap;gap: 0.5rem'><marimo-ui-element object-id='PKri-2' random-id='02373150-840c-9c39-de19-23227b3beeef'><marimo-dropdown data-initial-value='&#91;&quot;25.5&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ePoints line&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;0&quot;,&quot;21&quot;,&quot;21.5&quot;,&quot;22&quot;,&quot;24.5&quot;,&quot;25&quot;,&quot;25.5&quot;,&quot;26&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='PKri-3' random-id='b187663e-360d-17e6-5ace-866f3596cce4'><marimo-radio data-initial-value='&quot;Over&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eSide&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;Over&quot;,&quot;Under&quot;&#93;' data-inline='true' data-disabled='false'></marimo-radio></marimo-ui-element></div></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "cb882bbe7564443bd8ef7e9ede93d382",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"mara-vale-win\">Mara Vale \u00b7 Win</h2>\n<span class=\"paragraph\"><strong>26 points</strong> in the selected scope \u00b7 Over 25.5 \u00b7 Include overtime</span>\n<span class=\"paragraph\">Harbor beat Summit in overtime. Vale scored four in the extra period.</span></span><span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th style=\"text-align: right;\">Q1</th>\n<th style=\"text-align: right;\">Q2</th>\n<th style=\"text-align: right;\">Q3</th>\n<th style=\"text-align: right;\">Q4</th>\n<th style=\"text-align: right;\">OT</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: right;\">7</td>\n<td style=\"text-align: right;\">6</td>\n<td style=\"text-align: right;\">5</td>\n<td style=\"text-align: right;\">4</td>\n<td style=\"text-align: right;\">4</td>\n</tr>\n</tbody>\n</table></span><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">A dash means no points value was supplied for that period.</span></span></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "7a591015ff1ad5c120fdcb072486b0ad",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"which-grades-changed\">Which grades changed?</h2></span><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">For Vale, <strong>3 of 8</strong> sample lines change grade after the correction for <strong>Over \u00b7 Include overtime</strong>. Switch the side or period scope to compare.</span></span><span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th style=\"text-align: right;\">Points line</th>\n<th>First final</th>\n<th>Corrected final</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: right;\">25</td>\n<td>Win</td>\n<td>Push</td>\n</tr>\n<tr>\n<td style=\"text-align: right;\">25.5</td>\n<td>Win</td>\n<td>Loss</td>\n</tr>\n<tr>\n<td style=\"text-align: right;\">26</td>\n<td>Push</td>\n<td>Loss</td>\n</tr>\n</tbody>\n</table></span></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "ceea3722e23531c694979e2e193d6234",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"what-the-report-can-conclude\">What the report can conclude</h2>\n<span class=\"paragraph\">In this exercise a final total above an Over line or below an Under line wins. Equality is a\npush. Both scopes wait for a final game status. A missing selected period leaves the result\nincomplete, while a player who never enters has no grade. An actual provider or bookmaker\ncan use different participation, correction and settlement rules.</span>\n<span class=\"paragraph\">To see the distinction, select <strong>Overtime points missing</strong> and switch the period scope.\nThen compare <strong>Played, scored zero</strong> with <strong>Did not play</strong>. Orr has a recorded zero. Bell has a\nparticipation record and no score.</span>\n<span class=\"paragraph\">All teams, players and records are fictional. This notebook runs entirely on the supplied\nexamples. <a href=\"https://jacobiusmakes.github.io/parlayapi-notebooks/player-props-checklist/#review-a-score-correction\" rel=\"noopener noreferrer\" target=\"_blank\">ParlayAPI player-props checklist</a></span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

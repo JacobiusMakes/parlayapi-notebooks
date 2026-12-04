@@ -132,6 +132,8 @@ are assumptions and examples, not trading recommendations or profit forecasts.
 
 ## Interactive synthetic lab
 
+[Run the basketball scoring lab](labs/basketball-score-review/README.md). A fictional scorer changes a three to a two. Compare the two finals, switch the overtime rule and see which player-points reports change.
+
 Read [A valid schema can still describe the wrong comparison](labs/odds-comparability/data-contracts.md), a practical article on semantic matching, source timestamps and preserving unresolved candidates, with fictional examples and runnable code.
 
 The [odds comparability lab](https://github.com/JacobiusMakes/parlayapi-notebooks/tree/774d5f347e0d9d36e43d392941efacaf8a7260d3/labs/odds-comparability)
