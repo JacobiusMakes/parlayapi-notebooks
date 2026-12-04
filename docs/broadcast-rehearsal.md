@@ -43,7 +43,7 @@ Click the score graphic once for each call. When the review begins, read back th
 
 For a production rehearsal, [download the single-file scorebug](https://github.com/JacobiusMakes/parlayapi-obs-overlay/releases/download/score-review-v1/score-review.html). Add it as a local **Browser** source in OBS and choose **Interact** to move to the next cue. The landscape and portrait layouts use the same offline file. [Print the one-page cue sheet](https://github.com/JacobiusMakes/parlayapi-obs-overlay/releases/download/score-review-v1/score-review-cues.pdf) or [read the setup instructions](https://github.com/JacobiusMakes/parlayapi-obs-overlay/blob/main/SCORE-REVIEW.md).
 
-If your next step is connecting a scoreboard to event data, [inspect a play-by-play example](https://parlay-api.com/live-odds-api#sample-heading). The five cues above are a scripted rehearsal.
+If your next step is connecting a scoreboard to event data, [inspect a play-by-play example](https://parlay-api.com/live-odds-api?utm_source=github_pages&utm_medium=operator_guide&utm_campaign=obs_score_review#sample-heading). The five cues above are a scripted rehearsal.
 
 ## Give the operator an eight-second cue
 
