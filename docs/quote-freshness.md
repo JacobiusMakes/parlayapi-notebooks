@@ -95,3 +95,7 @@ Connecting a workbook to your own account? [Create a ParlayAPI account](https://
 [All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)
 
 [Test your clock and fixture decisions in the sports desk quiz]({{ '/sports-data-quiz/' | relative_url }}).
+
+## What if I have a source report?
+
+A sportsbook-level poll and an individual quote have different clocks. [Open the source report reader]({{ "/source-quality-reader/" | relative_url }}) to compare the latest source signal with the latest priced archive write. The fictional Harbor example shows a two-second poll age alongside an 81-second archive write age.
