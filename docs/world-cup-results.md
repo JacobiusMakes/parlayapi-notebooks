@@ -13,6 +13,8 @@ image:
 
 Explore results from five men’s World Cups using the published OpenFootball records. [Load the matches in Python]({{ '/world-cup-scorelines-duckdb/#load-the-matches-in-python' | relative_url }}) to check the three scores in the 2022 final, or look up a team below. The report-desk exercise uses fictional records.
 
+[Replay the final minutes of the 2023 Women’s World Cup group stage]({{ '/womens-world-cup-group-e/' | relative_url }}). Change Portugal–United States from 0–0 to 1–0 and compare both tables.
+
 ## Follow your team from the group stage to its last match
 
 [Download the Excel match finder]({{ '/downloads/world-cup-team-finder.xlsx' | relative_url }}) and choose a team and tournament in cell B4. Start with **2022 / Argentina**. Against Saudi Arabia, the 90-minute score reads 1–2. Against France, read across the final row to see 2–2 after regulation, 3–3 after extra time and 4–2 on penalties. Switch to **2022 / France** to see the same shoot-out from the other side.

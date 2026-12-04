@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [What if Portugal’s shot had gone in?]({{ '/womens-world-cup-group-e/' | relative_url }}) Change the final score and replay who advanced from Group E at the 2023 Women’s World Cup.
+
 - [Find the NFL games that got close in the fourth quarter]({{ '/nfl-fourth-quarter/' | relative_url }}). Look up all 272 games from the 2025 regular season.
 
 - [Check a basketball quote in the WordPress copy desk]({{ '/sports-copy-desk/' | relative_url }}). Catch a rematch mix-up and a quote that arrived nine seconds after deadline.

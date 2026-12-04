@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ParlayAPI//Field Notes//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2027-womens-world-cup-final-draw-20261211@parlay-api.com
+DTSTAMP:20261204T114800Z
+DTSTART:20261211T163000Z
+SUMMARY:2027 Women's World Cup final draw
+LOCATION:Museum of Modern Art\, Rio de Janeiro\, Brazil
+DESCRIPTION:Draw start time as announced by FIFA. Viewing availability va
+ ries by territory.
+URL:https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027
+ /articles/watch-draw-fifa-com
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
