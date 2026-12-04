@@ -3,6 +3,11 @@ layout: default
 title: Which NFL games got close in the fourth quarter?
 description: Look up the third-quarter and final scores for all 272 games in the 2025 regular season. See which teams erased a deficit and which only closed the gap.
 permalink: /nfl-fourth-quarter/
+image:
+  path: /nfl-score-assets/baltimore-buffalo-scorecard.png
+  width: 1200
+  height: 630
+  alt: "Baltimore led Buffalo 34–19 after three quarters. Buffalo won 41–40."
 field_note_updated: "2026-12-04T09:28:00Z"
 ---
 
@@ -16,6 +21,8 @@ Across the 2025 NFL regular season, **145 of 272 games** finished tied or within
 | --- | ---: | ---: | ---: |
 | Tied or within 8 | 108 | 28 | 136 |
 | 9+ apart | 37 | 99 | 136 |
+
+[Download the Baltimore–Buffalo score graphic (PNG)]({{ '/nfl-score-assets/baltimore-buffalo-scorecard.png' | relative_url }}).
 
 ## Find a game
 
