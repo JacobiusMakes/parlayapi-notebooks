@@ -50,3 +50,14 @@ summary { cursor: pointer; font-weight: 650; padding-block: .6rem }
   #selectors label:nth-of-type(2) { margin-left: 0 }
   .prices div { padding: 10px }
 }
+#book-prices { max-width: 580px; font-variant-numeric: tabular-nums }
+#book-prices caption { text-align: left; padding-bottom: .55rem; color: #315347; font-size: .9rem }
+#book-prices :is(th, td):not(:first-child) { width: 21%; text-align: right }
+#book-prices tbody th { background: transparent }
+#book-choices { margin: 1.25rem 0 .9rem }
+#book-choices label { display: inline-flex; align-items: center; gap: .45rem; padding: .65rem .9rem .65rem 0; cursor: pointer }
+#book-choices input { width: 1.15rem; height: 1.15rem; accent-color: #19483a }
+#book-result { background: #153d32; color: #fcf8e9; padding: 1rem 1.2rem; max-width: 580px }
+#implied-total { color: #d7fa84; font-size: clamp(1.3rem, 3vw, 1.65rem); font-variant-numeric: tabular-nums }
+#selected-prices { margin: .35rem 0 0 }
+#book-selection pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .85rem 1rem; background: #e4ebd9; max-width: 76ch }

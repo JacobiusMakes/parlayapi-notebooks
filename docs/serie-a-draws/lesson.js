@@ -70,3 +70,35 @@
   renderBoard();
   document.querySelector("#game").hidden = false;
 })();
+
+(() => {
+  const choices = document.getElementById("book-choices");
+  if (!choices) return;
+  const inputs = [...choices.querySelectorAll("input")];
+  const rows = [...document.querySelectorAll("#book-prices tbody tr")];
+  const total = document.getElementById("implied-total");
+  const prices = document.getElementById("selected-prices");
+  const command = document.getElementById("replay-command");
+
+  function compareBooks() {
+    const selected = inputs.filter(input => input.checked).map(input => input.value);
+    if (selected.length === 0) {
+      total.textContent = "Choose a book to calculate a total.";
+      prices.textContent = "";
+      command.parentElement.hidden = true;
+      return;
+    }
+
+    const active = rows.filter(row => selected.includes(row.cells[0].textContent.toLowerCase()));
+    const best = [1, 2, 3].map(col => Math.max(...active.map(row => Number(row.cells[col].textContent))));
+    const implied = best.reduce((sum, price) => sum + 100 / price, 0);
+    total.textContent = implied.toFixed(2) + "% implied total";
+    prices.textContent = "Best decimal prices for home, draw and away: " + best.map(price => price.toFixed(2)).join(" / ") + ".";
+    command.textContent = "uv run arb_scanner.py seriea --input examples/soccer.json --books " +
+      selected.join(",") + " --odds-format decimal";
+    command.parentElement.hidden = false;
+  }
+  choices.addEventListener("change", compareBooks);
+  compareBooks();
+  choices.hidden = false;
+})();
