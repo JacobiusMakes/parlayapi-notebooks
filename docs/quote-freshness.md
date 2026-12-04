@@ -1,6 +1,6 @@
 ---
 layout: default
-field_note_updated: "2026-12-02T18:40:42Z"
+field_note_updated: "2026-12-04T13:43:21Z"
 title: Checking quote freshness
 permalink: /quote-freshness/
 description: "Use a spreadsheet to compare source and receipt times, test a 60-second age limit, and distinguish a missing timestamp from a missing price."
@@ -25,6 +25,12 @@ A 60-second source-age limit excludes East. If the source update field is empty 
 To inspect the timestamp fields on a response for your project, [get a ParlayAPI key](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=quote-freshness&utm_content=worked_answer).
 
 If only some venues appear in a response, [compare the visible average age with a complete fictional feed]({{ '/missing-observations/' | relative_url }}). You can remove the oldest rows or an entire venue.
+
+## Check a market time in a real spreadsheet row
+
+[Download a public NBA moneyline sample as CSV](https://jacobiusmakes.github.io/parlayapi-sheets/). Choose **Fetch NBA preview**, then **Download CSV** if the response has prices. Open the file in Sheets or Excel and choose one event ID, bookmaker and team outcome.
+
+Column F gives the American price. Column G copies the market update time supplied with that price. Record your own UTC review time in a separate column. A blank G leaves the market age unknown. Another bookmaker can report a different time for the same game.
 
 ## Can I tell whether the API took 84 seconds?
 
