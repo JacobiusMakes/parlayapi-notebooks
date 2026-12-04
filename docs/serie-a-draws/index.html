@@ -1,9 +1,9 @@
 ---
 layout: null
 title: The missing draw in a soccer odds feed
-description: Explore 380 Italian Serie A fixtures from 2024/25, then test whether three fictional soccer moneyline boards have a price for every outcome.
+description: Compare 380 Serie A results across two OpenFootball editions, see the ten scores missing from the JSON and try three fictional soccer price boards.
 permalink: /serie-a-draws/
-field_note_updated: "2026-12-04T10:38:00+00:00"
+field_note_updated: "2026-12-04T12:24:00+00:00"
 ---
 <!doctype html>
 <html lang="en">
@@ -42,7 +42,7 @@ field_note_updated: "2026-12-04T10:38:00+00:00"
   </script>
   <link rel="alternate" type="application/atom+xml" title="ParlayAPI Field Notes" href="https://jacobiusmakes.github.io/parlayapi-notebooks/field-notes.atom.xml">
   <link rel="stylesheet" href="./lesson.css">
-  <script src="./lesson.js" defer></script>
+  <script src="./lesson.js?v=season-editions" defer></script>
 </head>
 <body>
 <main>
@@ -58,17 +58,31 @@ field_note_updated: "2026-12-04T10:38:00+00:00"
   <section id="results">
     <h2>Find the draws in the season file</h2>
     <p lang="it"><a href="{{ '/it/corsa-scudetto-2025/' | relative_url }}">In italiano: ricostruisci la corsa scudetto tra Napoli e Inter</a> e scarica i punti delle due squadre, giornata per giornata.</p>
-    <p>OpenFootball records <strong>108 draws in 370 scored fixtures</strong>. A further ten fixtures have a blank final score. All ten are on matchday 38.</p>
+    <p>The JSON snapshot records <strong>108 draws in 370 scored fixtures</strong>. The Italian Football.TXT file adds ten final scores. <a href="#source-check">See what happened on the last matchday.</a></p>
     <div id="selectors" hidden>
+      <label for="edition">Score source</label><select id="edition"><option value="json">JSON snapshot</option><option value="complete">Italian Football.TXT</option></select>
       <label for="round">Matchday</label><select id="round"></select>
       <label for="filter">Show</label>
       <select id="filter"><option value="all">All results</option><option value="draw">Draws</option><option value="unknown">Missing score</option><option value="home">Home wins</option><option value="away">Away wins</option></select>
     </div>
     <p class="count" id="count" aria-live="polite">Matchday 1 · Genoa and Inter finished level.</p>
-    <table><caption class="sr">Full-time results from the source file</caption><thead><tr><th>Home</th><th>Score</th><th>Away</th></tr></thead><tbody id="rows"><tr><td>Genoa CFC</td><td>2–2</td><td>FC Internazionale Milano</td></tr></tbody></table>
+    <table><caption class="sr" id="results-source">Full-time results from the JSON snapshot</caption><thead><tr><th>Home</th><th>Score</th><th>Away</th></tr></thead><tbody id="rows"><tr><td>Genoa CFC</td><td>2–2</td><td>FC Internazionale Milano</td></tr></tbody></table>
     <p class="links"><a href="https://lite.datasette.io/?url=https%3A%2F%2Fraw.githubusercontent.com%2FJacobiusMakes%2Fparlayapi-arb-scanner%2Fmain%2Fexamples%2Fserie-a%2Fserie_a.db#/serie_a/matches?result=draw">Search all 108 draws in Datasette</a> <a href="https://raw.githubusercontent.com/JacobiusMakes/parlayapi-arb-scanner/main/examples/serie-a/serie_a.db">Download the SQLite file</a></p>
     <p class="source"><a href="https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json">OpenFootball’s season file</a> supplies the scores. This SQLite edition credits the source and carries its <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 dedication</a> for the results data. A missing full-time result stays unknown. The archive contains no betting prices.</p>
-    <p><strong>Looking for the final round?</strong> OpenFootball’s <a href="https://github.com/openfootball/italy/blob/e21d2f8d288dae9c906d174ef49b16a62eda534b/2024-25/1-seriea.txt">Italian Football.TXT source</a> lists all ten matchday 38 scores. Matching the home and away clubs shows that none of those ten ended level. Select “Missing score” on matchday 38 to see exactly which fixtures the JSON edition left blank.</p>
+  </section>
+  <section id="source-check" aria-labelledby="comparison-title">
+    <h2 id="comparison-title">Ten blank scores. Eight away wins.</h2>
+    <p>Napoli beat Cagliari 2–0. Inter won 2–0 at Como. In the JSON snapshot both score fields are empty. The Italian Football.TXT file records those results and the other eight on the final matchday.</p>
+    <table class="source-table"><caption>Matchday 38 · May 2025 · Home team listed first</caption>
+      <thead><tr><th scope="col">Fixture</th><th scope="col">May</th><th scope="col">JSON</th><th scope="col">Football.TXT</th></tr></thead>
+      <tbody id="last-round">{% for match in site.data.serie_a_round_38 %}
+        <tr><td><span class="home-club">{{ match.home | escape }}</span><br><span class="away-club">{{ match.away | escape }}</span></td><td><time datetime="{{ match.date }}">{{ match.date | slice: -2, 2 }}</time></td><td>Missing</td><td><strong data-home-goals="{{ match.txt_home_goals }}" data-away-goals="{{ match.txt_away_goals }}">{{ match.txt_home_goals }}–{{ match.txt_away_goals }}</strong></td></tr>
+      {% endfor %}</tbody>
+    </table>
+    <p>All 370 scores in the JSON agree with the Italian file. The last round adds two home wins and eight away wins. That changes the draw rate from <strong>29.2%</strong> (108 of 370 scored fixtures) to <strong>28.4%</strong> (108 of all 380).</p>
+    <p class="links"><a id="away-win-filter" hidden href="?round=38&amp;result=away&amp;edition=complete#results">Show the eight away wins in the explorer</a> <a href="https://raw.githubusercontent.com/JacobiusMakes/parlayapi-arb-scanner/7b5649eb3ca8ca52468bc65efa8133fdbecaefd4/examples/serie-a/season-comparison.csv">Download all 380 paired scores (CSV)</a></p>
+    <p class="source">Compare the <a href="https://github.com/openfootball/football.json/blob/6a225eabc8be1f7e354faa55befe790fea93332d/2024-25/it.1.json">season JSON</a> with <a href="https://github.com/openfootball/italy/blob/e21d2f8d288dae9c906d174ef49b16a62eda534b/2024-25/1-seriea.txt#L631">matchday 38 in Football.TXT</a>. The <a href="https://github.com/JacobiusMakes/parlayapi-arb-scanner/tree/7b5649eb3ca8ca52468bc65efa8133fdbecaefd4/examples/serie-a">Python export</a> pairs fixtures by matchday, date and both clubs.</p>
+    <p>Matching these results to historical odds? <a href="https://parlay-api.com/historical-coverage?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=serie_a_score_archives">Check archive coverage for your sport and source</a>, then verify that the fixture and market you need have a priced observation.</p>
   </section>
   <section id="boards">
     <h2>Would you flag this price board?</h2>
