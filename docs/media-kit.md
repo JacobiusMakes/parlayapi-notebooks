@@ -7,7 +7,7 @@ description: A short founder bio, product facts, downloadable screenshots, capti
 
 # ParlayAPI media kit
 
-**Updated December 1, 2026.** For an interview, a product question or an image in a different format, email [outreach@parlay-api.com](mailto:outreach@parlay-api.com).
+**Updated December 4, 2026.** For an interview, a product question or an image in a different format, email [outreach@parlay-api.com](mailto:outreach@parlay-api.com).
 
 [Download the media kit (ZIP)](parlayapi-media-kit.zip). It contains two screenshots, the channel’s square logo, suggested image captions and a plain-text fact sheet.
 
@@ -36,6 +36,14 @@ Jacob Galperin built ParlayAPI. He maintains open-source tools for working with 
 **Suggested caption.** One request every five minutes for two hours produces 24 planned requests under the entered schedule. The calculator leaves credit usage unknown until the user supplies a unit cost. Captured December 1, 2026. [Full-size PNG](request-budget.png) · [Open the calculator](https://parlay-api.com/tools/api-workload)
 
 For a square brand image, [download the ParlayAPI mark (PNG)](parlayapi-mark.png). Suggested image credit for these assets is **ParlayAPI**.
+
+## NFL fourth-quarter scores
+
+Buffalo trailed Baltimore 34–19 after three quarters in Week 1 of 2025 and won 41–40. Across the regular season, 37 games went from more than eight points apart after three quarters to within eight at the final whistle. Twelve of the trailing teams won.
+
+[Download the 1200 × 630 score graphic (PNG)]({{ '/nfl-score-assets/baltimore-buffalo-scorecard.png' | relative_url }}) · [Find a game and download all 272 scores]({{ '/nfl-fourth-quarter/' | relative_url }})
+
+Suggested credit is **ParlayAPI, using nflverse play-by-play and schedules**. The CSV includes overtime in the final score.
 
 ## Demonstrations and editorial resources
 
