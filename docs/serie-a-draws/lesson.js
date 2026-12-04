@@ -5,6 +5,14 @@
   const filter = document.querySelector("#filter");
   for (let i = 1; i <= season.length; i++) round.add(new Option(String(i), String(i)));
   const query = new URLSearchParams(location.search);
+  const edition = document.querySelector("#edition");
+  const finalScores = new Map();
+  for (const row of document.querySelectorAll("#last-round tr")) {
+    const goals = row.querySelector("[data-home-goals]");
+    const clubs = [row.querySelector(".home-club").textContent, row.querySelector(".away-club").textContent];
+    finalScores.set(JSON.stringify(clubs), [Number(goals.dataset.homeGoals), Number(goals.dataset.awayGoals)]);
+  }
+  if (edition && query.get("edition") === "complete") edition.value = "complete";
   if ([...round.options].some(o => o.value === query.get("round"))) round.value = query.get("round");
   if ([...filter.options].some(o => o.value === query.get("result"))) filter.value = query.get("result");
 
@@ -17,8 +25,13 @@
   function renderRound() {
     const matches = season[Number(round.value) - 1];
     const rows = document.querySelector("#rows");
+    const caption = document.querySelector("#results-source");
+    if (caption && edition) caption.textContent = "Full-time results from " + edition.selectedOptions[0].text;
     rows.replaceChildren();
-    for (const [, home, away, h, a] of matches) {
+    for (const [, home, away, jsonHome, jsonAway] of matches) {
+      const final = edition?.value === "complete" && Number(round.value) === 38
+        ? finalScores.get(JSON.stringify([home, away])) : null;
+      const [h, a] = final || [jsonHome, jsonAway];
       if (filter.value !== "all" && filter.value !== result(h, a)) continue;
       const row = rows.insertRow();
       const score = result(h, a) === "unknown" ? "Missing" : h + "–" + a;
@@ -33,13 +46,18 @@
       const url = new URL(location.href);
       url.searchParams.set("round", round.value);
       url.searchParams.set("result", filter.value);
+      if (edition?.value === "complete") url.searchParams.set("edition", "complete");
+      else url.searchParams.delete("edition");
       history.replaceState(null, "", url);
     }
   }
+  edition?.addEventListener("change", changeRound);
   round.addEventListener("change", changeRound);
   filter.addEventListener("change", changeRound);
   renderRound();
   document.querySelector("#selectors").hidden = false;
+  const awayWinFilter = document.querySelector("#away-win-filter");
+  if (awayWinFilter) awayWinFilter.hidden = false;
 
   const cases = [
     {prices: [120, null, 120], verdict: "missing", reason: "The draw has no price. The two team quotes alone cannot establish a three-way total."},
