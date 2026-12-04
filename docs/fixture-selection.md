@@ -1,9 +1,9 @@
 ---
 layout: default
-field_note_updated: "2026-12-01T03:54:35Z"
+field_note_updated: "2026-12-04T18:44:00Z"
 title: Picking the right game
 permalink: /fixture-selection/
-description: "Disambiguate two games between the same teams. Choose a fixture and a decision time before including a two-sided price in a pregame report."
+description: "Choose the right game and reporting deadline. Try a football classroom exercise where the same home and away teams appear in two divisions on the same date."
 ---
 
 # Picking the right game
@@ -48,6 +48,14 @@ Make a copy of the scope card and clear the scheduled start. The same teams appe
 Run the sample with base R and redirect the output to report.csv. The away row keeps its team, deadline and state even when its price cell is empty.
 
 [Download the R exercise](https://github.com/JacobiusMakes/parlayapiR/releases/tag/fixture-report-v1)
+
+## Which closing draw price belongs in the football report?
+
+Your assignment is Harbor FC at home to Valley FC in division T0 on 16 August 2024. Two fictional rows have that date and those teams. One gives the closing draw as 3.25, the other as 3.55. What field settles it?
+
+[Download the classroom workshop (ZIP)](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/football-fixture-workshop-v1/football-fixture-workshop.zip). Unzip it and open `closing-odds.ipynb` in Jupyter. Set `SOURCE = "local"` and run all cells to read the included `season.csv`. The division selects 3.25 for T0. Change the division in `LOCAL_MATCH` to T1 and rerun to reproduce 3.55.
+
+For a second round, return to T0 and set the date in `LOCAL_MATCH` to `30/08/2024`. This time even the division, date and ordered teams match two rows with conflicting prices. The notebook reports the ambiguity. The ZIP includes a printable worksheet and instructor key.
 
 Need API access for your own fixtures? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=fixture-selection).
 
