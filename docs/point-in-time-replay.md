@@ -64,4 +64,6 @@ The first snapshot shows 1.90. The second shows 2.10. The [CSV format guide](htt
 
 Ready to record updates from your own account? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=point-in-time-replay).
 
-[All six field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)
+[Follow future exercises and changes in your feed reader]({{ "/sports-data-reading-desk/" | relative_url }}).
+
+[All field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/)
