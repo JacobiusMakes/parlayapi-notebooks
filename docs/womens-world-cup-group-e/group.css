@@ -58,6 +58,9 @@ details { margin: .8rem 0; }
 .matches { margin-top: .5rem; }
 .matches caption { text-align: left; color: #465a50; font-size: .83rem; }
 .matches td,.matches th { border-bottom: 1px solid var(--line); padding-left: 0; }
+.draw-slots { max-width: 30rem; text-align: center; }
+.draw-slots thead { border-bottom: 2px solid var(--line); }
+.draw-slots tbody tr { border-bottom: 1px solid var(--line); }
 .draw { border-block: 1px solid var(--line); padding: 1.3rem 0 .4rem; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); padding: .8rem; font-size: .82rem; }
 .frame-link { display: none; }

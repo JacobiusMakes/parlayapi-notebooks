@@ -11,6 +11,12 @@ description: A short founder bio, product facts, downloadable screenshots, capti
 
 [Download the media kit (ZIP)](parlayapi-media-kit.zip). It contains two screenshots, the channel’s square logo, suggested image captions and a plain-text fact sheet.
 
+## Brazil 2027 group draw
+
+Use the one-page desk sheet during the December 11 Women's World Cup draw. Each slot shows its source pot. Brazil is prefilled at A1, and the remaining 31 positions accept a team or a play-off path.
+
+[English PDF (US Letter)]({{ '/womens-world-cup-group-e/brazil-2027-group-draw-sheet.pdf' | relative_url }}) · [Português (PDF A4)]({{ '/womens-world-cup-group-e/pt-br/brasil-2027-ficha-do-sorteio.pdf' | relative_url }}) · [Draw time, calendar and pot lookup]({{ '/womens-world-cup-group-e/' | relative_url }}#rio-2027)
+
 ## Product and founder
 
 ParlayAPI is a sports data API for developers building tools that work with bookmaker odds, player props and historical records. Developers can inspect a public NBA moneyline sample, then evaluate a specific sport, bookmaker and market with their own account. Coverage varies by fixture and source. [Public demo](https://parlay-api.com/try) · [API documentation](https://parlay-api.com/docs)

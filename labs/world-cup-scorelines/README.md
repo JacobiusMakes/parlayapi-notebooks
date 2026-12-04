@@ -6,7 +6,7 @@ Of the 96 knockout-stage matches in the men's World Cups from 2010 through 2026,
 
 The explorer loads SQLite in your browser. You can search, filter and run SQL without an account. For offline work, download the [360-match CSV][csv] or the [SQLite database][db]. Both contain the group stage as well as the knockout rounds.
 
-[Replay Portugal–United States at the 2023 Women’s World Cup](https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/). Use six results from the women’s tournament to see how a 1–0 finish would have changed the two qualifiers in Group E.
+[Replay Portugal–United States at the 2023 Women’s World Cup](https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/). Use six results from the women’s tournament to see how a 1–0 finish would have changed the two qualifiers in Group E. For the December 11 Brazil 2027 draw, use the printable position sheet and pot lookup in [English](https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/#rio-2027) or [Português](https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/pt-br/#rio-2027).
 
 | Tournament | Knockout matches | Decided in regulation | Decided in extra time | Decided on penalties |
 |---:|---:|---:|---:|---:|
