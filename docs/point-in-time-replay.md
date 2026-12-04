@@ -1,6 +1,6 @@
 ---
 layout: default
-field_note_updated: "2026-12-03T13:39:19Z"
+field_note_updated: "2026-12-04T10:13:00Z"
 title: Replaying a decision
 permalink: /point-in-time-replay/
 description: "Replay six fictional quote messages in base R. Use receipt time to work out which price was available when an analyst made a decision."
@@ -53,7 +53,7 @@ In the fictional replay, both legs won. Their separate decimal prices multiply t
 
 ## Replay a local CSV at a millisecond cutoff
 
-[Download the base-R log reader](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1.1/decision-log-kit.zip). In the kit’s separate fictional example, North receives the 2.10 update at 14:00:06.050 UTC. Run the two commands in the extracted directory. Watch only North’s Harbor Owls row. South’s price belongs to a different book.
+[Download the base-R log reader](https://github.com/JacobiusMakes/parlayapiR/releases/download/decision-log-kit-v1.2/decision-log-kit.zip). In the kit’s separate fictional example, North receives the 2.10 update at 14:00:06.050 UTC. Run the two commands in the extracted directory. Watch only North’s Harbor Owls row. South’s price belongs to a different book.
 
 ```sh
 Rscript replay-log.R example-log.csv 2026-10-01T14:00:06.049Z
@@ -61,6 +61,8 @@ Rscript replay-log.R example-log.csv 2026-10-01T14:00:06.050Z
 ```
 
 The first snapshot shows 1.90. The second shows 2.10. The [CSV format guide](https://github.com/JacobiusMakes/parlayapiR/blob/main/tutorials/point-in-time/log-guide.md) explains how to repeat the check on your own log and interpret a withdrawal or conflict.
+
+To try one real observation, use **Start with one NBA preview** in the kit’s README. The capture makes one public request. The adapter uses the market update and your local receipt time to produce one replay row. Run the reader at receipt and one millisecond earlier to see when that row becomes available. [Follow the R example](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time#replay-the-exact-moment-your-sample-arrived).
 
 Ready to record updates from your own account? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=point-in-time-replay).
 
