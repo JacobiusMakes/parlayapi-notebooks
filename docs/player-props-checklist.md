@@ -9,6 +9,14 @@ description: Test a sports data API against one player-points report. Check iden
 
 [Download the six-page buyer checklist (PDF)]({{ "/downloads/player-props-buyer-checklist.pdf" | relative_url }}). Use it with the analyst, engineer and editor who will sign off on the same report.
 
+## Review a score correction
+
+Harbor guard Mara Vale scored 22 points in regulation and four in overtime. The next morning the scorer changed a third-quarter three to a two. An Over 25.5 report including overtime goes from a win to a loss under the rules of this fictional example. A regulation-only report stays below 25.5 on both records.
+
+[Run the basketball scoring lab in your browser](https://molab.marimo.io/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/basketball-score-review/score_review.py/wasm). Switch the scoring record, line, side and period scope. The notebook also shows which three of eight sample lines change grade under each scope. [Read the Python source and run it locally](https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/basketball-score-review).
+
+The exercise uses invented box scores. If your project also needs real bookmaker lines, [inspect the sample below](#inspect-one-row) and [set up an account for your own evaluation](https://parlay-api.com/signup?utm_source=field_guide&utm_medium=python_notebook&utm_campaign=basketball_score_revision).
+
 ## Inspect one row
 
 [Open the keyless NBA player-points sample](https://parlay-api.com/v1/sandbox/sports/basketball_nba/props?markets=player_points). In the December 1, 2026 check, the synthetic response contained a row for Sandbox Tatum, bookmaker key `fanduel`, market `player_points`, and a line of 37.5. The sandbox demonstrates how to parse the response. To evaluate a real report, verify a matching row on your own account.
