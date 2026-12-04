@@ -3,7 +3,7 @@ layout: default
 title: Which NFL games got close in the fourth quarter?
 description: Look up the third-quarter and final scores for all 272 games in the 2025 regular season. See which teams erased a deficit and which only closed the gap.
 permalink: /nfl-fourth-quarter/
-field_note_updated: 2026-12-04T09:28:00Z
+field_note_updated: "2026-12-04T09:28:00Z"
 ---
 
 # Which NFL games got close in the fourth quarter?
