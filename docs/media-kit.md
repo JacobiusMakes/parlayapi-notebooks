@@ -13,7 +13,7 @@ description: A short founder bio, product facts, downloadable screenshots, capti
 
 ## Download captioned sports graphics
 
-[Download all four newsroom PNGs and their credit sheet]({{ '/media-kit/graphics/sports-graphics.zip' | relative_url }}) or [subscribe to Field Notes]({{ '/field-notes.atom.xml' | relative_url }}) for chart attachments. Each PNG carries its caption, creator, source credit and story URL in its XMP metadata. The ZIP also includes those fields as a CSV for editors working in a spreadsheet.
+[Download the newsroom PNGs and their credit sheet]({{ '/media-kit/graphics/sports-graphics.zip' | relative_url }}) or [subscribe to Field Notes]({{ '/field-notes.atom.xml' | relative_url }}) for chart attachments. Each PNG carries its caption, creator, source credit and story URL in its XMP metadata. The ZIP also includes those fields as a CSV for editors working in a spreadsheet.
 
 {% for graphic in site.data.press_graphics %}
 - [{{ graphic.title }} ({{ graphic.lang }}, PNG)]({{ graphic.name | prepend: '/media-kit/graphics/' | relative_url }}). {{ graphic.caption }} {{ graphic.credit }}{% if graphic.license_url %} [{{ graphic.license }}]({{ graphic.license_url }}).{% endif %}

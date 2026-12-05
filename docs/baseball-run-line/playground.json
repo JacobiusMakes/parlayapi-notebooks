@@ -1,0 +1,17 @@
+{
+  "title": "Game 7 · Grade the moneyline and run line",
+  "activeEditor": "script",
+  "autoupdate": true,
+  "markup": {
+    "language": "html",
+    "content": "<main>\n  <p class=\"kicker\">2016 WORLD SERIES · GAME 7</p>\n  <h1>One run was enough to win.</h1>\n  <p>Actual final after ten innings: Chicago 8, Cleveland 7. The prices and run line in this exercise are fictional.</p>\n  <output id=\"scorecard\" aria-live=\"polite\">Loading the scorecard…</output>\n  <p><a href=\"https://jacobiusmakes.github.io/parlayapi-notebooks/baseball-run-line/\" target=\"_blank\" rel=\"noopener noreferrer\">See the scorecard</a> for the source and both full-game markets.</p>\n  <p>To request sports data from your own project, <a href=\"https://parlay-api.com/signup?utm_source=livecodes&amp;utm_medium=playground&amp;utm_campaign=baseball_sdk_playground&amp;utm_content=after_example\" target=\"_blank\" rel=\"noopener noreferrer\">get a ParlayAPI key</a>.</p>\n</main>"
+  },
+  "style": {
+    "language": "css",
+    "content": "body { margin: 0; background: #f7f5ec; color: #192c25; font: 16px/1.5 system-ui, sans-serif; }\nmain { max-width: 40rem; padding: clamp(1rem, 4vw, 3rem); }\n.kicker { color: #376752; font-weight: 700; letter-spacing: .09em; }\nh1 { font: bold clamp(1.8rem, 4vw, 2.6rem)/1.08 Georgia, serif; margin: .5rem 0; }\noutput { display: block; padding: 1rem; border-left: 4px solid #ddad5a; background: #153d30; color: #fff; white-space: pre-line; }\na { color: #246041; text-underline-offset: .16em; }"
+  },
+  "script": {
+    "language": "javascript",
+    "content": "// Start with the real final. Change Chicago to 9 to test a two-run win.\nconst chicagoRuns = 8;\nconst clevelandRuns = 7;\n\n// Change both fictional moneyline prices to -110 to see a 50% share.\nconst chicagoPrice = -150;\nconst clevelandPrice = +130;\n\nconst output = document.querySelector(\"#scorecard\");\nasync function scoreGame() {\n  const { winningSides, chicagoShare } = await import(\"https://cdn.jsdelivr.net/gh/JacobiusMakes/parlayapi-notebooks@190bb4278efecc8677f812f06ca6486c4f08274f/docs/baseball-run-line/markets.js\");\n  const winners = winningSides(chicagoRuns, clevelandRuns);\n  const share = chicagoShare(chicagoPrice, clevelandPrice);\n  if (share === null) throw new Error(\"Use two whole American prices with magnitude 100 or greater.\");\n  output.textContent = [\n    \"Your score: Chicago \" + chicagoRuns + \", Cleveland \" + clevelandRuns,\n    \"Moneyline winner: \" + winners.moneyline,\n    \"Run-line winner: \" + winners.runline,\n    \"Chicago’s no-vig moneyline share: \" + (100 * share).toFixed(1) + \"%\"\n  ].join(\"\\n\");\n}\nscoreGame().catch(error => { output.textContent = error.message; });\n"
+  }
+}

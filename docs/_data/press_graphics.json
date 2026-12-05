@@ -52,5 +52,18 @@
     "width": 1980,
     "height": 1224,
     "bytes": 126279
+  },
+  {
+    "source": "press/chicago-game-seven.png",
+    "name": "chicago-game-seven.png",
+    "story": "/baseball-run-line/",
+    "primary": true,
+    "lang": "en",
+    "title": "Chicago’s one-run win in Game 7",
+    "caption": "Chicago beat Cleveland 8–7 in ten innings in Game 7 of the 2016 World Series. Chicago won the moneyline. A fictional Chicago −1.5 run line would have lost.",
+    "credit": "Graphic by ParlayAPI. Final score from MLB.",
+    "width": 1200,
+    "height": 630,
+    "bytes": 72829
   }
 ]
