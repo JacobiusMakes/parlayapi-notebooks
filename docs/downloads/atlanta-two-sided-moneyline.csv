@@ -1,0 +1,5 @@
+event_id,scheduled_start_utc,response_http_date_utc,reported_market_time_utc,book,market,outcome,american_price
+8cb70b76df89729e0316a68da9ed4bd4,2026-12-05T00:00:00Z,2026-12-04T20:04:35Z,2026-12-04T20:04:07Z,betrivers,h2h,Atlanta Hawks,-122
+8cb70b76df89729e0316a68da9ed4bd4,2026-12-05T00:00:00Z,2026-12-04T20:04:35Z,2026-12-04T20:04:07Z,betrivers,h2h,Philadelphia 76ers,-103
+8cb70b76df89729e0316a68da9ed4bd4,2026-12-05T00:00:00Z,2026-12-04T20:08:40Z,2026-12-04T20:08:07Z,betrivers,h2h,Atlanta Hawks,-110
+8cb70b76df89729e0316a68da9ed4bd4,2026-12-05T00:00:00Z,2026-12-04T20:08:40Z,2026-12-04T20:08:07Z,betrivers,h2h,Philadelphia 76ers,-113
