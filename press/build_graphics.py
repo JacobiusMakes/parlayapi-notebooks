@@ -42,7 +42,7 @@ def build(check):
     items = json.loads(CATALOG.read_text(encoding="utf-8"))
     files = {}
     captions = io.StringIO(newline="")
-    writer = csv.writer(captions)
+    writer = csv.writer(captions, lineterminator="\n")
     writer.writerow(["file", "language", "title", "caption", "credit", "source_page", "graphic_license", "license_url"])
     for item in items:
         source = (ROOT / item["source"]).read_bytes()
