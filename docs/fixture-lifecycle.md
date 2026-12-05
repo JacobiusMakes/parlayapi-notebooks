@@ -55,6 +55,42 @@ With Python 3.9 or later, run the generator locally. Seed 41 reproduces the down
 python3 make_baseball_fixtures.py --seed 72 > baseball-fixtures-72.json
 ```
 
+For a fixed test dependency, [download the version 1 ZIP](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/baseball-fixtures-v1/baseball-fixtures-v1.zip). It includes the 203 observations, generator, tests and checksums. ParlayAPI publishes these fictional fixtures under the [MIT license](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/2860f5f51f88e31e6dbd1f0fc4e99a1604a2883c/LICENSE).
+
 All teams, venues, dates and histories are invented for this baseball scheduling model. The dataset contains no scores, odds or provider records. [Read the fixture checks on GitHub](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/fixture-lifecycle/test_lifecycle.py).
 
 For your own data evaluation, [inspect a public MLB odds sample](https://parlay-api.com/v1/try/baseball_mlb/odds) to see which event identifiers and scheduled starts are present in that response. If you need account access for a particular fixture or market, [get a ParlayAPI key](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=baseball_fixture_lifecycle&utm_content=after_replay). Confirm the coverage and access terms for that request.
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://jacobiusmakes.github.io/parlayapi-notebooks/fixture-lifecycle/#dataset",
+  "name": "Fictional baseball fixture histories for schedule-change tests",
+  "description": "50 fictional baseball fixtures with 203 timestamped observations across 20 scheduling cases. Includes doubleheaders, unknown starts, postponements, neutral venues and overnight resumptions. All teams, venues and observations are invented.",
+  "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/fixture-lifecycle/",
+  "version": "1",
+  "identifier": "https://github.com/JacobiusMakes/parlayapi-notebooks/releases/tag/baseball-fixtures-v1",
+  "creator": {
+    "@type": "Organization",
+    "name": "ParlayAPI",
+    "url": "https://parlay-api.com"
+  },
+  "license": "https://github.com/JacobiusMakes/parlayapi-notebooks/blob/2860f5f51f88e31e6dbd1f0fc4e99a1604a2883c/LICENSE",
+  "isAccessibleForFree": true,
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Fictional baseball fixtures",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/baseball-fixtures.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Version 1 fixtures, generator and tests",
+      "encodingFormat": "application/zip",
+      "contentUrl": "https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/baseball-fixtures-v1/baseball-fixtures-v1.zip"
+    }
+  ]
+}
+</script>
