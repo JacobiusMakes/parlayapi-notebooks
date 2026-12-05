@@ -2,12 +2,37 @@
 layout: default
 title: Can your application use this player prop?
 permalink: /player-props-checklist/
-description: Test a sports data API against one player-points report. Check identity, access, paging cost, observation time and permission to display the result.
+description: Can Friday’s reference price be compared with Sunday’s quote for the same player? Try a two-game exercise, then check identity, period, price and report scope.
+field_note_updated: "2026-12-05T03:54:01Z"
 ---
 
 # Can your application use this player prop?
 
 [Download the six-page buyer checklist (PDF)]({{ "/downloads/player-props-buyer-checklist.pdf" | relative_url }}). Use it with the analyst, engineer and editor who will sign off on the same report.
+
+## Which price belongs to Friday?
+
+Jules Reed plays on Friday and again on Sunday. In these fictional games the same sportsbook offers Over 19.5 points both nights. You have a two-sided reference for Friday. Which price can you compare with it?
+
+| Game | Book | Price for Jules Reed, full game |
+|---|---|---|
+| Friday | Reference | Over 19.5 at −110 and Under 19.5 at −110 |
+| Friday | Second book | Over 19.5 at +120 |
+| Sunday | Second book | Over 19.5 at +150 |
+
+<details>
+<summary>Reveal the comparison</summary>
+<p>Use Friday’s +120. Equal reference prices give the Over a 50% estimated probability after removing the margin. The +120 quote implies 100 ÷ 220, or 45.45%. The difference is <strong>4.55 percentage points</strong>.</p>
+<p>Sunday’s +150 implies 40%. Pairing it with Friday’s reference would produce a 10-point difference across two games. Sunday needs its own reference. Neither calculation establishes a realized return.</p>
+</details>
+
+[Open the runnable Python example](https://github.com/JacobiusMakes/parlay-api-python/blob/main/examples/ev_scanner.py). From a checkout of the Python SDK with the package installed, run the fictional case locally.
+
+```sh
+python examples/ev_scanner.py --example
+```
+
+The output names the event, period, side and reference book. The exercise assumes Jules Reed’s identity is known. When two feeds abbreviate a name, [check the roster match below](#resolve-the-player-before-selecting-a-price) before comparing prices.
 
 ## Review a score correction
 
