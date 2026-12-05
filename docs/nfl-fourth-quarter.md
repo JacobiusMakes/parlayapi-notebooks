@@ -51,6 +51,8 @@ Scores below list the away team first. Choose a team or change the cutoff to sev
 
 [Download all 272 games as CSV]({{ '/nfl-score-assets/2025-quarter-and-final.csv' | relative_url }}). The file includes each game’s ID, date, week, teams, both scores at each snapshot and an overtime indicator. Final scores include overtime. A tie counts as within either cutoff. The two snapshots cannot tell you when a lead changed or how long a game was close.
 
+For the kicking plays behind a final score, [look up extra points by player and game]({{ '/nfl-kicker-extra-points/' | relative_url }}). The CSV separates misses from blocks.
+
 ## Reproduce the counts in R
 
 ```r

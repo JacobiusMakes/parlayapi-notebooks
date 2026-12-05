@@ -1,0 +1,66 @@
+---
+layout: default
+title: "Puntos extra de la NFL por pateador · 2025 NFL kicker results"
+description: "Busca los puntos extra por jugador y partido de la temporada regular 2025. Download all 495 kicker-game results and see which kicks were missed or blocked."
+permalink: /nfl-kicker-extra-points/
+field_note_updated: "2026-12-05T00:12:00Z"
+---
+<link rel="stylesheet" href="{{ '/nfl-kicker-data/reader.css' | relative_url }}">
+<div id="dataset" class="pat-guide" lang="es">
+  <header class="pat-hero">
+    <p class="season">NFL · Temporada regular 2025</p>
+    <h1>¿Cuántos puntos extra convirtió el pateador?</h1>
+    <p>Jake Bates acertó sus siete patadas contra Chicago. Dos meses después, su único intento contra Filadelfia salió desviado a la derecha. Busca al mismo jugador en ambos partidos.</p>
+    <a href="#buscar">Buscar un partido</a>
+  </header>
+  <p><a href="#english" lang="en">English guide</a> · <a href="{{ '/nfl-kicker-data/2025-regular-season.csv' | relative_url }}" download="nfl-kicker-results-2025.csv">Descargar los 495 registros (CSV)</a></p>
+  <div class="score-pair">
+    <article>14 sep 2025 · Chicago en Detroit<strong>7 de 7</strong>Jake Bates, Detroit</article>
+    <article>16 nov 2025 · Detroit en Filadelfia<strong>0 de 1</strong>Jake Bates, Detroit</article>
+  </div>
+  <h2 id="buscar">Resultados por jugador y partido</h2>
+  <p>Los 43 pateadores sumaron <strong>1.210 aciertos en 1.262 intentos</strong>. Hubo 40 fallos sin bloqueo y 12 patadas bloqueadas. La tabla incluye a los jugadores con al menos un intento registrado. El equipo visitante aparece primero.</p>
+  <div id="filters" hidden>
+    <label for="search">Jugador, equipo o fecha <input type="search" id="search" placeholder="Jake Bates, NYG, 2025-11-16…"></label>
+    <label for="result">Resultado <select id="result"><option value="all">Todos</option><option value="zero">Sin aciertos</option><option value="blocked">Con bloqueo</option></select></label>
+    <output id="matches" role="status" aria-live="polite"></output>
+  </div>
+  <div class="pat-table" role="region" tabindex="0" aria-label="Resultados de puntos extra, tabla desplazable">
+    <table id="games">
+      <thead><tr><th scope="col">Sem.</th><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Pateador</th><th scope="col">Equipo</th><th scope="col">Aciertos / intentos</th><th scope="col">Fallos sin bloqueo</th><th scope="col">Bloqueos</th></tr></thead>
+      <tbody>{% include nfl-kicker-games.html %}</tbody>
+    </table>
+  </div>
+  <p id="no-matches" hidden>Ninguna fila coincide. Prueba con otro nombre o quita el filtro.</p>
+  <h2>Un cero que sí se puede comprobar</h2>
+  <p>El 21 de septiembre, contra Kansas City, Jamie Gillan intentó un punto extra para los Giants. La defensa lo bloqueó. Su registro dice <strong>0 de 1</strong>. En cambio, el partido de Kansas City en Las Vegas del 4 de enero no tiene ningún intento de punto extra en el registro jugada por jugada. Por eso hay 271 partidos en la tabla tras revisar los 272. Si un nombre no aparece, comprueba su identidad y participación antes de asignarle un resultado.</p>
+  <h2>¿Había una cuota una hora antes?</h2>
+  <p>Para probarlo necesitas otra fuente. Guarda el inicio previsto con zona horaria, resta 60 minutos y busca una observación fechada en ese instante o antes. Conserva el instante real de la observación. Vincula el partido y el jugador mediante identificadores comprobados, además de la casa, el mercado, el lado y la línea. Si falta la observación o la identidad es ambigua, deja la cuota como desconocida. Para liquidar una apuesta, consulta las reglas de la casa.</p>
+  <section id="english" lang="en">
+    <h2>2025 NFL extra points by kicker and game</h2>
+    <p>Jake Bates made seven extra points against Chicago on September 14. Against Philadelphia on November 16, he had one attempt and missed wide right. Search his name above to compare his games. The CSV includes 495 player-game records across 43 kickers. Each row has a game ID, player ID, teams, date, week and separate counts for made, missed and blocked kicks.</p>
+    <p>Eight player-games had an attempt and zero makes. One was Giants kicker Jamie Gillan’s blocked try against Kansas City. A missing row has different possible explanations. In the January 4 Chiefs–Raiders game, neither team attempted a PAT. A player-name search can also miss an identity match. The file covers attempts credited to individual players and excludes two-point tries.</p>
+    <p>A pregame price needs its own evidence. For a one-hour cutoff, match the game and player IDs, book, market, side and line, then select the latest timestamped observation at or before the cutoff. Keep its actual age. A box score alone cannot reconstruct the price or settle a sportsbook’s participation rules.</p>
+    <p><a href="{{ '/nfl-kicker-data/2025-regular-season.csv' | relative_url }}" download="nfl-kicker-results-2025.csv">Download the 2025 kicker-game CSV</a> · <a href="{{ '/player-props-checklist/' | relative_url }}">Player-prop buyer checklist</a></p>
+  </section>
+  <h2>Fuentes y reproducción</h2>
+  <p>ParlayAPI cruzó los totales semanales de nflverse con cada jugada de punto extra por partido, jugador y equipo. Las 1.262 jugadas coincidieron en las dos representaciones de nflverse. <a href="https://github.com/nflverse/nflverse-data/releases/tag/stats_player">Estadísticas de jugadores</a> · <a href="https://github.com/nflverse/nflverse-data/releases/tag/pbp">Jugadas</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Licencia de los datos, CC BY 4.0</a> · <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/nfl-kicker-results">Reproducir el CSV en Python</a></p>
+  <p>Si tu proyecto también requiere cuotas, <a id="archive" href="https://parlay-api.com/historical-coverage?utm_source=field_notes&amp;utm_medium=football_research&amp;utm_campaign=nfl_kicker_results">consulta el alcance del archivo por deporte y fuente</a>. El recuento de filas y las fechas extremas orientan la búsqueda. Comprueba el mercado y la hora que necesitas con una muestra de precios.</p>
+</div>
+<script defer src="{{ '/nfl-kicker-data/reader.js' | relative_url }}"></script>
+<script type="application/ld+json" id="dataset-metadata">
+{
+  "@context":"https://schema.org",
+  "@type":"Dataset",
+  "@id":"{{ '/nfl-kicker-extra-points/#dataset' | absolute_url }}",
+  "name":"2025 NFL regular-season extra points by kicker and game",
+  "description":"495 player-game results for kickers with at least one credited PAT attempt, reconciled from nflverse weekly statistics and play-by-play.",
+  "url":"{{ '/nfl-kicker-extra-points/' | absolute_url }}",
+  "creator":{"@type":"Organization","name":"ParlayAPI","url":"https://parlay-api.com"},
+  "isBasedOn":["https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz","https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.csv.gz"],
+  "license":"https://creativecommons.org/licenses/by/4.0/",
+  "temporalCoverage":"2025-09-04/2026-01-04",
+  "variableMeasured":["PAT attempts","PAT made","PAT missed without block","PAT blocked"],
+  "distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"{{ '/nfl-kicker-data/2025-regular-season.csv' | absolute_url }}"}
+}
+</script>

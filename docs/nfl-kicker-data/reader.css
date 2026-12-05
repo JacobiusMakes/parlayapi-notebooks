@@ -1,0 +1,20 @@
+.pat-guide { color:#192c27; line-height:1.55; }
+.pat-guide a { text-underline-offset:.18em; }
+.pat-hero { background:#13382f; color:#fff; border-top:5px solid #c2e47d; border-radius:5px; padding:clamp(20px,4vw,38px); margin:1.4rem 0; }
+.pat-hero h1 { color:#fff; border:0; margin:.5rem 0 .85rem; line-height:1.1; max-width:22ch; font-size:clamp(1.8rem,5vw,3rem); }
+.pat-hero p { margin:0 0 1rem; max-width:58ch; }
+.pat-hero .season { color:#d7eeab; font-weight:650; }
+.pat-hero a { color:#142d24; background:#d7eeab; padding:.55em .8em; border-radius:3px; display:inline-block; font-weight:650; }
+.pat-hero a:focus-visible { outline:3px solid white; outline-offset:3px; }
+.pat-guide .score-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:12px; margin:1rem 0; }
+.score-pair article { border:1px solid #b6c8bb; border-left:4px solid #427354; padding:.75rem 1rem; }
+.score-pair strong { display:block; color:#184633; font-size:1.85rem; font-variant-numeric:tabular-nums; }
+.pat-guide #filters:not([hidden]) { display:flex; flex-wrap:wrap; align-items:end; gap:10px 14px; }
+#filters label { display:grid; gap:3px; max-width:100%; }
+#filters input,#filters select { font:inherit; max-width:100%; padding:.35rem; }
+.pat-guide #matches { font-variant-numeric:tabular-nums; }
+.pat-table { overflow:auto; max-height:27rem; border:1px solid #bac8c0; margin:.7rem 0 1.2rem; }
+.pat-guide #games { margin:0; width:100%; display:table; font-size:.92rem; }
+#games th,#games td { white-space:nowrap; padding:.35rem .55rem; }
+#games thead th { position:sticky; top:0; background:#eaf2e8; color:#193526; }
+#games tr[hidden],.pat-guide [hidden] { display:none; }

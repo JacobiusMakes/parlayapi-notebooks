@@ -17,6 +17,8 @@ Harbor guard Mara Vale scored 22 points in regulation and four in overtime. The 
 
 The exercise uses invented box scores. If your project also needs real bookmaker lines, [inspect the sample below](#inspect-one-row) and [set up an account for your own evaluation](https://parlay-api.com/signup?utm_source=field_guide&utm_medium=python_notebook&utm_campaign=basketball_score_revision).
 
+Try a real football example in the [2025 NFL extra-point table]({{ '/nfl-kicker-extra-points/' | relative_url }}). Compare a documented 0-for-1 game with a game in which nobody attempted an extra point.
+
 ## Inspect one row
 
 [Open the keyless NBA player-points sample](https://parlay-api.com/v1/sandbox/sports/basketball_nba/props?markets=player_points). In the December 1, 2026 check, the synthetic response contained a row for Sandbox Tatum, bookmaker key `fanduel`, market `player_points`, and a line of 37.5. The sandbox demonstrates how to parse the response. To evaluate a real report, verify a matching row on your own account.
