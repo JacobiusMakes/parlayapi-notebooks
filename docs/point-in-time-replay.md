@@ -1,9 +1,9 @@
 ---
 layout: default
-field_note_updated: "2026-12-04T12:59:00Z"
+field_note_updated: "2026-12-05T20:07:27Z"
 title: Replaying a decision
 permalink: /point-in-time-replay/
-description: "Compare source and receipt clocks for six fictional basketball quote messages. Explore eight decision times in R or read the illustrated timeline."
+description: "Replay a delayed basketball quote, then change a two-book age limit in a downloadable spreadsheet to see which of twelve decisions qualify."
 image:
   path: /images/decision-clocks.png
   alt: "At 14:00:04 the known price was 1.90. The 2.10 update stamped 14:00:03 arrived at 14:00:06."
@@ -20,6 +20,14 @@ At 14:00:04 the analyst had seen 1.90. The 2.10 update carried an earlier source
 ![At 14:00:04 the known price was 1.90. The 2.10 update stamped 14:00:03 arrived at 14:00:06.]({{ "/images/decision-clocks.png" | relative_url }})
 
 [Replay 14:00:04 in R](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/point-in-time)
+
+## When could you publish a two-book comparison?
+
+In a separate fictional basketball log, South offered **1.95** on the Harbor Owls to win at 14:00:05 UTC. North’s eligible price was **1.90**. At 14:00:07, North had the higher price at **2.10**. A four-second age limit allowed those two comparisons across twelve one-second deadlines.
+
+[Download the editable decision-window workbook]({{ "/downloads/two-book-decision-window.xlsx" | relative_url }}). Set the amber cell **B4** to **3,999 ms**, then **4,000 ms**. Both comparisons appear at the second setting because North’s source update is exactly four seconds old at each deadline. At **5,000 ms**, four decisions qualify. The **Snapshots** sheet shows each book’s source age and North’s withdrawal.
+
+[Open the browser report or download the base R project](https://jacobiusmakes.github.io/parlayapiR/two-book-window/) to repeat the comparison on your own timestamped log.
 
 ## The last message in the queue can be older
 
