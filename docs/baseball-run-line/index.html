@@ -3,7 +3,7 @@ layout: null
 title: Chicago won Game 7. Did it cover the run line?
 description: Replay the Cubs’ one-run World Series win, grade two fictional baseball markets and try the JavaScript SDK’s no-vig calculation in your browser.
 permalink: /baseball-run-line/
-field_note_updated: "2026-12-05T12:32:35Z"
+field_note_updated: "2026-12-05T13:07:43Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -13,6 +13,21 @@ field_note_updated: "2026-12-05T12:32:35Z"
   <title>Chicago won Game 7. Did it cover the run line?</title>
   <meta name="description" content="Use the Cubs’ 2016 Game 7 final to grade a baseball moneyline and run line, then edit four fictional prices with the ParlayAPI JavaScript SDK.">
   <link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/baseball-run-line/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jacobiusmakes.github.io/parlayapi-notebooks/baseball-run-line/">
+  <meta property="og:title" content="Chicago won Game 7. Did it cover?">
+  <meta property="og:description" content="An 8–7 final, two full-game markets. Change the score or edit the fictional prices with the ParlayAPI JavaScript SDK.">
+  <meta property="og:site_name" content="ParlayAPI Field Notes">
+  <meta property="og:image" content="https://jacobiusmakes.github.io/parlayapi-notebooks/media-kit/graphics/chicago-game-seven.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chicago beat Cleveland 8–7 in ten innings. Chicago won the moneyline but lost an example −1.5 run line.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chicago won Game 7. Did it cover?">
+  <meta name="twitter:description" content="An 8–7 final, two full-game markets. Change the score or edit the fictional prices with the ParlayAPI JavaScript SDK.">
+  <meta name="twitter:image" content="https://jacobiusmakes.github.io/parlayapi-notebooks/media-kit/graphics/chicago-game-seven.png">
+  <meta name="twitter:image:alt" content="Chicago beat Cleveland 8–7 in ten innings. Chicago won the moneyline but lost an example −1.5 run line.">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./reader.js"></script>
 </head>
@@ -54,7 +69,12 @@ field_note_updated: "2026-12-05T12:32:35Z"
     </section>
   </div>
   <p class="hint">The JavaScript SDK converts each American price to an implied probability, then divides Chicago’s probability by the sum of the two sides in that market. This gives Chicago’s share of the example prices. The final score only determines which side wins.</p>
+  <section aria-labelledby="edit-code">
+    <h2 id="edit-code">Try a two-run win in JavaScript</h2>
+    <p><a href="https://livecodes.io/?config=https%3A%2F%2Fjacobiusmakes.github.io%2Fparlayapi-notebooks%2Fbaseball-run-line%2Fplayground.json&amp;editor=codejar&amp;welcome=false">Edit the Game 7 example in LiveCodes</a>. Change <code>chicagoRuns</code> from 8 to 9 and check which side covers. Then change both moneyline prices to −110. Chicago’s no-vig share moves to 50%.</p>
+  </section>
   <footer>
+    <p><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/media-kit/graphics/chicago-game-seven.png" download>Download the captioned Game 7 graphic (PNG)</a></p>
     <p><a href="https://www.mlb.com/video/recap-chc-8-cle-7-f-10-c1211083783">MLB’s Game 7 recap</a> · <a href="https://github.com/JacobiusMakes/parlay-api-js/releases/tag/v0.5.0">SDK v0.5.0</a> · <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/docs/baseball-run-line">Example source</a></p>
     <p>For an actual board, <a href="https://parlay-api.com/v1/try/baseball_mlb/odds">inspect the public MLB moneyline sample</a>. For account-specific market access, <a href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=js_baseball_run_line&amp;utm_content=after_scorecard">get a ParlayAPI key</a>.</p>
   </footer>
