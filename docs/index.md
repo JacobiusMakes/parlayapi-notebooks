@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Which NBA team was favored when both prices were negative?]({{ '/atlanta-moneyline-favorite/' | relative_url }}) Read both sides of the Philadelphia–Atlanta moneyline and measure the overround.
+
 - [How long was Game 7 tied?]({{ '/nhl-game-seven-clock/' | relative_url }}) Rebuild the four score intervals from Florida’s 2024 Stanley Cup clincher.
 
 - [What if Portugal’s shot had gone in?]({{ '/womens-world-cup-group-e/' | relative_url }}) Change the final score and replay who advanced from Group E at the 2023 Women’s World Cup.
