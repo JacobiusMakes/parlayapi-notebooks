@@ -1,0 +1,20 @@
+name: Baseball run-line reader
+on:
+  pull_request:
+    paths:
+      - 'docs/baseball-run-line/**'
+      - '.github/workflows/baseball-run-line.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/baseball-run-line/**'
+      - '.github/workflows/baseball-run-line.yml'
+permissions:
+  contents: read
+jobs:
+  example:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: node --test markets.test.mjs
+        working-directory: docs/baseball-run-line

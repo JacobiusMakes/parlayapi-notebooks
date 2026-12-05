@@ -1,0 +1,63 @@
+---
+layout: null
+title: Chicago won Game 7. Did it cover the run line?
+description: Replay the Cubs’ one-run World Series win, grade two fictional baseball markets and try the JavaScript SDK’s no-vig calculation in your browser.
+permalink: /baseball-run-line/
+field_note_updated: "2026-12-05T12:32:35Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chicago won Game 7. Did it cover the run line?</title>
+  <meta name="description" content="Use the Cubs’ 2016 Game 7 final to grade a baseball moneyline and run line, then edit four fictional prices with the ParlayAPI JavaScript SDK.">
+  <link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/baseball-run-line/">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./reader.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/">ParlayAPI Field Notes</a></nav>
+  <h1>Chicago won Game 7. Did it cover?</h1>
+  <p class="intro">The Cubs beat Cleveland 8–7 in ten innings to win the 2016 World Series. A Chicago moneyline needed any win. A Chicago −1.5 run line needed a win by at least two runs.</p>
+  <section aria-label="Scoreboard" class="board" aria-live="polite">
+    <div class="board-head"><span>2016 WORLD SERIES · GAME 7</span><span id="score-status">Actual final · 10 innings</span></div>
+    <div class="line"><span class="club">Chicago</span><strong class="runs" id="chicago-runs">8</strong></div>
+    <div class="line"><span class="club">Cleveland</span><strong class="runs" id="cleveland-runs">7</strong></div>
+  </section>
+  <div class="pick" role="group" aria-label="Compare final scores">
+    <button type="button" data-scenario="0" aria-pressed="true" disabled>Actual 8–7</button>
+    <button type="button" data-scenario="1" aria-pressed="false" disabled>Try 9–7</button>
+    <button type="button" data-scenario="2" aria-pressed="false" disabled>Try 7–8</button>
+  </div>
+  <p><strong>All four prices below are fictional.</strong> Each pair prices opposite sides of one full-game market including extra innings. Change the final to grade each side. Edit a price to see how Chicago’s share changes.</p>
+  <noscript><p>On the actual final, Chicago won the moneyline and Cleveland covered +1.5. Enable JavaScript to change the example.</p></noscript>
+  <div class="markets">
+    <section class="market" aria-labelledby="ml-title">
+      <h2 id="ml-title">Moneyline</h2>
+      <p class="result">Winning side<br><span class="winner" id="moneyline-winner" aria-live="polite">Chicago</span></p>
+      <div class="quotes">
+        <label>Chicago to win<input data-price="moneyline" id="moneyline-chicago" value="-150" disabled></label>
+        <label>Cleveland to win<input data-price="moneyline" id="moneyline-cleveland" value="+130" disabled></label>
+      </div>
+      <p>Chicago’s no-vig share <output id="moneyline-share" aria-live="polite">58.0%</output></p>
+    </section>
+    <section class="market" aria-labelledby="rl-title">
+      <h2 id="rl-title">Run line</h2>
+      <p class="result">Winning side<br><span class="winner" id="runline-winner" aria-live="polite">Cleveland +1.5</span></p>
+      <div class="quotes">
+        <label>Chicago −1.5<input data-price="runline" id="runline-chicago" value="+135" disabled></label>
+        <label>Cleveland +1.5<input data-price="runline" id="runline-cleveland" value="-155" disabled></label>
+      </div>
+      <p>Chicago’s no-vig share <output id="runline-share" aria-live="polite">41.2%</output></p>
+    </section>
+  </div>
+  <p class="hint">The JavaScript SDK converts each American price to an implied probability, then divides Chicago’s probability by the sum of the two sides in that market. This gives Chicago’s share of the example prices. The final score only determines which side wins.</p>
+  <footer>
+    <p><a href="https://www.mlb.com/video/recap-chc-8-cle-7-f-10-c1211083783">MLB’s Game 7 recap</a> · <a href="https://github.com/JacobiusMakes/parlay-api-js/releases/tag/v0.5.0">SDK v0.5.0</a> · <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/docs/baseball-run-line">Example source</a></p>
+    <p>For an actual board, <a href="https://parlay-api.com/v1/try/baseball_mlb/odds">inspect the public MLB moneyline sample</a>. For account-specific market access, <a href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=js_baseball_run_line&amp;utm_content=after_scorecard">get a ParlayAPI key</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
