@@ -9,6 +9,7 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Chicago won Game 7. Did it cover the run line?]({{ "/baseball-run-line/" | relative_url }}) — Grade the 8–7 final and edit two pairs of fictional prices in JavaScript.
 - [When the Super Bowl favorite won by less than the spread]({{ '/super-bowl-spreads/' | relative_url }}) — Explore 27 championship games or download the newsroom graphic.
 - [Which NBA team was favored when both prices were negative?]({{ '/atlanta-moneyline-favorite/' | relative_url }}) Read both sides of the Philadelphia–Atlanta moneyline and measure the overround.
 

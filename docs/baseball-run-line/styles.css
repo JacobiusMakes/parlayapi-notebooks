@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: "Barlow", "Arial", sans-serif; color: #202e27; background: #f8f5ed; }
+body { margin: 0; }
+main { max-width: 56rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3.2rem) 3.5rem; }
+nav { margin-bottom: 2.5rem; }
+a { color: #1b5947; text-underline-offset: .18em; }
+h1, h2, p { margin: 0; }
+h1, h2, .club, .winner { font-family: "Georgia", "Times New Roman", serif; }
+h1 { max-width: 16ch; font-size: clamp(2.5rem, 8vw, 4.9rem); font-weight: 500; line-height: .99; letter-spacing: -.055em; }
+h2 { font-size: 1.5rem; line-height: 1.1; }
+p { line-height: 1.55; }
+.intro, .markets, footer { margin-top: 1.25rem; }
+.board { margin: 1.7rem 0 1rem; padding: 1.1rem clamp(1rem, 4vw, 2rem); background: #183d35; color: #fff6dc; border-top: .35rem solid #bc6b43; }
+.board-head, .line { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+.board-head { margin-bottom: .6rem; font: 600 .77rem/1.4 "Courier New", monospace; letter-spacing: .035em; }
+.line { border-top: 1px solid #688076; padding: .23rem 0; }
+.club { font-size: clamp(1.65rem, 4vw, 2.35rem); }
+.runs { font: 700 2.3rem/1.3 "Courier New", monospace; font-variant-numeric: tabular-nums; }
+.pick { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.6rem; }
+button, input { font: inherit; }
+button { min-height: 2.7rem; color: #183d35; border: 1px solid #888f80; background: transparent; padding: .4rem .75rem; cursor: pointer; }
+button[aria-pressed="true"] { background: #183d35; color: white; border-color: #183d35; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #ba622c; outline-offset: 3px; }
+.markets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.market { border-top: 2px solid #384b3c; padding: .85rem 0; }
+.winner { font-size: 1.4rem; font-weight: bold; color: #175e45; }
+.result { margin: .7rem 0 1rem; }
+.quotes { display: flex; gap: .6rem; margin-bottom: .6rem; }
+.quotes label { flex: 1; min-width: 0; font-size: .9rem; }
+input { display: block; width: 100%; min-width: 0; margin-top: .25rem; padding: .52rem; border: 1px solid #8a9487; background: #fffdf8; color: #172b21; }
+output { font-weight: bold; }
+.hint { color: #45554b; font-size: .94rem; }
+footer { border-top: 1px solid #a9ada3; padding-top: 1rem; }
+footer p + p { margin-top: .7rem; }
+@media(max-width: 38rem) { .markets { grid-template-columns: 1fr; gap: .85rem; } nav { margin-bottom: 1.5rem; } }

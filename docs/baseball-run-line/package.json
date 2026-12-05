@@ -1,0 +1,13 @@
+{
+  "name": "parlayapi-baseball-run-line",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test markets.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
