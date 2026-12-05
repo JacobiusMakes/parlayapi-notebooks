@@ -7,9 +7,13 @@ description: A short founder bio, product facts, downloadable screenshots, capti
 
 # ParlayAPI media kit
 
-**Updated December 4, 2026.** For an interview, a product question or an image in a different format, email [outreach@parlay-api.com](mailto:outreach@parlay-api.com).
+**Updated December 5, 2026.** For an interview, a product question or an image in a different format, email [outreach@parlay-api.com](mailto:outreach@parlay-api.com).
 
 [Download the media kit (ZIP)](parlayapi-media-kit.zip). It contains two screenshots, the channel’s square logo, suggested image captions and a plain-text fact sheet.
+
+## Super Bowl graphics desk
+
+[Download the season-by-season graphic]({{ '/downloads/super-bowl-spreads.png' | relative_url }}) or [check the four games behind the headline]({{ '/super-bowl-spreads/' | relative_url }}). Across 27 championships, 14 favorites won outright and nine covered the listed spread. Each colored tile includes a text label. Credit nflverse for the schedule data and ParlayAPI for the graphic under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Brazil 2027 group draw
 
