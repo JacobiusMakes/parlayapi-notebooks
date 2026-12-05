@@ -8,7 +8,7 @@ image:
   width: 1710
   height: 960
   alt: "Season-by-season results for the favorites in 27 Super Bowls."
-field_note_updated: "2026-12-05T08:16:00Z"
+field_note_updated: "2026-12-05T10:32:51Z"
 ---
 
 # How often did the Super Bowl favorite win and still miss the spread?
@@ -18,6 +18,8 @@ The Rams beat Cincinnati 23–20 in February 2022. Los Angeles entered the game 
 That happened **four times in 27 Super Bowls** from the 1999 through 2025 NFL seasons. Fourteen favorites won the game. Nine beat the listed spread, four won by less, and one won by exactly the spread. The other 13 games went to the underdog.
 
 [![The 27 Super Bowls by season. Nine favorites covered, four won by less, one pushed and thirteen underdogs won.]({{ '/downloads/super-bowl-spreads.png' | relative_url }})]({{ '/downloads/super-bowl-spreads.png' | relative_url }})
+
+[Download the newsroom PNG with its caption, nflverse credit and license embedded]({{ '/media-kit/graphics/super-bowl-spreads.png' | relative_url }}).
 
 ## Which four favorites won by less?
 

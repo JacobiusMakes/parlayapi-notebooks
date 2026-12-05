@@ -5,7 +5,7 @@ sitemap: false
 ---
 {% assign notes = site.pages | where_exp: "item", "item.field_note_updated" | sort: "field_note_updated" | reverse -%}
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en">
   <id>{{ '/field-notes.atom.xml' | absolute_url | xml_escape }}</id>
   <title>ParlayAPI Field Notes</title>
   <subtitle>Hands-on sports data exercises for analysts, editors and developers.</subtitle>
@@ -19,6 +19,25 @@ sitemap: false
     <title>{{ item.title | xml_escape }}</title>
     <updated>{{ item.field_note_updated | date_to_xmlschema }}</updated>
     <link rel="alternate" type="text/html" href="{{ item.url | absolute_url | xml_escape }}"/>
+    {% assign graphics = site.data.press_graphics | where: 'story', item.url -%}
+    {% for graphic in graphics -%}
+    {% assign image_url = graphic.name | prepend: '/media-kit/graphics/' | absolute_url | xml_escape -%}
+    {% if graphic.primary -%}
+    <link rel="enclosure" type="image/png" href="{{ image_url }}" length="{{ graphic.bytes }}" hreflang="{{ graphic.lang }}" title="{{ graphic.title | xml_escape }}"/>
+    {% else -%}
+    <link rel="related" type="image/png" href="{{ image_url }}" hreflang="{{ graphic.lang }}" title="{{ graphic.title | xml_escape }}"/>
+    {% endif -%}
+    {% endfor -%}
+    {% if graphics.size > 1 %}<media:group>{% endif %}
+    {% for graphic in graphics -%}
+    <media:content url="{{ graphic.name | prepend: '/media-kit/graphics/' | absolute_url | xml_escape }}" type="image/png" medium="image" fileSize="{{ graphic.bytes }}" width="{{ graphic.width }}" height="{{ graphic.height }}" lang="{{ graphic.lang }}" isDefault="{{ graphic.primary }}">
+      <media:title type="plain">{{ graphic.title | xml_escape }}</media:title>
+      <media:description type="plain">{{ graphic.caption | xml_escape }}</media:description>
+      <media:credit>{{ graphic.credit | xml_escape }}</media:credit>
+      {% if graphic.license_url %}<media:license href="{{ graphic.license_url | xml_escape }}">{{ graphic.license | xml_escape }}</media:license>{% endif %}
+    </media:content>
+    {% endfor -%}
+    {% if graphics.size > 1 %}</media:group>{% endif %}
     <summary>{{ item.description | xml_escape }}</summary>
   </entry>
   {% endfor -%}

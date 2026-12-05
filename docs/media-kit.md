@@ -11,6 +11,14 @@ description: A short founder bio, product facts, downloadable screenshots, capti
 
 [Download the media kit (ZIP)](parlayapi-media-kit.zip). It contains two screenshots, the channel’s square logo, suggested image captions and a plain-text fact sheet.
 
+## Download captioned sports graphics
+
+[Download all four newsroom PNGs and their credit sheet]({{ '/media-kit/graphics/sports-graphics.zip' | relative_url }}) or [subscribe to Field Notes]({{ '/field-notes.atom.xml' | relative_url }}) for chart attachments. Each PNG carries its caption, creator, source credit and story URL in its XMP metadata. The ZIP also includes those fields as a CSV for editors working in a spreadsheet.
+
+{% for graphic in site.data.press_graphics %}
+- [{{ graphic.title }} ({{ graphic.lang }}, PNG)]({{ graphic.name | prepend: '/media-kit/graphics/' | relative_url }}). {{ graphic.caption }} {{ graphic.credit }}{% if graphic.license_url %} [{{ graphic.license }}]({{ graphic.license_url }}).{% endif %}
+{% endfor %}
+
 ## Super Bowl graphics desk
 
 [Download the season-by-season graphic]({{ '/downloads/super-bowl-spreads.png' | relative_url }}) or [check the four games behind the headline]({{ '/super-bowl-spreads/' | relative_url }}). Across 27 championships, 14 favorites won outright and nine covered the listed spread. Each colored tile includes a text label. Credit nflverse for the schedule data and ParlayAPI for the graphic under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
