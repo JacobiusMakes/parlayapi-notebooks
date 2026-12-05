@@ -51,6 +51,19 @@ For a Brazilian Portuguese publication, use the localized frame and link.
 <a href="https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/pt-br/#draw-recorder">Abrir a ficha completa no ParlayAPI Field Notes</a>
 ```
 
+## Embed the racing results desk
+
+A quote for saddlecloth 7 arrives while two races at the same course list a No. 7. Readers can try four fictional records and see which runner the evidence identifies. The exercise works without JavaScript, a login or an API key.
+
+```html
+<iframe src="https://jacobiusmakes.github.io/parlayapi-notebooks/racing-results-desk/"
+  title="Match a racing quote to its runner" width="720" height="900"
+  style="width:100%;height:clamp(44rem,calc(79rem - 80vw),64rem);border:0" loading="lazy" sandbox=""></iframe>
+<a href="https://jacobiusmakes.github.io/parlayapi-notebooks/racing-results-desk/">Open the racing results desk</a>
+```
+
+[Try the four racecard records]({{ '/racing-results-desk/' | relative_url }}) · [Download the companion SQL replay](https://jacobiusmakes.github.io/awesome-sports-betting-data/horse-racing-data/).
+
 ## Product and founder
 
 ParlayAPI is a sports data API for developers building tools that work with bookmaker odds, player props and historical records. Developers can inspect a public NBA moneyline sample, then evaluate a specific sport, bookmaker and market with their own account. Coverage varies by fixture and source. [Public demo](https://parlay-api.com/try) · [API documentation](https://parlay-api.com/docs)

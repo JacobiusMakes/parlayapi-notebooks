@@ -1,0 +1,61 @@
+---
+layout: null
+title: Who wore No. 7 at North Quay?
+description: Match a racing quote to a fictional racecard. Try four records and see when a sports desk has enough evidence to name the runner.
+permalink: /racing-results-desk/
+field_note_updated: "2026-12-05T19:03:00Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who wore No. 7 at North Quay? | ParlayAPI Field Notes</title>
+<meta name="description" content="Two races, two runners wearing No. 7. Try four incoming quotes and decide which runner a sports desk can identify.">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="ParlayAPI Field Notes" href="{{ '/field-notes.atom.xml' | relative_url }}">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f1df;color:#1e3229;font:1rem/1.5 "Source Sans 3",system-ui,sans-serif}
+main{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+header{border-top:6px double #326550;border-bottom:1px solid #a5ae96;padding:.65rem 0 1rem}
+.kicker,.clock,legend,.sheet dt{font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+h1,h2,p{margin:0}h1{font:700 clamp(1.9rem,5vw,3.4rem)/1.04 Baskervville,Georgia,serif;margin:.4rem 0}
+header p{max-width:58ch}.card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:2px solid #326550}
+.card article{padding:.9rem .5rem .9rem 0}.card article+article{border-left:1px solid #a5ae96;padding-left:1rem}
+h2{font:700 clamp(1.2rem,3vw,1.65rem)/1.2 Baskervville,Georgia,serif}
+.number{display:inline-grid;place-items:center;background:#223d4c;color:white;border-radius:.2rem;width:1.9rem;height:1.9rem;margin-top:.4rem;font-weight:bold}
+article+article .number{background:#79372a}.clock{display:block;margin-bottom:.2rem}
+fieldset{border:0;padding:0;margin:1.05rem 0}legend{padding:0 0 .4rem}
+.choice{display:inline-block;border:1px solid #66806c;border-radius:1.4rem;padding:.46rem .8rem;margin:.15rem .12rem .15rem 0;cursor:pointer;line-height:1.3}
+input[type=radio]{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+input:checked+label{background:#28503c;color:#fff}input:focus-visible+label{outline:3px solid #9e5016;outline-offset:2px}
+.panel{display:none;margin:.85rem 0 0;padding:1rem;border-left:5px solid #326550;background:#fffdf5}
+.panel h2{margin:.25rem 0}.sheet{margin:0}.sheet dt,.sheet dd{display:inline;margin:0}.sheet dt{margin-right:.4rem}
+#partial:checked~.p-partial,#four:checked~.p-four,#five:checked~.p-five,#conflict:checked~.p-conflict{display:block}
+footer{font-size:.93rem}a{color:#1f533d;text-underline-offset:.2em}
+@media(max-width:26rem){.choice{font-size:.9rem}.card article+article{padding-left:.65rem}}
+</style>
+</head>
+<body><main>
+<header>
+<p class="kicker">North Quay · fictional racecard · 12 September</p>
+<h1>Who wore No. 7?</h1>
+<p>A quote comes in for saddlecloth 7 at North Quay. Two races use that number. Pick an incoming record to see which horse you can name in print.</p>
+</header>
+<div class="card" aria-label="Two races at the same course">
+<article><span class="clock">Race 4 · 14:05 UTC</span><h2>Lantern Bay</h2><span class="number" aria-label="Saddlecloth 7">7</span></article>
+<article><span class="clock">Race 5 · 14:35 UTC</span><h2>Copper Kite</h2><span class="number" aria-label="Saddlecloth 7">7</span></article>
+</div>
+<fieldset>
+<legend>Choose the information that arrived with the quote</legend>
+<input type="radio" name="record" id="partial" checked><label class="choice" for="partial">Course only</label>
+<input type="radio" name="record" id="four"><label class="choice" for="four">14:05 start</label>
+<input type="radio" name="record" id="five"><label class="choice" for="five">Race 5 label</label>
+<input type="radio" name="record" id="conflict"><label class="choice" for="conflict">Conflicting fields</label>
+<section class="panel p-partial"><dl class="sheet"><dt>Received</dt><dd>North Quay · No. 7 · win 5.00</dd></dl><h2>Hold the name.</h2><p>Both runners fit. The price gives you no way to choose. Ask for the race number, scheduled start or a source race identifier you can match to this card.</p></section>
+<section class="panel p-four"><dl class="sheet"><dt>Received</dt><dd>North Quay · 14:05 UTC · No. 7 · win 5.00</dd></dl><h2>Lantern Bay, race 4.</h2><p>Only the 14:05 race on this card has that start. Check the date and time zone when matching another supplier’s card.</p></section>
+<section class="panel p-five"><dl class="sheet"><dt>Received</dt><dd>North Quay · race 5 · No. 7 · win 5.00</dd></dl><h2>Copper Kite, race 5.</h2><p>The race label selects the 14:35 entry. The same course, date, number and price appeared in the other examples.</p></section>
+<section class="panel p-conflict"><dl class="sheet"><dt>Received</dt><dd>North Quay · race 4 · 14:35 UTC · No. 7 · win 5.00</dd></dl><h2>Hold for reconciliation.</h2><p>The race number points to Lantern Bay. The scheduled time points to Copper Kite. Verify the source race ID and the latest racecard before naming either horse.</p></section>
+</fieldset>
+<footer><p>All names, times and decimal prices in this exercise are fictional.</p><p><a href="https://jacobiusmakes.github.io/awesome-sports-betting-data/horse-racing-data/">Check win and place terms with seven runnable quotes</a> · <a href="{{ '/media-kit/' | relative_url }}#embed-the-racing-results-desk">Embed this racecard</a></p></footer>
+</main></body></html>
