@@ -24,6 +24,7 @@ Choose a task to try with a public dataset or a fictional example. Each guide li
 - [Check a basketball quote in the WordPress copy desk]({{ '/sports-copy-desk/' | relative_url }}). Catch a rematch mix-up and a quote that arrived nine seconds after deadline.
 
 - [Find the missing draw in a soccer odds feed]({{ '/serie-a-draws/' | relative_url }}). Explore 380 Serie A fixtures and grade three fictional price boards.
+- [Replay the 2023 Bundesliga title race]({{ '/bundesliga-title-race/' | relative_url }}). Give Dortmund one extra goal and rebuild the table from 306 full-time results.
   [Napoli e Inter, la corsa scudetto in italiano]({{ '/it/corsa-scudetto-2025/' | relative_url }}).
 
 - [Compare World Cup scorelines in DuckDB]({{ '/world-cup-scorelines-duckdb/' | relative_url }}) or download all 360 matches as Parquet. [Play the five-finals quiz]({{ '/world-cup-finals-quiz/' | relative_url }}).
