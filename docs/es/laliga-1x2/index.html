@@ -1,0 +1,53 @@
+---
+layout: null
+permalink: /es/laliga-1x2/
+title: "La Liga 2024/25: ¿y si siempre eliges al local?"
+description: "Comprueba cuántos pronósticos 1X2 aciertas en 380 partidos. Elige equipo, jornada y fuente. Descarga los datos o repite el cálculo en Python."
+field_note_updated: "2026-12-05T20:35:00Z"
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} | ParlayAPI</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="marcador.css"><script src="marcador.js" defer></script>
+</head>
+<body>
+<header><div class="wrap mast"><a href="{{ '/' | relative_url }}">ParlayAPI</a><span>Cuaderno de fútbol</span></div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div><p class="kicker">Primera División · España · 2024/25</p><h1>¿Y si siempre eliges al local?</h1>
+<p>Última jornada, San Mamés. El Athletic juega en casa. Tú marcas un <strong>1</strong>. El Barça gana 0–3. ¿Cómo habría salido esa misma elección durante toda la temporada?</p>
+<a class="hero-link" href="#prueba">Probar un pronóstico ↓</a></div>
+<div class="scoreboard" aria-label="Athletic Club 0, FC Barcelona 3"><p>San Mamés <span>25 mayo 2025</span></p><div>Athletic Club <strong>0</strong></div><div>FC Barcelona <strong>3</strong></div><footer>Jornada 38 · Final</footer></div>
+</div></section>
+<section class="wrap" id="prueba"><h2>Comprueba tu pronóstico</h2>
+<p>Elige el mismo signo para todos los partidos de tu selección. <strong>1</strong> es victoria local, <strong>X</strong> es empate y <strong>2</strong> es victoria visitante. Solo entran en el cálculo los partidos con marcador final en la fuente elegida.</p>
+<form id="filters" hidden>
+<label>Jornada<select id="round"><option value="all">Toda la temporada</option>{% for n in (1..38) %}<option value="{{ n }}"{% if n == 38 %} selected{% endif %}>Jornada {{ n }}</option>{% endfor %}</select></label>
+<label>Equipo<select id="club"><option value="">Todos los equipos</option></select></label>
+<label>Fuente<select id="source"><option value="texto">Archivo español de texto</option><option value="json">Archivo JSON de la liga</option></select></label>
+<fieldset><legend>Tu pronóstico</legend><div class="picks"><label><input type="radio" name="pick" value="1" checked>1 · Local</label><label><input type="radio" name="pick" value="X">X · Empate</label><label><input type="radio" name="pick" value="2">2 · Visitante</label></div></fieldset>
+</form>
+<noscript><p>Esta vista muestra la jornada 38 con el archivo de texto y el pronóstico local. Puedes descargar los 380 partidos para cambiar la selección en Python.</p></noscript>
+<div class="result" aria-live="polite"><div><span>Aciertos</span><strong id="hits">4 de 10</strong></div><div><span>Porcentaje de acierto</span><strong id="rate">40,0 %</strong></div><div><span>Sin marcador</span><strong id="missing">0</strong></div></div>
+<p id="scope">Jornada 38 · Todos los equipos · Archivo español de texto</p>
+<div class="table-scroll" role="region" aria-label="Partidos y marcadores" tabindex="0">
+<table><thead><tr><th scope="col">Fecha</th><th scope="col">Local</th><th scope="col">Marcador</th><th scope="col">Visitante</th><th scope="col">Signo</th></tr></thead>
+<tbody id="matches">{% for row in site.data.laliga_2024_25 %}{% if row.jornada == '38' %}<tr><td>{{ row.fecha }}</td><td>{{ row.local | escape }}</td><td>{{ row.texto_local }}–{{ row.texto_visitante }}</td><td>{{ row.visitante | escape }}</td><td>{% assign home_score = row.texto_local | plus: 0 %}{% assign away_score = row.texto_visitante | plus: 0 %}{% if home_score > away_score %}1{% elsif home_score < away_score %}2{% else %}X{% endif %}</td></tr>{% endif %}{% endfor %}</tbody></table></div>
+</section>
+<section class="wrap learn"><h2>Los diez resultados que faltaban</h2>
+<p>Los dos archivos de OpenFootball incluyen los 380 encuentros. En el JSON se quedan sin marcador los diez de la jornada 38. En el archivo español figuran los diez, y sus resultados coinciden con los publicados por La Liga. Los otros 370 marcadores coinciden entre ambos archivos.</p>
+<p>Para toda la temporada, el pronóstico local acierta <strong>165 de 370</strong> en el JSON y <strong>169 de 380</strong> en el archivo de texto. Un 0–0 confirmado cuenta como empate. Sin marcador, el signo queda pendiente.</p>
+<p><a href="https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2024-25/es.1.json">JSON de OpenFootball</a> · <a href="https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt">Archivo español de OpenFootball</a> · <a href="https://www.laliga.com/laliga-easports/resultados/2024-25/jornada-38">Resultados oficiales de la jornada 38</a></p></section>
+<section class="wrap learn"><h2>Repite el cálculo en Python</h2>
+<p>El cuaderno usa la biblioteca estándar de Python. Puedes elegir cualquier equipo, jornada y pronóstico. Cada fila del CSV conserva por separado los dos marcadores.</p>
+<div class="actions"><a class="button" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/laliga-1x2/laliga-1x2.ipynb">Abrir en Colab</a><a href="https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/docs/_data/laliga_2024_25.csv">Descargar los 380 partidos en CSV</a></div>
+<h3>Del resultado a las cuotas</h3>
+<p>Para calcular el rendimiento de una estrategia necesitas también la cuota disponible cuando hiciste el pronóstico y la regla de liquidación. Estos archivos contienen resultados deportivos. El <a href="../cuotas-nba-python/">ejemplo de cuotas en Python</a> enseña a leer un precio y su hora de actualización.</p>
+<p>Para un proyecto con cuotas históricas, <a href="https://parlay-api.com/historical-coverage">consulta el alcance del archivo</a> y comprueba tu mercado con una muestra fechada. Si te sirve, <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=laliga_1x2">crea una cuenta de ParlayAPI</a>.</p>
+</section></main>
+<script type="application/json" id="season">{{ site.data.laliga_2024_25 | jsonify }}</script>
+</body></html>
