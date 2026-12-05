@@ -17,6 +17,28 @@ Use the one-page desk sheet during the December 11 Women's World Cup draw. Each 
 
 [English PDF (US Letter)]({{ '/womens-world-cup-group-e/brazil-2027-group-draw-sheet.pdf' | relative_url }}) · [Português (PDF A4)]({{ '/womens-world-cup-group-e/pt-br/brasil-2027-ficha-do-sorteio.pdf' | relative_url }}) · [Draw time, calendar and pot lookup]({{ '/womens-world-cup-group-e/' | relative_url }}#rio-2027)
 
+To record the draw on a phone, choose a group and type the announced teams. Export all eight groups as a CSV for your results desk. [English recorder]({{ '/womens-world-cup-group-e/' | relative_url }}#draw-recorder) · [Ficha no celular em português]({{ '/womens-world-cup-group-e/pt-br/' | relative_url }}#draw-recorder)
+
+### Embed a reader’s draw sheet
+
+Paste this HTML into a match preview. Each reader fills a separate sheet and can download their entries while the page is open. Use the preview links to choose a language. [English preview]({{ '/womens-world-cup-group-e/' | relative_url }}?embed=draw) · [Prévia em português]({{ '/womens-world-cup-group-e/pt-br/' | relative_url }}?embed=draw)
+
+```html
+<iframe src="https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/?embed=draw"
+  title="2027 Women's World Cup draw sheet" width="640" height="720"
+  style="width:100%;border:0" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe>
+<a href="https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/#draw-recorder">Open the full draw sheet on ParlayAPI Field Notes</a>
+```
+
+For a Brazilian Portuguese publication, use the localized frame and link.
+
+```html
+<iframe src="https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/pt-br/?embed=draw"
+  title="Ficha do sorteio do Mundial Feminino 2027" width="640" height="720"
+  style="width:100%;border:0" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe>
+<a href="https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/pt-br/#draw-recorder">Abrir a ficha completa no ParlayAPI Field Notes</a>
+```
+
 ## Product and founder
 
 ParlayAPI is a sports data API for developers building tools that work with bookmaker odds, player props and historical records. Developers can inspect a public NBA moneyline sample, then evaluate a specific sport, bookmaker and market with their own account. Coverage varies by fixture and source. [Public demo](https://parlay-api.com/try) · [API documentation](https://parlay-api.com/docs)

@@ -91,3 +91,22 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--li
   .embed #ruling { margin: .6rem 0 .3rem; }
   .embed .rank td,.embed .rank th { padding: .32rem .1rem; }
 }
+
+#draw-recorder { margin-block: 1.2rem; }
+#draw-recorder summary { font-size: 1.12rem; }
+#draw-recorder summary + p { margin-top: .65rem; }
+#draw-editor { padding: 1rem; background: #e7efe9; border-left: 3px solid var(--green); }
+#draw-editor label { display: grid; color: var(--ink); padding: 0; border: 0; font-weight: 650; }
+#draw-editor .group-select { display: flex; gap: .55rem; }
+#draw-editor :is(input, select, button) { font: inherit; padding: .5rem; border: 1px solid #60766b; border-radius: .2rem; }
+#draw-editor input { width: 100%; background: white; }
+#draw-editor input:read-only { background: #e2e7e3; }
+#draw-entries { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem 1rem; margin: 1rem 0; }
+#draw-editor button { background: var(--green); color: white; cursor: pointer; }
+#draw-storage { margin-top: .55rem; font-size: .9rem; }
+@media (max-width: 26rem) { #draw-entries { grid-template-columns: 1fr; } }
+
+.draw-frame { max-width: 40rem; padding: .85rem 1rem; margin: auto; border-top: .35rem solid var(--green); }
+.draw-frame h1 { font-size: clamp(1.45rem,4.5vw,2.1rem); line-height: 1.1; margin-bottom: .5rem; }
+.draw-frame #draw-recorder { margin: 0; }
+.draw-frame #draw-editor { padding: .65rem; }

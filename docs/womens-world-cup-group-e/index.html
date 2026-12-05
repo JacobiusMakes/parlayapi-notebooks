@@ -1,9 +1,9 @@
 ---
 layout: null
 title: What if Portugal’s shot against the U.S. had gone in?
-description: Replay the final 2023 Women’s World Cup Group E standings with six match results. Give Portugal a 1–0 win and see who advances.
+description: Replay the final 2023 Women’s World Cup Group E standings with six match results. See who advances after a Portugal win and record the Brazil 2027 draw on a phone.
 permalink: /womens-world-cup-group-e/
-field_note_updated: "2026-12-04T12:00:00Z"
+field_note_updated: "2026-12-05T05:08:00Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -34,7 +34,7 @@ field_note_updated: "2026-12-04T12:00:00Z"
       <h1 id="title">What if Portugal’s shot had gone in?</h1>
       <p>In stoppage time, Portugal’s Ana Capeta hit the post. The match ended 0–0, and the United States took Group E’s second spot in the round of 16.</p>
       <p>Give Portugal the goal and let that lead stand. One result changes which team goes home.</p>
-      <p><a href="#rio-2027">Get the 2027 draw sheet and group positions</a></p>
+      <p><a href="#rio-2027">Get the 2027 draw sheet and group positions</a> · <a href="#draw-recorder">Fill in the draw on your phone</a></p>
     </div>
     <figure>
       <img src="./eden-park-semifinal.jpg" alt="A packed Eden Park in Auckland, with the pitch lit for the Spain–Sweden semifinal." width="960" height="720">
@@ -113,6 +113,17 @@ field_note_updated: "2026-12-04T12:00:00Z"
         </table>
         <p><a href="https://digitalhub.fifa.com/asset/4fb32762-7cb6-408e-8a62-a434220a8548/DRAW-PROCEDURES-for-the-fifa-women-s-world-cup-2027.pdf">FIFA draw procedures, Appendix B (PDF)</a></p>
       </details>
+      <details id="draw-recorder">
+        <summary>Record the draw on your phone</summary>
+        <p>Choose a group and enter each team or play-off path as it is announced. The pot beside each slot tells you where to put it.</p>
+        <div id="draw-editor" hidden>
+          <label class="group-select">Group <select id="draw-group"></select></label>
+          <div id="draw-entries"></div>
+          <p id="draw-progress" aria-live="polite"></p>
+          <button id="draw-export" type="button">Download all eight groups (CSV)</button>
+        </div>
+        <p id="draw-storage">Use the fillable PDF above when the browser editor is unavailable.</p>
+      </details>
     </aside>
     <section>
       <h2>Use the table in your coverage</h2>
@@ -129,5 +140,6 @@ field_note_updated: "2026-12-04T12:00:00Z"
   </div>
 </main>
 <script src="./standings.js"></script>
+<script src="./draw-recorder.js"></script>
 </body>
 </html>

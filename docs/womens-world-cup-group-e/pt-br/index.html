@@ -34,7 +34,7 @@ lang: pt-BR
       <h1 id="title">E se a bola de Portugal tivesse entrado?</h1>
       <p>Nos acréscimos, Ana Capeta chutou na trave. O jogo terminou em 0 a 0. Os Estados Unidos ficaram com a segunda vaga do Grupo E nas oitavas de final.</p>
       <p>Imagine que a bola entra e Portugal segura o 1 a 0 até o apito final. Quem ficaria com a vaga?</p>
-      <p><a href="#rio-2027">Ficha e posições do sorteio de 2027</a></p>
+      <p><a href="#rio-2027">Ficha e posições do sorteio de 2027</a> · <a href="#draw-recorder">Preencher o sorteio no celular</a></p>
     </div>
     <figure>
       <img src="../eden-park-semifinal.jpg" alt="Arquibancadas cheias e gramado iluminado no Eden Park, em Auckland, na semifinal entre Espanha e Suécia." width="960" height="720">
@@ -113,6 +113,17 @@ lang: pt-BR
         </table>
         <p><a href="https://digitalhub.fifa.com/asset/4fb32762-7cb6-408e-8a62-a434220a8548/DRAW-PROCEDURES-for-the-fifa-women-s-world-cup-2027.pdf">Procedimentos da FIFA, apêndice B (PDF em inglês)</a></p>
       </details>
+      <details id="draw-recorder">
+        <summary>Anote o sorteio no celular</summary>
+        <p>Escolha o grupo e digite o nome de cada seleção ou a chave da repescagem à medida que forem anunciados. O pote ao lado de cada vaga indica onde preencher.</p>
+        <div id="draw-editor" hidden>
+          <label class="group-select">Grupo <select id="draw-group"></select></label>
+          <div id="draw-entries"></div>
+          <p id="draw-progress" aria-live="polite"></p>
+          <button id="draw-export" type="button">Baixar os oito grupos (CSV)</button>
+        </div>
+        <p id="draw-storage">Se o editor não estiver disponível, use a ficha em PDF acima.</p>
+      </details>
     </aside>
     <section>
       <h2>Use a tabela na sua cobertura</h2>
@@ -129,5 +140,6 @@ lang: pt-BR
   </div>
 </main>
 <script src="../standings.js"></script>
+<script src="../draw-recorder.js"></script>
 </body>
 </html>
