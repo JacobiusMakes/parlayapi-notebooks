@@ -13,6 +13,8 @@ Choose a task to try with a public dataset or a fictional example. Each guide li
 
 - [What if Portugal’s shot had gone in?]({{ '/womens-world-cup-group-e/' | relative_url }}) Change the final score and replay who advanced from Group E at the 2023 Women’s World Cup.
 
+- [NFL extra points by kicker and game · Puntos extra por pateador]({{ '/nfl-kicker-extra-points/' | relative_url }}). Search or download every recorded PAT attempt grouped by player and game in the 2025 regular season.
+
 - [Find the NFL games that got close in the fourth quarter]({{ '/nfl-fourth-quarter/' | relative_url }}). Look up all 272 games from the 2025 regular season.
 
 - [Check a basketball quote in the WordPress copy desk]({{ '/sports-copy-desk/' | relative_url }}). Catch a rematch mix-up and a quote that arrived nine seconds after deadline.
