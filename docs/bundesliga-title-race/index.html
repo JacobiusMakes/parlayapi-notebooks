@@ -14,6 +14,39 @@ field_note_updated: "2026-12-05T18:15:00Z"
 <meta name="description" content="Replay the 2023 Bundesliga title race from 306 full-time results. See how one more Dortmund goal changes the table, then download the CSV or run the same calculation in SQL.">
 <link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/bundesliga-title-race/">
 <link rel="alternate" type="application/atom+xml" href="../field-notes.atom.xml" title="ParlayAPI Field Notes">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://jacobiusmakes.github.io/parlayapi-notebooks/bundesliga-title-race/#fixtures",
+  "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/bundesliga-title-race/",
+  "name": "Bundesliga 2022/23 full-time results for 306 fixtures",
+  "description": "Matchday, date, home and away teams, and full-time goals from all 306 German Bundesliga matches in 2022/23. This CSV holds the recorded results used for the title-race exercise.",
+  "creator": {
+    "@type": "Organization",
+    "name": "OpenFootball",
+    "url": "https://github.com/openfootball"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ParlayAPI",
+    "url": "https://parlay-api.com/"
+  },
+  "isBasedOn": "https://github.com/openfootball/football.json/blob/74f91dec7bc4c1ff3cd9f69efd756628498c5b1d/2022-23/de.1.json",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "temporalCoverage": "2022-08-05/2023-05-27",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Germany"
+  },
+  "isAccessibleForFree": true,
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/bundesliga-title-race/fixtures.csv"
+  }
+}
+</script>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f7f5ed;color:#162620;font:1.04rem/1.55 "Source Sans 3",system-ui,sans-serif}main{max-width:51rem;margin:auto;padding:1.5rem clamp(1rem,4vw,2.6rem) 3rem}
 nav{border-bottom:1px solid #9daba2;padding-bottom:.9rem}a{color:#0b5b45;text-underline-offset:.16em}a:focus-visible,input:focus-visible+label{outline:3px solid #a04608;outline-offset:3px}
@@ -53,7 +86,7 @@ pre{background:#ebece2;overflow:auto;padding:.9rem;font-size:.88rem}code{overflo
 <tbody><tr><th scope="row">Dortmund</th><td>+40</td><td>73</td></tr><tr><th scope="row">Bayern</th><td>+54</td><td>71</td></tr></tbody></table>
 <p>In this hypothetical 3–2 win, Dortmund earn three points from the match. Their actual draw earned one. Every other score stays as played.</p></section>
 </fieldset>
-<section><h2>Rebuild the table from 306 results</h2>
+<section id="fixtures"><h2>Rebuild the table from 306 results</h2>
 <p>The CSV contains one row per match with its date, teams and full-time score. The SQLite file keeps those scores in <code>fixtures</code> and calculates all three tables in a separate <code>standings</code> view.</p>
 <p class="files"><a href="fixtures.csv" download>Download the fixture CSV</a><a href="bundesliga.db" download>Download SQLite</a><a href="https://lite.datasette.io/?url=https%3A%2F%2Fjacobiusmakes.github.io%2Fparlayapi-notebooks%2Fbundesliga-title-race%2Fbundesliga.db#/bundesliga/title_race">Run the table in Datasette Lite</a></p>
 <pre><code>SELECT team, points, goal_difference
