@@ -69,6 +69,8 @@ python3 build.py --output rebuilt
 
 With the five original files already saved as `2010.json` through `2026.json` at four-year intervals, add `--source-dir PATH` for an offline build. The script checks each file against its pinned digest before importing it.
 
+For league fixtures or historical bookmaker prices, [search the football datasets in the sports data directory](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/?term=football&category=Historical%20Datasets#search-the-directory). OpenFootball publishes fixtures and scores. Football-Data.co.uk also publishes bookmaker odds for selected competitions and seasons. Follow the publisher link to check your competition, season and price field before joining a row to these results.
+
 ParlayAPI maintains this explorer. For a project that matches results to odds, write down the fixture, market period and settlement rule before comparing a price to an outcome. [Open the feed evaluation lab](https://parlay-api.com/tools/evaluation-lab?utm_source=github&utm_medium=dataset&utm_campaign=world_cup_scorelines).
 
 [upstream]: https://github.com/openfootball/worldcup.json/tree/516d3825c3bd23fdc298c4014e84bde78f2d4965
