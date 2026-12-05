@@ -105,3 +105,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--li
 #draw-editor button { background: var(--green); color: white; cursor: pointer; }
 #draw-storage { margin-top: .55rem; font-size: .9rem; }
 @media (max-width: 26rem) { #draw-entries { grid-template-columns: 1fr; } }
+
+.draw-frame { max-width: 40rem; padding: .85rem 1rem; margin: auto; border-top: .35rem solid var(--green); }
+.draw-frame h1 { font-size: clamp(1.45rem,4.5vw,2.1rem); line-height: 1.1; margin-bottom: .5rem; }
+.draw-frame #draw-recorder { margin: 0; }
+.draw-frame #draw-editor { padding: .65rem; }

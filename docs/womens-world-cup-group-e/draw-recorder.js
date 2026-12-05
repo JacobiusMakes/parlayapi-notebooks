@@ -1,5 +1,7 @@
 (() => {
-  if (new URLSearchParams(location.search).get('embed') === '1') return;
+  const embedMode = new URLSearchParams(location.search).get('embed');
+  if (embedMode === '1') return;
+  const embedded = embedMode === 'draw';
   const table = document.querySelector('.draw-slots');
   const positions = Array.from(table.tBodies[0].rows, row =>
     Array.from(row.cells).slice(1).map((cell, index) => ({
@@ -20,7 +22,11 @@
   let canStore = true;
 
   function showStorageNote() {
-    if (canStore) {
+    if (embedded) {
+      storageNote.textContent = pt
+        ? 'As anotações ficam nesta página enquanto ela estiver aberta. Baixe o CSV antes de sair.'
+        : 'Entries stay in this frame while it is open. Download the CSV before leaving.';
+    } else if (canStore) {
       storageNote.textContent = pt
         ? 'Suas anotações ficam neste navegador. Baixe o CSV para guardar uma cópia.'
         : 'Your entries stay in this browser. Download the CSV to keep a separate copy.';
@@ -61,6 +67,7 @@
       values.set(slot, pt ? 'Brasil' : 'Brazil');
       continue;
     }
+    if (embedded) continue;
     try {
       values.set(slot, localStorage.getItem(storagePrefix + slot) || '');
     } catch {
@@ -73,6 +80,8 @@
     const slot = input.dataset.slot;
     if (!slot || slot === 'A1') return;
     values.set(slot, input.value);
+    countEntries();
+    if (embedded) return;
     try {
       if (input.value) localStorage.setItem(storagePrefix + slot, input.value);
       else localStorage.removeItem(storagePrefix + slot);
@@ -80,10 +89,9 @@
       canStore = false;
       showStorageNote();
     }
-    countEntries();
   });
   window.addEventListener('storage', event => {
-    if (event.key && !event.key.startsWith(storagePrefix)) return;
+    if (embedded || (event.key && !event.key.startsWith(storagePrefix))) return;
     for (const {slot} of positions) {
       if (slot === 'A1') continue;
       if (event.key === null || event.key === storagePrefix + slot) {
@@ -122,6 +130,17 @@
   editor.hidden = false;
   function openLinkedRecorder() {
     if (location.hash === '#draw-recorder') document.getElementById('draw-recorder').open = true;
+  }
+  if (embedded) {
+    const frame = document.createElement('main');
+    frame.className = 'draw-frame';
+    const title = document.createElement('h1');
+    title.textContent = pt ? 'Sorteio do Mundial Feminino 2027' : '2027 Women’s World Cup draw';
+    const recorder = document.getElementById('draw-recorder');
+    recorder.open = true;
+    frame.append(title, recorder);
+    document.body.replaceChildren(frame);
+    window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', openLinkedRecorder);
   openLinkedRecorder();
