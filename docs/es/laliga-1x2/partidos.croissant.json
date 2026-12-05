@@ -1,0 +1,226 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "La Liga 2024/25: marcadores de 380 partidos en dos archivos de OpenFootball",
+  "description": "Marcadores finales de 380 partidos de la Primera División española 2024/25. Cada fila conserva los goles de local y visitante en dos versiones fechadas de OpenFootball. Diez partidos tienen el marcador vacío en el archivo JSON y disponible en el archivo español de texto.",
+  "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/es/laliga-1x2/",
+  "version": "1.0.0",
+  "datePublished": "2026-12-05",
+  "temporalCoverage": "2024-08-15/2025-05-25",
+  "isBasedOn": [
+    "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2024-25/es.1.json",
+    "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt"
+  ],
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "OpenFootball",
+    "url": "https://github.com/openfootball"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "ParlayAPI",
+    "url": "https://parlay-api.com"
+  },
+  "inLanguage": "es",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "citeAs": "OpenFootball. Marcadores de Primera División, 2024/25. Comparación de las ediciones JSON y texto por ParlayAPI, versión 1.0.0.",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "partidos.csv",
+      "name": "laliga_2024_25.csv",
+      "contentUrl": "https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/fc2e5d5f74d6a020bdb016cd119d3644a6e46856/docs/_data/laliga_2024_25.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "20684 B",
+      "sha256": "3921b8439baa3eccf1c5c93c602622eb034ae3ff37d43a033c74f4bbaa1793e4"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "partidos",
+      "name": "partidos",
+      "description": "Una fila por partido. Los partidos de la jornada 38 carecen de goles en las columnas de la edición JSON.",
+      "key": [
+        {
+          "@id": "partidos/jornada"
+        },
+        {
+          "@id": "partidos/local"
+        },
+        {
+          "@id": "partidos/visitante"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "partidos/jornada",
+          "name": "jornada",
+          "description": "Número de jornada, de 1 a 38.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "partidos.csv"
+            },
+            "extract": {
+              "column": "jornada"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "partidos/fecha",
+          "name": "fecha",
+          "description": "Fecha del encuentro en la edición JSON.",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "partidos.csv"
+            },
+            "extract": {
+              "column": "fecha"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "partidos/local",
+          "name": "local",
+          "description": "Nombre del equipo local en OpenFootball.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "partidos.csv"
+            },
+            "extract": {
+              "column": "local"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "partidos/visitante",
+          "name": "visitante",
+          "description": "Nombre del equipo visitante en OpenFootball.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "partidos.csv"
+            },
+            "extract": {
+              "column": "visitante"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "partidos/json_local",
+          "name": "json_local",
+          "description": "Goles del local en el JSON. Vacío si falta el marcador.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "partidos.csv"
+            },
+            "extract": {
+              "column": "json_local"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "partidos/json_visitante",
+          "name": "json_visitante",
+          "description": "Goles del visitante en el JSON. Vacío si falta el marcador.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "partidos.csv"
+            },
+            "extract": {
+              "column": "json_visitante"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "partidos/texto_local",
+          "name": "texto_local",
+          "description": "Goles del local al final del partido en el archivo español de texto.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "partidos.csv"
+            },
+            "extract": {
+              "column": "texto_local"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "partidos/texto_visitante",
+          "name": "texto_visitante",
+          "description": "Goles del visitante al final del partido en el archivo español de texto.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "partidos.csv"
+            },
+            "extract": {
+              "column": "texto_visitante"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
