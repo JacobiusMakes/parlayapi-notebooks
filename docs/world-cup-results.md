@@ -1,6 +1,6 @@
 ---
 layout: default
-field_note_updated: "2026-12-04T07:42:50Z"
+field_note_updated: "2026-12-05T10:32:51Z"
 title: Working with World Cup results
 permalink: /world-cup-results/
 description: "Look up every match for a team in Excel or your browser. Compare regulation, extra-time and shoot-out scores across five men’s World Cups."
@@ -36,6 +36,8 @@ In 2014, eight of 16 knockout matches went beyond 90 minutes. In 2026, nine of 3
 [Switch between match counts and percentages in Vega Editor](https://vega.github.io/editor/#/gist/4bf48d0b0a2da5652c956cf2249ad7e1/world-cup-knockouts.vl.json/view). Select **Matches** to see each tournament’s denominator. Select **Share** to compare the fraction that went past 90 minutes. **Edit Visualization** opens the five data rows and chart settings.
 
 [Download the knockout chart](https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/press/world-cup-knockout-results.png) · [Download the editable SVG](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-knockout-results.svg) · [Download the five chart rows (CSV)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-knockout-results.csv)
+
+[Download the captioned newsroom PNG in English]({{ '/media-kit/graphics/world-cup-knockout-results.png' | relative_url }}). [Descargar el PNG con el pie de gráfico y los créditos en español]({{ '/media-kit/graphics/eliminatorias-del-mundial.png' | relative_url }}).
 
 ## ¿Cuántas eliminatorias llegaron a los penaltis?
 

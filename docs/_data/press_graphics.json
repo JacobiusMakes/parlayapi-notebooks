@@ -1,0 +1,56 @@
+[
+  {
+    "source": "docs/downloads/super-bowl-spreads.png",
+    "name": "super-bowl-spreads.png",
+    "story": "/super-bowl-spreads/",
+    "primary": true,
+    "lang": "en",
+    "title": "Super Bowl favorites against the spread",
+    "caption": "Across 27 Super Bowls from the 1999 through 2025 NFL seasons, the favorite covered nine times, won by less than the spread four times and pushed once. The underdog won the other 13 games.",
+    "credit": "Graphic and analysis by ParlayAPI. Schedule data from nflverse.",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 1710,
+    "height": 960,
+    "bytes": 135516
+  },
+  {
+    "source": "docs/nfl-score-assets/baltimore-buffalo-scorecard.png",
+    "name": "baltimore-buffalo-scorecard.png",
+    "story": "/nfl-fourth-quarter/",
+    "primary": true,
+    "lang": "en",
+    "title": "Buffalo’s fourth-quarter comeback against Baltimore",
+    "caption": "Buffalo trailed Baltimore 34–19 after three quarters in Week 1 of the 2025 NFL season. Buffalo won 41–40.",
+    "credit": "ParlayAPI, using nflverse play-by-play and schedules.",
+    "width": 1200,
+    "height": 630,
+    "bytes": 59279
+  },
+  {
+    "source": "press/world-cup-knockout-results.png",
+    "name": "world-cup-knockout-results.png",
+    "story": "/world-cup-results/",
+    "primary": true,
+    "lang": "en",
+    "title": "How World Cup knockout matches were decided",
+    "caption": "Of 96 men’s World Cup knockout matches from 2010 through 2026, 31 were level after regulation. Twelve ended in extra time and 19 went to a penalty shoot-out. The tournament expanded to 32 knockout matches in 2026.",
+    "credit": "Data from OpenFootball (CC0). Analysis and graphic by ParlayAPI.",
+    "width": 1980,
+    "height": 1224,
+    "bytes": 134320
+  },
+  {
+    "source": "press/eliminatorias-del-mundial.png",
+    "name": "eliminatorias-del-mundial.png",
+    "story": "/world-cup-results/",
+    "primary": false,
+    "lang": "es",
+    "title": "Cómo se decidieron las eliminatorias del Mundial masculino",
+    "caption": "De los 96 partidos de eliminación directa de los Mundiales masculinos de 2010 a 2026, 31 llegaron empatados al final del tiempo reglamentario. Doce se decidieron en la prórroga y 19 en la tanda de penaltis. En 2026 hubo 32 partidos de eliminación directa.",
+    "credit": "Datos de OpenFootball (CC0). Análisis y gráfico de ParlayAPI.",
+    "width": 1980,
+    "height": 1224,
+    "bytes": 126279
+  }
+]

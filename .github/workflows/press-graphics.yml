@@ -1,0 +1,29 @@
+name: Newsroom graphic attachments
+on:
+  pull_request:
+    paths:
+      - 'docs/field-notes.atom.xml'
+      - 'docs/_data/press_graphics.json'
+      - 'docs/media-kit/graphics/**'
+      - 'docs/media-kit.md'
+      - 'docs/super-bowl-spreads.md'
+      - 'docs/nfl-fourth-quarter.md'
+      - 'docs/world-cup-results.md'
+      - 'docs/downloads/super-bowl-spreads.png'
+      - 'docs/nfl-score-assets/baltimore-buffalo-scorecard.png'
+      - 'press/**'
+      - '.github/workflows/press-graphics.yml'
+permissions:
+  contents: read
+jobs:
+  feed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 press/build_graphics.py --check
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+        with:
+          source: ./docs
+          destination: ./_site
+      - run: python3 press/check_graphics_feed.py _site/field-notes.atom.xml
