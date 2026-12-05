@@ -30,6 +30,7 @@ Choose a task to try with a public dataset or a fictional example. Each guide li
 - [Compare World Cup scorelines in DuckDB]({{ '/world-cup-scorelines-duckdb/' | relative_url }}) or download all 360 matches as Parquet. [Play the five-finals quiz]({{ '/world-cup-finals-quiz/' | relative_url }}).
 - [Clear a sports graphic for air]({{ '/sports-data-quiz/' | relative_url }}) with eight scored questions for editors and students.
 - [Your first sports odds request in Python]({{ "/first-request/" | relative_url }}) — Watch the captioned walkthrough and run the notebook offline or against the public sample.
+- [La Liga 2024/25: ¿y si siempre eliges al local?]({{ '/es/laliga-1x2/' | relative_url }}) — Comprueba un pronóstico 1X2 en 380 partidos de fútbol.
 - <a href="{{ '/es/cuotas-nba-python/' | relative_url }}" lang="es" hreflang="es">Cuotas de la NBA con Python</a> — Ejecuta el cuaderno en español con dos filas ficticias y una muestra pública.
 - [Diagnosing your first API response]({{ "/first-response-recovery/" | relative_url }}) — Replay a 403, a timeout and a missing bookmaker in Python.
 - [Picking the right game](https://jacobiusmakes.github.io/parlayapi-notebooks/fixture-selection/) — For editors deciding which prices belong in a pregame report.
