@@ -1,0 +1,71 @@
+---
+layout: default
+field_note_updated: "2026-12-05T16:35:04Z"
+title: When does the 90% basketball model beat the 60% model?
+permalink: /basketball-forecast-scorecard/
+description: "Two models picked the same team in twelve fictional games. Change how many favorites won to see where their probability scores tie and where the ranking reverses."
+---
+<style>
+  .forecast-note { max-width: 44rem; margin: 1.5rem auto; color: #192b36; }
+  .forecast-note h1 { max-width: 21ch; line-height: 1.12; }
+  .forecast-note .panel { background: #f3f6f7; border-left: 4px solid #12635a; padding: 1.1rem 1.3rem; margin: 1.5rem 0; }
+  .forecast-note .picker { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; font-weight: 650; }
+  .forecast-note select { font: inherit; color: #192b36; background: white; padding: .4rem; }
+  .forecast-note table { display: table; width: 100%; background: white; font-variant-numeric: tabular-nums; }
+  .forecast-note th, .forecast-note td { padding: .45rem .65rem; text-align: left; }
+  .forecast-note td:last-child, .forecast-note thead th:last-child { text-align: right; }
+  .forecast-note #score-verdict { margin-bottom: 0; font-weight: 650; }
+  @media print { .forecast-note .panel { break-inside: avoid; } }
+</style>
+<article class="forecast-note">
+  <h1>When does the 90% basketball model beat the 60% model?</h1>
+  <p>The Owls won on opening night. Both models picked them. One gave them a 60% chance and the other gave them 90%. The next night both backed the Breakers at those same probabilities. The Breakers lost.</p>
+  <p>Across twelve fictional games they picked the same team every time. Eight picks won. Before changing the tally, guess how many wins it would take for the more confident model to pull ahead.</p>
+  <section class="panel" aria-label="Compare forecast scores">
+    <p class="picker"><label for="winning-picks">Winning picks out of 12</label>
+      <select id="winning-picks" disabled>
+        <option>0</option><option>1</option><option>2</option><option>3</option>
+        <option>4</option><option>5</option><option>6</option><option>7</option>
+        <option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+      </select>
+    </p>
+    <table>
+      <thead><tr><th scope="col">Chance given to the pick</th><th scope="col">Brier score</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">60%</th><td id="score-sixty">0.2267</td></tr>
+        <tr><th scope="row">90%</th><td id="score-ninety">0.2767</td></tr>
+        <tr><th scope="row">50% baseline</th><td>0.2500</td></tr>
+      </tbody>
+    </table>
+    <p id="score-verdict" role="status">At 8 wins, the 60% model has the lower score.</p>
+    <noscript><p>At 9 wins the models tie at 0.2100. At 10 wins the 90% model leads, 0.1433 to 0.1933.</p></noscript>
+  </section>
+  <h2>What an upset costs</h2>
+  <p>The binary Brier score is the mean squared gap between the forecast and the result. Lower is better. A miss costs the 90% model 0.81 and the 60% model 0.36. A hit costs them 0.01 and 0.16 respectively. It takes three hits to offset the more confident model’s extra error on one miss. Both models tie when nine picks win and three lose.</p>
+  <p>The selector changes only the number of wins. It holds the two models’ probabilities fixed for every pick. The 50% forecast earns 0.25 on every game.</p>
+  <h2>Score a slate of your own</h2>
+  <p><a href="https://jacobiusmakes.github.io/parlayapiR/articles/scoring-basketball-forecasts.html">Download the twelve-game CSV and the base R scorer</a> to grade forecasts saved before tipoff. For a worked example using actual Finals results, <a href="https://github.com/JacobiusMakes/parlay-api-python/blob/main/examples/finals-forecast.ipynb">open the NBA Finals notebook</a> and see how a forecast revision arriving after the cutoff changes the backtest.</p>
+</article>
+<script>
+(() => {
+  const picker = document.getElementById("winning-picks");
+  const sixty = document.getElementById("score-sixty");
+  const ninety = document.getElementById("score-ninety");
+  const verdict = document.getElementById("score-verdict");
+  function render() {
+    const wins = Number(picker.value);
+    const losses = 12 - wins;
+    // Errors in hundredths keep the comparison exact at the nine-win tie.
+    const score60 = wins * 16 + losses * 36;
+    const score90 = wins + losses * 81;
+    sixty.textContent = (score60 / 1200).toFixed(4);
+    ninety.textContent = (score90 / 1200).toFixed(4);
+    const outcome = score60 === score90 ? "the two models tie." :
+      (score60 < score90 ? "the 60% model" : "the 90% model") + " has the lower score.";
+    verdict.textContent = "At " + wins + (wins === 1 ? " win, " : " wins, ") + outcome;
+  }
+  picker.addEventListener("change", render);
+  render();
+  picker.disabled = false;
+})();
+</script>
