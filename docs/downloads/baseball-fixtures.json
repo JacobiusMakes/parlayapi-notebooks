@@ -1,0 +1,2338 @@
+{
+  "schema": "fictional-baseball-lifecycle/v1",
+  "seed": 41,
+  "fictional": true,
+  "provenance": "Invented teams, venues and event histories. No source game data.",
+  "time_basis": "UTC",
+  "fixture_count": 50,
+  "case_count": 20,
+  "fixtures": [
+    {
+      "fixture_id": "FIC-001",
+      "case": "played-as-listed",
+      "home": "Kiln Gate Tides",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-05-31T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-01T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-01T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-06-01T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-06-01T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-06-01T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-002",
+      "case": "start-moved-earlier",
+      "home": "Quarry Bend Rooks",
+      "away": "Glassworks Terns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-03T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-04T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-04T12:00Z",
+          "change": "retime",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-04T14:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-06-04T14:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-06-04T14:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-06-04T16:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-06-04T14:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-003",
+      "case": "start-moved-later",
+      "home": "Quarry Bend Rooks",
+      "away": "Glassworks Terns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-06T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-07T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-07T13:00Z",
+          "change": "retime",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-07T16:30Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-06-07T16:30Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-06-07T16:30Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-06-07T19:05Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-06-07T16:30Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-004",
+      "case": "start-moved-past-midnight-utc",
+      "home": "Cinder Pier Lanterns",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-09T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-10T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-10T14:00Z",
+          "change": "retime",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-11T03:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-06-11T03:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-06-11T03:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-06-11T05:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-06-11T03:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-005",
+      "case": "delayed-without-estimate",
+      "home": "Tin Wharf Spindles",
+      "away": "Lockhouse Kites",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-12T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-13T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-13T14:50Z",
+          "change": "delay",
+          "state": "delayed",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-06-13T15:44Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-06-13T18:30Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-006",
+      "case": "revised-delay-estimate",
+      "home": "Quarry Bend Rooks",
+      "away": "Cinder Pier Lanterns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-15T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-16T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-16T14:45Z",
+          "change": "delay",
+          "state": "delayed",
+          "scheduled_start": null,
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-06-16T14:55Z",
+          "change": "retime",
+          "state": "delayed",
+          "scheduled_start": "2040-06-16T15:30Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-06-16T15:20Z",
+          "change": "retime",
+          "state": "delayed",
+          "scheduled_start": "2040-06-16T16:15Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-06-16T16:16Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-06-16T16:15Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 6,
+          "observed_at": "2040-06-16T18:50Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-06-16T16:15Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-007",
+      "case": "postponed-next-day",
+      "home": "Quarry Bend Rooks",
+      "away": "Glassworks Terns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-18T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-19T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-19T14:20Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-06-19T15:30Z",
+          "change": "reschedule",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-20T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-06-20T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-06-20T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-06-20T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-06-20T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-008",
+      "case": "postponed-date-unknown",
+      "home": "Tin Wharf Spindles",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-21T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-22T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-22T13:30Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-009",
+      "case": "postponed-twice",
+      "home": "Tin Wharf Spindles",
+      "away": "Lockhouse Kites",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-24T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-25T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-25T14:40Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-06-25T15:05Z",
+          "change": "reschedule",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-26T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-06-26T14:20Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-06-26T15:20Z",
+          "change": "reschedule",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-27T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 6,
+          "observed_at": "2040-06-27T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-06-27T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 7,
+          "observed_at": "2040-06-27T18:00Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-06-27T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-010",
+      "case": "cancelled-before-start",
+      "home": "Cinder Pier Lanterns",
+      "away": "Lockhouse Kites",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-27T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-06-28T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-06-28T14:35Z",
+          "change": "cancel",
+          "state": "cancelled",
+          "scheduled_start": null,
+          "venue": "Lantern Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-011",
+      "case": "cancelled-after-postponement",
+      "home": "Lockhouse Kites",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-06-30T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-01T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-01T13:00Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-02T15:00Z",
+          "change": "cancel",
+          "state": "cancelled",
+          "scheduled_start": null,
+          "venue": "Kite Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-012",
+      "case": "suspended-and-resumed",
+      "home": "Cinder Pier Lanterns",
+      "away": "Tin Wharf Spindles",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-03T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-04T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-04T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-04T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-04T15:55Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-07-04T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-07-04T16:35Z",
+          "change": "resume",
+          "state": "playing",
+          "scheduled_start": "2040-07-04T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-07-04T18:25Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-07-04T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-013",
+      "case": "two-interruptions",
+      "home": "Lockhouse Kites",
+      "away": "Glassworks Terns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-06T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-07T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-07T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-07T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-07T15:35Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-07-07T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-07-07T16:03Z",
+          "change": "resume",
+          "state": "playing",
+          "scheduled_start": "2040-07-07T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-07-07T16:40Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-07-07T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 6,
+          "observed_at": "2040-07-07T17:21Z",
+          "change": "resume",
+          "state": "playing",
+          "scheduled_start": "2040-07-07T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 7,
+          "observed_at": "2040-07-07T18:43Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-07-07T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-014",
+      "case": "resumed-next-day",
+      "home": "Kiln Gate Tides",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-09T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-10T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-10T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-10T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-10T16:10Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-07-10T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-07-11T15:00Z",
+          "change": "resume",
+          "state": "playing",
+          "scheduled_start": "2040-07-10T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-07-11T16:25Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-07-10T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-015",
+      "case": "abandoned-during-play",
+      "home": "Lockhouse Kites",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-12T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-13T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-13T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-13T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-13T15:48Z",
+          "change": "abandon",
+          "state": "abandoned",
+          "scheduled_start": "2040-07-13T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-016",
+      "case": "abandoned-after-suspension",
+      "home": "Cinder Pier Lanterns",
+      "away": "Tin Wharf Spindles",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-15T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-16T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-16T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-16T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-16T16:25Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-07-16T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-07-16T18:10Z",
+          "change": "abandon",
+          "state": "abandoned",
+          "scheduled_start": "2040-07-16T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-017",
+      "case": "moved-to-neutral-ground",
+      "home": "Kiln Gate Tides",
+      "away": "Cinder Pier Lanterns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-18T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-19T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-19T13:30Z",
+          "change": "move_to_neutral",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-19T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-19T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-19T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-07-19T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-07-19T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-018",
+      "case": "neutral-from-scheduling",
+      "home": "Cinder Pier Lanterns",
+      "away": "Lockhouse Kites",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-21T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-22T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-22T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-22T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-22T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-07-22T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-019",
+      "case": "doubleheader-game-one",
+      "home": "Kiln Gate Tides",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": "DH-019",
+      "game_number": 1,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-24T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-25T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-25T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-25T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-25T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-07-25T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-020",
+      "case": "doubleheader-game-two",
+      "home": "Kiln Gate Tides",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": "DH-019",
+      "game_number": 2,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-24T20:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-25T20:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-25T20:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-25T20:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-25T22:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-07-25T20:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-021",
+      "case": "played-as-listed",
+      "home": "Tin Wharf Spindles",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-07-30T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-07-31T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-07-31T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-07-31T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-07-31T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-07-31T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-022",
+      "case": "start-moved-earlier",
+      "home": "Quarry Bend Rooks",
+      "away": "Tin Wharf Spindles",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-02T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-03T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-03T12:00Z",
+          "change": "retime",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-03T14:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-08-03T14:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-08-03T14:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-08-03T16:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-08-03T14:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-023",
+      "case": "start-moved-later",
+      "home": "Quarry Bend Rooks",
+      "away": "Glassworks Terns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-05T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-06T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-06T13:00Z",
+          "change": "retime",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-06T16:30Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-08-06T16:30Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-08-06T16:30Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-08-06T19:05Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-08-06T16:30Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-024",
+      "case": "start-moved-past-midnight-utc",
+      "home": "Kiln Gate Tides",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-08T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-09T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-09T14:00Z",
+          "change": "retime",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-10T03:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-08-10T03:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-08-10T03:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-08-10T05:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-08-10T03:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-025",
+      "case": "delayed-without-estimate",
+      "home": "Lockhouse Kites",
+      "away": "Tin Wharf Spindles",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-11T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-12T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-12T14:50Z",
+          "change": "delay",
+          "state": "delayed",
+          "scheduled_start": null,
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-08-12T15:44Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": null,
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-08-12T18:30Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": null,
+          "venue": "Kite Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-026",
+      "case": "revised-delay-estimate",
+      "home": "Kiln Gate Tides",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-14T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-15T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-15T14:45Z",
+          "change": "delay",
+          "state": "delayed",
+          "scheduled_start": null,
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-08-15T14:55Z",
+          "change": "retime",
+          "state": "delayed",
+          "scheduled_start": "2040-08-15T15:30Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-08-15T15:20Z",
+          "change": "retime",
+          "state": "delayed",
+          "scheduled_start": "2040-08-15T16:15Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-08-15T16:16Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-08-15T16:15Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 6,
+          "observed_at": "2040-08-15T18:50Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-08-15T16:15Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-027",
+      "case": "postponed-next-day",
+      "home": "Kiln Gate Tides",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-17T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-18T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-18T14:20Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-08-18T15:30Z",
+          "change": "reschedule",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-19T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-08-19T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-08-19T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-08-19T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-08-19T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-028",
+      "case": "postponed-date-unknown",
+      "home": "Kiln Gate Tides",
+      "away": "Glassworks Terns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-20T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-21T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-21T13:30Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Tide Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-029",
+      "case": "postponed-twice",
+      "home": "Lockhouse Kites",
+      "away": "Tin Wharf Spindles",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-23T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-24T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-24T14:40Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-08-24T15:05Z",
+          "change": "reschedule",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-25T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-08-25T14:20Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-08-25T15:20Z",
+          "change": "reschedule",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-26T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 6,
+          "observed_at": "2040-08-26T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-08-26T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 7,
+          "observed_at": "2040-08-26T18:00Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-08-26T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-030",
+      "case": "cancelled-before-start",
+      "home": "Tin Wharf Spindles",
+      "away": "Cinder Pier Lanterns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-26T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-27T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-27T14:35Z",
+          "change": "cancel",
+          "state": "cancelled",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-031",
+      "case": "cancelled-after-postponement",
+      "home": "Tin Wharf Spindles",
+      "away": "Cinder Pier Lanterns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-08-29T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-08-30T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-08-30T13:00Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-08-31T15:00Z",
+          "change": "cancel",
+          "state": "cancelled",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-032",
+      "case": "suspended-and-resumed",
+      "home": "Quarry Bend Rooks",
+      "away": "Cinder Pier Lanterns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-01T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-02T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-02T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-02T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-02T15:55Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-09-02T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-09-02T16:35Z",
+          "change": "resume",
+          "state": "playing",
+          "scheduled_start": "2040-09-02T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-09-02T18:25Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-09-02T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-033",
+      "case": "two-interruptions",
+      "home": "Lockhouse Kites",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-04T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-05T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-05T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-05T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-05T15:35Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-09-05T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-09-05T16:03Z",
+          "change": "resume",
+          "state": "playing",
+          "scheduled_start": "2040-09-05T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-09-05T16:40Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-09-05T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 6,
+          "observed_at": "2040-09-05T17:21Z",
+          "change": "resume",
+          "state": "playing",
+          "scheduled_start": "2040-09-05T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 7,
+          "observed_at": "2040-09-05T18:43Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-09-05T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-034",
+      "case": "resumed-next-day",
+      "home": "Quarry Bend Rooks",
+      "away": "Glassworks Terns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-07T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-08T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-08T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-08T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-08T16:10Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-09-08T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-09-09T15:00Z",
+          "change": "resume",
+          "state": "playing",
+          "scheduled_start": "2040-09-08T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-09-09T16:25Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-09-08T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-035",
+      "case": "abandoned-during-play",
+      "home": "Quarry Bend Rooks",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-10T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-11T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-11T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-11T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-11T15:48Z",
+          "change": "abandon",
+          "state": "abandoned",
+          "scheduled_start": "2040-09-11T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-036",
+      "case": "abandoned-after-suspension",
+      "home": "Cinder Pier Lanterns",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-13T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-14T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-14T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-14T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-14T16:25Z",
+          "change": "suspend",
+          "state": "suspended",
+          "scheduled_start": "2040-09-14T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-09-14T18:10Z",
+          "change": "abandon",
+          "state": "abandoned",
+          "scheduled_start": "2040-09-14T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-037",
+      "case": "moved-to-neutral-ground",
+      "home": "Tin Wharf Spindles",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-16T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-17T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-17T13:30Z",
+          "change": "move_to_neutral",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-17T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-17T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-17T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-09-17T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-09-17T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-038",
+      "case": "neutral-from-scheduling",
+      "home": "Lockhouse Kites",
+      "away": "Cinder Pier Lanterns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-19T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-20T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-20T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-20T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-20T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-09-20T15:00Z",
+          "venue": "Switchyard Field",
+          "neutral": true
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-039",
+      "case": "doubleheader-game-one",
+      "home": "Cinder Pier Lanterns",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": "DH-039",
+      "game_number": 1,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-22T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-23T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-23T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-23T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-23T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-09-23T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-040",
+      "case": "doubleheader-game-two",
+      "home": "Cinder Pier Lanterns",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": "DH-039",
+      "game_number": 2,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-22T20:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-23T20:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-23T20:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-23T20:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-23T22:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-09-23T20:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-041",
+      "case": "played-as-listed",
+      "home": "Lockhouse Kites",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-09-28T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-09-29T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-09-29T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-09-29T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-09-29T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-09-29T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-042",
+      "case": "start-moved-earlier",
+      "home": "Cinder Pier Lanterns",
+      "away": "Lockhouse Kites",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-10-01T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-02T15:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-10-02T12:00Z",
+          "change": "retime",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-02T14:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-10-02T14:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-10-02T14:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-10-02T16:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-10-02T14:00Z",
+          "venue": "Lantern Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-043",
+      "case": "start-moved-later",
+      "home": "Kiln Gate Tides",
+      "away": "Quarry Bend Rooks",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-10-04T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-05T15:00Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-10-05T13:00Z",
+          "change": "retime",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-05T16:30Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-10-05T16:30Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-10-05T16:30Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-10-05T19:05Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-10-05T16:30Z",
+          "venue": "Tide Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-044",
+      "case": "start-moved-past-midnight-utc",
+      "home": "Lockhouse Kites",
+      "away": "Cinder Pier Lanterns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-10-07T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-08T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-10-08T14:00Z",
+          "change": "retime",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-09T03:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-10-09T03:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-10-09T03:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-10-09T05:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-10-09T03:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-045",
+      "case": "delayed-without-estimate",
+      "home": "Quarry Bend Rooks",
+      "away": "Glassworks Terns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-10-10T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-11T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-10-11T14:50Z",
+          "change": "delay",
+          "state": "delayed",
+          "scheduled_start": null,
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-10-11T15:44Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": null,
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-10-11T18:30Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": null,
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-046",
+      "case": "revised-delay-estimate",
+      "home": "Glassworks Terns",
+      "away": "Tin Wharf Spindles",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-10-13T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-14T15:00Z",
+          "venue": "Tern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-10-14T14:45Z",
+          "change": "delay",
+          "state": "delayed",
+          "scheduled_start": null,
+          "venue": "Tern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-10-14T14:55Z",
+          "change": "retime",
+          "state": "delayed",
+          "scheduled_start": "2040-10-14T15:30Z",
+          "venue": "Tern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-10-14T15:20Z",
+          "change": "retime",
+          "state": "delayed",
+          "scheduled_start": "2040-10-14T16:15Z",
+          "venue": "Tern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-10-14T16:16Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-10-14T16:15Z",
+          "venue": "Tern Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 6,
+          "observed_at": "2040-10-14T18:50Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-10-14T16:15Z",
+          "venue": "Tern Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-047",
+      "case": "postponed-next-day",
+      "home": "Lockhouse Kites",
+      "away": "Tin Wharf Spindles",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-10-16T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-17T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-10-17T14:20Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-10-17T15:30Z",
+          "change": "reschedule",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-18T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-10-18T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-10-18T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-10-18T17:40Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-10-18T15:00Z",
+          "venue": "Kite Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-048",
+      "case": "postponed-date-unknown",
+      "home": "Tin Wharf Spindles",
+      "away": "Glassworks Terns",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-10-19T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-20T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-10-20T13:30Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-049",
+      "case": "postponed-twice",
+      "home": "Tin Wharf Spindles",
+      "away": "Kiln Gate Tides",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-10-22T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-23T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-10-23T14:40Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 3,
+          "observed_at": "2040-10-23T15:05Z",
+          "change": "reschedule",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-24T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 4,
+          "observed_at": "2040-10-24T14:20Z",
+          "change": "postpone",
+          "state": "postponed",
+          "scheduled_start": null,
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 5,
+          "observed_at": "2040-10-24T15:20Z",
+          "change": "reschedule",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-25T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 6,
+          "observed_at": "2040-10-25T15:00Z",
+          "change": "first_pitch",
+          "state": "playing",
+          "scheduled_start": "2040-10-25T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 7,
+          "observed_at": "2040-10-25T18:00Z",
+          "change": "final",
+          "state": "completed",
+          "scheduled_start": "2040-10-25T15:00Z",
+          "venue": "Spindle Plot",
+          "neutral": false
+        }
+      ]
+    },
+    {
+      "fixture_id": "FIC-050",
+      "case": "cancelled-before-start",
+      "home": "Quarry Bend Rooks",
+      "away": "Lockhouse Kites",
+      "doubleheader_id": null,
+      "game_number": null,
+      "history": [
+        {
+          "sequence": 1,
+          "observed_at": "2040-10-25T15:00Z",
+          "change": "listed",
+          "state": "scheduled",
+          "scheduled_start": "2040-10-26T15:00Z",
+          "venue": "Rook Plot",
+          "neutral": false
+        },
+        {
+          "sequence": 2,
+          "observed_at": "2040-10-26T14:35Z",
+          "change": "cancel",
+          "state": "cancelled",
+          "scheduled_start": null,
+          "venue": "Rook Plot",
+          "neutral": false
+        }
+      ]
+    }
+  ]
+}

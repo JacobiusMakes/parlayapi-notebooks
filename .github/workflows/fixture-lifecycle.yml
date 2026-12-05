@@ -1,0 +1,24 @@
+name: Baseball fixture examples
+on:
+  push:
+    paths:
+      - 'docs/downloads/make_baseball_fixtures.py'
+      - 'docs/downloads/baseball-fixtures.json'
+      - 'labs/fixture-lifecycle/**'
+      - 'docs/fixture-lifecycle.md'
+      - '.github/workflows/fixture-lifecycle.yml'
+  pull_request:
+    paths:
+      - 'docs/downloads/make_baseball_fixtures.py'
+      - 'docs/downloads/baseball-fixtures.json'
+      - 'labs/fixture-lifecycle/**'
+      - 'docs/fixture-lifecycle.md'
+      - '.github/workflows/fixture-lifecycle.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 -B labs/fixture-lifecycle/test_lifecycle.py -v

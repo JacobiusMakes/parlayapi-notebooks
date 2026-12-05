@@ -25,6 +25,8 @@ North Dock plays East Bank twice. The away price of 2.25 belongs to next week’
 
 [Match the fixture](https://github.com/JacobiusMakes/parlayapiR/tree/main/tutorials/fixture-report)
 
+For a doubleheader, even date, division and team order can agree twice. [Replay both baseball games]({{ "/fixture-lifecycle/" | relative_url }}) and check that your join retains their separate fixture IDs.
+
 ## Three away prices. Can any go in tonight’s report?
 
 One is for the rematch, one comes from another bookmaker and one covers only the first half. Make your call at 18:55 UTC, then open the worked answer.
