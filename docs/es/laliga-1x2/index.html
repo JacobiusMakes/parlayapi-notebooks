@@ -11,6 +11,83 @@ field_note_updated: "2026-12-05T20:35:00Z"
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }} | ParlayAPI</title>
 <meta name="description" content="{{ page.description }}">
+<link rel="alternate" type="application/ld+json" href="partidos.croissant.json">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://jacobiusmakes.github.io/parlayapi-notebooks/es/laliga-1x2/#partidos",
+  "name": "La Liga 2024/25: marcadores de 380 partidos en dos archivos de OpenFootball",
+  "description": "Marcadores finales de 380 partidos de la Primera División española 2024/25. Cada fila conserva los goles de local y visitante en dos versiones fechadas de OpenFootball. Diez partidos tienen el marcador vacío en el archivo JSON y disponible en el archivo español de texto.",
+  "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/es/laliga-1x2/",
+  "version": "1.0.0",
+  "datePublished": "2026-12-05",
+  "temporalCoverage": "2024-08-15/2025-05-25",
+  "isBasedOn": [
+    "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2024-25/es.1.json",
+    "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt"
+  ],
+  "inLanguage": "es",
+  "creator": {
+    "@type": "Organization",
+    "name": "OpenFootball",
+    "url": "https://github.com/openfootball"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ParlayAPI",
+    "url": "https://parlay-api.com"
+  },
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "jornada",
+      "description": "Número de jornada, de 1 a 38."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "fecha",
+      "description": "Fecha del encuentro en la edición JSON."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "local",
+      "description": "Nombre del equipo local en OpenFootball."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "visitante",
+      "description": "Nombre del equipo visitante en OpenFootball."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "json_local",
+      "description": "Goles del local en el JSON. Vacío si falta el marcador."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "json_visitante",
+      "description": "Goles del visitante en el JSON. Vacío si falta el marcador."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "texto_local",
+      "description": "Goles del local al final del partido en el archivo español de texto."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "texto_visitante",
+      "description": "Goles del visitante al final del partido en el archivo español de texto."
+    }
+  ],
+  "distribution": {
+    "@type": "DataDownload",
+    "name": "laliga_2024_25.csv",
+    "contentUrl": "https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/fc2e5d5f74d6a020bdb016cd119d3644a6e46856/docs/_data/laliga_2024_25.csv",
+    "encodingFormat": "text/csv",
+    "contentSize": "20684 B",
+    "sha256": "3921b8439baa3eccf1c5c93c602622eb034ae3ff37d43a033c74f4bbaa1793e4"
+  }
+}</script>
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="stylesheet" href="marcador.css"><script src="marcador.js" defer></script>
 </head>
@@ -39,12 +116,13 @@ field_note_updated: "2026-12-05T20:35:00Z"
 <tbody id="matches">{% for row in site.data.laliga_2024_25 %}{% if row.jornada == '38' %}<tr><td>{{ row.fecha }}</td><td>{{ row.local | escape }}</td><td>{{ row.texto_local }}–{{ row.texto_visitante }}</td><td>{{ row.visitante | escape }}</td><td>{% assign home_score = row.texto_local | plus: 0 %}{% assign away_score = row.texto_visitante | plus: 0 %}{% if home_score > away_score %}1{% elsif home_score < away_score %}2{% else %}X{% endif %}</td></tr>{% endif %}{% endfor %}</tbody></table></div>
 </section>
 <section class="wrap learn"><h2>Los diez resultados que faltaban</h2>
-<p>Los dos archivos de OpenFootball incluyen los 380 encuentros. En el JSON se quedan sin marcador los diez de la jornada 38. En el archivo español figuran los diez, y sus resultados coinciden con los publicados por La Liga. Los otros 370 marcadores coinciden entre ambos archivos.</p>
+<p>Los dos archivos de OpenFootball incluyen los 380 encuentros. En la edición del JSON que usamos se quedan sin marcador los diez de la jornada 38. En el archivo español figuran los diez, y sus resultados coinciden con los publicados por La Liga. Los otros 370 marcadores coinciden entre ambos archivos.</p>
 <p>Para toda la temporada, el pronóstico local acierta <strong>165 de 370</strong> en el JSON y <strong>169 de 380</strong> en el archivo de texto. Un 0–0 confirmado cuenta como empate. Sin marcador, el signo queda pendiente.</p>
 <p><a href="https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2024-25/es.1.json">JSON de OpenFootball</a> · <a href="https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt">Archivo español de OpenFootball</a> · <a href="https://www.laliga.com/laliga-easports/resultados/2024-25/jornada-38">Resultados oficiales de la jornada 38</a></p></section>
 <section class="wrap learn"><h2>Repite el cálculo en Python</h2>
 <p>El cuaderno usa la biblioteca estándar de Python. Puedes elegir cualquier equipo, jornada y pronóstico. Cada fila del CSV conserva por separado los dos marcadores.</p>
-<div class="actions"><a class="button" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/laliga-1x2/laliga-1x2.ipynb">Abrir en Colab</a><a href="https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/main/docs/_data/laliga_2024_25.csv">Descargar los 380 partidos en CSV</a></div>
+<div class="actions"><a class="button" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/laliga-1x2/laliga-1x2.ipynb">Abrir en Colab</a><a href="https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/fc2e5d5f74d6a020bdb016cd119d3644a6e46856/docs/_data/laliga_2024_25.csv">Descargar los 380 partidos en CSV</a></div>
+<p>Para cargar los datos en un proyecto de aprendizaje automático, usa la <a href="partidos.croissant.json">ficha Croissant</a>. Describe las ocho columnas, identifica cada partido por jornada y equipos, y enlaza la versión exacta del CSV.</p>
 <h3>Del resultado a las cuotas</h3>
 <p>Para calcular el rendimiento de una estrategia necesitas también la cuota disponible cuando hiciste el pronóstico y la regla de liquidación. Estos archivos contienen resultados deportivos. El <a href="../cuotas-nba-python/">ejemplo de cuotas en Python</a> enseña a leer un precio y su hora de actualización.</p>
 <p>Para un proyecto con cuotas históricas, <a href="https://parlay-api.com/historical-coverage">consulta el alcance del archivo</a> y comprueba tu mercado con una muestra fechada. Si te sirve, <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=laliga_1x2">crea una cuenta de ParlayAPI</a>.</p>
