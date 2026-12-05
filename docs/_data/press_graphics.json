@@ -65,5 +65,31 @@
     "width": 1200,
     "height": 630,
     "bytes": 72829
+  },
+  {
+    "source": "press/bundesliga-title-race-en.png",
+    "name": "bundesliga-title-race-en.png",
+    "story": "/bundesliga-title-race/",
+    "primary": true,
+    "lang": "en",
+    "title": "Why Bayern won the 2022/23 Bundesliga on goal difference",
+    "caption": "Bayern and Dortmund finished with 71 points each. Bayern finished on +54 goal difference and Dortmund on +39.",
+    "credit": "Scores from OpenFootball (CC0). Graphic by ParlayAPI.",
+    "width": 1320,
+    "height": 800,
+    "bytes": 77878
+  },
+  {
+    "source": "press/bundesliga-title-race-de.png",
+    "name": "bundesliga-title-race-de.png",
+    "story": "/bundesliga-title-race/",
+    "primary": false,
+    "lang": "de",
+    "title": "Wie Bayern 2022/23 mit der besseren Tordifferenz Meister wurde",
+    "caption": "Bayern und Dortmund beendeten die Saison mit jeweils 71 Punkten. Bayern wurde mit einer Tordifferenz von +54 vor Dortmund mit +39 Meister.",
+    "credit": "Ergebnisse von OpenFootball (CC0). Grafik von ParlayAPI.",
+    "width": 1320,
+    "height": 800,
+    "bytes": 77403
   }
 ]

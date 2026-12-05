@@ -93,6 +93,10 @@ pre{background:#ebece2;overflow:auto;padding:.9rem;font-size:.88rem}code{overflo
 FROM standings
 WHERE scenario = 'final'
 ORDER BY points DESC, goal_difference DESC;</code></pre>
+<figure style="margin:1.2rem 0">
+  <a href="../media-kit/graphics/bundesliga-title-race-en.png"><img src="../media-kit/graphics/bundesliga-title-race-en.png" width="1320" height="800" loading="lazy" style="display:block;width:100%;height:auto" alt="Both clubs earned 71 points. Bayern had a goal difference of plus 54 and Dortmund plus 39."></a>
+  <figcaption>Download the graphic and its embedded source credit in <a href="../media-kit/graphics/bundesliga-title-race-en.png" download>English</a> or <a href="../media-kit/graphics/bundesliga-title-race-de.png" download lang="de" hreflang="de">Deutsch</a>.</figcaption>
+</figure>
 <p>Change <code>final</code> to <code>after_33</code> or <code>dortmund_extra_goal</code> to replay the other tables. <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/bundesliga-title-race">Inspect the build and scoring SQL.</a></p></section>
 <section><h2>Were odds available for those games?</h2>
 <p>The results file contains no prices. For a separate odds project, <a href="https://parlay-api.com/v1/historical/coverage?sport_key=soccer_germany_bundesliga">check the Bundesliga archive by source</a>. Its row counts and date spans describe the archive. To confirm a particular quote, match the fixture, bookmaker, market and timestamp in a priced record.</p>
