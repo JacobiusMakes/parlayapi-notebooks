@@ -3,7 +3,7 @@ layout: default
 title: Which World Cup scorelines became more common?
 description: "Query 360 men's World Cup matches in DuckDB, compare scorelines across five tournaments and download the match-level Parquet data."
 permalink: /world-cup-scorelines-duckdb/
-field_note_updated: "2026-12-04T14:00:48Z"
+field_note_updated: "2026-12-10T18:47:08Z"
 croissant: /downloads/world-cup-matches.croissant.json
 ---
 
@@ -11,7 +11,7 @@ croissant: /downloads/world-cup-matches.croissant.json
 
 Seven group games finished 0–0 in 2026. Six did in 2022. Scoreless draws were **less common** in 2026 because the group stage grew from 48 to 72 games. Their share fell from 12.5% to 9.7%.
 
-Try 1–0 to count narrow wins. Choose the knockout stage to see which matches were level at 90 minutes, even when a team went on to win in extra time or on penalties. Either team can have the higher score.
+Try 1–0 to count narrow wins. Choose the knockout stage to see which matches were level at 90 minutes, even when a team went on to win in extra time or on penalties. Either team can have the higher score. After running a comparison, open its permanent link or download the matches behind the counts. Each CSV row includes the tournament, source row, teams and regulation score.
 
 <form id="scoreline-form">
   <fieldset>
@@ -23,7 +23,7 @@ Try 1–0 to count narrow wins. Choose the knockout stage to see which matches w
   </fieldset>
 </form>
 <p id="scoreline-status" role="status"></p>
-<noscript>Download the Parquet and SQL files below to compare other scores in DuckDB.</noscript>
+<noscript>The table below shows the default 0–0 group comparison. Download the Parquet and SQL files below to run a different comparison in DuckDB.</noscript>
 <table id="scoreline-results">
 <caption>Group matches at 0–0 after regulation</caption>
 <thead><tr><th scope="col">World Cup</th><th scope="col">At this score</th><th scope="col">Matches played</th><th scope="col">Share</th></tr></thead>
@@ -34,6 +34,10 @@ Try 1–0 to count narrow wins. Choose the knockout stage to see which matches w
 <tr><td>2022</td><td>6</td><td>48</td><td>12.5%</td></tr>
 <tr><td>2026</td><td>7</td><td>72</td><td>9.7%</td></tr>
 </tbody></table>
+<p id="scoreline-actions" hidden>
+  <a id="scoreline-permalink">Link to this comparison</a> ·
+  <a id="scoreline-download">Download match rows (CSV)</a>
+</p>
 <script type="module" src="{{ '/scoreline-assets/explorer.js' | relative_url }}"></script>
 
 ## Run the comparison in DuckDB

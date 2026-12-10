@@ -22,7 +22,7 @@ For a report or class presentation, [download the editorial chart, caption and d
 
 [Load all 360 matches in Python with Croissant](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-scorelines-duckdb/#load-the-matches-in-python) and reproduce the three scoring phases of the 2022 final.
 
-[Compare group and knockout scorelines in DuckDB](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-scorelines-duckdb/) or [download the complete match table as Parquet](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-matches.parquet). To rebuild the file from the SQLite snapshot, install DuckDB for Python and run `python build_parquet.py` from this directory.
+[Compare group and knockout scorelines in DuckDB](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-scorelines-duckdb/), [open the 2–1 knockout comparison and download its match rows](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-scorelines-duckdb/?score=1-2&stage=knockout), or [download the complete match table as Parquet](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-matches.parquet). To rebuild the file from the SQLite snapshot, install DuckDB for Python and run `python build_parquet.py` from this directory.
 
 ## Follow one team's tournament
 
