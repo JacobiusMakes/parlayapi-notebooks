@@ -92,6 +92,13 @@
 (() => {
   const choices = document.getElementById("book-choices");
   if (!choices) return;
+  const entries = new URLSearchParams(location.search).getAll('via');
+  const signup = document.getElementById('exercise-signup');
+  if (signup && entries.length === 1 && entries[0] === 'arb-scanner') {
+    const target = new URL(signup.href);
+    target.searchParams.set('utm_content', 'arb_scanner_about');
+    signup.href = target.href;
+  }
   const inputs = [...choices.querySelectorAll("input")];
   const rows = [...document.querySelectorAll("#book-prices tbody tr")];
   const total = document.getElementById("implied-total");
