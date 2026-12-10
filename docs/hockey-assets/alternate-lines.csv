@@ -1,0 +1,12 @@
+snapshot,event,book,period,market,side,point,american_price
+s1,owls-v-foxes,North,full-game,alternate-spread,home,-1.5,+145
+s1,owls-v-foxes,North,full-game,alternate-spread,away,+1.5,-165
+s1,owls-v-foxes,North,full-game,alternate-spread,home,-2.5,+260
+s1,owls-v-foxes,South,full-game,alternate-spread,away,+2.5,-310
+s1,owls-v-foxes,North,period-1,alternate-spread,away,+2.5,-175
+s2,owls-v-foxes,North,full-game,alternate-spread,away,+2.5,-280
+s1,owls-v-foxes,South,full-game,alternate-spread,home,+1.5,-140
+s1,owls-v-foxes,South,full-game,alternate-spread,away,-1.5,
+s2,owls-v-foxes,South,full-game,alternate-spread,home,+1.5,-135
+s2,owls-v-foxes,South,full-game,alternate-spread,home,+1.5,-145
+s2,owls-v-foxes,South,full-game,alternate-spread,away,-1.5,+120
