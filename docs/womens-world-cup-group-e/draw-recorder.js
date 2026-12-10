@@ -42,6 +42,16 @@
     progress.textContent = pt ? count + ' de 32 vagas preenchidas.' : count + ' of 32 positions filled.';
   }
 
+  // Read the suggestions from the same localized pot lists readers can inspect without JavaScript.
+  for (const pot of document.querySelectorAll('[data-draw-pot]')) {
+    const list = document.createElement('datalist');
+    list.id = 'draw-suggestions-' + pot.dataset.drawPot;
+    for (const team of pot.querySelectorAll('li:not([data-host])')) {
+      list.append(new Option(team.textContent));
+    }
+    editor.append(list);
+  }
+
   function showGroup() {
     const slots = positions.filter(position => position.group === group.value)
       .sort((left, right) => left.slot.localeCompare(right.slot));
@@ -56,6 +66,7 @@
       input.dataset.slot = slot;
       input.value = values.get(slot) || '';
       input.readOnly = slot === 'A1';
+      if (!input.readOnly) input.setAttribute('list', 'draw-suggestions-' + pot);
       label.append(input);
       entries.append(label);
     }
@@ -129,7 +140,10 @@
   showStorageNote();
   editor.hidden = false;
   function openLinkedRecorder() {
-    if (location.hash === '#draw-recorder') document.getElementById('draw-recorder').open = true;
+    if (location.hash === '#draw-recorder' || location.hash === '#draw-pots') {
+      document.getElementById('draw-recorder').open = true;
+    }
+    if (location.hash === '#draw-pots') document.getElementById('draw-pots').open = true;
   }
   if (embedded) {
     const frame = document.createElement('main');
