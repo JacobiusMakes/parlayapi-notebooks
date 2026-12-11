@@ -1,9 +1,9 @@
 ---
 layout: null
-field_note_updated: "2026-12-04T19:32:53Z"
+field_note_updated: "2026-12-11T08:24:18Z"
 title: Read a sportsbook source report
 permalink: /source-quality-reader/
-description: Compare poll, latest-state and archive-write ages in a ParlayAPI source report. Open a saved MCP Inspector result locally or explore a fictional example.
+description: Compare source activity with priced archive writes in a saved MCP Inspector report. Set an age limit to see which returned rows qualify and which lack evidence.
 ---
 <!doctype html>
 <html lang="en">
@@ -33,7 +33,8 @@ description: Compare poll, latest-state and archive-write ages in a ParlayAPI so
     th { font-size: .9rem; }
     td { font-variant-numeric: tabular-nums; }
     td small { display: block; color: #445e55; }
-    #message:empty { display: none; }
+    #message:empty, #limit-result:empty { display: none; }
+    #write-limit { width: 7rem; }
     @media (max-width: 420px) { main { padding: 1rem .75rem 2rem; } #result { padding: .8rem; } th, td { padding: .5rem .2rem; } }
   </style>
 </head>
@@ -47,18 +48,25 @@ description: Compare poll, latest-state and archive-write ages in a ParlayAPI so
     <button id="reset" type="button" disabled>Show fictional example</button>
   </div>
   <p id="privacy" hidden>Your file stays in this tab. Maximum file size is 2 MiB.</p>
+  <div class="controls" id="limit-controls" hidden>
+    <label for="write-limit">Maximum priced archive-write age in seconds (optional)</label>
+    <input type="number" min="0" step="any" id="write-limit" inputmode="decimal" placeholder="e.g. 60">
+  </div>
   <p id="message" role="status" aria-live="polite"></p>
   <section id="result" aria-label="Source report">
     <h2 id="origin">Fictional example</h2>
     <p id="time">Generated at 18:00 UTC · 2 of 5 sources shown.</p>
+    <p id="limit-result" role="status" aria-live="polite"></p>
     <table><thead><tr><th scope="col">Source</th><th scope="col">Latest signal</th><th scope="col">Priced archive write</th></tr></thead>
     <tbody id="rows">
-      <tr><td>Harbor</td><td>2 s<small>Poll pulse</small></td><td>81 s</td></tr>
+      <tr><td>Harbor</td><td>2 s<small>Poll pulse</small></td><td data-write-age="81">81 s</td></tr>
       <tr><td>Valley</td><td>0 s<small>Latest state</small></td><td>Unknown</td></tr>
     </tbody></table>
     <p id="note">Harbor’s poll was recent. Its last priced archive write was 81 seconds old when this report was built. Valley’s zero is a measured age. Its missing archive age stays unknown.</p>
   </section>
   <noscript><p>Enable JavaScript to read your own file. The fictional example above works without it.</p></noscript>
+  <h2 id="compare-reports">Did the source cross your limit?</h2>
+  <p>A single report shows one observation. <a href="https://github.com/JacobiusMakes/parlay-api-mcp/blob/main/docs/source-quality-inspector.md#check-an-archive-write-age-limit">Compare two saved reports with the offline Python checker</a> to compare the age at each capture. The observations leave the interval between them unknown.</p>
   <details>
     <summary>Capture a report with MCP Inspector</summary>
     <p>With Node.js 24.22.1 or later in the 24.x series and npm installed, run this command in a terminal. Inspector makes one public tool call over HTTPS and writes its response to <code>quality.json</code>.</p>
@@ -93,6 +101,42 @@ description: Compare poll, latest-state and archive-write ages in a ParlayAPI so
     return value + ' s';
   }
 
+  const limitInput = document.getElementById('write-limit');
+
+  function applyLimit() {
+    const cells = Array.from(document.querySelectorAll('#rows tr td:last-child'));
+    const summary = document.getElementById('limit-result');
+    for (const cell of cells) cell.querySelector('.limit-label')?.remove();
+    summary.textContent = '';
+    if (!limitInput.validity.valid) {
+      summary.textContent = 'Enter an age of zero seconds or greater.';
+      return;
+    }
+    if (limitInput.value === '') return;
+    const limit = limitInput.valueAsNumber;
+    let above = 0;
+    let within = 0;
+    for (const cell of cells) {
+      let label = 'Unknown';
+      if (cell.hasAttribute('data-write-age')) {
+        if (Number(cell.dataset.writeAge) > limit) {
+          label = 'Over limit';
+          above++;
+        } else {
+          label = 'Within limit';
+          within++;
+        }
+      }
+      if (cell.textContent === label) continue;
+      const tag = document.createElement('small');
+      tag.className = 'limit-label';
+      tag.textContent = label;
+      cell.append(tag);
+    }
+    summary.textContent = 'At a limit of ' + limit + ' s, the returned rows include ' + above + ' over, ' +
+      within + ' within, ' + (cells.length - above - within) + ' unknown. Only a completed lookup with a nonnegative write age can qualify.';
+  }
+
   function render(body) {
     if (!body || !Array.isArray(body.sources)) throw new Error('The result contains no source list.');
     const total = body.source_count_total;
@@ -112,7 +156,11 @@ description: Compare poll, latest-state and archive-write ages in a ParlayAPI so
       const label = document.createElement('small');
       label.textContent = labels.get(source.freshness_signal) ?? 'Signal unspecified';
       signal.append(label);
-      tr.insertCell().textContent = age(source.price_write_age_s);
+      const write = tr.insertCell();
+      const writeAge = source.price_write_age_s;
+      write.textContent = age(writeAge);
+      if (body.archive_fetch_status === 'ok' && Number.isFinite(writeAge) && writeAge >= 0)
+        write.dataset.writeAge = String(writeAge);
       rows.append(tr);
     }
     const status = new Map([
@@ -123,6 +171,7 @@ description: Compare poll, latest-state and archive-write ages in a ParlayAPI so
     document.getElementById('origin').textContent = 'Your saved report';
     document.getElementById('time').textContent = 'Generated ' + date.toISOString() + ' · ' + body.sources.length + ' of ' + total + ' sources shown.';
     document.getElementById('rows').replaceChildren(rows);
+    applyLimit();
     document.getElementById('note').textContent = (status.get(body.archive_fetch_status) ?? 'Archive lookup status is unavailable.') + ' A source-level age cannot establish when a particular game’s price changed.';
   }
 
@@ -149,8 +198,11 @@ description: Compare poll, latest-state and archive-write ages in a ParlayAPI so
     input.value = '';
     result.replaceChildren(...Array.from(example.cloneNode(true).childNodes));
     result.hidden = false;
+    applyLimit();
     message.textContent = 'Fictional example restored.';
   });
+  limitInput.addEventListener('input', applyLimit);
+  document.getElementById('limit-controls').hidden = false;
   document.getElementById('controls').hidden = false;
   document.getElementById('privacy').hidden = false;
   input.disabled = false;
