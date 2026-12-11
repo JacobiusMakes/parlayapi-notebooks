@@ -3,7 +3,7 @@ layout: null
 permalink: /es/laliga-1x2/
 title: "La Liga 2024/25: ¿y si siempre eliges al local?"
 description: "Comprueba cuántos pronósticos 1X2 aciertas en 380 partidos. Elige equipo, jornada y fuente. Descarga los datos o repite el cálculo en Python."
-field_note_updated: "2026-12-05T20:35:00Z"
+field_note_updated: "2026-12-11T03:45:00Z"
 ---
 <!doctype html>
 <html lang="es">
@@ -11,20 +11,21 @@ field_note_updated: "2026-12-05T20:35:00Z"
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }} | ParlayAPI</title>
 <meta name="description" content="{{ page.description }}">
-<link rel="alternate" type="application/ld+json" href="partidos.croissant.json">
+<link rel="alternate" type="application/ld+json" href="partidos-revisados.croissant.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Dataset",
   "@id": "https://jacobiusmakes.github.io/parlayapi-notebooks/es/laliga-1x2/#partidos",
-  "name": "La Liga 2024/25: marcadores de 380 partidos en dos archivos de OpenFootball",
-  "description": "Marcadores finales de 380 partidos de la Primera División española 2024/25. Cada fila conserva los goles de local y visitante en dos versiones fechadas de OpenFootball. Diez partidos tienen el marcador vacío en el archivo JSON y disponible en el archivo español de texto.",
+  "name": "La Liga 2024/25: los resultados antes y después de la corrección",
+  "description": "Resultados finales de 380 partidos de Primera División en 2024/25. Cada fila permite comparar el JSON anterior a la corrección de OpenFootball, el archivo español de texto y el JSON corregido. La jornada 38 tiene diez marcadores finales en la edición corregida.",
   "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/es/laliga-1x2/",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "datePublished": "2026-12-05",
   "temporalCoverage": "2024-08-15/2025-05-25",
   "isBasedOn": [
     "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2024-25/es.1.json",
-    "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt"
+    "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt",
+    "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2024-25/es.1.json"
   ],
   "inLanguage": "es",
   "creator": {
@@ -77,16 +78,27 @@ field_note_updated: "2026-12-05T20:35:00Z"
       "@type": "PropertyValue",
       "name": "texto_visitante",
       "description": "Goles del visitante al final del partido en el archivo español de texto."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "revisado_local",
+      "description": "Goles del local en el JSON corregido de OpenFootball."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "revisado_visitante",
+      "description": "Goles del visitante en el JSON corregido de OpenFootball."
     }
   ],
   "distribution": {
     "@type": "DataDownload",
-    "name": "laliga_2024_25.csv",
-    "contentUrl": "https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/fc2e5d5f74d6a020bdb016cd119d3644a6e46856/docs/_data/laliga_2024_25.csv",
+    "name": "laliga_2024_25_revisada.csv",
+    "contentUrl": "https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/7c01164c2540ec515019ab6d14c4537c06eb5830/docs/_data/laliga_2024_25_revisada.csv",
     "encodingFormat": "text/csv",
-    "contentSize": "20684 B",
-    "sha256": "3921b8439baa3eccf1c5c93c602622eb034ae3ff37d43a033c74f4bbaa1793e4"
-  }
+    "contentSize": "22238 B",
+    "sha256": "d134736bce833c036c1a5c6da6629308b6e7db55564aced6675c39526d7ead2b"
+  },
+  "dateModified": "2026-12-11"
 }</script>
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="stylesheet" href="marcador.css"><script src="marcador.js" defer></script>
@@ -105,7 +117,7 @@ field_note_updated: "2026-12-05T20:35:00Z"
 <form id="filters" hidden>
 <label>Jornada<select id="round"><option value="all">Toda la temporada</option>{% for n in (1..38) %}<option value="{{ n }}"{% if n == 38 %} selected{% endif %}>Jornada {{ n }}</option>{% endfor %}</select></label>
 <label>Equipo<select id="club"><option value="">Todos los equipos</option></select></label>
-<label>Fuente<select id="source"><option value="texto">Archivo español de texto</option><option value="json">Archivo JSON de la liga</option></select></label>
+<label>Fuente<select id="source"><option value="texto">Archivo español de texto</option><option value="json">JSON anterior a la corrección</option><option value="revisado">JSON corregido · 10 de diciembre de 2026</option></select></label>
 <fieldset><legend>Tu pronóstico</legend><div class="picks"><label><input type="radio" name="pick" value="1" checked>1 · Local</label><label><input type="radio" name="pick" value="X">X · Empate</label><label><input type="radio" name="pick" value="2">2 · Visitante</label></div></fieldset>
 </form>
 <noscript><p>Esta vista muestra la jornada 38 con el archivo de texto y el pronóstico local. Puedes descargar los 380 partidos para cambiar la selección en Python.</p></noscript>
@@ -113,19 +125,20 @@ field_note_updated: "2026-12-05T20:35:00Z"
 <p id="scope">Jornada 38 · Todos los equipos · Archivo español de texto</p>
 <div class="table-scroll" role="region" aria-label="Partidos y marcadores" tabindex="0">
 <table><thead><tr><th scope="col">Fecha</th><th scope="col">Local</th><th scope="col">Marcador</th><th scope="col">Visitante</th><th scope="col">Signo</th></tr></thead>
-<tbody id="matches">{% for row in site.data.laliga_2024_25 %}{% if row.jornada == '38' %}<tr><td>{{ row.fecha }}</td><td>{{ row.local | escape }}</td><td>{{ row.texto_local }}–{{ row.texto_visitante }}</td><td>{{ row.visitante | escape }}</td><td>{% assign home_score = row.texto_local | plus: 0 %}{% assign away_score = row.texto_visitante | plus: 0 %}{% if home_score > away_score %}1{% elsif home_score < away_score %}2{% else %}X{% endif %}</td></tr>{% endif %}{% endfor %}</tbody></table></div>
+<tbody id="matches">{% for row in site.data.laliga_2024_25_revisada %}{% if row.jornada == '38' %}<tr><td>{{ row.fecha }}</td><td>{{ row.local | escape }}</td><td>{{ row.texto_local }}–{{ row.texto_visitante }}</td><td>{{ row.visitante | escape }}</td><td>{% assign home_score = row.texto_local | plus: 0 %}{% assign away_score = row.texto_visitante | plus: 0 %}{% if home_score > away_score %}1{% elsif home_score < away_score %}2{% else %}X{% endif %}</td></tr>{% endif %}{% endfor %}</tbody></table></div>
 </section>
 <section class="wrap learn"><h2>Los diez resultados que faltaban</h2>
-<p>Los dos archivos de OpenFootball incluyen los 380 encuentros. En la edición del JSON que usamos se quedan sin marcador los diez de la jornada 38. En el archivo español figuran los diez, y sus resultados coinciden con los publicados por La Liga. Los otros 370 marcadores coinciden entre ambos archivos.</p>
-<p>Para toda la temporada, el pronóstico local acierta <strong>165 de 370</strong> en el JSON y <strong>169 de 380</strong> en el archivo de texto. Un 0–0 confirmado cuenta como empate. Sin marcador, el signo queda pendiente.</p>
-<p><a href="https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2024-25/es.1.json">JSON de OpenFootball</a> · <a href="https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt">Archivo español de OpenFootball</a> · <a href="https://www.laliga.com/laliga-easports/resultados/2024-25/jornada-38">Resultados oficiales de la jornada 38</a></p></section>
+<p>El 10 de diciembre de 2026, OpenFootball <a href="https://github.com/openfootball/football.json/pull/58">incorporó los diez resultados finales de la jornada 38</a> a su JSON de la temporada. Nueve partidos también tienen marcador al descanso en esa corrección. Aquí usamos el resultado final.</p>
+<p>Prueba la jornada 38 con el JSON anterior y luego con el corregido. La primera edición deja diez partidos pendientes. En la segunda hubo cuatro victorias locales, tres empates y tres victorias visitantes. En toda la temporada, elegir siempre el signo 1 habría dado <strong>165 aciertos de 370 partidos evaluables</strong> en el archivo anterior y <strong>169 de 380</strong> en el corregido. Los 380 marcadores corregidos coinciden con el archivo español.</p>
+<p><a href="https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2024-25/es.1.json">JSON anterior</a> · <a href="https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2024-25/es.1.json">JSON corregido</a> · <a href="https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2024-25/1-liga.txt">Archivo español de OpenFootball</a> · <a href="https://www.laliga.com/laliga-easports/resultados/2024-25/jornada-38">Resultados oficiales de la jornada 38</a></p></section>
 <section class="wrap learn"><h2>Repite el cálculo en Python</h2>
-<p>El cuaderno usa la biblioteca estándar de Python. Puedes elegir cualquier equipo, jornada y pronóstico. Cada fila del CSV conserva por separado los dos marcadores.</p>
-<div class="actions"><a class="button" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/laliga-1x2/laliga-1x2.ipynb">Abrir en Colab</a><a href="https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/fc2e5d5f74d6a020bdb016cd119d3644a6e46856/docs/_data/laliga_2024_25.csv">Descargar los 380 partidos en CSV</a></div>
-<p>Para cargar los datos en un proyecto de aprendizaje automático, usa la <a href="partidos.croissant.json">ficha Croissant</a>. Describe las ocho columnas, identifica cada partido por jornada y equipos, y enlaza la versión exacta del CSV.</p>
+<p>El cuaderno usa la biblioteca estándar de Python. Puedes elegir cualquier equipo, jornada y pronóstico. Cada fila del CSV conserva por separado los marcadores de las tres ediciones.</p>
+<div class="actions"><a class="button" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/laliga-1x2/laliga-1x2.ipynb">Abrir en Colab</a><a href="https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/7c01164c2540ec515019ab6d14c4537c06eb5830/docs/_data/laliga_2024_25_revisada.csv">Descargar los 380 partidos en CSV</a></div>
+<p>Para cargar los datos en un proyecto de aprendizaje automático, usa la <a href="partidos-revisados.croissant.json">ficha Croissant 1.1</a>. Describe las diez columnas, identifica cada partido por jornada y equipos, y enlaza la versión exacta del CSV.</p>
+<p>Para reproducir el ejercicio original, descarga el <a href="https://raw.githubusercontent.com/JacobiusMakes/parlayapi-notebooks/fc2e5d5f74d6a020bdb016cd119d3644a6e46856/docs/_data/laliga_2024_25.csv">CSV 1.0</a> y su <a href="partidos.croissant.json">ficha de ocho columnas</a>.</p>
 <h3>Del resultado a las cuotas</h3>
 <p>Para calcular el rendimiento de una estrategia necesitas también la cuota disponible cuando hiciste el pronóstico y la regla de liquidación. Estos archivos contienen resultados deportivos. El <a href="../cuotas-nba-python/">ejemplo de cuotas en Python</a> enseña a leer un precio y su hora de actualización.</p>
 <p>Para un proyecto con cuotas históricas, <a href="https://parlay-api.com/historical-coverage">consulta el alcance del archivo</a> y comprueba tu mercado con una muestra fechada. Si te sirve, <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=laliga_1x2">crea una cuenta de ParlayAPI</a>.</p>
 </section></main>
-<script type="application/json" id="season">{{ site.data.laliga_2024_25 | jsonify }}</script>
+<script type="application/json" id="season">{{ site.data.laliga_2024_25_revisada | jsonify }}</script>
 </body></html>
