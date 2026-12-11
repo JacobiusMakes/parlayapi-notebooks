@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Which team was favored when both moneylines had a minus sign?
-description: "Four BetRivers prices from Philadelphia at Atlanta show how the favorite changed in the pregame market. Download both sides and check the math."
+description: "See the favorite change across two pregame Atlanta moneylines. Compare American and decimal CSV prices in a runnable two-book exercise."
 permalink: /atlanta-moneyline-favorite/
-field_note_updated: "2026-12-05T07:15:00Z"
+field_note_updated: "2026-12-11T12:56:54Z"
 ---
 
 # Which team was favored when both moneylines had a minus sign?
@@ -24,6 +24,12 @@ Four minutes earlier, the same book had Atlanta favored. Here are the two pregam
 A price of −110 means risking $110 for $100 in net profit on a win. Its break-even rate is 110 ÷ 210, or **52.38%**. Philadelphia at −113 implies **53.05%**. Add the two and you get **105.43%**. That excess over 100% is the overround in this two-way quote.
 
 One way to compare the sides is to divide each implied rate by their sum. Under that proportional adjustment, Atlanta’s share went from **51.99%** to **49.68%**. Those figures describe the book’s prices under one margin-removal convention. The team’s actual chance of winning remains unknown.
+
+## Does 150 mean the same thing at two books?
+
+A fictional book quotes the Harbor Owls at +150 American. A second book sends `150` in its CSV. If that column uses American odds, both prices return 2.50 units on a winning one-unit stake. If the second column uses decimal odds, it returns 150 units. The bare number cannot tell you which format the source used.
+
+[Run the two-book CSV exercise on PyCafe](https://py.cafe/snippet/streamlit/v1#code=https%3A%2F%2Fraw.githubusercontent.com%2FJacobiusMakes%2Fparlayapi-notebooks%2Fmain%2Flabs%2Fquote-format%2Fapp.py). Switch the second book’s format from **Missing** to **American**, then **Decimal**, leaving the price at `150`. Change the decimal price to `2.50` to see the books agree again. You can download the fictional CSV for each case. [Python source](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/quote-format/app.py)
 
 ## Try it with another game
 
