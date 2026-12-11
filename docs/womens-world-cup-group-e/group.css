@@ -116,3 +116,15 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--li
 .draw-pot-grid h3 { margin: 0 0 .35rem; }
 .draw-pot-grid ul { margin: 0; padding-left: 1.25rem; }
 #draw-pots { margin-block: 1rem; }
+
+.draw-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .65rem 1.3rem;
+}
+.draw-result-grid h3 { margin: .25rem 0; }
+.draw-result-grid ol { margin: .25rem 0 1rem; padding-left: 1.6rem; }
+.draw-result-grid li { padding: .12rem 0; }
+
+.draw-update { margin-block: .4rem 0; }
+.draw-update a { display: block; border-left: .3rem solid var(--green); padding: .65rem .9rem; background: #e9f3e2; color: #174b39; }

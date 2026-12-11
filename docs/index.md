@@ -17,7 +17,7 @@ Choose a task to try with a public dataset or a fictional example. Each guide li
 
 - [How long was Game 7 tied?]({{ '/nhl-game-seven-clock/' | relative_url }}) Rebuild the four score intervals from Florida’s 2024 Stanley Cup clincher.
 
-- [What if Portugal’s shot had gone in?]({{ '/womens-world-cup-group-e/' | relative_url }}) Change the final score and replay who advanced from Group E at the 2023 Women’s World Cup. For Brazil 2027, check the four pots and record the draw in [English]({{ '/womens-world-cup-group-e/' | relative_url }}#draw-pots) or [português]({{ '/womens-world-cup-group-e/pt-br/' | relative_url }}#draw-pots).
+- [What if Portugal’s shot had gone in?]({{ '/womens-world-cup-group-e/' | relative_url }}) Change the final score and replay who advanced from Group E at the 2023 Women’s World Cup. For Brazil 2027, see all eight drawn groups and download the results in [English]({{ '/womens-world-cup-group-e/' | relative_url }}#draw-results) or [português]({{ '/womens-world-cup-group-e/pt-br/' | relative_url }}#draw-results).
 
 - [NFL extra points by kicker and game · Puntos extra por pateador]({{ '/nfl-kicker-extra-points/' | relative_url }}). Search or download every recorded PAT attempt grouped by player and game in the 2025 regular season.
 

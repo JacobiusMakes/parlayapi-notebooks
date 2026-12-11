@@ -1,0 +1,33 @@
+﻿group,slot,pot,team_or_playoff_path,status
+A,A1,1,Brazil,qualified
+A,A2,3,New Zealand,qualified
+A,A3,2,North Korea,qualified
+A,A4,4,Winner of Austria v El Salvador,playoff_pending
+B,B1,1,England,qualified
+B,B2,4,Morocco,qualified
+B,B3,3,Colombia,qualified
+B,B4,2,Denmark,qualified
+C,C1,1,Spain,qualified
+C,C2,2,Australia,qualified
+C,C3,4,Malawi,qualified
+C,C4,3,Argentina,qualified
+D,D1,1,Canada,qualified
+D,D2,3,China,qualified
+D,D3,2,Italy,qualified
+D,D4,4,Winner of Venezuela v South Africa,playoff_pending
+E,E1,1,Germany,qualified
+E,E2,4,Winner of Haiti v Ghana,playoff_pending
+E,E3,3,South Korea,qualified
+E,E4,2,Norway,qualified
+F,F1,1,France,qualified
+F,F2,2,Iceland,qualified
+F,F3,4,Cameroon,qualified
+F,F4,3,Jamaica,qualified
+G,G1,1,Japan,qualified
+G,G2,3,Mexico,qualified
+G,G3,2,Netherlands,qualified
+G,G4,4,Algeria,qualified
+H,H1,1,United States,qualified
+H,H2,4,Philippines,qualified
+H,H3,3,Republic of Ireland,qualified
+H,H4,2,Sweden,qualified

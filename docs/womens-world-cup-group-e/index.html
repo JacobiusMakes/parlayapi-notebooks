@@ -1,9 +1,9 @@
 ---
 layout: null
-title: Women’s World Cup draw tracker for 2027 and Group E replay from 2023
-description: Replay the final 2023 Women’s World Cup Group E standings with six match results. See who advances after a Portugal win and record the Brazil 2027 draw with the four pots and three play-off pairings.
+title: "2027 Women’s World Cup draw results: all eight groups"
+description: "See all 32 draw positions for Brazil 2027, download the group sheet and CSV, and replay the 2023 Group E finish."
 permalink: /womens-world-cup-group-e/
-field_note_updated: "2026-12-10T21:42:20Z"
+field_note_updated: "2026-12-11T18:48:00Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -19,8 +19,8 @@ field_note_updated: "2026-12-10T21:42:20Z"
   <meta property="og:title" content="{{ page.title }}">
   <meta property="og:description" content="{{ page.description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/womens-world-cup-group-e/group-e.png' | absolute_url }}">
-  <meta property="og:image:alt" content="Group E with the actual draw and a hypothetical Portugal win. The United States and Portugal exchange second place.">
+  <meta property="og:image" content="{{ '/womens-world-cup-group-e/brazil-2027-drawn-groups.png' | absolute_url }}">
+  <meta property="og:image:alt" content="All eight groups in the Brazil 2027 draw, including three play-off places.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/atom+xml" title="ParlayAPI Field Notes" href="{{ '/field-notes.atom.xml' | relative_url }}">
   <link rel="stylesheet" href="./group.css">
@@ -28,13 +28,13 @@ field_note_updated: "2026-12-10T21:42:20Z"
 <body>
 <header class="mast article"><a href="{{ '/' | relative_url }}">ParlayAPI <span>/ Field Notes</span></a><a class="language" lang="pt-BR" hreflang="pt-BR" href="{{ '/womens-world-cup-group-e/pt-br/' | relative_url }}">Português</a></header>
 <main>
+  <p class="draw-update article"><a href="#draw-results"><strong>Brazil 2027</strong> · Brazil open against New Zealand. See all eight groups →</a></p>
   <section class="lead article" aria-labelledby="title">
     <div class="opening">
       <p class="dateline">Auckland · 1 August 2023</p>
       <h1 id="title">What if Portugal’s shot had gone in?</h1>
       <p>In stoppage time, Portugal’s Ana Capeta hit the post. The match ended 0–0, and the United States took Group E’s second spot in the round of 16.</p>
       <p>Give Portugal the goal and let that lead stand. One result changes which team goes home.</p>
-      <p><a href="#rio-2027">Get the 2027 draw sheet and group positions</a> · <a href="#draw-recorder">Fill in the draw on your phone</a> · <a href="#draw-pots">See the teams in each pot</a></p>
     </div>
     <figure>
       <img src="./eden-park-semifinal.jpg" alt="A packed Eden Park in Auckland, with the pitch lit for the Spain–Sweden semifinal." width="960" height="720">
@@ -90,11 +90,24 @@ field_note_updated: "2026-12-10T21:42:20Z"
       <p>Working in Python? <a href="https://github.com/JacobiusMakes/parlay-api-python/releases/download/final-score-reader-v1/final-score-reader.zip">Download the offline final-score reader (ZIP)</a>. Try the 0–0 draw, then see how the same code handles a game with no final score.</p>
     </section>
     <aside class="draw" id="rio-2027">
-      <p class="dateline">Brazil 2027</p>
-      <h2>Follow the next group draw</h2>
-      <p>FIFA scheduled the final draw for <time datetime="2026-12-11T16:30:00Z">Friday, 11 December 2026 at 13:30 in Rio de Janeiro</time> (16:30 UTC). Its viewing guide lists broadcast availability by territory.</p>
-      <p><a href="./brazil-2027-final-draw.ics" download>Add the start time to your calendar</a> · <a href="https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/watch-draw-fifa-com">FIFA viewing guide</a></p>
-      <p><a href="./brazil-2027-group-draw-sheet.pdf" download>Download the fillable draw sheet (PDF, US Letter)</a>. Brazil is already in A1. Fill the other 31 positions with the teams or play-off paths as they are drawn. You can type in the PDF or print it.</p>
+      <section id="draw-results" aria-labelledby="results-heading">
+        <p class="dateline">Rio de Janeiro · December 11, 2026</p>
+        <h2 id="results-heading">The eight groups at the 2027 Women’s World Cup</h2>
+        <p>Brazil open against New Zealand at the Maracanã on June 24, 2027. Next come North Korea in São Paulo on June 29 and the winner of Austria v El Salvador in Brasília on July 4.</p>
+        <p>The December 11 draw placed 29 qualified teams and three play-off winners still to be decided. The numbers below mark each team’s group position.</p>
+        <p><a download href="./brazil-2027-drawn-groups.pdf">Download the results sheet (PDF, US Letter)</a> · <a download href="./brazil-2027-drawn-groups.csv">Download all 32 positions (CSV)</a></p>
+        <p><a href="./brazil-2027-drawn-groups.png" download>Download the group graphic (PNG)</a></p>
+        <div class="draw-result-grid"><div><h3>Group A</h3><ol><li data-result-slot="A1">Brazil</li><li data-result-slot="A2">New Zealand</li><li data-result-slot="A3">North Korea</li><li data-result-slot="A4">Winner of Austria v El Salvador</li></ol></div>
+<div><h3>Group B</h3><ol><li data-result-slot="B1">England</li><li data-result-slot="B2">Morocco</li><li data-result-slot="B3">Colombia</li><li data-result-slot="B4">Denmark</li></ol></div>
+<div><h3>Group C</h3><ol><li data-result-slot="C1">Spain</li><li data-result-slot="C2">Australia</li><li data-result-slot="C3">Malawi</li><li data-result-slot="C4">Argentina</li></ol></div>
+<div><h3>Group D</h3><ol><li data-result-slot="D1">Canada</li><li data-result-slot="D2">China</li><li data-result-slot="D3">Italy</li><li data-result-slot="D4">Winner of Venezuela v South Africa</li></ol></div>
+<div><h3>Group E</h3><ol><li data-result-slot="E1">Germany</li><li data-result-slot="E2">Winner of Haiti v Ghana</li><li data-result-slot="E3">South Korea</li><li data-result-slot="E4">Norway</li></ol></div>
+<div><h3>Group F</h3><ol><li data-result-slot="F1">France</li><li data-result-slot="F2">Iceland</li><li data-result-slot="F3">Cameroon</li><li data-result-slot="F4">Jamaica</li></ol></div>
+<div><h3>Group G</h3><ol><li data-result-slot="G1">Japan</li><li data-result-slot="G2">Mexico</li><li data-result-slot="G3">Netherlands</li><li data-result-slot="G4">Algeria</li></ol></div>
+<div><h3>Group H</h3><ol><li data-result-slot="H1">United States</li><li data-result-slot="H2">Philippines</li><li data-result-slot="H3">Republic of Ireland</li><li data-result-slot="H4">Sweden</li></ol></div></div>
+        <p><a href="https://inside.fifa.com/tournament-organisation/media-releases/brazil-new-zealand-womens-world-cup-2027">FIFA draw announcement</a> · <a href="https://www.ussoccer.com/stories/2026/12/uswnt/all-the-groups-teams-fifa-world-cup-draw-2027-brazil">U.S. Soccer group list</a> · <a href="https://www.englandfootball.com/articles/2026/Dec/11/fifa-womens-world-cup-2027-finals-draw-20261112">England Football group list</a></p>
+      </section>
+      <p><a href="./brazil-2027-group-draw-sheet.pdf" download>Blank draw worksheet (PDF, US Letter)</a> · <a href="#draw-recorder">Review your own draw notes</a></p>
       <details>
         <summary>Which group position goes with each pot?</summary>
         <p>A Pot 2 team drawn into Group B takes position B4.</p>
@@ -114,11 +127,11 @@ field_note_updated: "2026-12-10T21:42:20Z"
         <p><a href="https://digitalhub.fifa.com/asset/4fb32762-7cb6-408e-8a62-a434220a8548/DRAW-PROCEDURES-for-the-fifa-women-s-world-cup-2027.pdf">FIFA draw procedures, Appendix B (PDF)</a></p>
       </details>
       <details id="draw-recorder">
-        <summary>Record the draw on your phone</summary>
-        <p>Choose a group and enter each team or play-off path as it is announced. Each editable field suggests entries from its pot as you type. Brazil starts in A1.</p>
+        <summary>Your draw notes</summary>
+        <p>Compare your entries with the results above. You can edit your own worksheet and export it as a CSV.</p>
         <details id="draw-pots">
           <summary>Which teams are in each pot?</summary>
-          <p>On 10 December, the play-off draw settled the three pairings below. Each winner takes one Pot 4 place. Enter the pairing when its place is drawn.</p>
+          <p>On 10 December, the play-off draw settled the three pairings below. Each winner takes one Pot 4 place. The results identify each unresolved slot by its pairing.</p>
           <div class="draw-pot-grid">
             <div><h3>Pot 1</h3>
               <ul data-draw-pot="1"><li data-host>Brazil</li><li>Canada</li><li>England</li><li>France</li><li>Germany</li><li>Japan</li><li>Spain</li><li>United States</li></ul></div>
