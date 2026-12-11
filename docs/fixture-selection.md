@@ -1,14 +1,14 @@
 ---
 layout: default
-field_note_updated: "2026-12-04T18:44:00Z"
+field_note_updated: "2026-12-11T11:26:34Z"
 title: Picking the right game
 permalink: /fixture-selection/
-description: "Choose the right game and reporting deadline. Try a football classroom exercise where the same home and away teams appear in two divisions on the same date."
+description: "Check the 66 Premier League fixtures dated before opening day in a historical export, then match games across divisions and reporting deadlines."
 ---
 
 # Picking the right game
 
-For editors deciding which prices belong in a pregame report. The teams, bookmakers and prices in these exercises are fictional.
+For editors deciding which prices belong in a pregame report. The Harbour League examples use fictional teams and prices. The Premier League date audit uses historical results.
 
 ## Which event and market should I request first?
 
@@ -18,6 +18,24 @@ Choose one scheduled game, bookmaker, market and period. Write down the time at 
 - **Check what the desk could see.** At the 18:55:00 UTC cutoff, the home price is 1.91. The matching away price, 2.02, first reaches the desk at 18:55:06. Leave the away cell empty in the earlier report. The apparent 2.25 belongs to the rematch. [Inspect the timestamped observations](https://github.com/JacobiusMakes/parlayapiR/blob/7462d8079d4c4e2131a6c2352fc559e96819a4fb/tutorials/fixture-report/observations.csv).
 
 For your own event, [get an API key to check its coverage](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=fixture-selection&utm_content=worked_answer).
+
+## How did 66 results appear before opening day?
+
+The 2019/20 Premier League opened on August 9, 2019. In one archived export, a backtest selecting games dated before opening day would admit **66 results from the following July**. One was Arsenal’s 4–0 win over Norwich on July 1, 2020. The score was right. The exported year was 2019. [Original data report](https://github.com/openfootball/football.json/issues/54) · [Premier League match report](https://www.premierleague.com/en/news/1697162)
+
+Try the [archived season JSON](https://raw.githubusercontent.com/openfootball/football.json/3b8066e9c5825a84536185b8f11482cee3c7cb97/2019-20/en.1.json) and the [export from the proposed correction](https://raw.githubusercontent.com/JacobiusMakes/football.json/25fbebcbb5163bee2c16e45d60b434ab5c4d92cc/2019-20/en.1.json). Save the downloads as `before.json` and `corrected.json` in the same folder. Download the [season date checker]({{ "/downloads/check-season-dates.py" | relative_url }}) into that folder and run it with Python 3.8 or newer.
+
+```sh
+python3 check-season-dates.py before.json 2019-08-09 2020-07-26
+python3 check-season-dates.py corrected.json 2019-08-09 2020-07-26
+```
+
+| File | Matches | Before opening day | After the final day |
+| --- | ---: | ---: | ---: |
+| Archived | 380 | 66 | 0 |
+| Corrected | 380 | 0 | 0 |
+
+The [one-line source correction](https://github.com/openfootball/england/pull/76) gives the date reader an explicit year for July. For your own season, supply the actual first and last playing dates, including any postponements. A date inside that span can still be wrong. To establish what a model could have known before kickoff, also check when its input was available.
 
 ## Which game owns that 2.25?
 
