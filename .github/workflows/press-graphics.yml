@@ -11,6 +11,8 @@ on:
       - 'docs/world-cup-results.md'
       - 'docs/downloads/super-bowl-spreads.png'
       - 'docs/nfl-score-assets/baltimore-buffalo-scorecard.png'
+      - 'docs/womens-world-cup-group-e/brazil-2027-drawn-groups.png'
+      - 'docs/womens-world-cup-group-e/pt-br/brasil-2027-grupos-sorteados.png'
       - 'press/**'
       - '.github/workflows/press-graphics.yml'
 permissions:

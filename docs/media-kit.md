@@ -7,7 +7,7 @@ description: A short founder bio, product facts, downloadable screenshots, capti
 
 # ParlayAPI media kit
 
-**Updated December 5, 2026.** For an interview, a product question or an image in a different format, email [outreach@parlay-api.com](mailto:outreach@parlay-api.com).
+**Updated December 11, 2026.** For an interview, a product question or an image in a different format, email [outreach@parlay-api.com](mailto:outreach@parlay-api.com).
 
 [Download the media kit (ZIP)](parlayapi-media-kit.zip). It contains two screenshots, the channel’s square logo, suggested image captions and a plain-text fact sheet.
 

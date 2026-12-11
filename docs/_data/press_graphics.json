@@ -91,5 +91,31 @@
     "width": 1320,
     "height": 800,
     "bytes": 77403
+  },
+  {
+    "source": "docs/womens-world-cup-group-e/brazil-2027-drawn-groups.png",
+    "name": "brazil-2027-drawn-groups.png",
+    "story": "/womens-world-cup-group-e/",
+    "primary": true,
+    "lang": "en",
+    "title": "Brazil 2027 Women’s World Cup draw: all eight groups",
+    "caption": "Brazil face New Zealand at the Maracanã on June 24. The December 11 draw placed 29 qualified teams and three play-off slots in groups A through H. Each unresolved slot shows the two teams that can still qualify.",
+    "credit": "Graphic by ParlayAPI. Draw results from FIFA, U.S. Soccer and England Football.",
+    "width": 1200,
+    "height": 630,
+    "bytes": 83674
+  },
+  {
+    "source": "docs/womens-world-cup-group-e/pt-br/brasil-2027-grupos-sorteados.png",
+    "name": "brasil-2027-grupos-sorteados.png",
+    "story": "/womens-world-cup-group-e/",
+    "primary": false,
+    "lang": "pt-BR",
+    "title": "Copa do Mundo Feminina de 2027: os oito grupos",
+    "caption": "O Brasil estreia contra a Nova Zelândia no Maracanã em 24 de junho. O sorteio de 11 de dezembro distribuiu 29 seleções classificadas e três vagas de repescagem entre os grupos A e H. O gráfico mostra as duas seleções que disputam cada vaga.",
+    "credit": "Gráfico da ParlayAPI. Fontes do sorteio: FIFA, U.S. Soccer e England Football.",
+    "width": 1200,
+    "height": 630,
+    "bytes": 82427
   }
 ]
