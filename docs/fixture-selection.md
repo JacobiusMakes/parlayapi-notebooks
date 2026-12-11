@@ -41,6 +41,8 @@ OpenFootball merged the [source correction](https://github.com/openfootball/engl
 
 For your own season, supply the actual first and last playing dates, including any postponements. A date inside that span can still be wrong. To establish what a model could have known before kickoff, also check when its input was available.
 
+Did the wrong year change a sports headline? [Use the 380-match home advantage exercise]({{ "/home-advantage/" | relative_url }}) to compare what the two exports say about the restart.
+
 ## Which game owns that 2.25?
 
 North Dock plays East Bank twice. The away price of 2.25 belongs to next week’s game. Use the two start times to find what an editor could publish about tonight.

@@ -1,0 +1,381 @@
+played_on,phase,pair_id,home,away,home_goals,away_goals
+2019-08-09,before,139,Liverpool FC,Norwich City,4,1
+2019-08-10,before,14,AFC Bournemouth,Sheffield United,1,1
+2019-08-10,before,81,Burnley FC,Southampton FC,3,0
+2019-08-10,before,100,Crystal Palace,Everton FC,0,0
+2019-08-10,before,51,Tottenham Hotspur,Aston Villa,3,1
+2019-08-10,before,68,Watford FC,Brighton & Hove Albion,0,3
+2019-08-10,before,153,West Ham United,Manchester City,0,5
+2019-08-11,before,135,Leicester City,Wolverhampton Wanderers,0,0
+2019-08-11,before,91,Manchester United,Chelsea FC,4,0
+2019-08-11,before,30,Newcastle United,Arsenal FC,0,1
+2019-08-17,before,22,Arsenal FC,Burnley FC,2,1
+2019-08-17,before,2,Aston Villa,AFC Bournemouth,1,2
+2019-08-17,before,69,Brighton & Hove Albion,West Ham United,1,1
+2019-08-17,before,122,Everton FC,Watford FC,1,0
+2019-08-17,before,151,Manchester City,Tottenham Hotspur,2,2
+2019-08-17,before,163,Norwich City,Newcastle United,3,1
+2019-08-17,before,141,Southampton FC,Liverpool FC,1,2
+2019-08-18,before,88,Chelsea FC,Leicester City,1,1
+2019-08-18,before,107,Sheffield United,Crystal Palace,1,0
+2019-08-19,before,162,Wolverhampton Wanderers,Manchester United,1,1
+2019-08-23,before,42,Aston Villa,Everton FC,2,0
+2019-08-24,before,66,Brighton & Hove Albion,Southampton FC,0,2
+2019-08-24,before,27,Liverpool FC,Arsenal FC,3,1
+2019-08-24,before,104,Manchester United,Crystal Palace,1,2
+2019-08-24,before,93,Norwich City,Chelsea FC,2,3
+2019-08-24,before,130,Sheffield United,Leicester City,1,2
+2019-08-24,before,188,Watford FC,West Ham United,1,3
+2019-08-25,before,10,AFC Bournemouth,Manchester City,1,3
+2019-08-25,before,166,Tottenham Hotspur,Newcastle United,0,1
+2019-08-25,before,85,Wolverhampton Wanderers,Burnley FC,1,1
+2019-08-31,before,75,Burnley FC,Liverpool FC,0,3
+2019-08-31,before,94,Chelsea FC,Sheffield United,2,2
+2019-08-31,before,41,Crystal Palace,Aston Villa,1,0
+2019-08-31,before,8,Leicester City,AFC Bournemouth,3,1
+2019-08-31,before,61,Manchester City,Brighton & Hove Albion,4,0
+2019-08-31,before,167,Newcastle United,Watford FC,1,1
+2019-08-31,before,158,Southampton FC,Manchester United,1,1
+2019-08-31,before,174,West Ham United,Norwich City,2,0
+2019-09-01,before,34,Arsenal FC,Tottenham Hotspur,2,2
+2019-09-01,before,124,Everton FC,Wolverhampton Wanderers,3,2
+2019-09-14,before,55,Brighton & Hove Albion,Burnley FC,1,1
+2019-09-14,before,138,Liverpool FC,Newcastle United,3,1
+2019-09-14,before,127,Manchester United,Leicester City,1,0
+2019-09-14,before,148,Norwich City,Manchester City,3,2
+2019-09-14,before,176,Sheffield United,Southampton FC,0,1
+2019-09-14,before,109,Tottenham Hotspur,Crystal Palace,4,0
+2019-09-14,before,99,Wolverhampton Wanderers,Chelsea FC,2,5
+2019-09-15,before,7,AFC Bournemouth,Everton FC,3,1
+2019-09-15,before,35,Watford FC,Arsenal FC,2,2
+2019-09-16,before,53,Aston Villa,West Ham United,0,0
+2019-09-20,before,15,Southampton FC,AFC Bournemouth,1,3
+2019-09-21,before,79,Burnley FC,Norwich City,2,0
+2019-09-21,before,119,Everton FC,Sheffield United,0,2
+2019-09-21,before,132,Leicester City,Tottenham Hotspur,2,1
+2019-09-21,before,152,Manchester City,Watford FC,8,0
+2019-09-21,before,63,Newcastle United,Brighton & Hove Albion,0,0
+2019-09-22,before,20,Arsenal FC,Aston Villa,3,2
+2019-09-22,before,89,Chelsea FC,Liverpool FC,1,2
+2019-09-22,before,112,Crystal Palace,Wolverhampton Wanderers,1,1
+2019-09-22,before,161,West Ham United,Manchester United,2,0
+2019-09-28,before,18,AFC Bournemouth,West Ham United,2,2
+2019-09-28,before,39,Aston Villa,Burnley FC,2,2
+2019-09-28,before,56,Chelsea FC,Brighton & Hove Albion,2,0
+2019-09-28,before,106,Crystal Palace,Norwich City,2,0
+2019-09-28,before,115,Everton FC,Manchester City,1,3
+2019-09-28,before,140,Sheffield United,Liverpool FC,0,1
+2019-09-28,before,181,Tottenham Hotspur,Southampton FC,2,1
+2019-09-28,before,189,Wolverhampton Wanderers,Watford FC,2,0
+2019-09-29,before,128,Leicester City,Newcastle United,5,0
+2019-09-30,before,29,Manchester United,Arsenal FC,1,1
+2019-10-05,before,67,Brighton & Hove Albion,Tottenham Hotspur,3,0
+2019-10-05,before,73,Burnley FC,Everton FC,1,0
+2019-10-05,before,125,Liverpool FC,Leicester City,2,1
+2019-10-05,before,48,Norwich City,Aston Villa,1,5
+2019-10-05,before,178,Watford FC,Sheffield United,0,0
+2019-10-05,before,111,West Ham United,Crystal Palace,1,2
+2019-10-06,before,1,Arsenal FC,AFC Bournemouth,1,0
+2019-10-06,before,154,Manchester City,Wolverhampton Wanderers,0,2
+2019-10-06,before,155,Newcastle United,Manchester United,1,0
+2019-10-06,before,95,Southampton FC,Chelsea FC,1,4
+2019-10-19,before,13,AFC Bournemouth,Norwich City,0,0
+2019-10-19,before,38,Aston Villa,Brighton & Hove Albion,2,1
+2019-10-19,before,92,Chelsea FC,Newcastle United,1,0
+2019-10-19,before,103,Crystal Palace,Manchester City,0,2
+2019-10-19,before,123,Everton FC,West Ham United,2,0
+2019-10-19,before,74,Leicester City,Burnley FC,2,1
+2019-10-19,before,185,Tottenham Hotspur,Watford FC,1,1
+2019-10-19,before,184,Wolverhampton Wanderers,Southampton FC,1,1
+2019-10-20,before,137,Manchester United,Liverpool FC,1,1
+2019-10-21,before,32,Sheffield United,Arsenal FC,1,0
+2019-10-25,before,131,Southampton FC,Leicester City,0,9
+2019-10-26,before,58,Brighton & Hove Albion,Everton FC,3,2
+2019-10-26,before,71,Burnley FC,Chelsea FC,2,4
+2019-10-26,before,45,Manchester City,Aston Villa,3,0
+2019-10-26,before,17,Watford FC,AFC Bournemouth,0,0
+2019-10-26,before,179,West Ham United,Sheffield United,1,1
+2019-10-27,before,24,Arsenal FC,Crystal Palace,2,2
+2019-10-27,before,142,Liverpool FC,Tottenham Hotspur,2,1
+2019-10-27,before,169,Newcastle United,Wolverhampton Wanderers,1,1
+2019-10-27,before,156,Norwich City,Manchester United,1,3
+2019-11-02,before,11,AFC Bournemouth,Manchester United,1,0
+2019-11-02,before,37,Arsenal FC,Wolverhampton Wanderers,1,1
+2019-11-02,before,44,Aston Villa,Liverpool FC,1,2
+2019-11-02,before,64,Brighton & Hove Albion,Norwich City,2,0
+2019-11-02,before,150,Manchester City,Southampton FC,2,1
+2019-11-02,before,80,Sheffield United,Burnley FC,3,0
+2019-11-02,before,97,Watford FC,Chelsea FC,1,2
+2019-11-02,before,168,West Ham United,Newcastle United,2,3
+2019-11-03,before,101,Crystal Palace,Leicester City,0,2
+2019-11-03,before,121,Everton FC,Tottenham Hotspur,1,1
+2019-11-08,before,173,Norwich City,Watford FC,0,2
+2019-11-09,before,84,Burnley FC,West Ham United,3,0
+2019-11-09,before,86,Chelsea FC,Crystal Palace,2,0
+2019-11-09,before,26,Leicester City,Arsenal FC,2,0
+2019-11-09,before,12,Newcastle United,AFC Bournemouth,2,1
+2019-11-09,before,120,Southampton FC,Everton FC,1,2
+2019-11-09,before,177,Tottenham Hotspur,Sheffield United,1,1
+2019-11-10,before,136,Liverpool FC,Manchester City,3,1
+2019-11-10,before,62,Manchester United,Brighton & Hove Albion,3,1
+2019-11-10,before,54,Wolverhampton Wanderers,Aston Villa,2,1
+2019-11-23,before,19,AFC Bournemouth,Wolverhampton Wanderers,1,2
+2019-11-23,before,33,Arsenal FC,Southampton FC,2,2
+2019-11-23,before,59,Brighton & Hove Albion,Leicester City,0,2
+2019-11-23,before,102,Crystal Palace,Liverpool FC,1,2
+2019-11-23,before,118,Everton FC,Norwich City,0,2
+2019-11-23,before,90,Manchester City,Chelsea FC,2,1
+2019-11-23,before,83,Watford FC,Burnley FC,0,3
+2019-11-23,before,186,West Ham United,Tottenham Hotspur,2,3
+2019-11-24,before,157,Sheffield United,Manchester United,3,3
+2019-11-25,before,47,Aston Villa,Newcastle United,2,0
+2019-11-30,before,72,Burnley FC,Crystal Palace,0,2
+2019-11-30,before,98,Chelsea FC,West Ham United,0,1
+2019-11-30,before,60,Liverpool FC,Brighton & Hove Albion,2,1
+2019-11-30,before,147,Newcastle United,Manchester City,2,2
+2019-11-30,before,182,Southampton FC,Watford FC,2,1
+2019-11-30,before,16,Tottenham Hotspur,AFC Bournemouth,3,2
+2019-12-01,before,113,Leicester City,Everton FC,2,1
+2019-12-01,before,46,Manchester United,Aston Villa,2,2
+2019-12-01,before,31,Norwich City,Arsenal FC,2,2
+2019-12-01,before,180,Wolverhampton Wanderers,Sheffield United,1,1
+2019-12-03,before,76,Burnley FC,Manchester City,1,4
+2019-12-03,before,6,Crystal Palace,AFC Bournemouth,1,0
+2019-12-04,before,40,Chelsea FC,Aston Villa,2,1
+2019-12-04,before,133,Leicester City,Watford FC,2,0
+2019-12-04,before,114,Liverpool FC,Everton FC,5,2
+2019-12-04,before,159,Manchester United,Tottenham Hotspur,2,1
+2019-12-04,before,171,Southampton FC,Norwich City,2,1
+2019-12-04,before,190,Wolverhampton Wanderers,West Ham United,2,0
+2019-12-05,before,21,Arsenal FC,Brighton & Hove Albion,1,2
+2019-12-05,before,164,Sheffield United,Newcastle United,0,2
+2019-12-07,before,9,AFC Bournemouth,Liverpool FC,0,3
+2019-12-07,before,87,Everton FC,Chelsea FC,3,1
+2019-12-07,before,146,Manchester City,Manchester United,1,2
+2019-12-07,before,82,Tottenham Hotspur,Burnley FC,5,0
+2019-12-07,before,110,Watford FC,Crystal Palace,0,0
+2019-12-08,before,43,Aston Villa,Leicester City,1,4
+2019-12-08,before,70,Brighton & Hove Albion,Wolverhampton Wanderers,2,2
+2019-12-08,before,165,Newcastle United,Southampton FC,2,1
+2019-12-08,before,170,Norwich City,Sheffield United,1,2
+2019-12-09,before,36,West Ham United,Arsenal FC,1,3
+2019-12-14,before,78,Burnley FC,Newcastle United,1,0
+2019-12-14,before,5,Chelsea FC,AFC Bournemouth,0,1
+2019-12-14,before,129,Leicester City,Norwich City,1,1
+2019-12-14,before,143,Liverpool FC,Watford FC,2,0
+2019-12-14,before,49,Sheffield United,Aston Villa,2,0
+2019-12-14,before,183,Southampton FC,West Ham United,0,1
+2019-12-15,before,28,Arsenal FC,Manchester City,0,3
+2019-12-15,before,116,Manchester United,Everton FC,1,1
+2019-12-15,before,187,Wolverhampton Wanderers,Tottenham Hotspur,1,2
+2019-12-16,before,57,Crystal Palace,Brighton & Hove Albion,1,1
+2019-12-21,before,4,AFC Bournemouth,Burnley FC,0,1
+2019-12-21,before,50,Aston Villa,Southampton FC,1,3
+2019-12-21,before,65,Brighton & Hove Albion,Sheffield United,0,1
+2019-12-21,before,25,Everton FC,Arsenal FC,0,0
+2019-12-21,before,126,Manchester City,Leicester City,3,1
+2019-12-21,before,105,Newcastle United,Crystal Palace,1,0
+2019-12-21,before,175,Norwich City,Wolverhampton Wanderers,1,2
+2019-12-22,before,96,Tottenham Hotspur,Chelsea FC,0,2
+2019-12-22,before,160,Watford FC,Manchester United,2,0
+2019-12-26,before,1,AFC Bournemouth,Arsenal FC,1,1
+2019-12-26,before,48,Aston Villa,Norwich City,1,0
+2019-12-26,before,95,Chelsea FC,Southampton FC,0,2
+2019-12-26,before,111,Crystal Palace,West Ham United,2,1
+2019-12-26,before,73,Everton FC,Burnley FC,1,0
+2019-12-26,before,125,Leicester City,Liverpool FC,0,4
+2019-12-26,before,155,Manchester United,Newcastle United,4,1
+2019-12-26,before,178,Sheffield United,Watford FC,1,1
+2019-12-26,before,67,Tottenham Hotspur,Brighton & Hove Albion,2,1
+2019-12-27,before,154,Wolverhampton Wanderers,Manchester City,3,2
+2019-12-28,before,3,Brighton & Hove Albion,AFC Bournemouth,2,0
+2019-12-28,before,77,Burnley FC,Manchester United,0,2
+2019-12-28,before,117,Newcastle United,Everton FC,1,2
+2019-12-28,before,172,Norwich City,Tottenham Hotspur,2,2
+2019-12-28,before,108,Southampton FC,Crystal Palace,1,1
+2019-12-28,before,52,Watford FC,Aston Villa,3,0
+2019-12-28,before,134,West Ham United,Leicester City,1,2
+2019-12-29,before,23,Arsenal FC,Chelsea FC,1,2
+2019-12-29,before,145,Liverpool FC,Wolverhampton Wanderers,1,0
+2019-12-29,before,149,Manchester City,Sheffield United,2,0
+2020-01-01,before,29,Arsenal FC,Manchester United,2,0
+2020-01-01,before,56,Brighton & Hove Albion,Chelsea FC,1,1
+2020-01-01,before,39,Burnley FC,Aston Villa,1,2
+2020-01-01,before,115,Manchester City,Everton FC,2,1
+2020-01-01,before,128,Newcastle United,Leicester City,0,3
+2020-01-01,before,106,Norwich City,Crystal Palace,1,1
+2020-01-01,before,181,Southampton FC,Tottenham Hotspur,1,0
+2020-01-01,before,189,Watford FC,Wolverhampton Wanderers,2,1
+2020-01-01,before,18,West Ham United,AFC Bournemouth,4,0
+2020-01-02,before,140,Liverpool FC,Sheffield United,2,0
+2020-01-10,before,179,Sheffield United,West Ham United,1,0
+2020-01-11,before,71,Chelsea FC,Burnley FC,3,0
+2020-01-11,before,24,Crystal Palace,Arsenal FC,1,1
+2020-01-11,before,58,Everton FC,Brighton & Hove Albion,1,0
+2020-01-11,before,131,Leicester City,Southampton FC,1,2
+2020-01-11,before,156,Manchester United,Norwich City,4,0
+2020-01-11,before,142,Tottenham Hotspur,Liverpool FC,0,1
+2020-01-11,before,169,Wolverhampton Wanderers,Newcastle United,1,1
+2020-01-12,before,17,AFC Bournemouth,Watford FC,0,3
+2020-01-12,before,45,Aston Villa,Manchester City,1,6
+2020-01-18,before,32,Arsenal FC,Sheffield United,1,1
+2020-01-18,before,38,Brighton & Hove Albion,Aston Villa,1,1
+2020-01-18,before,103,Manchester City,Crystal Palace,2,2
+2020-01-18,before,92,Newcastle United,Chelsea FC,1,0
+2020-01-18,before,13,Norwich City,AFC Bournemouth,1,0
+2020-01-18,before,184,Southampton FC,Wolverhampton Wanderers,2,3
+2020-01-18,before,185,Watford FC,Tottenham Hotspur,0,0
+2020-01-18,before,123,West Ham United,Everton FC,1,1
+2020-01-19,before,74,Burnley FC,Leicester City,2,1
+2020-01-19,before,137,Liverpool FC,Manchester United,2,0
+2020-01-21,before,3,AFC Bournemouth,Brighton & Hove Albion,3,1
+2020-01-21,before,52,Aston Villa,Watford FC,2,1
+2020-01-21,before,23,Chelsea FC,Arsenal FC,2,2
+2020-01-21,before,108,Crystal Palace,Southampton FC,0,2
+2020-01-21,before,117,Everton FC,Newcastle United,2,2
+2020-01-21,before,149,Sheffield United,Manchester City,0,1
+2020-01-22,before,134,Leicester City,West Ham United,4,1
+2020-01-22,before,77,Manchester United,Burnley FC,0,2
+2020-01-22,before,172,Tottenham Hotspur,Norwich City,2,1
+2020-01-23,before,145,Wolverhampton Wanderers,Liverpool FC,1,2
+2020-01-29,before,144,West Ham United,Liverpool FC,0,2
+2020-02-01,before,2,AFC Bournemouth,Aston Villa,2,1
+2020-02-01,before,107,Crystal Palace,Sheffield United,0,1
+2020-02-01,before,88,Leicester City,Chelsea FC,2,2
+2020-02-01,before,141,Liverpool FC,Southampton FC,4,0
+2020-02-01,before,162,Manchester United,Wolverhampton Wanderers,0,0
+2020-02-01,before,163,Newcastle United,Norwich City,0,0
+2020-02-01,before,122,Watford FC,Everton FC,2,3
+2020-02-01,before,69,West Ham United,Brighton & Hove Albion,3,3
+2020-02-02,before,22,Burnley FC,Arsenal FC,0,0
+2020-02-02,before,151,Tottenham Hotspur,Manchester City,2,0
+2020-02-08,before,68,Brighton & Hove Albion,Watford FC,1,1
+2020-02-08,before,100,Everton FC,Crystal Palace,3,1
+2020-02-09,before,14,Sheffield United,AFC Bournemouth,2,1
+2020-02-14,before,135,Wolverhampton Wanderers,Leicester City,0,0
+2020-02-15,before,139,Norwich City,Liverpool FC,0,1
+2020-02-15,before,81,Southampton FC,Burnley FC,1,2
+2020-02-16,before,30,Arsenal FC,Newcastle United,4,0
+2020-02-16,before,51,Aston Villa,Tottenham Hotspur,2,3
+2020-02-17,before,91,Chelsea FC,Manchester United,0,2
+2020-02-19,before,153,Manchester City,West Ham United,2,0
+2020-02-22,before,4,Burnley FC,AFC Bournemouth,3,0
+2020-02-22,before,96,Chelsea FC,Tottenham Hotspur,2,1
+2020-02-22,before,105,Crystal Palace,Newcastle United,1,0
+2020-02-22,before,126,Leicester City,Manchester City,0,1
+2020-02-22,before,65,Sheffield United,Brighton & Hove Albion,1,1
+2020-02-22,before,50,Southampton FC,Aston Villa,2,0
+2020-02-23,before,25,Arsenal FC,Everton FC,3,2
+2020-02-23,before,160,Manchester United,Watford FC,3,0
+2020-02-23,before,175,Wolverhampton Wanderers,Norwich City,3,0
+2020-02-24,before,144,Liverpool FC,West Ham United,3,2
+2020-02-28,before,129,Norwich City,Leicester City,1,0
+2020-02-29,before,5,AFC Bournemouth,Chelsea FC,2,2
+2020-02-29,before,57,Brighton & Hove Albion,Crystal Palace,0,1
+2020-02-29,before,78,Newcastle United,Burnley FC,0,0
+2020-02-29,before,143,Watford FC,Liverpool FC,3,0
+2020-02-29,before,183,West Ham United,Southampton FC,3,1
+2020-03-01,before,116,Everton FC,Manchester United,1,1
+2020-03-01,before,187,Tottenham Hotspur,Wolverhampton Wanderers,2,3
+2020-03-07,before,36,Arsenal FC,West Ham United,1,0
+2020-03-07,before,82,Burnley FC,Tottenham Hotspur,1,1
+2020-03-07,before,110,Crystal Palace,Watford FC,1,0
+2020-03-07,before,9,Liverpool FC,AFC Bournemouth,2,1
+2020-03-07,before,170,Sheffield United,Norwich City,1,0
+2020-03-07,before,165,Southampton FC,Newcastle United,0,1
+2020-03-07,before,70,Wolverhampton Wanderers,Brighton & Hove Albion,0,0
+2020-03-08,before,87,Chelsea FC,Everton FC,4,0
+2020-03-08,before,146,Manchester United,Manchester City,2,0
+2020-03-09,before,43,Leicester City,Aston Villa,4,0
+2020-06-17,restart,49,Aston Villa,Sheffield United,0,0
+2020-06-17,restart,28,Manchester City,Arsenal FC,3,0
+2020-06-19,restart,171,Norwich City,Southampton FC,0,3
+2020-06-19,restart,159,Tottenham Hotspur,Manchester United,1,1
+2020-06-20,restart,6,AFC Bournemouth,Crystal Palace,0,2
+2020-06-20,restart,21,Brighton & Hove Albion,Arsenal FC,2,1
+2020-06-20,restart,133,Watford FC,Leicester City,1,1
+2020-06-20,restart,190,West Ham United,Wolverhampton Wanderers,0,2
+2020-06-21,restart,40,Aston Villa,Chelsea FC,1,2
+2020-06-21,restart,114,Everton FC,Liverpool FC,0,0
+2020-06-21,restart,164,Newcastle United,Sheffield United,3,0
+2020-06-22,restart,76,Manchester City,Burnley FC,5,0
+2020-06-23,restart,59,Leicester City,Brighton & Hove Albion,0,0
+2020-06-23,restart,186,Tottenham Hotspur,West Ham United,2,0
+2020-06-24,restart,102,Liverpool FC,Crystal Palace,4,0
+2020-06-24,restart,157,Manchester United,Sheffield United,3,0
+2020-06-24,restart,47,Newcastle United,Aston Villa,1,1
+2020-06-24,restart,118,Norwich City,Everton FC,0,1
+2020-06-24,restart,19,Wolverhampton Wanderers,AFC Bournemouth,1,0
+2020-06-25,restart,83,Burnley FC,Watford FC,1,0
+2020-06-25,restart,90,Chelsea FC,Manchester City,2,1
+2020-06-25,restart,33,Southampton FC,Arsenal FC,0,2
+2020-06-27,restart,54,Aston Villa,Wolverhampton Wanderers,0,1
+2020-06-28,restart,182,Watford FC,Southampton FC,1,3
+2020-06-29,restart,72,Crystal Palace,Burnley FC,0,1
+2020-06-30,restart,62,Brighton & Hove Albion,Manchester United,0,3
+2020-07-01,restart,12,AFC Bournemouth,Newcastle United,1,4
+2020-07-01,restart,31,Arsenal FC,Norwich City,4,0
+2020-07-01,restart,113,Everton FC,Leicester City,2,1
+2020-07-01,restart,98,West Ham United,Chelsea FC,3,2
+2020-07-02,restart,136,Manchester City,Liverpool FC,4,0
+2020-07-02,restart,177,Sheffield United,Tottenham Hotspur,3,1
+2020-07-04,restart,97,Chelsea FC,Watford FC,3,0
+2020-07-04,restart,101,Leicester City,Crystal Palace,3,0
+2020-07-04,restart,11,Manchester United,AFC Bournemouth,5,2
+2020-07-04,restart,64,Norwich City,Brighton & Hove Albion,0,1
+2020-07-04,restart,37,Wolverhampton Wanderers,Arsenal FC,0,2
+2020-07-05,restart,80,Burnley FC,Sheffield United,1,1
+2020-07-05,restart,44,Liverpool FC,Aston Villa,2,0
+2020-07-05,restart,168,Newcastle United,West Ham United,2,2
+2020-07-05,restart,150,Southampton FC,Manchester City,1,0
+2020-07-06,restart,121,Tottenham Hotspur,Everton FC,1,0
+2020-07-07,restart,26,Arsenal FC,Leicester City,1,1
+2020-07-07,restart,86,Crystal Palace,Chelsea FC,2,3
+2020-07-07,restart,173,Watford FC,Norwich City,2,1
+2020-07-08,restart,60,Brighton & Hove Albion,Liverpool FC,1,3
+2020-07-08,restart,147,Manchester City,Newcastle United,5,0
+2020-07-08,restart,180,Sheffield United,Wolverhampton Wanderers,1,0
+2020-07-08,restart,84,West Ham United,Burnley FC,0,1
+2020-07-09,restart,16,AFC Bournemouth,Tottenham Hotspur,0,0
+2020-07-09,restart,46,Aston Villa,Manchester United,0,3
+2020-07-09,restart,120,Everton FC,Southampton FC,1,1
+2020-07-11,restart,61,Brighton & Hove Albion,Manchester City,0,5
+2020-07-11,restart,75,Liverpool FC,Burnley FC,1,1
+2020-07-11,restart,174,Norwich City,West Ham United,0,4
+2020-07-11,restart,94,Sheffield United,Chelsea FC,3,0
+2020-07-11,restart,167,Watford FC,Newcastle United,2,1
+2020-07-12,restart,8,AFC Bournemouth,Leicester City,4,1
+2020-07-12,restart,41,Aston Villa,Crystal Palace,2,0
+2020-07-12,restart,34,Tottenham Hotspur,Arsenal FC,2,1
+2020-07-12,restart,124,Wolverhampton Wanderers,Everton FC,3,0
+2020-07-13,restart,158,Manchester United,Southampton FC,2,2
+2020-07-14,restart,93,Chelsea FC,Norwich City,1,0
+2020-07-15,restart,27,Arsenal FC,Liverpool FC,2,1
+2020-07-15,restart,85,Burnley FC,Wolverhampton Wanderers,1,1
+2020-07-15,restart,10,Manchester City,AFC Bournemouth,2,1
+2020-07-15,restart,166,Newcastle United,Tottenham Hotspur,1,3
+2020-07-16,restart,104,Crystal Palace,Manchester United,0,2
+2020-07-16,restart,42,Everton FC,Aston Villa,1,1
+2020-07-16,restart,130,Leicester City,Sheffield United,2,0
+2020-07-16,restart,66,Southampton FC,Brighton & Hove Albion,1,1
+2020-07-17,restart,188,West Ham United,Watford FC,3,1
+2020-07-18,restart,79,Norwich City,Burnley FC,0,2
+2020-07-19,restart,15,AFC Bournemouth,Southampton FC,0,2
+2020-07-19,restart,132,Tottenham Hotspur,Leicester City,3,0
+2020-07-20,restart,63,Brighton & Hove Albion,Newcastle United,0,0
+2020-07-20,restart,119,Sheffield United,Everton FC,0,1
+2020-07-20,restart,112,Wolverhampton Wanderers,Crystal Palace,2,0
+2020-07-21,restart,20,Aston Villa,Arsenal FC,1,0
+2020-07-21,restart,152,Watford FC,Manchester City,0,4
+2020-07-22,restart,89,Liverpool FC,Chelsea FC,5,3
+2020-07-22,restart,161,Manchester United,West Ham United,1,1
+2020-07-26,restart,35,Arsenal FC,Watford FC,3,2
+2020-07-26,restart,55,Burnley FC,Brighton & Hove Albion,1,2
+2020-07-26,restart,99,Chelsea FC,Wolverhampton Wanderers,2,0
+2020-07-26,restart,109,Crystal Palace,Tottenham Hotspur,1,1
+2020-07-26,restart,7,Everton FC,AFC Bournemouth,1,3
+2020-07-26,restart,127,Leicester City,Manchester United,0,2
+2020-07-26,restart,148,Manchester City,Norwich City,5,0
+2020-07-26,restart,138,Newcastle United,Liverpool FC,1,3
+2020-07-26,restart,176,Southampton FC,Sheffield United,3,1
+2020-07-26,restart,53,West Ham United,Aston Villa,1,1
