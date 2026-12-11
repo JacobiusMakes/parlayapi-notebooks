@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Player prop price reader · ParlayAPI</title>
+  <meta name="description" content="Inspect the Over and Under prices in a saved player props response. Filter one page by bookmaker and market in your browser, or start with the fictional basketball example.">
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#1e2834;background:#f2f5f7;font-size:16px}
+    *{box-sizing:border-box}body{margin:0}main{max-width:980px;margin:auto;padding:clamp(16px,4vw,40px)}
+    header{border-top:5px solid #16644e;padding:1rem 0}.brand{font-weight:750;letter-spacing:.02em;color:#145b48}
+    h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.05;margin:.55rem 0}h2{font-size:1.25rem;margin:0 0 .7rem}
+    p{line-height:1.5;margin:.6rem 0;max-width:70ch}section{padding:clamp(14px,3vw,26px);background:white;border:1px solid #c9d4db;border-radius:.65rem;margin:.75rem 0}
+    label{display:block;font-weight:650}select,input,button{font:inherit;max-width:100%}select,button{padding:.55rem;border:1px solid #80939d;background:white;border-radius:.3rem}
+    button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1263a3;outline-offset:2px}
+    a{color:#0d588f}.controls{display:flex;gap:1rem;flex-wrap:wrap;margin:.9rem 0}.controls label{min-width:8rem;flex:1}.controls select{display:block;width:100%;margin-top:.25rem}
+    input[type=file]{display:block;margin:.5rem 0}.hint{color:#415260;font-size:.91rem}.summary{display:block;margin:.7rem 0;font-size:1.1rem;font-weight:700}
+    .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left}th,td{padding:.6rem;border-bottom:1px solid #d6dfe5;vertical-align:top}th{font-size:.85rem;color:#344958}td small{display:block;color:#495967;overflow-wrap:anywhere}
+    .paired{color:#126047;font-weight:700}footer{padding:.6rem 0}footer a{display:inline-block;margin:.4rem 1rem .4rem 0}
+  </style>
+</head>
+<body><main>
+  <header><div class="brand">ParlayAPI</div><h1>Player prop price reader</h1>
+    <p>Which basketball props carry a price on both sides? Start with three fictional players, then inspect one saved response from your own project.</p></header>
+  <noscript><p>This reader needs JavaScript. <a href="https://jacobiusmakes.github.io/parlayapi-notebooks/player-props-checklist/#how-many-rows-contain-prices-on-both-sides">Use the local Python checker</a> for the same file format.</p></noscript>
+  <section aria-labelledby="source-heading"><h2 id="source-heading">Choose a page</h2>
+    <label for="file">Open a saved JSON file</label><input type="file" id="file" accept=".json,application/json" disabled>
+    <p class="hint">Use the JSON array from a successful <code>/v1/sports/{sport_key}/props</code> request, up to 2 MiB. The reader keeps the file in browser memory. <a href="prop-page-reader.html" download="prop-page-reader.html">Save an offline copy of this reader</a>.</p>
+    <button type="button" id="demo" disabled>Load the fictional page</button>
+    <p id="status" role="status"></p></section>
+  <section aria-labelledby="results-heading"><h2 id="results-heading">Bookmaker rows</h2>
+    <div class="controls"><label>Bookmaker<select id="book" disabled></select></label><label>Market<select id="market" disabled></select></label>
+    <label>Request price format<select id="format" disabled><option value="">Choose format</option><option value="american">American</option><option value="decimal">Decimal</option></select></label></div>
+    <p id="summary" class="summary" aria-live="polite"></p>
+    <div class="scroll"><table><thead><tr><th scope="col">Player / event / period</th><th scope="col">Line</th><th scope="col">Over</th><th scope="col">Under</th><th scope="col">Row status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="hint" id="details"></p></section>
+  <footer><p>The count describes rows in this saved page. Repeated observations count separately. Check publication time, settlement terms and any additional pages before treating a quote as usable.</p>
+    <a href="https://jacobiusmakes.github.io/parlayapi-notebooks/player-props-checklist/">Player props buyer checklist</a>
+    <a href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=props_buyer_checklist&amp;utm_content=local_price_reader">Get an API key for your project</a></footer>
+</main>
+<script>
+"use strict";
+const example = [
+  {
+    "sport_key": "basketball_demo",
+    "event_id": "fictional-game",
+    "player": "Fictional guard",
+    "period": "FULL",
+    "market_key": "player_points",
+    "line": 18.5,
+    "books": [
+      {
+        "bookmaker": "demo_book",
+        "over_price": -110,
+        "under_price": 105
+      },
+      {
+        "bookmaker": "other_demo",
+        "over_price": 110,
+        "under_price": -115
+      }
+    ]
+  },
+  {
+    "sport_key": "basketball_demo",
+    "event_id": "fictional-game",
+    "player": "Fictional center",
+    "period": "FULL",
+    "market_key": "player_points",
+    "line": 0,
+    "books": [
+      {
+        "bookmaker": "demo_book",
+        "over_price": 140,
+        "under_price": null
+      }
+    ]
+  },
+  {
+    "sport_key": "basketball_demo",
+    "event_id": "fictional-game",
+    "player": "Fictional forward",
+    "period": "FULL",
+    "market_key": "player_points",
+    "line": 12.5,
+    "books": [
+      {
+        "bookmaker": "demo_book",
+        "over_price": null,
+        "under_price": null
+      }
+    ]
+  }
+];
+const $ = id => document.getElementById(id);
+const fields = ["book", "market", "format"];
+let page = null;
+let version = 0;
+
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function identifier(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+function indexPage(entries) {
+  if (!Array.isArray(entries)) throw new Error("Expected the top-level array from a successful props response.");
+  const books = new Map();
+  let missingKeys = 0, emptyGroups = 0;
+  for (const entry of entries) {
+    if (!isRecord(entry) || !Object.hasOwn(entry, "market_key")) throw new Error("A page entry has no market_key.");
+    const group = Object.hasOwn(entry, "books") ? entry.books : [entry];
+    if (!Array.isArray(group)) throw new Error("A grouped entry needs a books array.");
+    if (!group.length) emptyGroups++;
+    for (const row of group) {
+      if (!isRecord(row)) throw new Error("A bookmaker row must be an object.");
+      if (!identifier(row.bookmaker) || !identifier(entry.market_key)) { missingKeys++; continue; }
+      if (!books.has(row.bookmaker)) books.set(row.bookmaker, new Map());
+      const markets = books.get(row.bookmaker);
+      if (!markets.has(entry.market_key)) markets.set(entry.market_key, []);
+      markets.get(entry.market_key).push({entry, row});
+    }
+  }
+  return {books, missingKeys, emptyGroups, count: entries.length};
+}
+function side(value, format) {
+  if (value == null) return "missing";
+  const valid = Number.isFinite(value) && (format === "decimal" ? value > 1 : Number.isSafeInteger(value) && Math.abs(value) >= 100);
+  return valid ? "priced" : "invalid";
+}
+function classify(row, format) {
+  if (row.available === false || row.action === "remove") return "Withdrawn";
+  if (row.is_dfs_flat_payout || row.dfs_normalized || row.payout_multiplier_scope === "entry") return "Special payout";
+  if (!Object.hasOwn(row, "over_price") && !Object.hasOwn(row, "under_price")) return "No side fields";
+  const over = side(row.over_price, format), under = side(row.under_price, format);
+  if (over === "invalid" || under === "invalid") return "Invalid price";
+  if (over === "priced" && under === "priced") return "Both priced";
+  if (over === "priced") return "Over only";
+  if (under === "priced") return "Under only";
+  return "Neither priced";
+}
+function options(id, values) {
+  $(id).replaceChildren();
+  for (const value of [...values].sort()) $(id).add(new Option(value, value));
+}
+function formatPrice(value, format) {
+  if (side(value, format) !== "priced") return "—";
+  return format === "american" && value > 0 ? "+" + value : String(value);
+}
+function showRows() {
+  $("rows").replaceChildren();
+  if (!page) return;
+  const note = [
+    page.count + (page.count === 1 ? " page entry" : " page entries"),
+    page.missingKeys + (page.missingKeys === 1 ? " row" : " rows") + " without a book or market",
+    page.emptyGroups + (page.emptyGroups === 1 ? " empty book group" : " empty book groups")
+  ].join(" · ") + ".";
+  $("details").textContent = note;
+  const selected = page.books.get($("book").value)?.get($("market").value);
+  const format = $("format").value;
+  if (!selected || !format) {
+    $("summary").textContent = selected ? "Choose the price format used in your request." : "No rows with a bookmaker and market to inspect.";
+    return;
+  }
+  let both = 0;
+  selected.forEach(({entry, row}, index) => {
+    const status = classify(row, format);
+    if (status === "Both priced") both++;
+    if (index >= 100) return;
+    const tr = $("rows").insertRow(), player = tr.insertCell();
+    player.textContent = identifier(entry.player) ? entry.player : "Unknown player";
+    const meta = document.createElement("small");
+    meta.textContent = [identifier(entry.event_id) ? entry.event_id : "Unknown event", identifier(entry.period) ? entry.period : "Unknown period"].join(" · ");
+    player.appendChild(meta);
+    tr.insertCell().textContent = Number.isFinite(entry.line) ? entry.line : "—";
+    const comparable = ["Both priced","Over only","Under only"].includes(status);
+    for (const field of ["over_price","under_price"]) tr.insertCell().textContent = comparable ? formatPrice(row[field], format) : "—";
+    const label = tr.insertCell();
+    label.textContent = status;
+    if (status === "Both priced") label.className = "paired";
+  });
+  $("summary").textContent = "Both sides priced in " + both + " of " + selected.length + (selected.length === 1 ? " matching row." : " matching rows.");
+  if (selected.length > 100) $("details").textContent += " Showing the first 100 matching rows.";
+}
+function selectBook() {
+  options("market", page?.books.get($("book").value)?.keys() || []);
+  showRows();
+}
+function clearPage(message) {
+  page = null;
+  options("market", []); options("book", []);
+  $("format").value = "";
+  for (const id of fields) $(id).disabled = true;
+  $("rows").replaceChildren();
+  $("summary").textContent = ""; $("details").textContent = ""; $("status").textContent = message;
+}
+function accept(entries, demo) {
+  page = indexPage(entries);
+  options("book", page.books.keys());
+  $("format").value = demo ? "american" : "";
+  for (const id of fields) $(id).disabled = !page.books.size;
+  $("status").textContent = demo ? "Fictional basketball page · American odds" : "Local file loaded.";
+  selectBook();
+}
+function showDemo() {
+  version++; $("file").value = ""; accept(example, true);
+}
+$("file").addEventListener("change", async () => {
+  const mine = ++version;
+  const file = $("file").files[0];
+  clearPage("Reading local file…");
+  try {
+    if (!file) throw new Error("Choose a file or load the fictional page.");
+    if (file.size > 2 * 1024 * 1024) throw new Error("This file exceeds 2 MiB. Save a smaller page.");
+    const text = await file.text();
+    if (mine !== version) return;
+    let entries;
+    try { entries = JSON.parse(text.replace(/^\uFEFF/, "")); }
+    catch { throw new Error("The file contains invalid JSON."); }
+    accept(entries, false);
+  } catch (error) {
+    if (mine === version) clearPage(error.message || "Could not read the local file.");
+  }
+});
+$("book").addEventListener("change", selectBook);
+$("market").addEventListener("change", showRows);
+$("format").addEventListener("change", showRows);
+$("demo").addEventListener("click", showDemo);
+showDemo();
+$("demo").disabled = false; $("file").disabled = false;
+</script></body></html>

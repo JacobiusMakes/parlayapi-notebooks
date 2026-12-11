@@ -52,6 +52,8 @@ Try a real football example in the [2025 NFL extra-point table]({{ '/nfl-kicker-
 
 A passing book-coverage check describes a group of observations for a sport and source. A threshold can appear in that group even when neither side has a price. To answer a narrower question, count the over and under fields for one book and market in a saved response.
 
+[Inspect a saved player props page in your browser]({{ "/downloads/prop-page-reader.html" | relative_url }}). The fictional basketball example has one two-sided row, one Over-only row and one row with no price at the selected book. Switch bookmakers to see the difference. For your own saved page, choose its request price format. The reader also works as a single offline HTML file.
+
 Download the [local Python checker]({{ "/downloads/prop-page-audit.py" | relative_url }}) and the [fictional three-entry page]({{ "/downloads/prop-page-example.json" | relative_url }}) to the same folder. Run this with Python 3:
 
 ```sh
