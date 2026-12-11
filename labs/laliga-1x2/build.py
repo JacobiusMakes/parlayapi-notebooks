@@ -1,10 +1,10 @@
 """Join the two pinned OpenFootball archives without changing either observation."""
+import argparse
 import csv
 import hashlib
 import json
 from pathlib import Path
 import re
-import sys
 
 FIELDS = ("jornada", "fecha", "local", "visitante", "json_local", "json_visitante", "texto_local", "texto_visitante")
 MATCH = re.compile(r"\s*(?:\d{2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)-(\d+)(?:\s+\(\d+-\d+\))?\s*")
@@ -45,10 +45,24 @@ def join(matches, scores):
 
 
 if __name__ == "__main__":
-    json_file, text_file, output = map(Path, sys.argv[1:])
-    rows = join(json.loads(json_file.read_bytes())["matches"], read_text_results(text_file.read_text(encoding="utf-8")))
-    with output.open("w", encoding="utf-8", newline="") as file:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("json_file", type=Path)
+    parser.add_argument("text_file", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--revised-json", type=Path, help="Append the scores in a later JSON edition.")
+    args = parser.parse_args()
+    scores = read_text_results(args.text_file.read_text(encoding="utf-8"))
+    rows = join(json.loads(args.json_file.read_bytes())["matches"], scores)
+    fields = FIELDS
+    if args.revised_json:
+        revised = join(json.loads(args.revised_json.read_bytes())["matches"], scores)
+        revised_scores = {row[:4]: row[4:6] for row in revised}
+        if revised_scores.keys() != {row[:4] for row in rows}:
+            raise ValueError("Round, date or fixture changed between JSON editions.")
+        rows = [row + revised_scores[row[:4]] for row in rows]
+        fields += ("revisado_local", "revisado_visitante")
+    with args.output.open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(FIELDS)
+        writer.writerow(fields)
         writer.writerows(rows)
-    print(f"{len(rows)} partidos · SHA-256 {hashlib.sha256(output.read_bytes()).hexdigest()}")
+    print(f"{len(rows)} partidos · SHA-256 {hashlib.sha256(args.output.read_bytes()).hexdigest()}")
