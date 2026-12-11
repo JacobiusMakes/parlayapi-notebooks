@@ -1,0 +1,36 @@
+{
+  "calendar_uid": "70b58f26-2df0-43a8-ba62-fd398df62052",
+  "revisions": [
+    {
+      "sequence": 0,
+      "observed_at": "2027-02-20T15:00:00Z",
+      "status": "CONFIRMED",
+      "event": {
+        "id": "demo-row-A",
+        "canonical_event_id": "demo-feb-27",
+        "away_team": "Harbor Pilots",
+        "home_team": "Lake City Breakers",
+        "commence_time_reported": true,
+        "commence_time": "2027-02-27T23:30:00Z"
+      }
+    },
+    {
+      "sequence": 1,
+      "observed_at": "2027-02-26T17:00:00Z",
+      "status": "CONFIRMED",
+      "event": {
+        "id": "demo-row-B",
+        "canonical_event_id": "demo-feb-28",
+        "away_team": "Harbor Pilots",
+        "home_team": "Lake City Breakers",
+        "commence_time_reported": true,
+        "commence_time": "2027-02-28T00:15:00Z"
+      }
+    },
+    {
+      "sequence": 2,
+      "observed_at": "2027-02-27T21:00:00Z",
+      "status": "CANCELLED"
+    }
+  ]
+}

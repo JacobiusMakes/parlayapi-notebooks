@@ -94,3 +94,5 @@ For your own data evaluation, [inspect a public MLB odds sample](https://parlay-
   ]
 }
 </script>
+
+For an example that crosses a UTC date boundary, [move a basketball tipoff in a private calendar]({{ '/fixture-calendar/' | relative_url }}). Compare the original, revised and cancelled game files by calendar UID.
