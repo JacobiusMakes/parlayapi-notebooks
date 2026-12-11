@@ -1,6 +1,13 @@
 (() => {
   const embedMode = new URLSearchParams(location.search).get('embed');
   if (embedMode === '1') return;
+  if (embedMode === 'groups') {
+    const frame = document.createElement('main');
+    frame.className = 'draw-frame';
+    frame.append(document.getElementById('draw-results'));
+    document.body.replaceChildren(frame);
+    return;
+  }
   const embedded = embedMode === 'draw';
   const table = document.querySelector('.draw-slots');
   const positions = Array.from(table.tBodies[0].rows, row =>

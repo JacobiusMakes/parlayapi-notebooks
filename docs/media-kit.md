@@ -25,11 +25,20 @@ description: A short founder bio, product facts, downloadable screenshots, capti
 
 ## Brazil 2027 group draw
 
-Use the one-page desk sheet during the December 11 Women's World Cup draw. Each slot shows its source pot. Brazil is prefilled at A1, and the remaining 31 positions accept a team or a play-off path.
+Brazil face New Zealand in the opener. The December 11 final draw assigned 29 teams and three play-off places. Download the completed result sheet, group graphic and 32-slot CSV in [English]({{ '/womens-world-cup-group-e/' | relative_url }}#draw-results) or [português]({{ '/womens-world-cup-group-e/pt-br/' | relative_url }}#draw-results).
 
-[English PDF (US Letter)]({{ '/womens-world-cup-group-e/brazil-2027-group-draw-sheet.pdf' | relative_url }}) · [Português (PDF A4)]({{ '/womens-world-cup-group-e/pt-br/brasil-2027-ficha-do-sorteio.pdf' | relative_url }}) · [Draw time, calendar and pot lookup]({{ '/womens-world-cup-group-e/' | relative_url }}#rio-2027)
+### Embed the drawn groups
 
-To record the draw on a phone, choose a group and type the announced teams. Export all eight groups as a CSV for your results desk. [English recorder]({{ '/womens-world-cup-group-e/' | relative_url }}#draw-recorder) · [Ficha no celular em português]({{ '/womens-world-cup-group-e/pt-br/' | relative_url }}#draw-recorder)
+The results view includes all eight groups and both download formats for the data and printable sheet. [Preview the English results]({{ '/womens-world-cup-group-e/' | relative_url }}?embed=groups) or [abra a versão em português]({{ '/womens-world-cup-group-e/pt-br/' | relative_url }}?embed=groups). For Portuguese, use the second preview’s URL as the frame source and localize the title.
+
+```html
+<iframe src="https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/?embed=groups"
+  title="Brazil 2027 Women’s World Cup groups" width="640" height="780"
+  style="width:100%;border:0" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe>
+<a href="https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/#draw-results">Read or download all eight groups</a>
+```
+
+For a classroom replay, the original worksheets remain available in [English (US Letter)]({{ '/womens-world-cup-group-e/brazil-2027-group-draw-sheet.pdf' | relative_url }}) and [português (A4)]({{ '/womens-world-cup-group-e/pt-br/brasil-2027-ficha-do-sorteio.pdf' | relative_url }}).
 
 ### Embed a reader’s draw sheet
 

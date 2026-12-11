@@ -1,0 +1,33 @@
+﻿grupo,posição,pote,seleção_ou_chave,situação
+A,A1,1,Brasil,classificada
+A,A2,3,Nova Zelândia,classificada
+A,A3,2,Coreia do Norte,classificada
+A,A4,4,Vencedora de Áustria x El Salvador,repescagem
+B,B1,1,Inglaterra,classificada
+B,B2,4,Marrocos,classificada
+B,B3,3,Colômbia,classificada
+B,B4,2,Dinamarca,classificada
+C,C1,1,Espanha,classificada
+C,C2,2,Austrália,classificada
+C,C3,4,Malawi,classificada
+C,C4,3,Argentina,classificada
+D,D1,1,Canadá,classificada
+D,D2,3,China,classificada
+D,D3,2,Itália,classificada
+D,D4,4,Vencedora de Venezuela x África do Sul,repescagem
+E,E1,1,Alemanha,classificada
+E,E2,4,Vencedora de Haiti x Gana,repescagem
+E,E3,3,Coreia do Sul,classificada
+E,E4,2,Noruega,classificada
+F,F1,1,França,classificada
+F,F2,2,Islândia,classificada
+F,F3,4,Camarões,classificada
+F,F4,3,Jamaica,classificada
+G,G1,1,Japão,classificada
+G,G2,3,México,classificada
+G,G3,2,Holanda,classificada
+G,G4,4,Argélia,classificada
+H,H1,1,Estados Unidos,classificada
+H,H2,4,Filipinas,classificada
+H,H3,3,Irlanda,classificada
+H,H4,2,Suécia,classificada
