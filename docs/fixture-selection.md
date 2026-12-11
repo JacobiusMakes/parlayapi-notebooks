@@ -1,9 +1,9 @@
 ---
 layout: default
-field_note_updated: "2026-12-11T11:26:34Z"
+field_note_updated: "2026-12-11T20:42:21Z"
 title: Picking the right game
 permalink: /fixture-selection/
-description: "Check the 66 Premier League fixtures dated before opening day in a historical export, then match games across divisions and reporting deadlines."
+description: "Download the 66 corrected Premier League fixture dates and check a historical export for results that appear before opening day."
 ---
 
 # Picking the right game
@@ -23,7 +23,7 @@ For your own event, [get an API key to check its coverage](https://parlay-api.co
 
 The 2019/20 Premier League opened on August 9, 2019. In one archived export, a backtest selecting games dated before opening day would admit **66 results from the following July**. One was Arsenal’s 4–0 win over Norwich on July 1, 2020. The score was right. The exported year was 2019. [Original data report](https://github.com/openfootball/football.json/issues/54) · [Premier League match report](https://www.premierleague.com/en/news/1697162)
 
-Try the [archived season JSON](https://raw.githubusercontent.com/openfootball/football.json/3b8066e9c5825a84536185b8f11482cee3c7cb97/2019-20/en.1.json) and the [export from the proposed correction](https://raw.githubusercontent.com/JacobiusMakes/football.json/25fbebcbb5163bee2c16e45d60b434ab5c4d92cc/2019-20/en.1.json). Save the downloads as `before.json` and `corrected.json` in the same folder. Download the [season date checker]({{ "/downloads/check-season-dates.py" | relative_url }}) into that folder and run it with Python 3.8 or newer.
+Try the [archived season JSON](https://raw.githubusercontent.com/openfootball/football.json/3b8066e9c5825a84536185b8f11482cee3c7cb97/2019-20/en.1.json) and the [JSON regenerated from the accepted source](https://raw.githubusercontent.com/JacobiusMakes/football.json/25fbebcbb5163bee2c16e45d60b434ab5c4d92cc/2019-20/en.1.json). Save the downloads as `before.json` and `corrected.json` in the same folder. Download the [season date checker]({{ "/downloads/check-season-dates.py" | relative_url }}) into that folder and run it with Python 3.8 or newer.
 
 ```sh
 python3 check-season-dates.py before.json 2019-08-09 2020-07-26
@@ -35,7 +35,11 @@ python3 check-season-dates.py corrected.json 2019-08-09 2020-07-26
 | Archived | 380 | 66 | 0 |
 | Corrected | 380 | 0 | 0 |
 
-The [one-line source correction](https://github.com/openfootball/england/pull/76) gives the date reader an explicit year for July. For your own season, supply the actual first and last playing dates, including any postponements. A date inside that span can still be wrong. To establish what a model could have known before kickoff, also check when its input was available.
+OpenFootball merged the [source correction](https://github.com/openfootball/england/pull/76) on December 11, 2026. It gives the date reader an explicit year for July. The [publisher’s JSON at the revision checked](https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2019-20/en.1.json) still contained the 66 earlier dates. The [JSON refresh](https://github.com/openfootball/football.json/pull/59) tracks the downstream change.
+
+**Already imported that season?** [Download the 66 corrected fixture dates (CSV)]({{ "/downloads/premier-league-2019-20-date-corrections.csv" | relative_url }}). Match the season, both teams and the old date to your export. Check the two full-time scores before replacing the date in a working copy. The six affected Matchday 32 fixtures and all sixty from Matchdays 33–38 retain their scores.
+
+For your own season, supply the actual first and last playing dates, including any postponements. A date inside that span can still be wrong. To establish what a model could have known before kickoff, also check when its input was available.
 
 ## Which game owns that 2.25?
 
