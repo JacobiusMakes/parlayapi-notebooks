@@ -1,0 +1,17 @@
+{
+  "title": "Two free throws, three basketball props",
+  "activeEditor": "script",
+  "autoupdate": true,
+  "markup": {
+    "language": "html",
+    "content": "<main>\n<p>FICTIONAL GAME &nbsp; / &nbsp; HARBOR</p>\n<h1>Two shots left</h1>\n<p>Change <code>made</code> to 0, 1 or 2. Then change East’s line to 25.5. All three prices are for Ari Cole’s points in the same game.</p>\n<pre id=\"score\"></pre>\n<a target=\"_blank\" rel=\"noreferrer\" href=\"https://jacobiusmakes.github.io/parlayapi-notebooks/last-two-shots/\">Play the finish on ParlayAPI</a>\n</main>"
+  },
+  "style": {
+    "language": "css",
+    "content": "body{background:#121f31;color:#f7f5ef;margin:1.2em auto;width:90%;max-width:38em;font:17px/1.55 system-ui,sans-serif}h1{font-size:2.2em;line-height:1;margin:.35em 0}a,p:first-child{color:#cefb64}pre{white-space:pre-wrap;padding:1em;background:#21344c;border-radius:10px;font-size:15px}"
+  },
+  "script": {
+    "language": "javascript",
+    "content": "// Same game, player, side, period and rules. Fictional American prices.\nconst made = 1\nconst quotes = [\n  {book: \"North\", line: 25.5, price: -110},\n  {book: \"East\",  line: 26.5, price: +135},\n  {book: \"West\",  line: 25.5, price: +105}\n]\n\nfunction replay(made, quotes) {\n  if (![0, 1, 2].includes(made)) return \"Enter 0, 1 or 2 made shots.\"\n  if (!quotes.every(q => Number.isSafeInteger(q.line * 2) && q.line > 0 &&\n      Math.abs(q.line % 1) === 0.5 && Number.isSafeInteger(q.price) && Math.abs(q.price) >= 100)) {\n    return \"Use positive half-point lines and integer American prices of +100 or higher, or -100 or lower.\"\n  }\n  const points = 25 + made\n  const rows = quotes.map(q => {\n    const result = points > q.line ? \"WIN\" : \"LOSS\"\n    const price = (q.price > 0 ? \"+\" : \"\") + q.price\n    return q.book + \"  O\" + q.line + \"  \" + price + \"  \" + result\n  })\n  return [points + \" points\", \"\", ...rows].join(\"\\n\")\n}\ndocument.getElementById(\"score\").textContent = replay(made, quotes)\n"
+  }
+}
