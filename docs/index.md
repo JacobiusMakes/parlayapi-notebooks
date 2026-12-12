@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Find your league’s sport key]({{ "/league-key-finder/" | relative_url }}) Search the public board, copy a one-call MCP prompt or open a moneyline project for your sport.
+
 - [Three games can flip a baseball forecast verdict]({{ "/mlb-score-bounds/" | relative_url }}) Audit 982 games in base R and find out how much a missing final score matters.
 
 - [Which forecasts made the deadline?]({{ "/forecast-cutoff/" | relative_url }}) Move a pregame cutoff across 1,419 archived game rows and reproduce the Brier scores in Python.
