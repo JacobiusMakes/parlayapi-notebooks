@@ -22,12 +22,15 @@
   function setup(key) {
     const project = demos.has(key) ? '/playground?sport='+key+'&markets=h2h#project' : '';
     const url = new URL('/signup',base);
+    const preview = project ? new URL('/try',base) : null;
+    if (preview) preview.searchParams.set('sport',key);
     if (project) url.searchParams.set('next',project);
     for (const [k,v] of Object.entries({utm_source:'github',utm_medium:'field_guide',
       utm_campaign:'league_key_finder',utm_content:project?'league_project':'league_key'})) {
       url.searchParams.set(k,v);
+      if (preview) preview.searchParams.set(k,k==='utm_content'?'preview_'+key:v);
     }
-    return {signup:url.href, project:project && base+project,
+    return {signup:url.href, preview:preview ? preview.href : '', project:project && base+project,
       prompt:'Call only parlayapi_live_sports once with {}. Find the exact key "'+key+
       '". Report the event_count and UTC receipt time if available. Distinguish a listed zero from an absent key. On an error, duplicate key or malformed response, say the count is unknown. Do not infer prices or in-play status.'};
   }
@@ -57,6 +60,13 @@
     selected=row ? key : '';
     $('detail').hidden=!row;
     for(const el of $('items').children) el.setAttribute('aria-pressed',String(el.dataset.key===selected));
+    const preview=$('preview');
+    // Older cached copies of the guide load this script without the preview link.
+    if(preview) {
+      $('price-step').hidden=true;
+      preview.removeAttribute('href');
+      preview.textContent='';
+    }
     if(!row) return;
     $('origin').textContent=$('status').textContent;
     $('name').textContent=row.title;
@@ -64,6 +74,11 @@
     $('count').textContent=String(row.event_count);
     $('unit').textContent=row.event_count===1?'event listed':'events listed';
     const info=setup(key);
+    if(preview && info.preview) {
+      preview.href=info.preview;
+      preview.textContent='Check '+row.title+' prices by book ↗';
+      $('price-step').hidden=false;
+    }
     $('signup').href=info.signup;
     $('project').hidden=!info.project;
     if(info.project) $('project').href=info.project;
