@@ -1,0 +1,142 @@
+---
+layout: null
+permalink: /forecast-cutoff/
+title: Which forecasts made the deadline?
+description: Move the deadline across 1,419 archived game forecasts, check missing scores and reproduce the results in Python.
+field_note_updated: "2026-12-12T10:14:00Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Which forecasts made the deadline? NBA, NFL and MLB backtests | ParlayAPI</title>
+<meta name="description" content="Move a pregame deadline across 1,419 archived game forecasts. Inspect the missing scores, tied final and later saves, then reproduce the Brier scores in Python.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/forecast-cutoff/">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172743;--mid:#465875;--blue:#1440a5;--sand:#f6f4eb;--line:#cacdcf;--orange:#f9ac54;--green:#74e6ba}
+body{margin:0 auto;padding:0 20px 42px;max-width:940px;background:var(--sand);color:var(--ink);font:17px/1.52 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}a{color:var(--blue);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+header,.controls,.row,.links{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding:17px 0;font-size:15px}
+header a:first-child{color:inherit;font-size:21px;letter-spacing:-.05em;font-weight:900;text-decoration:none}
+.kicker{font:800 13px/1.45 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--blue);margin-top:25px}
+h1{line-height:1.02;font-weight:850;font-size:clamp(38px,6.2vw,68px);max-width:16em;margin:12px 0 14px;letter-spacing:-.056em;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.035em}
+p{max-width:74ch}p+p,section p{margin-top:10px}
+.panel{margin-top:22px;border-radius:14px;background:var(--ink);color:white;padding:22px 25px}
+#filters{display:flex;flex-wrap:wrap;gap:6px}button,select,.cta{font:700 15px/1.4 system-ui,sans-serif;min-height:44px;padding:9px 15px;border-radius:7px;border:1px solid #8d9eb2;background:transparent;color:inherit;cursor:pointer}
+select{background:#fff;color:var(--ink);max-width:100%}
+button[aria-pressed=true]{color:var(--ink);background:var(--green);border-color:var(--green)}
+label{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600}
+:focus-visible{outline:3px solid #278cf7;outline-offset:3px}
+#dates{font-size:14px;color:#d9e3f2;margin-top:19px}.figures{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin:14px 0 18px}
+.figures div+div{border-left:1px solid #60748e;padding-left:28px}
+.figures span{display:block;font-size:15px}
+.figures b{display:block;font:bold clamp(34px,5.5vw,54px)/1.2 ui-monospace,monospace;letter-spacing:-.05em;color:var(--green)}
+.figures div+div b{color:#fff}
+#bar{display:flex;height:22px;border-radius:5px;overflow:hidden}
+#bar i:first-child,.key:first-child:before{background:var(--green)}
+#bar i:nth-child(2),.key:nth-child(2):before{background:repeating-linear-gradient(125deg,var(--orange) 0 6px,#e68a39 6px 10px)}
+#bar i:last-child,.key:last-child:before{background:#9facc7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;margin-top:12px}
+.key:before{display:inline-block;content:"";height:11px;width:11px;margin-right:7px;border-radius:2px}
+#explain{font-size:16px;border-top:1px solid #536783;padding-top:13px;margin-top:16px}
+#share{padding:0 11px}.links{justify-content:flex-start;margin-top:14px;gap:12px 18px;font-size:16px}.cta{display:inline-flex;align-items:center;background:var(--blue);color:white;text-decoration:none}
+section{padding-top:22px;border-top:1px solid var(--line);margin-top:24px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 4px;border-bottom:1px solid var(--line)}tr>:first-child{text-align:left}
+caption{text-align:left;font-weight:650;margin:14px 0 5px}
+code{font: .93em ui-monospace,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;background:#e7e9e6;padding:16px;border-radius:9px}#next{background:#e1eaf4;padding:21px;border-radius:12px;border:0}
+footer,.small{color:var(--mid);font-size:15px}footer{margin-top:25px}footer p{max-width:none}[hidden]{display:none!important}
+@media(max-width:620px){body{padding:0 14px 32px;font-size:16px}.panel{padding:17px 14px}.controls{gap:10px}.controls label{justify-content:space-between;width:100%}#filters{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.figures{gap:8px}.figures div+div{padding-left:13px}.figures b{font-size:clamp(28px,8.5vw,37px)}.figures span,table,.legend{font-size:14px}h2{font-size:23px}.legend{gap:6px 15px}header{font-size:14px}.kicker{margin-top:19px}th,td{padding:8px 2px}#next{padding:16px}select{padding:8px 7px}}
+</style>
+</head>
+<body>
+<header><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/">ParlayAPI</a><a href="#reproduce">Reproduce in Python</a></header>
+<main>
+<div class="kicker">Pregame research &nbsp; / &nbsp; 2026 archive</div>
+<h1>Which forecasts made the deadline?</h1>
+<p>You have to submit a report 30 minutes before tipoff. All 255 NBA rows in this archive have a final score, but 74 forecasts were saved too late to use. Move the deadline and see which games you can still score.</p>
+<div class="panel">
+<div class="controls" id="controls" hidden>
+<div id="filters" role="group" aria-label="Sport"><button aria-pressed="true">NBA</button><button aria-pressed="false">NFL</button><button aria-pressed="false">MLB</button></div>
+<label>Before start <select id="deadline">
+<option value="0">Any lead time</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option selected value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="360">6 hours</option><option value="1440">24 hours</option>
+</select></label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div id="dates">NBA · Oct 31 – Dec 6, 2026 · 255 game rows</div>
+<div class="figures"><div><b id="count">181</b><span>Games scored</span></div><div><b id="loss">0.2263</b><span>Brier score</span></div></div>
+<div id="bar" aria-hidden="true"><i style="width:70.98%"></i><i style="width:29.02%"></i><i></i></div>
+<div class="legend"><span class="key" id="in">181 included</span><span class="key" id="out">74 too late</span><span class="key" id="excluded">0 unscored</span></div>
+<p id="explain">We could score all 255 NBA rows before applying the deadline. A save time alone cannot prove when a reader received the forecast.</p>
+</div>
+</div>
+<div class="links" id="tools" hidden><button id="share">Copy this view</button><span id="feedback" role="status"></span></div>
+<noscript><p>The example above uses the 30-minute NBA deadline. The table and Python download below work without JavaScript.</p></noscript>
+<section><h2>Score only the rows you can check</h2>
+<p>We use the published probability of a home win. Give a home win a value of 1 and an away win a value of 0. Square the difference between the probability and the result, then average across the included games. A smaller Brier score means less error on those games.</p>
+<p>For instance, a 60% home forecast scores 0.16 if the home team wins and 0.36 if it loses. A constant 50% forecast scores 0.25 either way. Moving the deadline changes the games in the sample, so a lower score at a different cutoff cannot establish that the model improved.</p>
+<table>
+<caption>Game files at the 30-minute mark</caption>
+<thead><tr><th scope="col">Sport</th><th scope="col">Rows</th><th scope="col">Scored</th><th scope="col">Brier</th></tr></thead>
+<tbody>
+<tr><th scope="row">NBA</th><td>255</td><td>181</td><td>0.2263</td></tr>
+<tr><th scope="row">NFL</th><td>174</td><td>114</td><td>0.2262</td></tr>
+<tr><th scope="row">MLB</th><td>990</td><td>481</td><td>0.2379</td></tr>
+</tbody></table>
+<p>One NFL game ended 27–27. We excluded that tie from this two-outcome exercise. The MLB file has 297 rows missing final scores. Four game IDs each appear twice on different dates, and all eight of those rows are already in the missing-score group. We exclude them once.</p>
+<p>The scope is limited to the games in the archive. We excluded the separate pitcher strikeout file. The calculations use the recorded start and save timestamps. They do not verify the release time or the actual first pitch, tipoff or kickoff.</p></section>
+<section id="reproduce"><h2>Reproduce all 24 comparisons</h2>
+<p>Download the Python script and run it in the download folder with Python 3.9 or newer. It fetches the three public game files at the linked revision, checks their SHA-256 digests and prints the results. No packages or API key needed.</p>
+<div class="links"><a class="cta" id="script" href="audit_forecasts.py" download>Download Python script</a><a href="https://huggingface.co/datasets/flychico/leo-graded-predictions-2026/tree/e8fec749a2ffdceb1643fb199409d70f454c527a">Inspect the three game files</a></div>
+<pre>python3 audit_forecasts.py</pre>
+<p>Already have the original CSVs? Add the path to their folder as the last argument to work offline. The script keeps a row saved exactly at the deadline, provided it was saved before the start.</p></section>
+<section id="next"><h2>Compare a forecast with a market</h2>
+<p>For a future game, save the market, both prices, the source timestamp if supplied, and the time your app received them. Use the same deadline for your model and the market. Today’s preview cannot recreate a price from this archive.</p>
+<div class="links"><a href="https://parlay-api.com/try">See a public NBA sample</a><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/match-games/">Match event IDs</a><a id="signup" class="cta" href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=forecast_cutoff&amp;utm_content=market_snapshot">Create a ParlayAPI account</a></div></section>
+</main>
+<footer><p>Source data from <a href="https://huggingface.co/datasets/flychico/leo-graded-predictions-2026">Leo by New Dawn Horizon, ndhorizon.com</a>, December 7, 2026 archive, marked <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ParlayAPI filtered the rows and calculated the timing breakdowns and scores. The market comparison is a separate exercise.</p></footer>
+<script>
+'use strict';
+const sample={"NBA": {"rows": 255,"missing": 0,"ties": 0,"at_or_after": 0,"repeated_after_prior_filters": 0,"all_repeated_ids": 0,"first_date": "2026-10-31","last_date": "2026-12-06","windows": {"0": {"kept": 255,"too_close": 0,"brier": "0.2182"},"5": {"kept": 249,"too_close": 6,"brier": "0.2199"},"15": {"kept": 225,"too_close": 30,"brier": "0.2224"},"30": {"kept": 181,"too_close": 74,"brier": "0.2263"},"60": {"kept": 142,"too_close": 113,"brier": "0.2248"},"120": {"kept": 72,"too_close": 183,"brier": "0.2455"},"360": {"kept": 24,"too_close": 231,"brier": "0.2118"},"1440": {"kept": 0,"too_close": 255,"brier": null} }},"NFL": {"rows": 174,"missing": 0,"ties": 1,"at_or_after": 0,"repeated_after_prior_filters": 0,"all_repeated_ids": 0,"first_date": "2026-09-20","last_date": "2026-12-06","windows": {"0": {"kept": 173,"too_close": 0,"brier": "0.2232"},"5": {"kept": 170,"too_close": 3,"brier": "0.2245"},"15": {"kept": 138,"too_close": 35,"brier": "0.2334"},"30": {"kept": 114,"too_close": 59,"brier": "0.2262"},"60": {"kept": 77,"too_close": 96,"brier": "0.2164"},"120": {"kept": 59,"too_close": 114,"brier": "0.2046"},"360": {"kept": 15,"too_close": 158,"brier": "0.2052"},"1440": {"kept": 1,"too_close": 172,"brier": "0.1444"} }},"MLB": {"rows": 990,"missing": 297,"ties": 0,"at_or_after": 0,"repeated_after_prior_filters": 0,"all_repeated_ids": 4,"first_date": "2026-07-10","last_date": "2026-10-28","windows": {"0": {"kept": 693,"too_close": 0,"brier": "0.2417"},"5": {"kept": 649,"too_close": 44,"brier": "0.2429"},"15": {"kept": 573,"too_close": 120,"brier": "0.2456"},"30": {"kept": 481,"too_close": 212,"brier": "0.2379"},"60": {"kept": 302,"too_close": 391,"brier": "0.2420"},"120": {"kept": 69,"too_close": 624,"brier": "0.2368"},"360": {"kept": 2,"too_close": 691,"brier": "0.3431"},"1440": {"kept": 0,"too_close": 693,"brier": null} }} };
+const el=id=>document.getElementById(id),deadline=el('deadline'),buttons=[...document.querySelectorAll('#filters button')];
+const day=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+let sport='NBA',choice=0;
+function paint(){
+ const d=sample[sport],result=d.windows[deadline.value],n=result.kept,excluded=d.missing+d.ties;
+ choice++;el('feedback').textContent='';
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.textContent===sport));
+ el('dates').textContent=sport+' · '+day(d.first_date)+' – '+day(d.last_date)+', 2026 · '+d.rows+' game rows';
+ el('count').textContent=n;el('loss').textContent=result.brier??'—';
+ el('in').textContent=n+' included';el('out').textContent=result.too_close+' too late';
+ el('excluded').textContent=excluded+(d.ties?' tie':d.missing?' incomplete':' unscored');
+ const sizes=[n,result.too_close,excluded];
+ document.querySelectorAll('#bar i').forEach((s,i)=>s.style.width=100*sizes[i]/d.rows+'%');
+ const note=n===0?'No games qualify, so there is no score.':n<25?'Only '+n+(n===1?' game qualifies.':' games qualify.')+' Treat this as a small sample.':'Save time alone cannot prove when a reader received the forecast.';
+ el('explain').textContent=(d.rows-excluded)+' rows have a decisive final score. '+note;
+}
+function restore(){
+ const match=/^#(NBA|NFL|MLB)-(0|5|15|30|60|120|360|1440)$/.exec(location.hash);
+ sport=match?match[1]:'NBA';deadline.value=match?match[2]:'30';paint();
+}
+function change(){
+ const hash='#'+sport+'-'+deadline.value;
+ history.replaceState(null,'',hash);paint();
+}
+for(const b of buttons)b.onclick=()=>{sport=b.textContent;change()};
+deadline.onchange=change;
+el('share').onclick=async()=>{
+ const id=++choice,href=document.querySelector('link[rel="canonical"]').href+'#'+sport+'-'+deadline.value;
+ el('feedback').textContent='';
+ try{await navigator.clipboard.writeText(href);if(choice===id)el('feedback').textContent='View copied.'}
+ catch{if(choice===id)el('feedback').textContent=href}
+};
+window.addEventListener('hashchange',restore);restore();
+el('controls').hidden=false;el('tools').hidden=false;
+</script>
+</body>
+</html>

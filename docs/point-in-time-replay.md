@@ -13,6 +13,8 @@ image:
 
 For analysts rebuilding a past decision from a log. All six source messages in the replay are fictional.
 
+[Try a real pregame deadline]({{ "/forecast-cutoff/" | relative_url }}). See how many NBA, NFL and MLB forecasts were saved at least 30 minutes before the listed start.
+
 ## Would your backtest give the analyst 2.10 too soon?
 
 At 14:00:04 the analyst had seen 1.90. The 2.10 update carried an earlier source timestamp but arrived two seconds later. Try the cutoff that separates those answers.
