@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [NBA 数据入门：把开赛时间转成北京时间]({{ "/zh/nba-time/" | relative_url }}) Compare Beijing and New York tipoff dates in Simplified Chinese.
+
 - [Match games across two sports APIs]({{ "/match-games/" | relative_url }}) Compare schedules by tipoff time, catch duplicate candidates and try your own JSON.
 
 - [Two free throws, three player props]({{ "/last-two-shots/" | relative_url }}). Replay the last two shots of a fictional basketball game and edit the grading logic in JavaScript.

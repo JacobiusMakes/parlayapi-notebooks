@@ -1,0 +1,176 @@
+---
+layout: null
+permalink: /zh/nba-time/
+title: 纽约周五晚上的比赛，北京周几看？
+description: 通过一个免密钥的 NBA 请求，练习读取主客队和计划开赛时间，在北京、纽约和 UTC 之间切换。含 JavaScript 示例。
+field_note_updated: "2026-12-12T08:45:00Z"
+---
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://parlay-api.com/v1/try/basketball_nba/odds; form-action 'none'; base-uri 'none'">
+<title>NBA 数据入门：把开赛时间转成北京时间 | ParlayAPI</title>
+<meta name="description" content="用一个免密钥的 NBA 请求练习读取主队、客队和开赛时间。切换纽约时间、北京时间和 UTC，判断比赛应该排在哪一天。附可复制的 JavaScript 示例。">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/zh/nba-time/">
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#122139;--paper:#faf7ef;--red:#b6351b;--line:#dcd9cf;--bright:#ffd05a;--dim:#536071}
+body{margin:auto;max-width:940px;padding:0 22px 34px;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header,nav,.actions,.teams,.line,.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--ink);font-size:15px}
+header a:first-child{font:900 22px/1 system-ui;letter-spacing:-1px;text-decoration:none}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,p,pre,dd{margin:0}h1{font-size:clamp(32px,5.2vw,53px);line-height:1.26;letter-spacing:-.045em;font-weight:900;margin:10px 0 15px;text-wrap:balance}
+h1 span{display:inline-block}h2{font-size:24px;line-height:1.4;letter-spacing:-.03em;margin:0 0 12px}
+.kicker{margin-top:25px;font:800 14px/1.6 system-ui;letter-spacing:.1em;color:var(--red)}
+p{max-width:48em}.scoreboard{margin:24px 0 14px;position:relative;overflow:hidden;color:white;border-radius:16px;background:#122139;padding:21px 25px 24px}
+.topline{font-size:15px;color:#dce4f1}.badge{display:inline-block;color:var(--ink);padding:2px 10px;border-radius:4px;background:var(--bright);font-weight:800}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;text-align:center;margin:20px 0}
+.team{font-size:clamp(18px,3vw,28px);line-height:1.25;font-weight:850}
+.team span{font:600 13px/1.6 system-ui;color:#b7c6da;display:block;letter-spacing:.13em;margin-bottom:5px}
+.court{width:108px;height:69px;color:#ffd05a}
+.time{text-align:center;border-block:1px solid #4c596d;padding:15px 0}
+#display{font:bold clamp(32px,5vw,50px)/1.2 ui-monospace,monospace;color:var(--bright);display:block;letter-spacing:-.04em}
+#day{color:#f1f2f6;font-weight:650;font-size:17px}
+button,.primary{line-height:1.4;min-height:45px;padding:10px 15px;border:1px solid #a2a5aa;border-radius:8px;background:transparent;color:inherit;cursor:pointer;font-family:inherit;font-weight:bold;font-size:15px}
+button:disabled{opacity:.62;cursor:wait}
+:focus-visible{outline:3px solid #008caf;outline-offset:3px}
+nav{gap:7px;margin-top:16px;justify-content:center}nav button{color:white;border-color:#73829b;padding:9px 14px}
+button[aria-pressed=true]{background:white;color:var(--ink);border-color:white}
+.actions{justify-content:flex-start;margin-top:14px;font-size:15px}
+.primary{display:inline-flex;align-items:center;color:white;background:var(--red);border-color:var(--red);text-decoration:none}
+.primary:hover{background:#8e2e1d}.muted{font-size:15px;color:var(--dim);margin-top:9px}
+#notice{margin-top:10px;font-size:15px;font-weight:650}
+section{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+code,pre{font:15px/1.65 ui-monospace,monospace}code{color:#81381d;font-weight:600}#stamp{display:inline-block}
+pre{margin:14px 0 0;padding:17px;border-radius:12px;background:#e8e9e5;white-space:pre-wrap;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:13em 1fr;gap:12px;margin:16px 0}dt,dd{border-top:1px solid var(--line);padding-top:10px}
+footer{padding-top:16px;font-size:14px;color:var(--dim);margin-top:32px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:600px){body{padding:0 15px 26px;font-size:16px}header{padding:14px 0}.court{width:63px;height:44px}.teams{gap:7px}.scoreboard{margin-top:16px;padding:14px}.topline{font-size:13px}h1{font-size:clamp(30px,8.3vw,44px)}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{padding:6px 1px;font-size:14px}.actions{gap:10px}dl{display:block}dd{padding:3px 0 12px;border:0}pre{font-size:13px;padding:12px}h2{font-size:22px}.kicker{margin-top:19px}}
+</style>
+</head>
+<body>
+<header><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/">ParlayAPI</a><a href="https://parlay-api.com/docs#quickstart">API 文档（英文）</a></header>
+<main>
+<p class="kicker">篮球数据入门　/　NBA</p>
+<h1><span>纽约周五晚开赛，</span><span>北京周几看？</span></h1>
+<p>假设一场球赛在纽约时间 12 月 11 日周五晚 7 点开赛。北京时间已经是周六早上 8 点了。如果按纽约的日期筛选北京的周六赛程，就会漏掉这场球。</p>
+<div class="scoreboard">
+<div class="topline"><span class="badge" id="badge">虚构示例</span><span id="zone">北京时间</span></div>
+<div class="teams">
+<div class="team"><span>客队</span><b id="away">海港队</b></div>
+<svg class="court" viewBox="0 0 126 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="2" y="2" width="122" height="76" rx="4"/><path d="M63 3v74M2 26h19v28H2m122-28h-19v28h19M3 8h8a32 32 0 0 1 0 64H3M123 8h-8a32 32 0 0 0 0 64h8"/><circle cx="63" cy="40" r="13"/><circle cx="63" cy="40" r="5" fill="currentColor"/><circle cx="10" cy="40" r="3"/><circle cx="116" cy="40" r="3"/>
+</svg>
+<div class="team"><span>主队</span><b id="home">湖城队</b></div>
+</div>
+<div class="time" aria-live="polite" aria-atomic="true"><time id="display" datetime="2026-12-12T00:00:00Z">08:00</time><span id="day">2026年12月12日 星期六</span></div>
+<nav id="zones" aria-label="选择显示时区" hidden>
+<button data-zone="Asia/Shanghai" aria-pressed="true">北京</button>
+<button data-zone="America/New_York" aria-pressed="false">纽约</button>
+<button data-zone="UTC" aria-pressed="false">UTC</button>
+</nav>
+</div>
+<p>本场的计划开赛时间是 <code id="stamp">2026-12-12T00:00:00Z</code>。纽约有夏令时，全年使用固定时差会算错。先把时间转换到目标时区，再按当地日期分组。</p>
+<div class="actions" id="controls" hidden>
+<button class="primary" type="button" id="load">读取一次 NBA 公开示例</button>
+<button type="button" id="reset">恢复虚构示例</button>
+</div>
+<p id="notice" role="status">当前展示虚构比赛。也可以直接打开下方的 JSON 链接。</p>
+<p class="muted">每次点击读取按钮只发出一次请求，无需注册或密钥。美国地区的样本最多包含五场比赛。这里仅展示返回的第一场，顺序不代表开赛先后。计划时间也无法说明比赛是否正在进行。</p>
+<div class="actions"><a href="https://parlay-api.com/v1/try/basketball_nba/odds">打开原始 JSON</a><a href="https://parlay-api.com/try">打开预览页面</a></div>
+<section><h2>用 JavaScript 转换时间</h2>
+<p>复制下面的代码，在浏览器控制台或 Node.js 中运行。代码使用固定的虚构时间，不发送请求。再把第一行的时间换成返回数据中的 <code>commence_time</code>，看看日期有没有改变。</p>
+<pre id="code">const start = "2026-12-12T00:00:00Z"
+const local = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Shanghai",
+  year: "numeric", month: "long", day: "numeric",
+  weekday: "long", hour: "2-digit",
+  minute: "2-digit", hourCycle: "h23"
+})
+console.log(local.format(new Date(start)))</pre>
+<div class="actions" id="copybox" hidden><button id="copy" type="button">复制代码</button><span id="copyNote" role="status"></span></div>
+</section>
+<section><h2>从第一场比赛读出四个字段</h2>
+<p>先检查请求是否成功，并确认 <code>events</code> 是非空数组，再读取 <code>events[0]</code>。如果数组为空，只能说明这次预览没有返回比赛。</p>
+<dl>
+<dt><code>id</code></dt><dd>比赛标识。两支球队可能在一周内多次交手，不能只按队名合并数据。</dd>
+<dt><code>away_team</code></dt><dd>客队名称。</dd>
+<dt><code>home_team</code></dt><dd>主队名称。</dd>
+<dt><code>commence_time</code></dt><dd>计划开赛时间。保留原始时间戳，明确显示所用的时区。</dd>
+</dl>
+<a href="https://jacobiusmakes.github.io/parlayapi-notebooks/match-games/">练习核对两份赛程（英文）</a>
+</section>
+<section><h2>把第一场比赛接入自己的项目</h2><p>先用公开示例验证球队和日期。需要其他市场或更多比赛时，请先核对套餐权限和每次请求消耗的额度。密钥请保存在服务器端。</p>
+<div class="actions"><a class="primary" id="signup" href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=nba_zh_start&amp;utm_content=local_tipoff">创建 ParlayAPI 账户</a><a href="https://parlay-api.com/pricing">查看套餐</a></div>
+</section>
+</main>
+<footer>ParlayAPI · <a href="https://jacobiusmakes.github.io/parlayapi-notebooks/fixture-calendar/">篮球赛程变更与日历文件（英文）</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const demo={away_team:'海港队',home_team:'湖城队',commence_time:'2026-12-12T00:00:00Z'};
+const cities={'Asia/Shanghai':'北京时间','America/New_York':'纽约时间','UTC':'协调世界时（UTC）'};
+const address='https://parlay-api.com/v1/try/basketball_nba/odds';
+function validate(value){
+ if(value?.sport_key!=='basketball_nba'||!Array.isArray(value.events)||value.events.length>5||value.events_returned!==value.events.length)return 'invalid';
+ if(!value.events.length)return 'empty';
+ const e=value.events[0],name=s=>typeof s==='string'&&s.trim()&&s.length<=180;
+ if(!e||e.sport_key!=='basketball_nba'||!name(e.id)||!name(e.away_team)||!name(e.home_team)||e.away_team.trim().toLowerCase()===e.home_team.trim().toLowerCase()||('commence_time_reported' in e&&e.commence_time_reported!==true))return 'invalid';
+ const s=e.commence_time;
+ const m=typeof s==='string'&&/^(\d{4})-(\d\d)-(\d\d)T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(s);
+ if(!m||s.endsWith('-00:00')||+m[1]<1000||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>new Date(Date.UTC(+m[1],+m[2],0)).getUTCDate()||!Number.isFinite(Date.parse(s)))return 'invalid';
+ return e;
+}
+function format(s,zone){
+ const fields=new Intl.DateTimeFormat('zh-CN',{timeZone:zone,year:'numeric',month:'long',day:'numeric',weekday:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(s));
+ const get=part=>fields.find(x=>x.type===part).value;
+ return [get('hour')+':'+get('minute'),get('year')+'年'+get('month')+'月'+get('day')+'日 '+get('weekday')];
+}
+let zone='Asia/Shanghai',eventRow=demo,task;
+function render(){
+ const [clock,day]=format(eventRow.commence_time,zone);
+ $('display').textContent=clock;$('display').dateTime=eventRow.commence_time;$('day').textContent=day;
+ $('away').textContent=eventRow.away_team;$('home').textContent=eventRow.home_team;
+ $('stamp').textContent=eventRow.commence_time;$('zone').textContent=cities[zone];
+ $('badge').textContent=eventRow===demo?'虚构示例':'NBA 公开样本';
+ for(const btn of document.querySelectorAll('[data-zone]'))btn.setAttribute('aria-pressed',String(btn.dataset.zone===zone));
+}
+function example(message){
+ eventRow=demo;render();$('notice').textContent=message+' 当前展示虚构比赛。';
+}
+async function load(){
+ if(task)return;
+ const mine=new AbortController();task=mine;$('load').disabled=true;
+ const timer=setTimeout(()=>mine.abort(),12000);
+ example('正在读取公开样本。');
+ try{
+  const r=await fetch(address,{credentials:'omit',signal:mine.signal,redirect:'error'});
+  if(task!==mine)return;
+  if(!r.ok){example(r.status===429?'请求过于频繁，请稍后再试。':'请求失败（HTTP '+r.status+'）。');return}
+  const data=await r.json();
+  if(task!==mine)return;
+  const first=validate(data);
+  if(first==='invalid'){example('无法确认首场比赛的球队、时间或返回格式。');return}
+  if(first==='empty'){example('本次预览返回 0 场比赛。');return}
+  eventRow=first;render();$('notice').textContent='本次返回 '+data.events.length+' 场比赛，正在显示第一场。';
+ }catch(e){if(task===mine)example('未能读取数据，比赛数量未知。')}
+ finally{clearTimeout(timer);if(task===mine){task=null;$('load').disabled=false}}
+}
+for(const btn of document.querySelectorAll('[data-zone]'))btn.onclick=()=>{zone=btn.dataset.zone;render()};
+$('load').onclick=load;
+$('reset').onclick=()=>{const old=task;task=null;if(old)old.abort();$('load').disabled=false;zone='Asia/Shanghai';example('已重置。')};
+$('copy').onclick=async()=>{
+ $('copy').disabled=true;$('copyNote').textContent='';
+ try{await navigator.clipboard.writeText($('code').textContent);$('copyNote').textContent='已复制代码。'}
+ catch{const range=document.createRange();range.selectNodeContents($('code'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$('copyNote').textContent='已选中，请手动复制。'}
+ finally{$('copy').disabled=false}
+};
+render();
+for(const id of ['controls','zones','copybox'])$(id).hidden=false;
+</script>
+</body>
+</html>
