@@ -1,0 +1,94 @@
+---
+layout: null
+permalink: /league-key-finder/
+title: Find your league’s sport key
+description: Search the public board for an exact identifier, prepare a one-call MCP prompt or start a moneyline project.
+field_note_updated: "2026-12-12T13:23:47Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Find a sport key for your odds project | ParlayAPI</title>
+<meta name="description" content="Search the public sports board for a league, find its exact sport key and check the event count. Copy a ready-to-use MCP prompt or open the odds request builder.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/league-key-finder/">
+<style>
+:root{--ink:#102d32;--muted:#455e61;--rim:#c3d2cd;--green:#07644d;--lime:#d6f769;--paper:#f5f5ec}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--ink);background:var(--paper);font:1.03rem/1.53 system-ui,sans-serif}
+main,nav,footer{margin:auto;max-width:66rem;padding:0 clamp(15px,4vw,44px)}
+nav,.line,.links{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}nav,.line{justify-content:space-between}
+nav{border-bottom:1px solid var(--rim);padding-block:1rem;font-size:.91rem}nav a{font-weight:700;text-decoration:none}
+h1,h2,p{margin:0 0 .8rem}h1{font-size:clamp(2.2rem,5vw,3.65rem);line-height:1.03;letter-spacing:-.056em;text-wrap:balance}h2{font-size:1.65rem;line-height:1.12;letter-spacing:-.03em;overflow-wrap:anywhere}
+a{color:var(--green);text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:#933709}button,.btn,input,textarea{border:1px solid var(--rim);border-radius:.6rem;color:inherit;background:white;font:inherit}
+button,.btn{padding:.67rem .9rem;min-height:44px;cursor:pointer;font-weight:680;font-size:.95rem;text-align:center;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--green)}button:disabled{opacity:.58;cursor:progress}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #db6200;outline-offset:2px}
+.k{font:700 .8rem/1.4 ui-monospace,monospace;letter-spacing:.09em;color:var(--green);text-transform:uppercase;margin:1.65rem 0 .65rem}
+.lead{max-width:45rem;font-size:1.09rem;color:var(--muted)}.top{margin:1.25rem 0;gap:.65rem}#load{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.18fr);gap:1rem;align-items:start}
+.panel,#backup{padding:clamp(15px,2.5vw,26px);background:white;border:1px solid var(--rim);border-radius:1.2rem}
+input,textarea{width:100%;padding:.75rem}input{margin:.6rem 0;background:#f7faf9}
+#items{max-height:20rem;overflow:auto;padding:4px;display:grid;gap:.32rem}#items button{text-align:left;display:block;padding:.55rem .75rem;color:var(--ink);background:#fff}
+#items button:hover{background:#edf6ed}#items button[aria-pressed=true]{background:#edf8cf;border:2px solid var(--green)}#items code{display:block;font-size:.83rem;font-weight:450}
+.small,#summary{font-size:.9rem;color:var(--muted)}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+#detail{background:var(--ink);color:#fafff5}#detail .k{margin:0 0 .9rem;color:var(--lime)}#detail .small{color:#deebe8}
+.tally{display:flex;align-items:baseline;gap:.65rem;margin:.8rem 0}#count{font-size:2.9rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--lime);letter-spacing:-.035em}
+#key{border-bottom:1px solid #507074;padding-bottom:.75rem;display:block}#detail button,#project{background:transparent;color:white;border:1px solid #8eaaa4}
+#detail button:hover,#project:hover{border-color:white;background:#22484c}#signup{background:var(--lime);color:#122b2d;border:none}
+#feedback{color:var(--lime);margin:.45rem 0}#manual{color:var(--ink)}summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#prompt{margin:.6rem 0;font-size:.92rem;overflow-wrap:anywhere}details{margin-bottom:1rem}#scope{margin:.85rem 0 0}
+.notes{max-width:48rem;margin:2rem 0}footer{border-top:1px solid var(--rim);padding-block:1.35rem 3rem}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}#items{max-height:9.7rem}#status{width:100%}#detail{scroll-margin-top:1rem}.top{margin:.9rem 0}#detail .links{gap:.45rem}}
+</style>
+</head>
+<body>
+<nav><a href="../">← Field guides</a><a href="https://parlay-api.com/mcp">MCP setup ↗</a></nav>
+<main>
+<p class="k">ParlayAPI &nbsp; / &nbsp; Sports board</p>
+<h1>Find your league’s sport key</h1>
+<p class="lead">Type a league name, copy the exact identifier and check how many events the board lists. Try “table tennis” to see why similar names can lead to different keys.</p>
+<div id="app" hidden>
+<div class="line top">
+<div class="links"><button id="load">Load public board</button><button id="reset">Reset example</button></div>
+<strong class="small" role="status" id="status"></strong>
+</div>
+<div class="grid">
+<section class="panel">
+<div class="line"><label for="query"><strong>Sport or league</strong></label><span id="summary" role="status"></span></div>
+<input id="query" type="search" spellcheck="false" autocomplete="off" placeholder="NBA, hockey, EPL…">
+<p id="missing" role="status" hidden></p>
+<div id="items" role="group" aria-label="Matching sport keys"></div>
+<p id="empty" role="status"></p>
+</section>
+<section id="detail" class="panel">
+<p class="k" id="origin">Selected sport</p>
+<div aria-live="polite"><h2 id="name"></h2><code id="key"></code>
+<div class="tally"><strong id="count"></strong><span id="unit"></span></div></div>
+<p class="small">The count includes listed events. Check game state and available prices separately.</p>
+<div class="links"><button id="copyKey">Copy key</button><button id="copyPrompt">Copy MCP prompt</button></div>
+<div role="status" id="feedback"></div>
+<textarea id="manual" aria-label="Text to copy" readonly hidden rows="3"></textarea>
+<details><summary>Read the prompt</summary><p id="prompt"></p></details>
+<div class="links"><a class="btn" id="project">Open builder</a><a class="btn" id="signup">Create a ParlayAPI account</a></div>
+<p id="scope" class="small"></p>
+</section>
+</div>
+</div>
+<section id="backup">
+<h2>Check the NBA without a key</h2>
+<p>Open the <a href="https://parlay-api.com/live/api/sports">public board JSON</a> and find <code>basketball_nba</code>. Read that row’s <code>event_count</code>. A missing row leaves the count unknown.</p>
+<div class="links"><a class="btn" href="https://parlay-api.com/playground?sport=basketball_nba&amp;markets=h2h#project">Open NBA builder</a><a href="https://parlay-api.com/signup?next=%2Fplayground%3Fsport%3Dbasketball_nba%26markets%3Dh2h%23project&amp;utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=league_key_finder&amp;utm_content=league_project">Sign up with NBA selected</a></div>
+</section>
+<section class="notes">
+<h2>Which count should you trust?</h2>
+<p>The example is a dated selection of nine keys. Loading the board makes one request to <a href="https://parlay-api.com/live/api/sports">ParlayAPI’s public sports endpoint</a>. Your search runs in this tab. A zero means the key was listed with zero events. A missing key or a failed request leaves its count unknown.</p>
+<p>A sport key identifies a category. It’s safe to share. Keep your private account credential out of prompts. The <a href="https://github.com/JacobiusMakes/parlay-api-mcp/blob/main/docs/first-board-check.md">MCP first request</a> uses the same endpoint and can return a different count at a later time.</p>
+<p>For NBA, NFL, NHL, MLB, EPL and MMA, you can open a moneyline project with your selection. The account link carries the same project for those six. Other keys have no builder preset here.</p>
+</section>
+</main>
+<footer>Next step &nbsp; <a href="../match-games/">Match events across two feeds</a></footer>
+<script id="sample" type="application/json">[{"key":"basketball_nba","title":"NBA","event_count":48},{"key":"basketball_ncaab","title":"NCAAB","event_count":195},{"key":"icehockey_nhl","title":"NHL","event_count":50},{"key":"americanfootball_nfl","title":"NFL","event_count":74},{"key":"baseball_mlb","title":"MLB","event_count":1},{"key":"soccer_epl","title":"EPL","event_count":22},{"key":"mma_mixed_martial_arts","title":"MMA","event_count":49},{"key":"table_tennis","title":"Table Tennis","event_count":374},{"key":"tabletennis","title":"Tabletennis","event_count":12}]</script>
+<script src="./finder.js"></script>
+</body>
+</html>
