@@ -10,6 +10,8 @@ description: "Download the 66 corrected Premier League fixture dates and check a
 
 For editors deciding which prices belong in a pregame report. The Harbour League examples use fictional teams and prices. The Premier League date audit uses historical results.
 
+[Compare two schedules in your browser]({{ "/match-games/" | relative_url }}). Try a college basketball alias and a one-minute tipoff change. See which game IDs still need a manual check before joining prices.
+
 ## Which event and market should I request first?
 
 Choose one scheduled game, bookmaker, market and period. Write down the time at which you will make your decision. In the fictional Harbour League report, the brief calls for North Dock–East Bank on October 3 at 19:00 UTC, priced by Pier Desk for the full game including overtime.

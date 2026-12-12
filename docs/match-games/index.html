@@ -1,0 +1,223 @@
+---
+layout: null
+permalink: /match-games/
+title: Match games across two sports APIs
+description: Compare two schedules by sport, teams and start time. Find ambiguous matches, missing games and swapped home teams in a fictional basketball example or your own JSON.
+field_note_updated: "2026-12-12T07:14:00Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Match games across two sports APIs | ParlayAPI</title>
+<meta name="description" content="Compare two sports schedules by league, home and away teams and kickoff time. Find missing matchups, reversed teams and ambiguous joins in your browser.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/match-games/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#102c2e;--dim:#476362;--line:#c7d2ca;--base:#f4f4ed;--green:#0b594a;--lime:#caf977}
+body{margin:auto;max-width:970px;padding:0 22px 52px;background:var(--base);color:var(--ink);font:17px/1.48 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+a{color:#07584c;text-underline-offset:4px}nav,.bar,.tools,.links,.lead,.score{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:17px 0;border-bottom:1px solid var(--line);font-size:15px}nav a:first-child{font-size:20px;font-weight:850;letter-spacing:-.05em;text-decoration:none}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,6vw,65px);letter-spacing:-.063em;line-height:1.01;max-width:13em;text-wrap:balance;margin:25px 0 14px}
+h2{font-size:24px;letter-spacing:-.04em;line-height:1.22}h3{font-size:18px;letter-spacing:-.025em}p{max-width:72ch}
+.lead{margin-bottom:22px}.lead p{max-width:61ch}button,select,.cta{cursor:pointer;min-height:44px;border:1px solid var(--green);padding:10px 15px;color:var(--green);border-radius:8px;font:inherit;font-size:15px;font-weight:700;background:transparent}
+:focus-visible{outline:3px solid #d57924;outline-offset:3px}
+button:hover,.cta:hover{background:#d3ebca;color:var(--ink)}.cta,#apply{display:inline-flex;align-items:center;background:var(--green);color:white;text-decoration:none}
+.cta:hover,#apply:hover{background:#074038;color:white}button:disabled{opacity:.6;cursor:default}
+main{display:block}.board{background:var(--ink);border-radius:16px 16px 0 0;color:white;padding:20px 24px}.tag{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+.board .tag{color:var(--lime)}.score{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:15px}.score div{display:flex;align-items:center;gap:14px;border-left:1px solid #44615c;padding-left:25px}
+.score div:first-child{padding:0;border:0}.score b{display:block;font:bold 44px/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--lime)}
+.score span{font-size:15px;font-weight:600}.bar span:last-child{font-size:14px;color:#e4eee7}
+.tools{padding:13px 20px;background:#e5ebe1;justify-content:flex-start}.tools label{font-size:15px;font-weight:650}.tools select{margin-left:7px;background:white;padding:8px}.tools button{background:white}
+#hint{padding:13px 20px;background:#edf3da;font-size:15px;color:#253d29}.match{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:16px 20px;border-bottom:1px solid var(--line);background:#fff}
+.match small,small{font:14px/1.5 ui-monospace,monospace;color:var(--dim);display:block}.desc{font-size:15px;margin-top:5px;color:#385351}.pill{font:750 13px/1.5 system-ui,sans-serif;padding:3px 9px;border-radius:5px;background:#fff0ca;color:#704416;display:inline-block}.yes{background:#daf2db;color:#195132}.none{background:#e8ebee;color:#394753}
+#extras{padding:12px 20px;border-radius:0 0 12px 12px;background:#e5ebe1;font-size:14px}
+.links{padding-top:14px;justify-content:flex-start;font-size:15px;gap:18px}
+section,details{margin-top:24px}details{border:1px solid var(--line);border-radius:12px;padding:14px 17px}summary{cursor:pointer;font-weight:750;font-size:19px;letter-spacing:-.02em}
+details p,section p{margin-top:10px}details p{font-size:16px}code{font: .91em ui-monospace,monospace}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}textarea{width:100%;height:205px;resize:vertical;display:block;color:var(--ink);border:1px solid #8fa7a1;border-radius:7px;padding:10px;margin-top:6px;font:14px/1.4 ui-monospace,monospace}
+label{font-weight:700}#error{color:#9c2919;font-weight:700}#editor .tools{background:none;padding:0}
+#next{padding:20px;background:#e3eddb;border-radius:12px}footer{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--dim)}[hidden]{display:none!important}
+@media(max-width:700px){body{padding:0 14px 34px;font-size:16px}nav{padding:13px 0}.board,.match,#hint,#extras,.tools{padding:14px}.score div{display:block;padding-left:12px}.score b{font-size:35px;margin-bottom:4px}.score span{display:block;font-size:13px}.score{align-items:start}.match,.grid{grid-template-columns:1fr;gap:7px}.links{gap:12px}.board .bar{gap:4px}h1{margin-top:20px}.lead{margin-bottom:17px}.tools select{padding:6px;margin-left:4px}details{padding:11px}.bar span:last-child{font-size:13px}}
+</style>
+</head>
+<body>
+<nav><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/">ParlayAPI</a><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/fixture-selection/">Fixture guide</a></nav>
+<main>
+<h1>Same teams. <br>Is it the same game?</h1>
+<div class="lead"><p id="hook">Two feeds each list four rows for Friday night’s college basketball games. Only one game pairs cleanly. Can you find the second?</p><a href="#editor" id="jump">Try your own schedules</a></div>
+<noscript><style>#editor,#jump{display:none}</style><p>Harbor at Pine starts at 7 p.m. Eastern on December 11, 2026. That is midnight UTC on December 12. Both rows describe the same scheduled tip. A second pair uses NVU and North Valley University. Confirm the abbreviation with the provider before joining. The examples are fictional. Turn on JavaScript for the local comparison.</p></noscript>
+<div id="game" hidden>
+<div class="board">
+<div class="bar"><span class="tag" id="mode">Fictional college basketball</span><span id="sizes"></span></div>
+<div class="score" role="status" aria-atomic="true">
+<div><b id="pairs"></b><span>Unique pairs</span></div><div><b id="review"></b><span>Check first</span></div><div><b id="missing"></b><span>No candidate</span></div>
+</div>
+</div>
+<div class="tools">
+<label>Start times within <select id="minutes"><option value="0">0 min</option><option value="5" selected>5 min</option><option value="15">15 min</option><option value="60">60 min</option></select></label>
+<button id="alias" type="button" aria-pressed="false">Use verified NVU name</button>
+</div>
+<p id="hint"></p>
+<div id="rows"></div>
+<div id="extras"></div>
+<div class="links"><button id="download" type="button">Save comparison (.json)</button><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/match-games/" download="match-games.html">Save offline tool</a></div>
+</div>
+<details id="editor">
+<summary>Compare two JSON schedules</summary>
+<p>Paste one JSON array per side or an object with an <code>events</code> array, like the <a href="https://parlay-api.com/v1/try/basketball_nba/odds" rel="noopener noreferrer" target="_blank">public NBA preview</a>. The preview returns up to five events. A missing game in this sample says little about the full feed.</p>
+<p>Use the same sport key for the same competition. Map each row to <code>id</code>, <code>sport_key</code>, <code>away_team</code>, <code>home_team</code> and <code>commence_time</code> with Z or a numeric offset. IDs must be unique within each list. Use one row per event, up to 250 per side. Use ISO timestamps with seconds and up to three fractional digits. A provider may use different names or keys. Check them before editing.</p>
+<p>Use public or fictional schedules. Leave out keys, account details and private data. The comparison runs locally. The report contains mapped event fields from both sides.</p>
+<div class="grid"><label>Schedule A<textarea id="left" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label><label>Schedule B<textarea id="right" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label></div>
+<div class="tools"><button type="button" id="apply">Compare schedules</button><button type="button" id="reset">Restore fictional games</button></div>
+<p id="error" role="alert"></p>
+</details>
+<section><h2>What counts as a pair?</h2>
+<p>Start with the same sport key, away team and home team. Ignore case and extra spaces. Convert both starts to UTC and check the time difference. Count the pair only if each row has exactly one candidate in the other schedule. A five-minute window is a choice for this exercise.</p>
+<p>A reversed listing, multiple plausible rows or a start outside the window needs review. Providers can disagree on neutral sites, reschedules and doubleheaders. A unique pair is still a candidate. Confirm the competition, round and event IDs before attaching prices. Match the market, side, period and line separately.</p></section>
+<section id="next"><h2>Take one game into your project</h2>
+<p>Open the public preview, then compare one event with your own schedule. If you need another market or a larger sample, check the plan and request cost before calling a keyed endpoint.</p>
+<div class="links"><a href="https://parlay-api.com/try">Preview NBA odds</a><a href="https://parlay-api.com/pricing">Check plans</a><a class="cta" id="signup" href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=match_games&amp;utm_content=schedule_pair">Create a ParlayAPI account</a></div></section>
+</main>
+<footer>ParlayAPI field guides &nbsp; / &nbsp; <a href="https://jacobiusmakes.github.io/parlayapiR/">More examples in R</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fixture=(id,away_team,home_team,commence_time)=>({id,sport_key:'college_hoops_demo',away_team,home_team,commence_time});
+const a=[fixture('A1','Harbor','Pine','2026-12-11T19:00:00-05:00'),fixture('A2','NVU','East Bank','2026-12-11T19:15:00-05:00'),fixture('A3','Central','Maple','2026-12-11T20:00:00-05:00'),fixture('A4','Red Valley','Union','2026-12-11T20:30:00-05:00')];
+const b=[fixture('B8','Harbor','Pine','2026-12-12T00:00:00Z'),fixture('B9','North Valley University','East Bank','2026-12-12T00:16:00Z'),fixture('B11','Central','Maple','2026-12-12T01:02:00Z'),fixture('B12','Central','Maple','2026-12-12T00:59:00Z')];
+const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+function clock(s){
+ const m=typeof s==='string' && /^(\d{4})-(\d\d)-(\d\d)T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(s);
+ if(!m||s.endsWith('-00:00')||Number(m[1])<1000||Number(m[2])<1||Number(m[2])>12||Number(m[3])<1||Number(m[3])>new Date(Date.UTC(+m[1],+m[2],0)).getUTCDate()||!Number.isFinite(Date.parse(s)))throw Error('use a valid ISO start with seconds and a time zone, for example 2026-12-12T00:00:00Z.');
+ return new Date(s).toISOString();
+}
+function parse(raw,side){
+ if(raw.length>2000000)throw Error("Keep each schedule under two million characters.");
+ let data;
+ try{data=JSON.parse(raw)}catch{throw Error('Schedule '+side+' needs valid JSON.')}
+ const list=Array.isArray(data)?data:data?.events;
+ if(!Array.isArray(list)||list.length>250)throw Error('Use up to 250 rows in schedule '+side+'.');
+ if(!Array.isArray(data)&&Object.hasOwn(data,'events_returned')&&data.events_returned!==list.length)throw Error('Schedule '+side+' has a conflicting event count.');
+ const seen=new Set();
+ return list.map((row,i)=>{
+  try{
+   if(!row||typeof row!=='object'||Array.isArray(row))throw Error('expected an event object.');
+   const clean={};
+   for(const k of ['id','sport_key','away_team','home_team']){
+    let v=row[k];
+    if(k==='id'&&Number.isSafeInteger(v)) v=String(v);
+    if(typeof v!=='string'||!v.trim()||v.length>180||/[\u0000-\u001f\u007f]/.test(v))throw Error('check '+k+'.');
+    clean[k]=v.trim();
+   }
+   if(seen.has(clean.id))throw Error('duplicate ID.');
+   seen.add(clean.id);
+   if(!Array.isArray(data)&&Object.hasOwn(data,'sport_key')&&(typeof data.sport_key!=='string'||norm(data.sport_key)!==norm(clean.sport_key)))throw Error('conflicting sport keys.');
+   if(norm(clean.home_team)===norm(clean.away_team))throw Error('identical team names.');
+   if(Object.hasOwn(row,'commence_time_reported')&&row.commence_time_reported!==true)throw Error('the provider did not confirm this scheduled start.');
+   clean.commence_time=clock(row.commence_time);
+   return clean;
+  }catch(e){throw Error('Schedule '+side+', row '+(i+1)+' — '+e.message)}
+ });
+}
+function compare(left,right,minutes){
+ const near=(x,y)=>Math.abs(Date.parse(y.commence_time)-Date.parse(x.commence_time))<=minutes*60000;
+ const same=(x,y)=>norm(x.away_team)===norm(y.away_team)&&norm(x.home_team)===norm(y.home_team);
+ const counts=new Map(right.map(y=>[y.id,0]));
+ const rows=left.map(x=>{
+  const sport=right.filter(y=>norm(x.sport_key)===norm(y.sport_key));
+  const teams=sport.filter(y=>same(x,y));
+  const valid=teams.filter(y=>near(x,y));
+  const reverse=sport.filter(y=>same(x,{away_team:y.home_team,home_team:y.away_team})&&near(x,y));
+  for(const y of valid)counts.set(y.id,counts.get(y.id)+1);
+  return {x,valid,teams,reverse};
+ });
+ const decisions=rows.map(({x,valid,teams,reverse})=>{
+  let status='none',reason='No candidate',related=[];
+  if(valid.length){
+   related=valid;
+   if(valid.length>1){status='review';reason='Multiple candidates'}
+   else if(counts.get(valid[0].id)>1){status='review';reason='Shared candidate'}
+   else {status='pair';reason='Unique pair'}
+  }else if(reverse.length){status='review';reason='Home and away reversed';related=reverse}
+  else if(teams.length){status='review';reason='Outside time window';related=teams}
+  return {id:x.id,status,reason,other_ids:related.map(y=>y.id)};
+ });
+ const used=new Set(decisions.filter(d=>d.status==='pair').flatMap(d=>d.other_ids));
+ return {window_minutes:minutes,schedule_a:left,schedule_b:right,decisions,unpaired_b:right.filter(y=>!used.has(y.id)).map(y=>y.id)};
+}
+const teaser=$('hook').textContent;
+let demo=true,alias=false,left,right,report;
+const text=(tag,content,cls='')=>{const node=document.createElement(tag);node.textContent=content;node.className=cls;return node};
+function draw(){
+ const minutes=Number($('minutes').value);
+ const input=demo&&alias?left.map(e=>e.id==='A2'?{...e,away_team:'North Valley University'}:e):left;
+ report=compare(input,right,minutes);
+ const rows=report.decisions;
+ const n=status=>String(rows.filter(d=>d.status===status).length);
+ $('pairs').textContent=n('pair');$('review').textContent=n('review');$('missing').textContent=n('none');
+ $('hook').textContent=demo?(alias&&minutes>0?'You found the second pair. Central at Maple has two possible start times. Would you attach a price to either?':minutes===0?'How many games line up if both feeds have to agree on the exact start time?':teaser):'Compare start times, check the team order and review ambiguous matches before joining prices.';
+ $('mode').textContent=demo?'Fictional college basketball':'Your schedules';
+ $('sizes').textContent='A · '+left.length+' rows    /    B · '+right.length+' rows';
+ $('alias').hidden=!demo;$('alias').setAttribute('aria-pressed',String(alias));
+ $('alias').textContent=alias?'Undo NVU name':'Use verified NVU name';
+ $('hint').textContent=!demo?'Counts describe schedule A. The rows below use UTC.':alias?
+ (minutes===0?'NVU and North Valley University are the same team. The second start is one minute later. Try a five-minute window.':'Now A2 pairs with B9. Central at Maple still has two candidates. Check their IDs before choosing a game.'):
+ 'In this example the school confirms that NVU means North Valley University. Apply the name to A2, then compare the tipoff times.';
+ $('rows').replaceChildren();
+ const byId=new Map(right.map(x=>[x.id,x]));
+ for(const [i,x] of input.entries()){
+  const d=rows[i],el=text('div','','match'),a=text('div',''),b=text('div','');
+  a.append(text('h3',x.away_team+' at '+x.home_team),text('small',x.id+' · '+x.commence_time.replace('T',' ').replace('.000Z','Z')),text('small',x.sport_key));
+  b.append(text('span',d.reason,'pill '+(d.status==='pair'?'yes':d.status)));
+  if(!d.other_ids.length)b.append(text('p',demo&&x.id==='A2'?'B9 uses a longer away-team name.':'Check competition, names and sample limits.','desc'));
+  for(const id of d.other_ids.slice(0,3)){
+   const y=byId.get(id);
+   const sec=(Date.parse(y.commence_time)-Date.parse(x.commence_time))/1000;
+   const delta=sec===0?'Same start':(sec>0?'+':'−')+(sec%60===0?Math.abs(sec/60)+' min':Math.abs(sec)+' sec');
+   b.append(text('p',id+' · '+delta+' · '+y.away_team+' at '+y.home_team,'desc'));
+  }
+  if(d.other_ids.length>3)b.append(text('p','Plus '+(d.other_ids.length-3)+' more in the report.','desc'));
+  el.append(a,b);$('rows').append(el);
+ }
+ const ids=report.unpaired_b;
+ $('extras').textContent='Unpaired in B ('+ids.length+')'+(ids.length?' · '+ids.slice(0,10).join(', ')+(ids.length>10?' and '+(ids.length-10)+' more':''):'');
+ $('game').hidden=false;
+}
+function writeInputs(){
+ $('left').value=JSON.stringify(a,null,2);$('right').value=JSON.stringify(b,null,2);
+}
+function reset(){
+ writeInputs();left=parse($('left').value,'A');right=parse($('right').value,'B');
+ demo=true;alias=false;$('minutes').value='5';$('error').textContent='';draw();
+}
+function invalidate(){
+ $('game').hidden=true;report=null;$('error').textContent='';
+}
+$('minutes').onchange=()=>{if(report)draw()};
+$('alias').onclick=()=>{if(!demo||!report)return;alias=!alias;draw();$('left').value=JSON.stringify(report.schedule_a,null,2)};
+$('jump').onclick=()=>{$('editor').open=true};
+for(const id of ['left','right'])$(id).oninput=invalidate;
+$('reset').onclick=()=>{reset();$('game').scrollIntoView()};
+$('apply').onclick=()=>{
+ invalidate();
+ try{
+  const l=parse($('left').value,'A'),r=parse($('right').value,'B');
+  if(l.length===0)throw Error('Add at least one game to schedule A.');
+  left=l;right=r;demo=false;alias=false;draw();$('game').scrollIntoView();
+ }catch(e){$('error').textContent=e.message}
+};
+$('download').onclick=()=>{
+ if(!report)return;
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+ link.download='schedule-comparison.json';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+reset();
+</script>
+</body>
+</html>

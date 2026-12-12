@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Match games across two sports APIs]({{ "/match-games/" | relative_url }}) Compare schedules by tipoff time, catch duplicate candidates and try your own JSON.
+
 - [Two free throws, three player props]({{ "/last-two-shots/" | relative_url }}). Replay the last two shots of a fictional basketball game and edit the grading logic in JavaScript.
 
 - [Chicago won Game 7. Did it cover the run line?]({{ "/baseball-run-line/" | relative_url }}) — Grade the 8–7 final and edit two pairs of fictional prices in JavaScript.
