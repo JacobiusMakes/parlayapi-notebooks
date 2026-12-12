@@ -10,6 +10,8 @@ field_note_updated: "2026-12-05T03:54:01Z"
 
 [Download the six-page buyer checklist (PDF)]({{ "/downloads/player-props-buyer-checklist.pdf" | relative_url }}). Use it with the analyst, engineer and editor who will sign off on the same report.
 
+[Play the last two free throws]({{ "/last-two-shots/" | relative_url }}). A guard finishes with 26 points. See why two Overs win while the highest price loses.
+
 ## Which price belongs to Friday?
 
 Jules Reed plays on Friday and again on Sunday. In these fictional games the same sportsbook offers Over 19.5 points both nights. You have a two-sided reference for Friday. Which price can you compare with it?

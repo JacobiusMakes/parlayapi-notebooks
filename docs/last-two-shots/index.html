@@ -1,0 +1,139 @@
+---
+layout: null
+title: Two free throws, three player props. Which Overs win?
+permalink: /last-two-shots/
+description: A guard has 25 points and two shots left. Change the finish, grade three fictional basketball props and test which sportsbook prices belong together.
+field_note_updated: "2026-12-12T04:08:00Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Two free throws, three player props | ParlayAPI</title>
+<meta name="description" content="A guard has 25 points and two shots left. Grade three basketball Overs, then edit the JavaScript that compares prices at the same line.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/last-two-shots/">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#121f31;--muted:#46566a;--lime:#cefb64;--paper:#f7f5ef;--line:#ced2d1}
+body{margin:0 auto;padding:0 20px 36px;max-width:880px;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{padding:22px 0 19px;border-bottom:1px solid var(--ink)}
+nav a:first-child{font-size:20px;font-weight:900;letter-spacing:-.8px;text-decoration:none}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{margin:18px 0 10px;max-width:16em;font-size:clamp(35px,6vw,58px);letter-spacing:-.055em;line-height:1.03}
+code{overflow-wrap:anywhere;font-size:0.92em}h2{font-size:24px;line-height:1.15;letter-spacing:-.6px}
+.tag,th,button,small{font:bold 12px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.tag,th{text-transform:uppercase}
+.lead{max-width:670px;color:var(--muted)}
+.court{background:var(--ink);border-radius:15px;color:white;padding:16px 22px 20px;margin:22px 0 14px;position:relative;isolation:isolate;overflow:hidden}
+.court svg{position:absolute;height:135%;width:auto;right:-33px;top:-15%;color:#364862;z-index:-1}
+.court header{color:var(--lime)}
+.court strong{display:block;font-size:clamp(40px,6vw,62px);line-height:1;font-weight:800;letter-spacing:-2px;margin:12px 0}
+.court strong span+span{font-size:19px;letter-spacing:0}
+button{cursor:pointer;border:1px solid #738196;border-radius:9px;background:#1e324d;color:white;min-height:47px;padding:9px;font-size:15px;letter-spacing:0}
+.choices{margin-top:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ed6f40;outline-offset:3px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+td:first-child,td:last-child{font-weight:750}
+td:last-child,th:last-child{text-align:right}
+td[data-won=true]{color:#116041}
+td[data-won=false]{color:#a03312}
+.outcome{padding:15px 0 0;min-height:3.8em}
+.explain{margin:18px 0 0;padding:22px;background:#e7ecec;border-radius:14px}
+.explain p,section p{margin:10px 0}
+.explain em{font-weight:750;font-style:normal}
+section{margin-top:24px}
+.go{display:inline-block;background:var(--ink);color:white;padding:12px 17px;border-radius:9px;font-weight:650;text-decoration:none}
+summary{cursor:pointer;font-weight:bold;text-decoration:underline}
+details{margin:15px 0}
+footer{margin:26px 0 8px;border-top:1px solid var(--line);padding:14px 0;flex-wrap:wrap}
+footer button{font:inherit;background:transparent;border:1px solid var(--ink);color:var(--ink);padding:8px 14px}
+small{color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:540px){body{padding:0 14px 30px;font-size:16px}.court{margin-top:15px;padding:14px}.court svg{opacity:.62}.explain{padding:17px}.choices{gap:5px}button{font-size:14px;padding:6px 3px}th{font-size:11px}td,th{padding:9px 2px}td{font-size:15px}.outcome{min-height:0}nav{padding:14px 0}.tag{font-size:11px}}
+</style>
+</head>
+<body>
+<nav><a href="../">ParlayAPI</a><span class="tag">Basketball / Fictional game</span></nav>
+<main>
+<h1>Two shots left.<br>Which Overs win?</h1>
+<p class="lead">Harbor guard Ari Cole has 25 points. A foul at the buzzer sends her to the line for two shots. For an Over to win, she has to beat the listed number.</p>
+<div class="court">
+<svg viewBox="0 0 290 250" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 10H280V240H8ZM110 10V240M280 59H173V191H280M249 97V153M278 25H219C123 25 94 225 219 225H278"/><circle cx="173" cy="125" r="38"/><circle cx="237" cy="125" r="11" stroke="#ee894b"/><path d="M110 95a30 30 0 1 0 0 60" /></svg>
+<header><span class="tag">Cole &nbsp; / &nbsp; #12</span><span class="tag">Final</span></header>
+<strong><span id="total">26</span> <span>points</span></strong>
+<div id="simulation" hidden>
+<p id="instruction">How many free throws did she make?</p>
+<div class="choices" role="group" aria-labelledby="instruction">
+<button aria-pressed="false" data-made="0">0 of 2</button>
+<button aria-pressed="true" data-made="1">1 of 2</button>
+<button aria-pressed="false" data-made="2">2 of 2</button>
+</div>
+</div>
+</div>
+<table aria-label="Fictional full-game quotes on Ari Cole’s points">
+<thead><tr><th>Book</th><th>Selection</th><th>Price</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>North</td><td>Over 25.5</td><td>−110</td><td data-won="true">Win</td></tr>
+<tr><td>East</td><td>Over 26.5</td><td>+135</td><td data-won="false">Loss</td></tr>
+<tr><td>West</td><td>Over 25.5</td><td>+105</td><td data-won="true">Win</td></tr>
+</tbody></table>
+<p class="outcome" id="outcome" role="status">At 26 points, North and West win. East needs 27. The biggest price on the screen loses.</p>
+<div class="explain">
+<h2>The line sets the target.</h2>
+<p>North and West both need 26 points. Under these rules, a winning $100 stake earns $90.91 in profit at −110 or $105 at +105. East pays $135 on the same stake <em>only if Cole reaches 27</em>.</p>
+<p>Comparing two feeds? Match the game, player, period, stat, side and scoring rules. Then compare the price at the <strong>same line</strong>. Keep the book and observation time for each price.</p>
+<a id="edit" href="https://livecodes.io/?config=https%3A%2F%2Fjacobiusmakes.github.io%2Fparlayapi-notebooks%2Flast-two-shots%2Fplayground.json&amp;editor=codejar&amp;welcome=false">Edit the three lines in LiveCodes</a>
+</div>
+<section>
+<h2>Does your feed give you both prices?</h2>
+<p><a id="sample" href="https://parlay-api.com/v1/sandbox/sports/basketball_nba/props?markets=player_points">Open fictional NBA props as JSON</a>. Pick a row and check <code>line</code>, <code>over_price</code> and <code>under_price</code> together. No key needed. The sample illustrates the format only.</p>
+<p>For a real matchup, use your key on a server. Check the book, market and date you need. Availability varies and requests can use credits.</p>
+<a id="signup" class="go" href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=last_two_shots&amp;utm_content=points_line">Get a free API key</a>
+<p><a href="../player-props-checklist/">Check a saved response for missing prices</a></p>
+</section>
+</main>
+<footer><button id="copy" hidden>Copy the challenge link</button><a href="../field-notes.atom.xml">Follow Field Notes</a></footer>
+<div role="status" id="copyState"></div>
+<small>Illustrative prices in American odds. Standard settlement assumed.</small>
+<script>
+const controls = [...document.querySelectorAll('[data-made]')];
+const results = [...document.querySelectorAll('td[data-won]')];
+const messages = [
+ 'At 25 points, all three Overs lose. The lowest line here requires 26.',
+ 'At 26 points, North and West win. East needs 27. The biggest price on the screen loses.',
+ 'At 27 points, all three win. East still required one more point than the other two.'
+];
+for(const button of controls) button.addEventListener('click',()=>{
+ const made=Number(button.dataset.made);
+ const total=25+made;
+ document.getElementById('total').textContent=total;
+ for(const cell of results){
+   const line=Number(cell.parentNode.cells[1].textContent.slice(5));
+   const won=total>line;
+   cell.dataset.won=String(won);
+   cell.textContent=won?'Win':'Loss';
+ }
+ for(const item of controls) item.setAttribute('aria-pressed',String(item===button));
+ document.getElementById('outcome').textContent=messages[made];
+});
+document.getElementById('simulation').hidden=false;
+const share=document.getElementById('copy'), state=document.getElementById('copyState');
+share.addEventListener('click',async()=>{
+ share.disabled=true;
+ state.textContent='';
+ const url=document.querySelector('link[rel=canonical]').href;
+ try { await navigator.clipboard.writeText(url); state.textContent='Challenge link copied.'; }
+ catch {state.textContent='Copy the challenge link '+url;state.style.overflowWrap='anywhere';}
+ finally {share.disabled=false;}
+});
+share.hidden=false;
+</script>
+</body>
+</html>
