@@ -10,6 +10,8 @@ description: Move a fictional basketball tipoff across midnight UTC, then cancel
 
 The Harbor Pilots are visiting the Lake City Breakers in a fictional women’s basketball league. Tipoff moves from 6:30 to 7:15 on Saturday evening in New York. A schedule grouped by UTC date now puts the game on **Sunday**. Should your calendar show a second game?
 
+[纽约周五晚上的比赛，北京周几看？]({{ "/zh/nba-time/" | relative_url }}) Switch the same tipoff between New York, Beijing and UTC in this Chinese-language exercise.
+
 **Keep one entry.** The desk has confirmed it is the same fixture. The three files below share one calendar UID. Each carries its own revision number and observation time.
 
 | Desk update | New York tipoff | Scheduled start in UTC | Calendar file |
