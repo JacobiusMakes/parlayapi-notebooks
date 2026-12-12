@@ -1,0 +1,109 @@
+---
+layout: null
+permalink: /mlb-score-bounds/
+title: Three games can flip a baseball forecast verdict
+description: Test the effect of missing scores on a Brier score with 982 baseball games in base R.
+field_note_updated: "2026-12-12T11:48:24Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Three games can flip a baseball forecast verdict | Base R</title>
+<meta name="description" content="Audit 982 MLB forecasts in base R. See how missing scores change a Brier score, check the publisher’s grades and test a 50/50 benchmark.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/mlb-score-bounds/">
+<style>
+:root{--ink:#142f31;--lime:#e6fc91;--teal:#00695b;--red:#a42d13;--paper:#faf8f0;--rim:#c1cabe}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.09rem/1.58 system-ui,sans-serif}main,nav,footer{max-width:50rem;margin:auto;padding:0 clamp(16px,4vw,36px)}
+a{color:#005c51;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:#973c21}a:focus-visible,input:focus-visible{outline:3px solid #db6304;outline-offset:5px}
+nav,.line,.labels,.links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{padding-block:1.15rem;border-bottom:1px solid var(--rim);font-weight:650;font-size:.91rem}nav a{text-decoration:none}
+h1,h2{font-family:Georgia,serif;text-wrap:balance;letter-spacing:-.033em;line-height:1.07}h1{font-size:clamp(2.35rem,6.3vw,4.2rem);margin:.55rem 0 1rem}h2{font-size:clamp(1.72rem,4vw,2.25rem);margin:2.2rem 0 .8rem}
+.k{font:700 .8rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em;margin:2rem 0 .45rem;color:var(--teal)}p{margin:.8rem 0}strong{font-weight:720}.lead{font-size:1.17rem}
+.board{background:var(--ink);color:var(--paper);padding:clamp(16px,4vw,30px);margin:1.6rem 0;border-radius:16px;font-variant-numeric:tabular-nums}
+.board .k{color:var(--lime);margin:0}.big{font:700 clamp(2.3rem,8vw,4rem)/1 ui-monospace,monospace;letter-spacing:-.065em;margin:.7rem 0;color:var(--lime)}
+#verdict{margin:0;font-weight:650}.graph{margin:2.8rem .4rem 1.2rem}.rail{height:10px;position:relative;background:#527371;border-radius:10px}.pin{position:absolute;height:30px;width:2px;bottom:-10px;background:#fff;left:50%}.pin span{display:block;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.81rem;white-space:nowrap}
+#ball{position:absolute;height:21px;width:21px;top:50%;left:15.8%;transform:translate(-50%,-50%);border-radius:100%;background:var(--lime);border:3px solid var(--ink);box-shadow:0 0 0 1px var(--lime)}
+.labels{font: .82rem/1.4 ui-monospace,monospace;margin-top:.85rem}.board label{display:block}.board input{accent-color:var(--lime);width:100%;min-height:34px;cursor:pointer;margin:4px 0 0}.fine{font-size:.92rem;line-height:1.52}.board .fine{color:#daf0e9;margin-bottom:0}
+table{width:100%;font-size:.96rem;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.65rem .24rem;border-bottom:1px solid var(--rim)}th:last-child,td:last-child{text-align:right;white-space:nowrap}
+code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}pre{background:#e7ede4;padding:1rem;border-radius:.6rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.links{justify-content:flex-start}.button{background:var(--teal);color:white;padding:.65em 1em;display:inline-block;border-radius:.45rem;font-weight:650;text-decoration:none;font-size:.98rem}.button:hover{background:var(--ink);color:white}
+aside{border-left:4px solid var(--teal);padding:0 0 0 1rem}footer{margin:2.1rem auto;border-top:1px solid var(--rim);padding-top:1rem;padding-bottom:2rem}
+</style>
+</head>
+<body>
+<nav aria-label="Guides"><a href="../">← Sports data field guides</a><a href="#code">Get the R script ↓</a></nav>
+<main>
+<p class="k">MLB &nbsp; / &nbsp; Model evaluation in base R</p>
+<h1>Three games can flip a baseball forecast verdict</h1>
+<p class="lead">Would you trust a model that just beat a coin flip? In one archive, 289 games have a winner grade but no final score. Let’s see how much the verdict depends on those grades.</p>
+<section class="board" aria-label="Hypothetical changes to the grades">
+<p class="k">982 games &nbsp; / &nbsp; Brier score &nbsp; / &nbsp; Lower wins</p>
+<div aria-live="polite" aria-atomic="true">
+<div class="big" id="value">0.24726</div>
+<p id="verdict">The model edges out 50/50.</p>
+</div>
+<div class="graph" aria-hidden="true"><div class="rail"><i class="pin"><span>50/50 · 0.250</span></i><div id="ball"></div></div>
+<div class="labels"><span>0.246</span><span>0.254</span></div></div>
+<div id="controls" hidden>
+<label for="flips">Hypothetical reversals <strong id="count">0 of 6</strong></label>
+<input id="flips" type="range" min="0" max="6" step="1" value="0">
+</div>
+<p class="fine">Starting with the biggest impact, reverse up to six correct grades on games with blank scores. This is a stress test. We have no evidence any grade is wrong.</p>
+</section>
+<p>Take a game where the home side had a 1.4% chance. If the away side won, the forecast lost just 0.000196 points. A home win would have cost 0.972196. That one reversal shifts the average by almost 0.001.</p>
+<table>
+<thead><tr><th scope="col">Grades reversed</th><th scope="col">Lower loss</th><th scope="col">Model loss</th></tr></thead>
+<tbody><tr><th scope="row">0</th><td>Model</td><td>0.24726</td></tr><tr><th scope="row">1</th><td>Model</td><td>0.24825</td></tr><tr><th scope="row">2</th><td>Model</td><td>0.24919</td></tr><tr><th scope="row">3</th><td>50/50</td><td>0.25012</td></tr></tbody>
+</table>
+<p>Two reversals leave a sliver of an advantage. The third puts the model just behind. Those are the largest possible increases in loss from changing three of the unscored games. Three games chosen at random could tell a different story.</p>
+<h2>What can the scores alone tell us?</h2>
+<p>The 2026 MLB file has 990 rows. Four game IDs appear twice on different dates. We set aside all eight rows so we never have to guess which forecast to use. That leaves 693 games with scores and 289 without. The missing scores cluster earlier in the season.</p>
+<p>For each game take the model’s home win probability <em>p</em>. Subtract 1 if the home team won, or 0 if it lost, and square the difference. Average those losses to get the binary Brier score. A constant 50% forecast costs 0.25 either way.</p>
+<p>Dropping rows with blank scores gives <strong>0.24172</strong> on the 693 scored games. To keep all 982 games, try both possible outcomes for each blank. Taking the smaller loss every time gives the best case. Taking the larger gives the worst.</p>
+<pre><code># Within audit(), loss holds the 693 known losses.
+# u holds 289 home win probabilities.
+low  &lt;- pmin(u^2, (1 - u)^2)
+high &lt;- pmax(u^2, (1 - u)^2)
+n &lt;- length(loss) + length(u)
+(sum(loss) + c(sum(low), sum(high))) / n
+# [1] 0.2153495 0.2864045</code></pre>
+<p>Both sides of 0.25 are possible. This range answers what outcomes the score columns permit. It carries no probability or confidence level.</p>
+<h2>Bring the grades back in</h2>
+<p>The publisher records whether the model picked the winner in <code>leo_right_winner</code>. On all 692 scored games with a clear favorite, this flag agrees with the final scores. For the missing scores, a correct grade implies the smaller loss and an incorrect grade implies the larger one. At exactly 50%, either outcome costs the same.</p>
+<pre><code>right &lt;- as.logical(d$leo_right_winner)
+graded &lt;- ifelse(right[!known], low, high)
+delta &lt;- sort(high - graded, decreasing = TRUE)
+total &lt;- sum(loss) + sum(graded)
+(total + c(0, cumsum(delta[1:3]))) / n
+# 0.2472640  0.2482538  0.2491907  0.2501173</code></pre>
+<p>Using the publisher’s grades for the blanks yields 0.24726. That is a result for this sample. These calculations alone cannot tell us whether a model will outperform next season.</p>
+<h2 id="code">Run the audit in R</h2>
+<p>Save the script, open a terminal in its folder and run the command below. It retrieves the pinned archive if the CSV is absent and checks the file before calculating. For offline use, save both downloads in the same folder first. No packages or account required.</p>
+<div class="links"><a class="button" id="script" href="score-bounds.R" download>Download R script</a><a href="https://huggingface.co/datasets/flychico/leo-graded-predictions-2026/resolve/e8fec749a2ffdceb1643fb199409d70f454c527a/leo-mlb-2026.csv">Original MLB CSV</a></div>
+<pre><code>Rscript score-bounds.R</code></pre>
+<p class="fine">Data from <a href="https://ndhorizon.com/">Leo by New Dawn Horizon, ndhorizon.com</a>. <a href="https://huggingface.co/datasets/flychico/leo-graded-predictions-2026">Leo Graded Sports Predictions 2026</a>, revision e8fec749, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We selected the single-ID games and calculated the scores and hypothetical scenarios above. The original file is unchanged.</p>
+<aside>
+<h2>Building your own game log?</h2>
+<p>Open <a href="https://parlay-api.com/try">ParlayAPI’s public preview</a> and pick MLB. Save the event ID, teams, start time and the time you saw the price. Keep your model probability and the eventual final score in separate fields. A blank result can then stay blank until you verify it.</p>
+<p><a class="button" id="signup" href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=mlb_score_bounds&amp;utm_content=game_log">Get a ParlayAPI account</a></p>
+</aside>
+</main>
+<footer class="fine">Next exercise &nbsp; <a href="../forecast-cutoff/">Which forecasts were saved before the deadline?</a></footer>
+<script>
+const values = [0.24726397454175153, 0.24825379124236252, 0.2491906547861507, 0.2501173350305499, 0.25089533910386963, 0.2515735468431772, 0.2522008380855397];
+const slider = document.getElementById('flips');
+function update(){
+ const i = Number(slider.value), b = values[i];
+ document.getElementById('value').textContent = b.toFixed(5);
+ document.getElementById('verdict').textContent = b < .25 ? 'The model edges out 50/50.' : '50/50 edges out the model.';
+ document.getElementById('count').textContent = i + ' of 6';
+ document.getElementById('ball').style.left = ((b - .246) * 100 / .008) + '%';
+}
+slider.addEventListener('input',update);
+update();
+document.getElementById('controls').hidden = false;
+</script>
+</body>
+</html>
