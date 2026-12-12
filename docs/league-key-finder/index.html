@@ -2,8 +2,8 @@
 layout: null
 permalink: /league-key-finder/
 title: Find your league’s sport key
-description: Search the public board for an exact identifier, prepare a one-call MCP prompt or start a moneyline project.
-field_note_updated: "2026-12-12T13:23:47Z"
+description: Find a sport key, check the event count and preview moneyline prices for six sports before signing up.
+field_note_updated: "2026-12-12T22:20:13Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -12,7 +12,7 @@ field_note_updated: "2026-12-12T13:23:47Z"
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Find a sport key for your odds project | ParlayAPI</title>
-<meta name="description" content="Search the public sports board for a league, find its exact sport key and check the event count. Copy a ready-to-use MCP prompt or open the odds request builder.">
+<meta name="description" content="Search the public sports board for a league, find its exact sport key and check the event count. Preview moneyline prices for six sports, copy an MCP prompt or open the request builder.">
 <link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/league-key-finder/">
 <style>
 :root{--ink:#102d32;--muted:#455e61;--rim:#c3d2cd;--green:#07644d;--lime:#d6f769;--paper:#f5f5ec}
@@ -35,6 +35,7 @@ input,textarea{width:100%;padding:.75rem}input{margin:.6rem 0;background:#f7faf9
 #detail{background:var(--ink);color:#fafff5}#detail .k{margin:0 0 .9rem;color:var(--lime)}#detail .small{color:#deebe8}
 .tally{display:flex;align-items:baseline;gap:.65rem;margin:.8rem 0}#count{font-size:2.9rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--lime);letter-spacing:-.035em}
 #key{border-bottom:1px solid #507074;padding-bottom:.75rem;display:block}#detail button,#project{background:transparent;color:white;border:1px solid #8eaaa4}
+#preview{color:var(--lime);font-weight:700;text-underline-offset:.2em;overflow-wrap:anywhere}
 #detail button:hover,#project:hover{border-color:white;background:#22484c}#signup{background:var(--lime);color:#122b2d;border:none}
 #feedback{color:var(--lime);margin:.45rem 0}#manual{color:var(--ink)}summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 #prompt{margin:.6rem 0;font-size:.92rem;overflow-wrap:anywhere}details{margin-bottom:1rem}#scope{margin:.85rem 0 0}
@@ -65,7 +66,9 @@ input,textarea{width:100%;padding:.75rem}input{margin:.6rem 0;background:#f7faf9
 <p class="k" id="origin">Selected sport</p>
 <div aria-live="polite"><h2 id="name"></h2><code id="key"></code>
 <div class="tally"><strong id="count"></strong><span id="unit"></span></div></div>
-<p class="small">The count includes listed events. Check game state and available prices separately.</p>
+<p class="small">An event can be listed without prices. Check game state separately.</p>
+<p id="price-step" hidden><a id="preview"></a><br>
+<span class="small">Check up to five events without a key. If prices are available, select a book count to compare them.</span></p>
 <div class="links"><button id="copyKey">Copy key</button><button id="copyPrompt">Copy MCP prompt</button></div>
 <div role="status" id="feedback"></div>
 <textarea id="manual" aria-label="Text to copy" readonly hidden rows="3"></textarea>
@@ -84,11 +87,11 @@ input,textarea{width:100%;padding:.75rem}input{margin:.6rem 0;background:#f7faf9
 <h2>Which count should you trust?</h2>
 <p>The example is a dated selection of nine keys. Loading the board makes one request to <a href="https://parlay-api.com/live/api/sports">ParlayAPI’s public sports endpoint</a>. Your search runs in this tab. A zero means the key was listed with zero events. A missing key or a failed request leaves its count unknown.</p>
 <p>A sport key identifies a category. It’s safe to share. Keep your private account credential out of prompts. The <a href="https://github.com/JacobiusMakes/parlay-api-mcp/blob/main/docs/first-board-check.md">MCP first request</a> uses the same endpoint and can return a different count at a later time.</p>
-<p>For NBA, NFL, NHL, MLB, EPL and MMA, you can open a moneyline project with your selection. The account link carries the same project for those six. Other keys have no builder preset here.</p>
+<p>For NBA, NFL, NHL, MLB, EPL and MMA, the preview checks prices in a separate request. The board and the preview can reflect different times. The builder and signup links keep your selected sport for these six keys. Other keys have no preset here.</p>
 </section>
 </main>
 <footer>Next step &nbsp; <a href="../match-games/">Match events across two feeds</a></footer>
 <script id="sample" type="application/json">[{"key":"basketball_nba","title":"NBA","event_count":48},{"key":"basketball_ncaab","title":"NCAAB","event_count":195},{"key":"icehockey_nhl","title":"NHL","event_count":50},{"key":"americanfootball_nfl","title":"NFL","event_count":74},{"key":"baseball_mlb","title":"MLB","event_count":1},{"key":"soccer_epl","title":"EPL","event_count":22},{"key":"mma_mixed_martial_arts","title":"MMA","event_count":49},{"key":"table_tennis","title":"Table Tennis","event_count":374},{"key":"tabletennis","title":"Tabletennis","event_count":12}]</script>
-<script src="./finder.js"></script>
+<script src="./finder.js?v=prices-20261212"></script>
 </body>
 </html>
