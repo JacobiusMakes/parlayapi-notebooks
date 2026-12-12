@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Which forecasts made the deadline?]({{ "/forecast-cutoff/" | relative_url }}) Move a pregame cutoff across 1,419 archived game rows and reproduce the Brier scores in Python.
+
 - [NBA 数据入门：把开赛时间转成北京时间]({{ "/zh/nba-time/" | relative_url }}) Compare Beijing and New York tipoff dates in Simplified Chinese.
 
 - [Match games across two sports APIs]({{ "/match-games/" | relative_url }}) Compare schedules by tipoff time, catch duplicate candidates and try your own JSON.
