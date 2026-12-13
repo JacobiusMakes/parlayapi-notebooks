@@ -3,7 +3,7 @@ layout: default
 title: Can your application use this player prop?
 permalink: /player-props-checklist/
 description: Can Friday’s reference price be compared with Sunday’s quote for the same player? Try a two-game exercise, then check identity, period, price and report scope.
-field_note_updated: "2026-12-05T03:54:01Z"
+field_note_updated: "2026-12-13T04:25:35Z"
 ---
 
 # Can your application use this player prop?
@@ -113,7 +113,7 @@ Jordan's code is `007` at source A and `7` at source B. At B, `007` belongs to J
 
 The second result contains one comparable pair, the over at -110 and +105. Source B has several under prices labeled J. Lee. Each belongs to a different player or contract, or has an unresolved identity. To try the duplicate case, copy B’s matching over row in the insert statement. That cell becomes `ambiguous` and the comparison returns zero pairs. Set the price on its single original row to `NULL` to see `missing_price`.
 
-The [NBA props sandbox](https://parlay-api.com/v1/sandbox/sports/basketball_nba/props?markets=player_points) demonstrates fields such as `player_name`, `bookmaker`, `market_key`, `line`, `over_price` and `under_price`. The sample inspected for this lesson omits a verified roster ID, event ID and period. A real join needs a verified fixture and roster mapping, compatible settlement terms, and observations aligned to the reporting time. Check the [player props guide](https://parlay-api.com/player-props-api) for the request you plan to evaluate.
+The [NBA props sandbox](https://parlay-api.com/v1/sandbox/sports/basketball_nba/props?markets=player_points) demonstrates fields such as `player_name`, `bookmaker`, `market_key`, `line`, `over_price` and `under_price`. The sample inspected for this lesson omits a verified roster ID, event ID and period. A real join needs a verified fixture and roster mapping, compatible settlement terms, and observations aligned to the reporting time. [Inspect the filtered NBA props request](https://parlay-api.com/player-props-api?utm_source=github_pages&utm_medium=field_guide&utm_campaign=player_props_evaluation&utm_content=checklist_request#quickstart). For a points-only check, keep just `player_points` in `markets`. Review the request cost before using your key.
 
 ## Check the request and its cost
 
