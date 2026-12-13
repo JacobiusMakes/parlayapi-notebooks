@@ -1,0 +1,32 @@
+tournament,source_row,match_date,stage,team1,team2,regulation1,regulation2,expected_90,eventual_winner,decision
+2010,50,2010-06-26,Round of 16,USA,Ghana,1,1,X,Ghana,Extra time
+2010,55,2010-06-29,Round of 16,Paraguay,Japan,0,0,X,Paraguay,Shoot-out
+2010,58,2010-07-02,Quarter-final,Uruguay,Ghana,1,1,X,Uruguay,Shoot-out
+2010,64,2010-07-11,Final,Netherlands,Spain,0,0,X,Spain,Extra time
+2014,49,2014-06-28,Round of 16,Brazil,Chile,1,1,X,Brazil,Shoot-out
+2014,52,2014-06-29,Round of 16,Costa Rica,Greece,1,1,X,Costa Rica,Shoot-out
+2014,54,2014-06-30,Round of 16,Germany,Algeria,0,0,X,Germany,Extra time
+2014,55,2014-07-01,Round of 16,Argentina,Switzerland,0,0,X,Argentina,Extra time
+2014,56,2014-07-01,Round of 16,Belgium,USA,0,0,X,Belgium,Extra time
+2014,60,2014-07-05,Quarter-final,Netherlands,Costa Rica,0,0,X,Netherlands,Shoot-out
+2014,62,2014-07-09,Semi-final,Netherlands,Argentina,0,0,X,Argentina,Shoot-out
+2014,64,2014-07-13,Final,Germany,Argentina,0,0,X,Germany,Extra time
+2018,51,2018-07-01,Round of 16,Spain,Russia,1,1,X,Russia,Shoot-out
+2018,52,2018-07-01,Round of 16,Croatia,Denmark,1,1,X,Croatia,Shoot-out
+2018,56,2018-07-03,Round of 16,Colombia,England,1,1,X,England,Shoot-out
+2018,60,2018-07-07,Quarter-final,Russia,Croatia,1,1,X,Croatia,Shoot-out
+2018,62,2018-07-11,Semi-final,Croatia,England,1,1,X,Croatia,Extra time
+2022,53,2022-12-05,Round of 16,Japan,Croatia,1,1,X,Croatia,Shoot-out
+2022,55,2022-12-06,Round of 16,Morocco,Spain,0,0,X,Morocco,Shoot-out
+2022,57,2022-12-09,Quarter-final,Croatia,Brazil,0,0,X,Croatia,Shoot-out
+2022,58,2022-12-09,Quarter-final,Netherlands,Argentina,2,2,X,Argentina,Shoot-out
+2022,64,2022-12-18,Final,Argentina,France,2,2,X,Argentina,Shoot-out
+2026,74,2026-06-29,Round of 32,Germany,Paraguay,1,1,X,Paraguay,Shoot-out
+2026,75,2026-06-29,Round of 32,Netherlands,Morocco,1,1,X,Morocco,Shoot-out
+2026,82,2026-07-01,Round of 32,Belgium,Senegal,2,2,X,Belgium,Extra time
+2026,86,2026-07-03,Round of 32,Argentina,Cape Verde,1,1,X,Argentina,Extra time
+2026,88,2026-07-03,Round of 32,Australia,Egypt,1,1,X,Egypt,Shoot-out
+2026,96,2026-07-07,Round of 16,Switzerland,Colombia,0,0,X,Switzerland,Shoot-out
+2026,99,2026-07-11,Quarter-final,Norway,England,1,1,X,England,Extra time
+2026,100,2026-07-11,Quarter-final,Argentina,Switzerland,1,1,X,Argentina,Extra time
+2026,104,2026-07-19,Final,Spain,Argentina,0,0,X,Spain,Extra time
