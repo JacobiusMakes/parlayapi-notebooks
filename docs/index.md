@@ -23,6 +23,8 @@ Choose a task to try with a public dataset or a fictional example. Each guide li
 
 - [Chicago won Game 7. Did it cover the run line?]({{ "/baseball-run-line/" | relative_url }}) — Grade the 8–7 final and edit two pairs of fictional prices in JavaScript.
 - [When the Super Bowl favorite won by less than the spread]({{ '/super-bowl-spreads/' | relative_url }}) — Explore 27 championship games or download the newsroom graphic.
+- [Why can −120 and −105 both mean 50%?]({{ "/nba-moneyline-margin/" | relative_url }}) Change both basketball moneylines, see the margin at each book and compare a saved NBA sample in Python.
+
 - [Which NBA team was favored when both prices were negative?]({{ '/atlanta-moneyline-favorite/' | relative_url }}) Read both sides of the Philadelphia–Atlanta moneyline and measure the overround.
 
 - [Which hockey puck lines have prices on both sides?]({{ "/nhl-puck-line-pairs/" | relative_url }}) Match a saved board by team, handicap, book and snapshot.

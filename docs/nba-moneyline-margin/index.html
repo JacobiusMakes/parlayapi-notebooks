@@ -1,0 +1,68 @@
+---
+layout: null
+permalink: /nba-moneyline-margin/
+title: Why can −120 and −105 both mean 50%?
+description: Compare both sides of two basketball moneylines. Change the American odds, remove the margin and try the same calculation on a saved NBA response.
+field_note_updated: "2026-12-13T02:58:02Z"
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA moneyline calculator · Compare no-vig prices | ParlayAPI</title>
+<meta name="description" content="Why can −120 and −105 both give the same 50% split? Calculate two-way no-vig probabilities and overround for two books, then try a saved NBA sample in Python.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/nba-moneyline-margin/">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#122a30;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:990px;margin:auto;padding:0 24px 4rem}
+nav,.top,.legend,.pair,.summary,.options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid #b9c4be;font-weight:700}a{color:#02624e;text-underline-offset:4px}
+nav a{text-decoration:none}nav b{letter-spacing:-1px;font-size:20px}h1,h2,p{margin:0}
+h1{letter-spacing:-.055em;font-size:clamp(34px,5.9vw,66px);line-height:1.03;max-width:750px;margin:10px 0 18px}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.04em}.tag{text-transform:uppercase;font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;color:#146650}
+header{margin:30px 0 20px}header p{max-width:690px;font-size:18px}
+.options{justify-content:flex-start;gap:8px;margin-bottom:15px}
+button,input{font:inherit;color:inherit}button{border:1px solid #9aaea9;background:white;border-radius:30px;padding:9px 15px;cursor:pointer;font-size:14px;font-weight:650}
+button[aria-pressed=true]{background:#122a30;border-color:#122a30;color:white}
+:focus-visible{outline:3px solid #bb541e;outline-offset:3px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+article{background:white;padding:22px;border:1px solid #d8dbd5;border-radius:16px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 9px}label{font-size:14px;font-weight:600;color:#43575a;min-width:0}
+input{border:1px solid #98b0aa;border-radius:7px;padding:8px 10px;width:100%;background:#f6f8f6;font-size:23px;font-weight:650;letter-spacing:-.04em;color:#122a30;margin-top:3px}
+input[aria-invalid=true]{border-color:#ad3921;background:#fff2e9}
+.top small,.note{color:#475e5e;font-size:14px}
+.rail{display:flex;background:#f4b875;border-radius:5px;overflow:hidden;margin:10px 0;height:18px}.rail span{width:50%;background:#077962}.legend{font-size:14px;font-weight:650;gap:5px}
+.legend span:first-child{color:#006149}.legend span:last-child{color:#864513}
+.summary{margin-top:14px;border-radius:14px;background:#102e34;color:white;padding:20px 24px}
+.summary .tag{color:#91e4ca}.summary b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.04em}.summary p{max-width:550px;flex:1 1 280px}
+#warning{color:#9d3216;font-weight:600;margin:1em 0}details{margin:18px 0 22px}summary{cursor:pointer;font-weight:650}details p,.next p{margin-top:10px;max-width:740px}
+.next{border-top:1px solid #bdccc6;padding-top:20px}.cta{background:#04674f;color:white;padding:11px 17px;display:inline-block;font-weight:700;border-radius:8px;margin-top:15px;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:640px){main{padding:0 16px 36px}.cards{grid-template-columns:1fr;gap:10px}article,.summary{padding:16px}.pair{margin-top:10px}header{margin-top:20px}header p{font-size:16px}button{font-size:13px;padding:9px 11px}.top{gap:5px}.summary b{font-size:31px}}
+</style><script src="margin.js" defer></script></head>
+<body><main>
+<nav><b>ParlayAPI</b><a href="../">All field guides ↗</a></nav>
+<header><div class="tag">Basketball &nbsp; / &nbsp; Fictional game</div>
+<h1>Why can −120 and −105 both mean 50%?</h1>
+<p>The Comets visit the Owls. North quotes −120 on the Comets. South quotes −105. Do the books disagree on the Comets’ chances? Check the other side of each moneyline.</p></header>
+<div class="options" id="options" hidden><button id="level" aria-pressed="true">Original prices</button><button id="change" aria-pressed="false">Move South to +120 / −140</button></div>
+<p class="note" id="hint">The bars show each team’s share after proportional margin removal. The first team is away.</p>
+<p id="warning" role="alert" hidden></p>
+<noscript>Enable JavaScript to change the example. The worked explanation and Python links are available below.</noscript>
+<div class="cards">
+<article><div class="top"><h2>North</h2><small>Overround <b id="o0">9.09%</b></small></div>
+<div class="pair"><label>Comets<input id="a0" aria-label="North Comets" disabled value="-120" autocomplete="off"></label><label>Owls<input id="h0" aria-label="North Owls" disabled value="-120" autocomplete="off"></label></div>
+<div class="rail" id="r0" aria-hidden="true"><span></span></div><div class="legend" id="l0"><span>Comets 50.00%</span><span>Owls 50.00%</span></div></article>
+<article><div class="top"><h2>South</h2><small>Overround <b id="o1">2.44%</b></small></div>
+<div class="pair"><label>Comets<input id="a1" aria-label="South Comets" disabled value="-105" autocomplete="off"></label><label>Owls<input id="h1" aria-label="South Owls" disabled value="-105" autocomplete="off"></label></div>
+<div class="rail" id="r1" aria-hidden="true"><span></span></div><div class="legend" id="l1"><span>Comets 50.00%</span><span>Owls 50.00%</span></div></article>
+</div>
+<div class="summary" aria-live="polite"><div><div class="tag">Comets · adjusted gap</div><b id="gap">0.00 pp</b></div><p id="answer">Both books give the Comets 50.00% after removing the margin. South offers a larger profit for the same winning stake.</p></div>
+<details><summary>How do the numbers work?</summary>
+<p>For −120, divide 120 by 220 to get 54.55%. For +120, divide 100 by 220 to get 45.45%. The overround is the sum of both implied probabilities minus 100%. North’s initial two prices sum to 109.09% before rounding.</p>
+<p>Divide the Comets’ implied probability by the sum for that book. With equal prices, each team gets half. Moving South to +120 / −140 gives the Comets 43.80%, a gap of 6.20 percentage points (pp) from North. Calculations use unrounded values.</p>
+<p>This method distributes the margin proportionally. The result is an estimate. It cannot establish the true chance of winning. A negative overround means the two implied probabilities sum to less than 100%. Check that you matched the same game, period, market and time.</p></details>
+<section class="next"><h2>Try it with an NBA game</h2>
+<p><a id="sample" href="https://jacobiusmakes.github.io/parlayapi-collections/two-books/">Compare DraftKings and FanDuel</a> in a public sample of up to five games. For the interactive calculation, enter prices from the same game in away / home order. Check both market timestamps. Two prices from different times may never have been available together.</p>
+<p>Save the public sample as <code>board.json</code>. The <a id="worked" href="https://nbviewer.org/github/JacobiusMakes/betting-model-starter/blob/main/03-nba-odds-margin.ipynb">worked Python notebook</a> shows how to check every game and keep incomplete pairs visible. <a id="colab" href="https://colab.research.google.com/github/JacobiusMakes/betting-model-starter/blob/main/03-nba-odds-margin.ipynb">Run it in Colab</a>.</p>
+<a id="project" class="cta" href="https://parlay-api.com/signup?next=%2Fplayground%3Fsport%3Dbasketball_nba%26markets%3Dh2h%23project&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=model_price_lab&amp;utm_content=margin_calculator">Get a free key for NBA moneylines ↗</a>
+<p class="note">Both examples work without a key. To collect more games, check <a href="https://parlay-api.com/pricing">plan limits</a> before a keyed request. Coverage varies by game.</p></section>
+</main></body></html>
