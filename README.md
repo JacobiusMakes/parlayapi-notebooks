@@ -5,6 +5,8 @@ an account. Open a notebook in Colab and choose **Run all**: the default `offlin
 mode runs the local mathematical examples without API calls or key prompts.
 Illustrative calculations are not current market observations.
 
+[Check moneyline coverage in your browser](https://jacobiusmakes.github.io/parlayapi-notebooks/moneyline-coverage/) before loading a board into Python. Count sources with both teams priced for each game, or require all three outcomes for the Premier League. The public sample needs no API key.
+
 | Notebook | Topic | Run in Colab |
 |---|---|---|
 | [01 Quickstart](01-quickstart.ipynb) | Nested event data, a DataFrame, and an optional private CSV | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb) |

@@ -1,0 +1,139 @@
+---
+layout: null
+permalink: /moneyline-coverage/
+title: How many sources priced the whole moneyline?
+description: Count sources with a complete moneyline for each game in a public NBA, NFL, NHL, MLB or Premier League sample. Check both teams and the soccer draw without an API key.
+field_note_updated: "2026-12-13T06:38:02Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moneyline coverage checker for NBA, NFL, NHL, MLB and EPL | ParlayAPI</title>
+<meta name="description" content="{{ page.description | xml_escape }}">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/moneyline-coverage/">
+<link rel="alternate" type="application/atom+xml" href="../field-notes.atom.xml" title="ParlayAPI Field Notes">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#102c2a;--muted:#455f5b;--green:#00604f;--mint:#bafa92;--line:#cedbd1}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:#f7f8f2;font-variant-numeric:tabular-nums}
+main{width:min(94%,960px);margin:auto;padding:0 10px 3rem}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(2.2rem,5.95vw,4.75rem);line-height:1.02;letter-spacing:-.055em;max-width:840px;margin:26px 0 14px}
+h2{font-size:1.33rem;letter-spacing:-.025em;line-height:1.2}
+a{color:var(--green);text-underline-offset:.22em}
+nav,footer,.pair,#controls,.action{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav,footer{padding:18px 0;border-bottom:1px solid var(--line)}
+nav a:first-child{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.logo{background:var(--ink);color:var(--mint);padding:1px 9px;font-size:21px;border-radius:6px}
+.intro{font-size:clamp(1rem,1.7vw,1.16rem);max-width:710px;color:var(--muted)}
+.board{margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:white}
+.top{background:var(--ink);color:white;padding:20px 24px}
+#controls{justify-content:flex-start}
+[hidden]{display:none!important}
+label{font-size:.94rem;font-weight:700}
+input,button,select,.cta{font:inherit;border:0;border-radius:8px;min-height:46px;padding:11px 16px;cursor:pointer}
+select{background:#fff;color:var(--ink)}
+button,.cta{font-weight:750;background:var(--mint);color:var(--ink)}
+button:disabled{opacity:.65;cursor:progress}
+button:hover,.cta:hover{filter:brightness(.92)}
+:focus-visible{outline:3px solid #ed761d;outline-offset:3px}
+#rule{font-size:.84rem;color:#d2e1d8;margin-left:auto}
+.top p{font-size:.87rem;color:#d2e1d8;margin-top:9px}
+#fallback a{color:var(--mint)}
+.body{padding:20px 24px}
+.kicker{font:bold .79rem/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--green)}
+#example .kicker,#feedback:not(:empty){display:block;margin-bottom:12px}
+#feedback{color:var(--green);font-weight:650}
+#jump:not([hidden]){display:inline-block;margin-bottom:14px}
+#shared{font-weight:750;letter-spacing:-.025em;font-size:1.27rem;margin-bottom:10px}
+.fixture{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.fixture strong,.fixture small{display:block}
+.fixture small{color:var(--muted);overflow-wrap:anywhere;font: .8rem/1.5 ui-monospace,monospace;margin-top:5px}
+.fixture b{font-size:1.45rem;line-height:1}
+.track{display:block;background:#e0ece5;height:9px;border-radius:3px;overflow:hidden;margin-top:7px}
+.track i{display:block;height:100%;background:#02816b}
+.note{font-size:.93rem;color:var(--muted);max-width:765px}
+.action{padding:19px 24px;background:#e7f4e2;border-top:1px solid var(--line)}
+.action p{font-size:.93rem;max-width:460px;margin-top:6px}
+.cta{display:inline-block;text-align:center;background:var(--green);color:#fff;text-decoration:none}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:28px 2px}
+.sections p{margin-top:10px}
+code{font-size:.92em}
+#command{display:block;overflow-wrap:anywhere;padding:13px 15px;background:#e6ece5;border-radius:8px;margin:12px 0}
+footer{border-top:1px solid var(--line);border-bottom:0;font-size:.92rem}
+@media(max-width:680px){
+main{width:96%}nav{font-size:.9rem}nav a:first-child{font-size:16px}
+.top,.body,.action{padding:16px}
+#controls{gap:10px}select{flex:1;min-width:0}button,.cta{width:100%}
+#rule{margin:0}.sections{grid-template-columns:1fr;gap:22px}
+.fixture{grid-template-columns:1fr;gap:9px}.fixture b{font-size:1.17rem}
+}
+</style>
+<script src="coverage.js" defer></script>
+</head>
+<body>
+<main>
+<nav><a href="../"><span class="logo" aria-hidden="true">P</span>ParlayAPI</a><a href="../">Field guides</a></nav>
+<h1>How many sources priced the whole moneyline?</h1>
+<p class="intro">Two games can each list ten sources and share only one. Check each matchup and count the sources with every price in every game.</p>
+<section class="board" aria-label="Moneyline coverage">
+  <div class="top">
+    <div id="controls" hidden>
+      <label for="league">League</label>
+      <select id="league" disabled>
+        <option value="basketball_nba">NBA</option>
+        <option value="americanfootball_nfl">NFL</option>
+        <option value="icehockey_nhl">NHL</option>
+        <option value="baseball_mlb">MLB</option>
+        <option value="soccer_epl">Premier League</option>
+      </select>
+      <button id="load" type="button" disabled>Check sample →</button>
+      <span id="rule">Both teams required</span>
+    </div>
+    <div id="fallback">For the interactive check, enable JavaScript. You can also use the <a href="#request">NBA request below</a>.</div>
+    <p>One public request per check. Up to five games. No key needed.</p>
+  </div>
+  <div class="body">
+    <h2 class="kicker">Complete moneylines / distinct source keys</h2>
+    <p id="feedback" role="status"></p>
+    <div id="example">
+      <div class="fixture">
+        <div><strong>Foxes at Comets</strong><small>Fictional example</small></div>
+        <div><b>1 of 3</b><span class="track" aria-hidden="true"><i style="width:33.333%"></i></span></div>
+      </div>
+      <p class="note" id="explain">Source A prices the Foxes at +120 and the Comets at −140. Source B only prices the Foxes. Source C lists the game without a moneyline. Only A counts.</p>
+    </div>
+    <p id="shared" hidden></p>
+    <a id="jump" href="#project" hidden>Start a project with this league ↓</a>
+    <div id="results"></div>
+    <template id="row">
+      <div class="fixture">
+        <div><strong></strong><small></small></div>
+        <div><b></b><span class="track" aria-hidden="true"><i></i></span></div>
+      </div>
+    </template>
+  </div>
+  <div class="action">
+    <div><h2>Build your own comparison</h2><p>Open the request builder with <span id="preset">NBA</span> moneylines selected. Coverage and usage limits <a href="https://parlay-api.com/pricing">vary by plan</a>.</p></div>
+    <a class="cta" id="project" href="https://parlay-api.com/signup?next=%2Fplayground%3Fsport%3Dbasketball_nba%26markets%3Dh2h%23project&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=complete_moneylines&amp;utm_content=coverage_basketball_nba">Get a free API key →</a>
+  </div>
+</section>
+<div class="sections">
+  <section id="request">
+    <h2>Try the same request in a terminal</h2>
+    <code id="command">curl -fsS https://parlay-api.com/v1/try/basketball_nba/odds</code>
+    <a id="raw" href="https://parlay-api.com/v1/try/basketball_nba/odds">Open the sample JSON</a>
+    <p class="note">Each run makes a new request. The list of games and prices can change between runs.</p>
+  </section>
+  <section>
+    <h2>What qualifies?</h2>
+    <p>A source key identifies a provider in the response. It must appear once per game with one <code>h2h</code> market. Each team needs one integer American price of −100 or lower, or +100 or higher. For the Premier League, require a Draw price too. Extra outcomes or repeated keys fail the check.</p>
+    <p class="note">With two or more games, the shared count includes only keys that passed for every game in this response. A full set of prices can be old or suspended. This sample cannot establish freshness, tradability or coverage across the league.</p>
+  </section>
+</div>
+<footer><a href="../nba-moneyline-margin/">Compare prices after removing the margin</a><a href="../serie-a-draws/">Spot a missing draw in soccer</a></footer>
+</main>
+</body>
+</html>
