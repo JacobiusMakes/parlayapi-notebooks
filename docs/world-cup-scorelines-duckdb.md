@@ -3,7 +3,7 @@ layout: default
 title: Which World Cup scorelines became more common?
 description: "Query 360 men's World Cup matches in DuckDB, compare scorelines across five tournaments and download the match-level Parquet data."
 permalink: /world-cup-scorelines-duckdb/
-field_note_updated: "2026-12-10T18:47:08Z"
+field_note_updated: "2026-12-13T08:12:51Z"
 croissant: /downloads/world-cup-matches.croissant.json
 ---
 
@@ -50,6 +50,16 @@ FROM 'world-cup-matches.parquet'
 WHERE tournament = 2018 AND stage = 'Group'
   AND regulation1 = 0 AND regulation2 = 0;
 ```
+
+## Would your model miss a third of the draws?
+
+Argentina won the 2022 final. For a model predicting the result after regulation, the correct label is **Draw**. Argentina and France were level at 2–2 after 90 minutes plus stoppage time.
+
+In this file, counting a draw only when `winner` is empty finds **62 of 93** regulation draws. The other 31 games produced a winner later, 12 in extra time and 19 in shoot-outs. Across 360 matches that shortcut drops the share of draws from **25.8% to 17.2%**.
+
+[Download the 31 test cases]({{ '/downloads/missed-draws.csv' | relative_url }}) or [run the audit in DuckDB]({{ '/downloads/missed-draws.sql' | relative_url }}). Save the SQL beside [the Parquet file]({{ '/downloads/world-cup-matches.parquet' | relative_url }}) and enter `.read missed-draws.sql` in DuckDB. Join on `tournament` and `source_row` to test your own classifier. Every row should have the regulation label `X` for draw.
+
+**Check the input side too.** [Open a public Premier League sample in ParlayAPI](https://parlay-api.com/try?sport=soccer_epl&utm_source=github_pages&utm_medium=dataset&utm_campaign=soccer_market_check&utm_content=duckdb_draw_audit). Select the book count beside a game and look for both teams and Draw at one source. An empty sample leaves that question open. This is a separate market example. The World Cup files contain results only.
 
 ## Load the matches in Python
 

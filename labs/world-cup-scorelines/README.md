@@ -45,6 +45,14 @@ WHERE tournament = 2022;
 
 `team1` and `team2` follow the order in the source. They imply no home-ground advantage. Regulation includes stoppage time. Extra-time columns hold the cumulative score at the end of extra time. Shoot-out columns contain converted kicks only. Empty extra-time or shoot-out fields mean that phase was not played in these records. Group-stage draws have an empty winner.
 
+## Test the draw label before fitting a model
+
+For a model predicting the result after regulation, the 2022 final should be a draw. Labeling only matches with an empty `winner` as draws misses **31 of the 93 regulation draws** in this database. Those matches had a winner in extra time or on penalties.
+
+[Download the 31 test cases as CSV](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/missed-draws.csv) or [run the SQLite query](missed-draws.sql) against [worldcup.db][db]. Join your labels on `tournament` and `source_row`. The expected result is `X` for every row. The same check is [available in DuckDB](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-scorelines-duckdb/#would-your-model-miss-a-third-of-the-draws).
+
+For a separate example with prices, [inspect a Premier League sample on ParlayAPI](https://parlay-api.com/try?sport=soccer_epl&utm_source=github&utm_medium=dataset&utm_campaign=soccer_market_check&utm_content=sqlite_draw_audit). Select the book count beside a game and look for both teams and Draw at one source. An empty sample is inconclusive. The tournament data above contains scores only and needs no account.
+
 ## Try the report desk
 
 You're building a first-half results report. At the first deadline, a regulation score and another match's halftime score have arrived. Decide which fields you can publish, then advance the clock until the scorer and the book each confirm their part of the report. The lesson uses fictional records and includes an answer key.

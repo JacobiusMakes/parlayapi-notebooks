@@ -1,3 +1,4 @@
+import csv
 from pathlib import Path
 import sqlite3
 import unittest
@@ -59,6 +60,37 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(argentina[-1][2:], ("France", "2-2", "3-3", "4-2", "Won", 64))
         self.assertEqual(france[-1][2:], ("Argentina", "2-2", "3-3", "2-4", "Lost", 64))
         self.assertEqual(db.execute(query, {"edition": "2000", "team": "France"}).fetchall(), [])
+
+    def test_regulation_draw_audit(self):
+        directory = Path(__file__).resolve().parent
+        downloads = directory.parents[1] / "docs" / "downloads"
+        db = sqlite3.connect((directory / "worldcup.db").as_uri() + "?mode=ro", uri=True)
+        self.addCleanup(db.close)
+        query = (directory / "missed-draws.sql").read_text()
+        cursor = db.execute(query)
+        names = [field[0] for field in cursor.description]
+        rows = [dict(zip(names, map(str, row))) for row in cursor]
+        with (downloads / "missed-draws.csv").open(encoding="utf-8", newline="") as data:
+            self.assertEqual(list(csv.DictReader(data)), rows)
+
+        self.assertEqual(db.execute(
+            "SELECT count(*), sum(regulation1 = regulation2), sum(winner IS NULL) FROM matches"
+        ).fetchone(), (360, 93, 62))
+        extra = db.execute(
+            "SELECT tournament, source_row FROM matches WHERE extra_time1 IS NOT NULL "
+            "ORDER BY tournament, source_row"
+        ).fetchall()
+        self.assertEqual(len(rows), 31)
+        self.assertEqual([(int(r["tournament"]), int(r["source_row"])) for r in rows], extra)
+        self.assertEqual(sum(r["decision"] == "Shoot-out" for r in rows), 19)
+        for row in rows:
+            self.assertEqual(row["regulation1"], row["regulation2"])
+            self.assertEqual(row["expected_90"], "X")
+            self.assertIn(row["eventual_winner"], (row["team1"], row["team2"]))
+
+        duck = (downloads / "missed-draws.sql").read_text().split("\n", 1)[1]
+        self.assertEqual(duck.replace("read_parquet('world-cup-matches.parquet')", "matches"),
+                         query)
 
 
 if __name__ == "__main__":
