@@ -9,6 +9,10 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Try the Ligue 1 odds API in Python]({{ "/ligue-1-odds-api/" | relative_url }}) Find a missing draw, then check French league archive dates without a key.
+
+- [Check college basketball spreads]({{ "/college-basketball-odds-api/" | relative_url }}) Spot a one-point mismatch and run a public NCAAB archive lookup.
+
 - [How many sources priced the whole moneyline?]({{ "/moneyline-coverage/" | relative_url }}) Count complete price sets per game in an NBA, NFL, NHL, MLB or Premier League sample.
 
 - [Find your league’s sport key]({{ "/league-key-finder/" | relative_url }}) Search the public board, copy a one-call MCP prompt or open a moneyline project for your sport.

@@ -1,0 +1,89 @@
+---
+layout: null
+permalink: /ligue-1-odds-api/
+title: "Ligue 1 odds API in Python"
+description: "Try a French Ligue 1 API request without a key. Read the archive dates, test a three-way moneyline and check how to handle a missing draw in Python."
+field_note_updated: "2026-12-15T06:50:18Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Ligue 1 odds API in Python | ParlayAPI</title>
+<meta name="description" content="{{ page.description | xml_escape }}">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/ligue-1-odds-api/">
+<link rel="alternate" type="application/atom+xml" href="../field-notes.atom.xml" title="ParlayAPI Field Notes">
+<link rel="stylesheet" href="../league-check/field.css">
+<script defer src="../league-check/field.js"></script>
+</head>
+<body class="soccer">
+<main class="wrap">
+<header><a href="../">ParlayAPI <span>/ Field guides</span></a><a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=league_first_request&amp;utm_content=ligue1_draw" class="join">Get a free key ↗</a></header>
+<section class="hero">
+ <div>
+  <p class="eyebrow">Ligue 1 odds API in Python</p>
+  <h1>Where’s the draw?</h1>
+  <p>If Port FC and Valley AC finish 1–1, neither team wins. A three-way moneyline needs a third price for the draw. Switch books to see what your code should count.</p>
+  <div class="key"><code id="sport">soccer_france_ligue_one</code></div>
+ </div>
+ <div class="board">
+  <svg class="pitch" viewBox="0 0 420 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="white" stroke-width="2"><path d="M12,12 H408 V308 H12 Z M210,12 V308 M12,87 H83 V233 H12 M408,87 H337 V233 H408"/><circle cx="210" cy="160" r="55"/></svg>
+  <div class="line lab"><span>Fictional game</span><span id="book">Example B</span></div>
+  <div class="tiles"><div class="tile">Port FC<b>+135</b><small>Home</small></div><div class="tile broken" id="change">Draw<b id="value">—</b><small>Tie</small></div><div class="tile">Valley AC<b>+215</b><small>Away</small></div></div>
+  <p id="result" class="verdict" aria-live="polite" data-bad="Two team prices. The draw is missing, so skip this book for a three-way comparison." data-good="Three prices at one book. The draw at +240 completes the set.">Two team prices. The draw is missing, so skip this book for a three-way comparison.</p>
+  <button hidden type="button" id="flip" data-fix="Show the book with a draw" data-undo="Show the missing draw">Show the book with a draw</button>
+  <noscript><p>Three prices at one book. The draw at +240 completes the set.</p></noscript>
+ </div>
+</section>
+<section class="row">
+ <div>
+  <p class="eyebrow">France / Ligue 1 · No key</p>
+  <h2>How far back does the Ligue 1 archive go?</h2>
+  <p>Start with the French top flight’s exact sport key. The public summary gives the earliest and latest game dates. A match inside that span still needs its own record check.</p>
+  <p class="note">Rows can repeat a match across sources or contain only a result. A date inside the range does not establish a full season or a draw price.</p>
+ </div>
+ <aside class="panel">
+  <div class="record" id="stamp">Archive report · 15 Dec 2026 UTC</div>
+  <div class="stat" id="total">55,062 rows</div>
+  <div id="dates">2005-07-29 to 2026-12-13</div>
+  <div class="bar"><button type="button" hidden id="refresh">Refresh report</button><a id="json" href="https://parlay-api.com/v1/historical/coverage?sport_key=soccer_france_ligue_one">Open JSON ↗</a></div>
+  <div class="status" id="status" role="status"></div>
+ </aside>
+</section>
+<section class="row" id="run">
+ <div>
+  <p class="eyebrow">Python 3.9+ · No packages</p>
+  <h2>Try both examples offline</h2>
+  <p>Save the script, open a terminal in that folder and run the first command. It uses the two fictional books above. Your result should be <b>1 of 2</b>. Only Example A includes the draw.</p>
+  <p><a download="check_board.py" href="../league-check/check_board.py">Download check_board.py ↓</a></p>
+ </div>
+ <div class="example">
+  <strong>1. Run the fictional comparison</strong>
+  <pre><code>python3 check_board.py ligue1</code></pre>
+  <strong>2. Request the archive summary once</strong>
+  <pre><code>python3 check_board.py ligue1 --archive</code></pre>
+  <p class="note">The second command calls the public coverage endpoint without a key. It returns archive counts and dates. Current prices require an account.</p>
+ </div>
+</section>
+<section class="row">
+ <div>
+  <h2>What does 1X2 mean?</h2>
+  <p>The home win is 1, the draw is X and the away win is 2. In the example, one book has prices for both clubs but lacks X. Borrowing a draw from another book would mix two markets.</p>
+  <p>The script looks inside each bookmaker’s <code>h2h</code> market for two team names and <code>Draw</code>. Each must appear once with a numeric American price. A two-way market such as draw no bet falls outside this test.</p>
+ </div>
+ <div class="panel">
+  <div class="record">Optional · Metered request</div>
+  <h3>Check a current board</h3>
+  <p>After signup, <a href="https://parlay-api.com/getting-started">set PARLAY_API_KEY privately</a> in your terminal. Keep it out of notebooks, chats and URLs.</p>
+  <pre><code>python3 check_board.py ligue1 --odds</code></pre>
+  <p>This sends one request for <code>h2h</code> in the US region with <code>include_live=false</code>. Check <a href="https://parlay-api.com/pricing">your plan</a> and <a href="https://parlay-api.com/docs#credits">request costs</a> first.</p>
+  <p class="note">The output counts market blocks with the expected price fields. It cannot confirm quote freshness. Availability varies by fixture and book. An error leaves the result unknown.</p>
+  <div class="links"><a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=league_first_request&amp;utm_content=ligue1_draw" class="button">Get a key for Ligue 1 odds →</a></div>
+ </div>
+</section>
+<footer><a href="../college-basketball-odds-api/">Test college basketball spread pairs</a><a href="../league-key-finder/">Find another sport key</a></footer>
+</main>
+</body>
+</html>
