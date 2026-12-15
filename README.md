@@ -5,6 +5,10 @@ an account. Open a notebook in Colab and choose **Run all**: the default `offlin
 mode runs the local mathematical examples without API calls or key prompts.
 Illustrative calculations are not current market observations.
 
+- [Try the Ligue 1 odds API in Python](https://jacobiusmakes.github.io/parlayapi-notebooks/ligue-1-odds-api/) Find a missing draw, then check French league archive dates without a key.
+
+- [Check college basketball spreads](https://jacobiusmakes.github.io/parlayapi-notebooks/college-basketball-odds-api/) Spot a one-point mismatch and run a public NCAAB archive lookup.
+
 [Check moneyline coverage in your browser](https://jacobiusmakes.github.io/parlayapi-notebooks/moneyline-coverage/) before loading a board into Python. Count sources with both teams priced for each game, or require all three outcomes for the Premier League. The public sample needs no API key.
 
 | Notebook | Topic | Run in Colab |

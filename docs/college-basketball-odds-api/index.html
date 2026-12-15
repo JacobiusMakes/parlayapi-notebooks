@@ -1,0 +1,89 @@
+---
+layout: null
+permalink: /college-basketball-odds-api/
+title: "College basketball odds API in Python"
+description: "Try a college basketball API request without a key. Read NCAAB archive dates and use Python to see why −4.5 and +5.5 are different spread lines."
+field_note_updated: "2026-12-15T06:50:18Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>College basketball odds API in Python | ParlayAPI</title>
+<meta name="description" content="{{ page.description | xml_escape }}">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/college-basketball-odds-api/">
+<link rel="alternate" type="application/atom+xml" href="../field-notes.atom.xml" title="ParlayAPI Field Notes">
+<link rel="stylesheet" href="../league-check/field.css">
+<script defer src="../league-check/field.js"></script>
+</head>
+<body class="hoops">
+<main class="wrap">
+<header><a href="../">ParlayAPI <span>/ Field guides</span></a><a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=league_first_request&amp;utm_content=ncaab_spread" class="join">Get a free key ↗</a></header>
+<section class="hero">
+ <div>
+  <p class="eyebrow">College basketball odds API in Python</p>
+  <h1>Do these spreads match?</h1>
+  <p>Harbor has to cover 4½ points. Summit gets 5½. A five-point Harbor win would cover both sides. Switch books to see how a one-point difference changes the comparison.</p>
+  <div class="key"><code id="sport">basketball_ncaab</code></div>
+ </div>
+ <div class="board">
+  <svg class="pitch" viewBox="0 0 420 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="white" stroke-width="2"><path d="M12,12 H408 V308 H12 Z M210,12 V308 M12,100 H107 V220 H12 M408,100 H313 V220 H408 M12,39 A125,125 0 0 1 12,281 M408,39 A125,125 0 0 0 408,281"/><circle cx="210" cy="160" r="36"/></svg>
+  <div class="line lab"><span>Fictional game</span><span id="book">Example B</span></div>
+  <div class="tiles"><div class="tile">Harbor<b>−4.5</b><small>Price −110</small></div><div class="tile broken" id="change">Summit<b id="value">+5.5</b><small>Price −110</small></div></div>
+  <p id="result" class="verdict" aria-live="polite" data-bad="The prices match. The points differ. Skip this pair when comparing the same line." data-good="The points cancel. Harbor −4.5 and Summit +4.5 are opposite sides of one line.">The prices match. The points differ. Skip this pair when comparing the same line.</p>
+  <button hidden type="button" id="flip" data-fix="Show the matching line" data-undo="Show the mismatched line">Show the matching line</button>
+  <noscript><p>The points cancel. Harbor −4.5 and Summit +4.5 are opposite sides of one line.</p></noscript>
+ </div>
+</section>
+<section class="row">
+ <div>
+  <p class="eyebrow">College basketball / NCAAB · No key</p>
+  <h2>Check the college basketball archive</h2>
+  <p>Use the NCAAB sport key above. The public archive summary gives a date range for college basketball. An NBA request covers a different league.</p>
+  <p class="note">Several rows can refer to one game. Gaps and result-only rows are possible. Check your conference, matchup and spread separately.</p>
+ </div>
+ <aside class="panel">
+  <div class="record" id="stamp">Archive report · 15 Dec 2026 UTC</div>
+  <div class="stat" id="total">41,766 rows</div>
+  <div id="dates">2026-09-13 to 2026-12-14</div>
+  <div class="bar"><button type="button" hidden id="refresh">Refresh report</button><a id="json" href="https://parlay-api.com/v1/historical/coverage?sport_key=basketball_ncaab">Open JSON ↗</a></div>
+  <div class="status" id="status" role="status"></div>
+ </aside>
+</section>
+<section class="row" id="run">
+ <div>
+  <p class="eyebrow">Python 3.9+ · No packages</p>
+  <h2>Try both examples offline</h2>
+  <p>Save the script, open a terminal in that folder and run the first command. It uses the two fictional books above. Your result should be <b>1 of 2</b>. Only Example A has opposite points.</p>
+  <p><a download="check_board.py" href="../league-check/check_board.py">Download check_board.py ↓</a></p>
+ </div>
+ <div class="example">
+  <strong>1. Run the fictional comparison</strong>
+  <pre><code>python3 check_board.py ncaab</code></pre>
+  <strong>2. Request the archive summary once</strong>
+  <pre><code>python3 check_board.py ncaab --archive</code></pre>
+  <p class="note">The second command calls the public coverage endpoint without a key. It returns archive counts and dates. Current prices require an account.</p>
+ </div>
+</section>
+<section class="row">
+ <div>
+  <h2>Why does the point matter?</h2>
+  <p>Suppose the final score is Harbor 75, Summit 70. Subtract 4.5 from Harbor’s score and it still leads 70.5–70. Add 5.5 to Summit’s score and it leads 75.5–75. The two numbers describe different lines, even though both prices say −110.</p>
+  <p>The script checks each <code>spreads</code> market separately. It requires one numeric American price per team and two numeric <code>point</code> values that add to zero. It skips blocks with extra outcomes rather than guessing which alternate lines belong together.</p>
+ </div>
+ <div class="panel">
+  <div class="record">Optional · Metered request</div>
+  <h3>Check a current board</h3>
+  <p>After signup, <a href="https://parlay-api.com/getting-started">set PARLAY_API_KEY privately</a> in your terminal. Keep it out of notebooks, chats and URLs.</p>
+  <pre><code>python3 check_board.py ncaab --odds</code></pre>
+  <p>This sends one request for <code>spreads</code> in the US region with <code>include_live=false</code>. Check <a href="https://parlay-api.com/pricing">your plan</a> and <a href="https://parlay-api.com/docs#credits">request costs</a> first.</p>
+  <p class="note">The output counts market blocks with the expected price fields. It cannot confirm quote freshness. Availability varies by fixture and book. An error leaves the result unknown.</p>
+  <div class="links"><a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=league_first_request&amp;utm_content=ncaab_spread" class="button">Get a key for college basketball odds →</a></div>
+ </div>
+</section>
+<footer><a href="../ligue-1-odds-api/">Test a three-way Ligue 1 moneyline</a><a href="../league-key-finder/">Find another sport key</a></footer>
+</main>
+</body>
+</html>
