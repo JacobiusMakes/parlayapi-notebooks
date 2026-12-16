@@ -60,7 +60,7 @@ Choose a task to try with a public dataset or a fictional example. Each guide li
 - [Picking the right game](https://jacobiusmakes.github.io/parlayapi-notebooks/fixture-selection/) — For editors deciding which prices belong in a pregame report.
 - [Replaying a decision](https://jacobiusmakes.github.io/parlayapi-notebooks/point-in-time-replay/) — For analysts rebuilding a past decision from a log.
 - [Checking quote freshness](https://jacobiusmakes.github.io/parlayapi-notebooks/quote-freshness/) — For spreadsheet users checking two UTC clocks against a fixed review time.
-- [Budgeting API requests](https://jacobiusmakes.github.io/parlayapi-notebooks/request-budget/) — For teams estimating the requests behind a polling schedule.
+- [Can NBA and NFL odds share 1,000 credits?](https://jacobiusmakes.github.io/parlayapi-notebooks/request-budget/) Test two scoreboards and leave room for retries in Python.
 - [Working with World Cup results](https://jacobiusmakes.github.io/parlayapi-notebooks/world-cup-results/) — For editors using historical tournament results.
 - [Rehearsing a sports broadcast](https://jacobiusmakes.github.io/parlayapi-notebooks/broadcast-rehearsal/) — For crews preparing a sports-data graphic in OBS.
 

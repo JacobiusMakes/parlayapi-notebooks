@@ -1,13 +1,31 @@
 ---
 layout: default
-title: Budgeting API requests
+title: "Sports odds API cost calculator for NBA and NFL in Python"
 permalink: /request-budget/
-description: "Count actual polls across partial windows, shared widgets, retries and midnight. Work out what can be estimated when the credit rate is unknown."
+description: "Can two scoreboards share 1,000 monthly credits? Run an NBA and NFL polling example in Python, add retries and compare refresh intervals without an API key."
 ---
 
-# Budgeting API requests
+# Can NBA and NFL odds share 1,000 credits?
 
-For teams estimating the requests behind a polling schedule. The worked credit rates are invented.
+You check pregame NBA odds every evening. In football season you add a second job on Sundays. Both fit the same budget until you reserve 5% more requests for retries.
+
+| Schedule | Requests | Credits per request | Credits |
+| --- | ---: | ---: | ---: |
+| [NBA moneylines](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/15/6/30/1/h2h) · 6 hours a day for 30 days | 720 | 1 | 720 |
+| [NFL spreads and totals](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nfl/15/8/4/1/spreads-totals) · 8 hours on 4 Sundays | 128 | 2 | 256 |
+| **Both jobs** | **848** | | **976** |
+
+Each link opens one schedule in the calculator. Both jobs check every 15 minutes. Assume one US region and one league request per check. Each requested billable market costs one credit per region, even if no book returns a price. Verify [current plan limits](https://parlay-api.com/pricing) and allow for any other requests on the account.
+
+**The last 24 credits disappear quickly.** Reserve 5% more requests per job and round each up. That adds 36 NBA calls and 7 NFL calls. The NFL calls cost two credits each, so you need 50 more credits, bringing the estimate to **1,026**.
+
+[Run the two schedules in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/request-budget/request-budget.ipynb). In the last input cell, change `nfl_hours` from 8 to 6. The estimate drops to **958**, but you lose two hours each Sunday. The notebook makes no API calls. Its retry allowance is a planning assumption.
+
+Need more frequent NBA updates? [Try a one-minute NBA schedule](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/1/6/30/1/h2h). That job alone uses **10,800 credits** before retries. The calculator shows plans for that one job. Add your Sunday usage before choosing. Polling faster can return the same prices.
+
+## An example with an unknown rate
+
+The remaining examples use invented rates to show how to handle jobs that have different costs.
 
 ## How many calls will this schedule use?
 
