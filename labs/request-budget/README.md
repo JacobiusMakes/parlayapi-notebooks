@@ -11,6 +11,12 @@ or download [budget_audit.py](budget_audit.py) and run it locally. Colab account
 and runtime requirements still apply. Its default cells use invented inputs;
 keep private assumptions in the local command-line workflow.
 
+## Can NBA and NFL odds share 1,000 credits?
+
+In the notebook, run through **Two leagues, one monthly limit**. Keep the NBA job running six hours each day. Change the NFL window from eight hours to six and rerun the last input cell. With a 5% reserve for each job the estimate drops from 1,026 to 958 credits. The shorter test leaves two hours of each Sunday uncovered.
+
+[Open the NBA moneyline schedule](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/15/6/30/1/h2h) or [open the NFL spreads and totals schedule](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nfl/15/8/4/1/spreads-totals). The calculator models one job at a time before retries. The notebook combines them and rounds the extra requests up separately for each job.
+
 ## Run the worked example
 
 ```sh
