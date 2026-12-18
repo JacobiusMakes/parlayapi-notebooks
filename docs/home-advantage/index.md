@@ -52,4 +52,6 @@ The source is OpenFootball’s public-domain English league archive. The CSV con
 
 Already saved the corrected file as `corrected.json`? Run `python3 build_dataset.py --source corrected.json > season.csv` to rebuild the same 380 rows offline. If you imported the earlier dates, [get the fixture correction sheet]({{ "/fixture-selection/" | relative_url }}#how-did-66-results-appear-before-opening-day).
 
-For a project using current games, [try the public ParlayAPI sports preview](https://parlay-api.com/try?utm_source=owned&utm_medium=classroom&utm_campaign=fixture-selection&utm_content=home_advantage).
+[Test the same dates in a prediction model]({{ "/premier-league-backtest/" | relative_url }}). The extra 66 results changed one decision in 26 matches.
+
+For a project using current games, [open the Premier League preview](https://parlay-api.com/try?sport=soccer_epl&utm_source=owned&utm_medium=classroom&utm_campaign=fixture-selection&utm_content=home_advantage).

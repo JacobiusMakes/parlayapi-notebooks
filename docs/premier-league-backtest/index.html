@@ -1,0 +1,212 @@
+---
+layout: null
+permalink: /premier-league-backtest/
+title: "A Premier League backtest that knew July’s results in June"
+description: "Only one of 26 decisions changed when we fixed 66 dates. It was the Burnley win. Compare the tables and replay the test in Python."
+field_note_updated: "2026-12-18T11:39:29Z"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premier League backtesting in Python | How July leaked into June</title>
+<meta name="description" content="A Premier League backtest saw 66 future results. Only one decision changed. Replay Crystal Palace v Burnley and download all 26 predictions with the Python code.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/premier-league-backtest/">
+<link rel="alternate" type="application/atom+xml" title="ParlayAPI Field Notes" href="../field-notes.atom.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Premier League backtest with and without date leakage, June 2020",
+  "description": "A comparison of points-per-game predictions before and after correcting 66 match dates. Each of 26 English Premier League fixtures has two frozen sets of standings, two picks and one full-time result.",
+  "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/premier-league-backtest/",
+  "creator": {
+    "@type": "Organization",
+    "name": "ParlayAPI",
+    "url": "https://parlay-api.com/"
+  },
+  "temporalCoverage": "2020-06-17/2020-06-30",
+  "isBasedOn": [
+    "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2019-20/en.1.json",
+    "https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2019-20/en.1.json"
+  ],
+  "variableMeasured": [
+    "played_on",
+    "home",
+    "away",
+    "leaked_home_points",
+    "leaked_home_games",
+    "leaked_away_points",
+    "leaked_away_games",
+    "leaked_pick",
+    "clean_home_points",
+    "clean_home_games",
+    "clean_away_points",
+    "clean_away_games",
+    "clean_pick",
+    "home_ft",
+    "away_ft",
+    "result"
+  ],
+  "isAccessibleForFree": true,
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/premier-league-backtest/predictions.csv"
+  }
+}
+</script>
+<style>
+:root{--ink:#102840;--grass:#105843;--lime:#daff77;--line:#c3d3ce;--muted:#44605e;--sand:#fbfaf5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font:1.08rem/1.55 system-ui,sans-serif}
+main{max-width:800px;margin:auto;padding:22px clamp(16px,4vw,38px) 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:15px;font-size:.88rem}
+header strong{letter-spacing:-.045em;font-size:1.22rem}
+a{color:var(--grass);text-decoration-thickness:.085em;text-underline-offset:.17em}
+a:hover{background:#e2f7b5}
+h1,h2,p{margin:0 0 1rem}
+h1{font-size:clamp(2.15rem,6.9vw,3.75rem);line-height:1.02;letter-spacing:-.055em;max-width:22ch;text-wrap:balance}
+h2{font-size:clamp(1.38rem,4vw,1.82rem);line-height:1.14;letter-spacing:-.036em;margin-top:2rem}
+.kicker,label{font:bold .77rem/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.075em}
+.kicker{margin:1.6rem 0 .7rem;color:var(--grass)}
+.lead{font-size:1.14rem;max-width:60ch}
+.board{margin:24px 0 18px;background:var(--ink);color:white;padding:clamp(14px,4vw,24px);border-radius:16px;font-variant-numeric:tabular-nums}
+label{display:block;color:var(--lime);margin:0 0 9px}
+select{width:100%;padding:10px 7px;font:inherit;font-size:1rem;font-weight:600;border:1px solid #b6ccdd;border-radius:6px;color:var(--ink);background:var(--sand)}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:1rem;margin:16px 0 10px;text-align:left}
+th,td{padding:10px 4px;border-bottom:1px solid #496075;vertical-align:middle;overflow-wrap:anywhere}
+th{font-weight:500}thead th{font-size:.87rem;color:#cfdfeb}
+td{text-align:right;font-weight:650}
+thead th:not(:first-child){text-align:right}
+td small{display:block;font-weight:400;color:#e5ecf1;font-size:.8rem}
+td:last-child,thead th:last-child{color:var(--lime)}
+#score{margin:.95rem 0 0;font-size:.94rem}
+#score strong{color:var(--lime)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.button{display:inline-block;font-size:.98rem;border-radius:6px;color:#fff;background:var(--grass);padding:.64rem .96rem;text-decoration:none;font-weight:bold}
+.button:hover{background:var(--ink)}
+:focus-visible{outline:4px solid #f09424;outline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:white;background:var(--ink);border-radius:6px;padding:16px;font-size:.94rem}
+aside{padding:18px 20px;background:#e2efe8;border-left:5px solid var(--grass);margin:32px 0 18px}
+aside h2{margin-top:0}
+small,footer{font-size:.9rem;color:var(--muted)}
+footer{margin:28px 0 0;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:500px){body{font-size:1rem}.lead{font-size:1.04rem}table{font-size:.9rem}thead th,td small{font-size:.77rem}th,td{padding:9px 2px}header{font-size:.8rem}select{font-size:.92rem}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>ParlayAPI</strong><a href="../">Sports data field guides</a></header>
+<p class="kicker">Premier League &nbsp; / &nbsp; 2019–20</p>
+<h1>Our model saw July’s results in June.</h1>
+<p class="lead">It picked Burnley to beat Crystal Palace. Burnley won 1–0. Then we fixed 66 dates and the model had no reason to pick either team.</p>
+<section class="board" aria-label="Compare frozen standings">
+<label for="fixture">Replay a match · June 2020</label>
+<select id="fixture" disabled>
+<option value="0">17 Jun · Aston Villa v Sheffield United</option>
+<option value="1">17 Jun · Manchester City v Arsenal FC</option>
+<option value="2">19 Jun · Norwich City v Southampton FC</option>
+<option value="3">19 Jun · Tottenham Hotspur v Manchester United</option>
+<option value="4">20 Jun · AFC Bournemouth v Crystal Palace</option>
+<option value="5">20 Jun · Brighton &amp; Hove Albion v Arsenal FC</option>
+<option value="6">20 Jun · Watford FC v Leicester City</option>
+<option value="7">20 Jun · West Ham United v Wolverhampton Wanderers</option>
+<option value="8">21 Jun · Aston Villa v Chelsea FC</option>
+<option value="9">21 Jun · Everton FC v Liverpool FC</option>
+<option value="10">21 Jun · Newcastle United v Sheffield United</option>
+<option value="11">22 Jun · Manchester City v Burnley FC</option>
+<option value="12">23 Jun · Leicester City v Brighton &amp; Hove Albion</option>
+<option value="13">23 Jun · Tottenham Hotspur v West Ham United</option>
+<option value="14">24 Jun · Liverpool FC v Crystal Palace</option>
+<option value="15">24 Jun · Manchester United v Sheffield United</option>
+<option value="16">24 Jun · Newcastle United v Aston Villa</option>
+<option value="17">24 Jun · Norwich City v Everton FC</option>
+<option value="18">24 Jun · Wolverhampton Wanderers v AFC Bournemouth</option>
+<option value="19">25 Jun · Burnley FC v Watford FC</option>
+<option value="20">25 Jun · Chelsea FC v Manchester City</option>
+<option value="21">25 Jun · Southampton FC v Arsenal FC</option>
+<option value="22">27 Jun · Aston Villa v Wolverhampton Wanderers</option>
+<option value="23">28 Jun · Watford FC v Southampton FC</option>
+<option value="24" selected>29 Jun · Crystal Palace v Burnley FC</option>
+<option value="25">30 Jun · Brighton &amp; Hove Albion v Manchester United</option>
+</select>
+<div aria-live="polite" aria-atomic="true">
+<table aria-label="Points per game before June 17, with points and games underneath">
+<thead><tr><th scope="col">Points per game</th><th scope="col">July leaked in</th><th scope="col">Dates fixed</th></tr></thead>
+<tbody id="comparison">
+<tr><th scope="row">Crystal Palace</th><td>1.143<small>40 pts / 35</small></td><td>1.345<small>39 pts / 29</small></td></tr>
+<tr><th scope="row">Burnley FC</th><td>1.371<small>48 pts / 35</small></td><td>1.345<small>39 pts / 29</small></td></tr>
+<tr><th scope="row">Model pick</th><td>Burnley FC</td><td>Pass</td></tr>
+</tbody>
+</table>
+<p id="score"><strong>Final</strong> · Crystal Palace 0–1 Burnley FC</p>
+</div>
+<noscript>The table shows June 29. Download the CSV below for every fixture.</noscript>
+</section>
+<p>Before the restart, both clubs had 39 points from 29 matches. The earlier file slipped six July games into each club’s record. Burnley took nine points from those games. Palace took one.</p>
+<div class="actions"><a class="button" href="predictions.csv" download>Get all 26 rows · CSV</a><a class="button" href="backtest.py" download>Download Python replay</a></div>
+<h2>Why a normal date check passed</h2>
+<p>An earlier OpenFootball export placed 66 July 2020 games in July 2019. All 66 cleared a simple “before June 17, 2020” filter. None of the games we were predicting appeared in the training set. The table still knew the future.</p>
+<p>We froze two tables just before the June 17 restart. The old file supplied 354 completed games. The corrected one supplied 288. Both versions had the same 26 fixtures from June 17 through June 30, with identical dates and scores.</p>
+<p>We awarded three points for a win, one for a draw and zero for a loss. For each match we picked the club with more points per game, using exact fractions. A tie meant we passed. Neither table updated during June.</p>
+<h2>One extra win on paper</h2>
+<p>The two versions agreed on 25 picks and got 16 of those right. The leaked version also picked Burnley, bringing it to <strong>17 correct in 26 picks</strong>. The corrected version stayed at <strong>16 in 25, with one pass</strong>. The six drawn matches counted as misses. These are historical scores. There are no betting prices in this test.</p>
+<h2>Catch it in your own backtest</h2>
+<p>Check both ends of the season window. This season opened on August 9, 2019. Excluding games dated before opening day reproduced the corrected pre-restart table for all 20 clubs.</p>
+<pre><code>from datetime import date
+
+opening = date(2019, 8, 9)
+freeze = date(2020, 6, 17)
+def in_training(played_on):
+    return opening &lt;= date.fromisoformat(played_on) &lt; freeze</code></pre>
+<p>This works here because the bad dates fell outside the season. A date shifted <em>within</em> a season could still pass. Check the schedule independently and keep the time each record reached you.</p>
+<h2>Reproduce the 26 rows</h2>
+<p>Run the downloaded script with Python 3.9 or newer. It fetches two fixed versions of the season, checks both file hashes and prints the comparison. No packages or API key required.</p>
+<pre><code>python3 backtest.py &gt; replay.csv</code></pre>
+<p>Each row has a match date, home and away clubs, points and games under each set of dates, each model pick, the full-time score and the winner or draw. <code>pass</code> marks an exact tie in points per game.</p>
+<p><a href="https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2019-20/en.1.json">Earlier season file</a> · <a href="https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2019-20/en.1.json">Corrected season file</a> · <a href="../home-advantage/">380-match worksheet</a></p>
+<aside>
+<h2>Try it with Premier League odds</h2>
+<p><a href="https://parlay-api.com/try?sport=soccer_epl">Open the EPL preview without a key</a>. When a fixture is available, record its ID, kickoff, bookmaker, home, draw and away prices, and when you received them. Keep any source timestamp separate. Only use prices you had received by your forecast cutoff.</p>
+<p>Want a second snapshot? Save a CSV, then run the same request later and match the same game, book and outcomes.</p>
+<a id="signup" class="button" href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=fixture-selection&amp;utm_content=epl_backtest&amp;next=%2Fplayground%3Fsport%3Dsoccer_epl%26markets%3Dh2h%26interval%3D15%26hours%3D6%26days%3D30%26live%3D0%23project">Start a free EPL project</a>
+</aside>
+<footer>ParlayAPI Field Notes · <a href="../field-notes.atom.xml">Subscribe via Atom</a></footer>
+</main>
+<script>
+const fixtures = [["2020-06-17","Aston Villa","Sheffield United","33","34","53","35","Sheffield United","25","28","43","28","Sheffield United","0","0","draw"],["2020-06-17","Manchester City","Arsenal FC","75","35","53","35","Manchester City","57","28","40","28","Manchester City","3","0","Manchester City"],["2020-06-19","Norwich City","Southampton FC","21","36","46","35","Southampton FC","21","29","34","29","Southampton FC","0","3","Southampton FC"],["2020-06-19","Tottenham Hotspur","Manchester United","55","36","59","35","Manchester United","41","29","45","29","Manchester United","1","1","draw"],["2020-06-20","AFC Bournemouth","Crystal Palace","34","36","40","35","Crystal Palace","27","29","39","29","Crystal Palace","0","2","Crystal Palace"],["2020-06-20","Brighton & Hove Albion","Arsenal FC","37","35","53","35","Arsenal FC","29","29","40","28","Arsenal FC","2","1","Brighton & Hove Albion"],["2020-06-20","Watford FC","Leicester City","33","35","60","36","Leicester City","27","29","53","29","Leicester City","1","1","draw"],["2020-06-20","West Ham United","Wolverhampton Wanderers","39","36","50","35","Wolverhampton Wanderers","27","29","43","29","Wolverhampton Wanderers","0","2","Wolverhampton Wanderers"],["2020-06-21","Aston Villa","Chelsea FC","33","34","60","36","Chelsea FC","25","28","48","29","Chelsea FC","1","2","Chelsea FC"],["2020-06-21","Everton FC","Liverpool FC","45","36","95","36","Liverpool FC","37","29","82","29","Liverpool FC","0","0","draw"],["2020-06-21","Newcastle United","Sheffield United","40","36","53","35","Sheffield United","35","29","43","28","Sheffield United","3","0","Newcastle United"],["2020-06-22","Manchester City","Burnley FC","75","35","48","35","Manchester City","57","28","39","29","Manchester City","5","0","Manchester City"],["2020-06-23","Leicester City","Brighton & Hove Albion","60","36","37","35","Leicester City","53","29","29","29","Leicester City","0","0","draw"],["2020-06-23","Tottenham Hotspur","West Ham United","55","36","39","36","Tottenham Hotspur","41","29","27","29","Tottenham Hotspur","2","0","Tottenham Hotspur"],["2020-06-24","Liverpool FC","Crystal Palace","95","36","40","35","Liverpool FC","82","29","39","29","Liverpool FC","4","0","Liverpool FC"],["2020-06-24","Manchester United","Sheffield United","59","35","53","35","Manchester United","45","29","43","28","Manchester United","3","0","Manchester United"],["2020-06-24","Newcastle United","Aston Villa","40","36","33","34","Newcastle United","35","29","25","28","Newcastle United","1","1","draw"],["2020-06-24","Norwich City","Everton FC","21","36","45","36","Everton FC","21","29","37","29","Everton FC","0","1","Everton FC"],["2020-06-24","Wolverhampton Wanderers","AFC Bournemouth","50","35","34","36","Wolverhampton Wanderers","43","29","27","29","Wolverhampton Wanderers","1","0","Wolverhampton Wanderers"],["2020-06-25","Burnley FC","Watford FC","48","35","33","35","Burnley FC","39","29","27","29","Burnley FC","1","0","Burnley FC"],["2020-06-25","Chelsea FC","Manchester City","60","36","75","35","Manchester City","48","29","57","28","Manchester City","2","1","Chelsea FC"],["2020-06-25","Southampton FC","Arsenal FC","46","35","53","35","Arsenal FC","34","29","40","28","Arsenal FC","0","2","Arsenal FC"],["2020-06-27","Aston Villa","Wolverhampton Wanderers","33","34","50","35","Wolverhampton Wanderers","25","28","43","29","Wolverhampton Wanderers","0","1","Wolverhampton Wanderers"],["2020-06-28","Watford FC","Southampton FC","33","35","46","35","Southampton FC","27","29","34","29","Southampton FC","1","3","Southampton FC"],["2020-06-29","Crystal Palace","Burnley FC","40","35","48","35","Burnley FC","39","29","39","29","pass","0","1","Burnley FC"],["2020-06-30","Brighton & Hove Albion","Manchester United","37","35","59","35","Manchester United","29","29","45","29","Manchester United","0","3","Manchester United"]];
+const menu = document.getElementById('fixture');
+function row(title, ...cells) {
+  const line = document.createElement('tr');
+  const th = document.createElement('th');
+  th.scope = 'row';
+  th.textContent = title;
+  line.append(th);
+  for (const value of cells) {
+    const td = document.createElement('td');
+    if (Array.isArray(value)) {
+      const [pts, games] = value;
+      td.textContent = (pts/games).toFixed(3);
+      const small = document.createElement('small');
+      small.textContent = pts + ' pts / ' + games;
+      td.append(small);
+    } else td.textContent = value === 'pass' ? 'Pass' : value;
+    line.append(td);
+  }
+  return line;
+}
+function display() {
+  const [,home,away,hp,hg,ap,ag,first,p,q,r,s,second,h,a] = fixtures[menu.selectedIndex];
+  document.getElementById('comparison').replaceChildren(
+    row(home, [hp,hg], [p,q]), row(away,[ap,ag],[r,s]), row('Model pick', first, second));
+  document.getElementById('score').replaceChildren(Object.assign(document.createElement('strong'),{textContent:'Final'}),
+    ' · ' + home + ' ' + h + '–' + a + ' ' + away);
+}
+menu.addEventListener('change',display);
+display();
+menu.disabled = false;
+</script>
+</body>
+</html>

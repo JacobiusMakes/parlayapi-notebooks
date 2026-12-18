@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Why a Premier League backtest picked Burnley]({{ "/premier-league-backtest/" | relative_url }}) Switch between the original and corrected dates, then replay 26 matches in Python.
+
 - [Check table tennis odds API coverage]({{ "/table-tennis-odds-api/" | relative_url }}) Pick a game date, compare archive ranges and run the public lookup without a key.
 
 - [Try the Ligue 1 odds API in Python]({{ "/ligue-1-odds-api/" | relative_url }}) Find a missing draw, then check French league archive dates without a key.
