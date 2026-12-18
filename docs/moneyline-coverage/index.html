@@ -126,11 +126,14 @@ main{width:96%}nav{font-size:.9rem}nav a:first-child{font-size:16px}
     <code id="command">curl -fsS https://parlay-api.com/v1/try/basketball_nba/odds</code>
     <a id="raw" href="https://parlay-api.com/v1/try/basketball_nba/odds">Open the sample JSON</a>
     <p class="note">Each run makes a new request. The list of games and prices can change between runs.</p>
+    <p>In one NBA preview on December 18, 2026, three of five scheduled starts had already passed. The other two games had prices for both teams at DraftKings and BetRivers.</p>
+    <p>To check your own sample, download <a href="https://github.com/JacobiusMakes/parlay-api-js/blob/main/examples/nba-slate.mjs">nba-slate.mjs</a>. Select NBA and save the JSON as <code>board.json</code> in the same folder. In Bash with Node.js 18+, run <code>node nba-slate.mjs &lt; board.json</code> right away. It checks those two books offline for future starts and timestamps within the past two minutes.</p>
   </section>
   <section>
     <h2>What qualifies?</h2>
     <p>A source key identifies a provider in the response. It must appear once per game with one <code>h2h</code> market. Each team needs one integer American price of −100 or lower, or +100 or higher. For the Premier League, require a Draw price too. Extra outcomes or repeated keys fail the check.</p>
     <p class="note">With two or more games, the shared count includes only keys that passed for every game in this response. A full set of prices can be old or suspended. This sample cannot establish freshness, tradability or coverage across the league.</p>
+    <p>Do the books agree? The separate <a href="https://jacobiusmakes.github.io/parlayapi-collections/consensus-odds/">NBA consensus example</a> needs at least three books. It removes each book’s margin, then compares its percentage for the away team with the median of the others.</p>
   </section>
 </div>
 <footer><a href="../nba-moneyline-margin/">Compare prices after removing the margin</a><a href="../serie-a-draws/">Spot a missing draw in soccer</a></footer>
