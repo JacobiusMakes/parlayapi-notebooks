@@ -12,8 +12,8 @@ from datetime import date
 from pathlib import Path
 
 SOURCE = (
-    "https://raw.githubusercontent.com/JacobiusMakes/football.json/"
-    "25fbebcbb5163bee2c16e45d60b434ab5c4d92cc/2019-20/en.1.json"
+    "https://raw.githubusercontent.com/openfootball/football.json/"
+    "254520874b77d916d77ce64888e7889963b4efc6/2019-20/en.1.json"
 )
 DIGEST = "1c3e80a403e4ed52c8294d45a90679de7ed58ab5f62274dfbe0dec9162d559a9"
 FIELDS = ("played_on", "phase", "pair_id", "home", "away", "home_goals", "away_goals")

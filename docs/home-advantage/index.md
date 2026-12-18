@@ -48,6 +48,8 @@ Pairing keeps the opponents the same. It also swaps which club was at home. The 
 
 The source is OpenFootball’s public-domain English league archive. The CSV contains all 380 fixtures, with both venues represented for each of 190 club pairs. All seven columns are populated. [Corrected season source](https://github.com/openfootball/england/blob/6e4993ec11ef5f5951ad0d6406f2c98eafa57c34/2019-20/1-premierleague.txt) · [Earlier JSON export](https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2019-20/en.1.json) · [Data dedication](https://github.com/openfootball/england/blob/6e4993ec11ef5f5951ad0d6406f2c98eafa57c34/README.md#license).
 
-[Download the Python 3 builder](build_dataset.py) and run `python3 build_dataset.py > season.csv`. It downloads the pinned corrected export, checks its digest, and writes the classroom file. If you already imported the earlier dates, [get the fixture correction sheet]({{ "/fixture-selection/" | relative_url }}#how-did-66-results-appear-before-opening-day).
+[Download the Python 3 builder](build_dataset.py) and run `python3 build_dataset.py > season.csv`. It downloads [OpenFootball’s corrected JSON](https://raw.githubusercontent.com/openfootball/football.json/254520874b77d916d77ce64888e7889963b4efc6/2019-20/en.1.json), checks its SHA-256 digest and writes the classroom CSV.
+
+Already saved the corrected file as `corrected.json`? Run `python3 build_dataset.py --source corrected.json > season.csv` to rebuild the same 380 rows offline. If you imported the earlier dates, [get the fixture correction sheet]({{ "/fixture-selection/" | relative_url }}#how-did-66-results-appear-before-opening-day).
 
 For a project using current games, [try the public ParlayAPI sports preview](https://parlay-api.com/try?utm_source=owned&utm_medium=classroom&utm_campaign=fixture-selection&utm_content=home_advantage).
