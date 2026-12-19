@@ -87,7 +87,15 @@ total &lt;- sum(loss) + sum(graded)
 <aside>
 <h2>Building your own game log?</h2>
 <p>Open <a href="https://parlay-api.com/try?sport=baseball_mlb">ParlayAPI’s MLB preview</a>. Save the event ID, teams, start time and the time you saw the price. Keep your model probability and the eventual final score in separate fields. A blank result can then stay blank until you verify it.</p>
-<p><a class="button" id="signup" href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=mlb_score_bounds&amp;utm_content=game_log">Get a ParlayAPI account</a></p>
+<p class="fine">The MLB preview can be empty in the offseason. The audit above still runs for free.</p>
+<p>In R, pass <code>baseball_mlb</code> to <a href="https://jacobiusmakes.github.io/parlayapiR/reference/pa_odds.html"><code>pa_odds</code></a> with your API key configured. One request covers the league, so you can save a snapshot for every game returned.</p>
+<p>What would a month of snapshots cost? Say you check US moneylines for six hours a day on 20 game days. At one credit per request, before retries, the timing matters.</p>
+<ul>
+<li><strong>Every 15 minutes</strong> takes 480 credits. That fits the 1,000 included on Free.</li>
+<li><strong>Every 5 minutes</strong> takes 1,440 credits. That fits the 20,000 on Starter.</li>
+</ul>
+<p class="fine">Check coverage before paying. This example covers one market in one region for internal research. See <a href="https://parlay-api.com/pricing">current prices and usage rights</a>.</p>
+<div class="links"><a class="button" id="signup" href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=mlb_score_bounds&amp;utm_content=game_log">Get a free API key</a><a id="starter-monthly" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=mlb_score_bounds&amp;utm_content=monthly_starter">Sign up for Starter monthly</a></div>
 </aside>
 </main>
 <footer class="fine">Next exercise &nbsp; <a href="../forecast-cutoff/">Which forecasts were saved before the deadline?</a></footer>
