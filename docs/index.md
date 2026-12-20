@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Download 360 fictional basketball games]({{ "/basketball-spread-dataset/" | relative_url }}) Find the two results that flip when a spread moves one point, then train a model in Python.
+
 - [Why a Premier League backtest picked Burnley]({{ "/premier-league-backtest/" | relative_url }}) Switch between the original and corrected dates, then replay 26 matches in Python.
 
 - [Check table tennis odds API coverage]({{ "/table-tennis-odds-api/" | relative_url }}) Pick a game date, compare archive ranges and run the public lookup without a key.
