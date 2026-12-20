@@ -1,0 +1,113 @@
+---
+layout: null
+title: Basketball spread model dataset | 360 fictional games in CSV
+permalink: /basketball-spread-dataset/
+field_note_updated: "2026-12-20T23:28:47Z"
+description: "Download three simulated seasons and run a Python spread check. See which two games switch from a win to a loss when the line moves one point."
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basketball spread model dataset · 360 fictional games in CSV | ParlayAPI</title>
+<meta name="description" content="Download three simulated seasons and run a Python spread check. See which two games switch from a win to a loss when the line moves one point.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/basketball-spread-dataset/">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Fictional basketball scores and pregame ratings for 360 games",
+  "description": "Three simulated seasons for eight fictional teams. Each row contains the game date, home and away teams, six pregame features and final scores. The file contains no sportsbook quotes or real NBA results.",
+  "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/basketball-spread-dataset/",
+  "sameAs": "https://github.com/JacobiusMakes/betting-model-starter/blob/71e307c64fbede680266ac98c63753b5cc440e10/examples/fictional/nba_games.csv",
+  "creator": {
+    "@type": "Organization",
+    "name": "ParlayAPI",
+    "url": "https://parlay-api.com/"
+  },
+  "version": "71e307c64fbede680266ac98c63753b5cc440e10",
+  "isAccessibleForFree": true,
+  "license": "https://github.com/JacobiusMakes/betting-model-starter/blob/71e307c64fbede680266ac98c63753b5cc440e10/LICENSE",
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": "https://raw.githubusercontent.com/JacobiusMakes/betting-model-starter/71e307c64fbede680266ac98c63753b5cc440e10/examples/fictional/nba_games.csv",
+    "contentSize": "20968 bytes"
+  },
+  "variableMeasured": [
+    "date",
+    "home",
+    "away",
+    "off_rating_diff",
+    "def_rating_diff",
+    "net_rating_last10_diff",
+    "rest_diff",
+    "home_back_to_back",
+    "away_back_to_back",
+    "home_score",
+    "away_score"
+  ]
+}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#142c31;font:17px/1.55 system-ui,sans-serif}
+main{margin:auto;max-width:755px;padding:0 22px 60px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav{padding:17px 0;border-bottom:1px solid #acbdb9;font-size:.92rem}nav b{letter-spacing:-.06em;font-size:1.2rem}
+a{color:#006253;text-underline-offset:4px}a:focus-visible{outline:3px solid #de671c;outline-offset:3px}
+h1,h2{letter-spacing:-.045em;line-height:1.07}h1{font-size:clamp(2.35rem,6.5vw,3.8rem);margin:.3em 0}h2{font-size:1.8rem;margin:1.5em 0 .45em}
+.tag,.row,.btn,pre,code{font-family:ui-monospace,monospace}.tag{font-size:.78rem;font-weight:700;letter-spacing:.08em;margin-top:34px;color:#006253}
+.btn{display:inline-block;background:#084b42;color:white;font-size:.95rem;font-weight:700;padding:12px 16px;border-radius:5px;text-decoration:none}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px 20px}
+figure{margin:28px 0 16px;border-radius:10px;background:#102e34;color:white;padding:20px}figcaption{font-size:.94rem;padding-bottom:14px}
+.row{border-top:1px solid #487074;padding:10px 0;font-size:.97rem;letter-spacing:-.025em}.row b{color:#c7ff87}
+pre{overflow:auto;max-width:100%;background:white;border:1px solid #cad3ca;padding:16px;border-radius:6px;font-size:.89rem}
+@media(max-width:410px){pre{font-size:13px;padding:12px 9px}}
+li{margin:.65em 0}code{overflow-wrap:anywhere;font-size:.9em}footer{margin-top:32px;border-top:1px solid #acbdb9;font-size:.94rem}
+</style>
+</head>
+<body>
+<main>
+<nav><b>ParlayAPI</b><a href="../">All field guides</a></nav>
+<p class="tag">BASKETBALL / SIMULATED DATA</p>
+<h1>360 games for your first basketball spread model</h1>
+<p>Team A beat Team G, 118–114. Was a bet on A a winner? That depends on the spread.</p>
+<figure>
+<figcaption>January 11, 2026 · Fictional final · A won by four</figcaption>
+<div class="row"><span>Team A −3.5</span><b>Win</b></div>
+<div class="row"><span>Team A −4</span><span>Push</span></div>
+<div class="row"><span>Team A −4.5</span><span>Loss</span></div>
+</figure>
+<p>Try the same three hypothetical lines on every home team in the last season. A push returns the stake. Two games flip from wins to losses as the line moves from −3.5 to −4.5. Can you find the other one?</p>
+<p class="actions"><a class="btn" href="https://raw.githubusercontent.com/JacobiusMakes/betting-model-starter/71e307c64fbede680266ac98c63753b5cc440e10/examples/fictional/nba_games.csv">Download nba_games.csv</a><a href="https://colab.research.google.com/github/JacobiusMakes/betting-model-starter/blob/main/04-nba-spread-model.ipynb">Train the model in Colab</a></p>
+<h2>Find both games in Python</h2>
+<p>Save the CSV beside your script. This uses the Python standard library. Set aside the first 240 rows for training and check the last 120 games.</p>
+<pre tabindex="0" aria-label="Python example">from csv import DictReader
+
+file = "nba_games.csv"
+with open(file) as f:
+    games = list(DictReader(f))
+
+for g in games[240:]:
+    home = int(g["home_score"])
+    away = int(g["away_score"])
+    if home - away == 4:
+        print(g["date"],
+              g["home"],
+              g["away"])</pre>
+<details><summary>See the answer</summary><p>The other game was H against F on December 3, 2025. H also won by four at home. Both home teams covered −3.5, pushed at −4 and lost against −4.5. Across all 120 games the number of home covers fell from 42 to 40.</p></details>
+<h2>What’s in the CSV?</h2>
+<p>Eight fictional teams play three simulated seasons. Each team gets 100 possessions per game. The generator uses the first ten games per team each season to build ratings. The CSV starts after that warm-up and contains 120 games per season.</p>
+<ul>
+<li><code>date</code>, <code>home</code> and <code>away</code> identify each game. Seasons cross January. Split at October 1, 2025 to keep the final season together.</li>
+<li><code>off_rating_diff</code> and <code>def_rating_diff</code> compare season averages for points scored and allowed before tipoff. Both subtract the away team’s average from the home team’s. A positive defensive difference means the home team allowed more points.</li>
+<li><code>net_rating_last10_diff</code> compares average scoring margins over the previous ten games. <code>rest_diff</code> compares days since each team last played. Both use home minus away.</li>
+<li><code>home_back_to_back</code> and <code>away_back_to_back</code> equal 1 if that team played yesterday and 0 otherwise.</li>
+<li>Subtract <code>away_score</code> from <code>home_score</code> for the target. Keep both final scores out of your model inputs.</li>
+</ul>
+<h2>What would the sportsbook have offered?</h2>
+<p>This file has no real NBA results or odds. To test an actual NBA strategy, save the book, team, period, spread, price and observation time together before each decision. A final score alone can’t tell you which line you could have taken.</p>
+<p>For a private project, one US pregame NBA request for moneylines, spreads and totals every minute for four hours on 20 nights uses 4,800 requests at three credits each. That’s <strong>14,400 credits</strong> before retries, within Starter’s 20,000 monthly credits. Check the <a href="https://parlay-api.com/try">public preview</a> for sample moneylines and <a href="https://parlay-api.com/pricing">compare plans</a> for your schedule.</p>
+<p><a class="btn" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=basketball_margin_csv&amp;utm_content=starter_monthly">Choose Starter monthly</a></p>
+<footer><p>ParlayAPI generated this dataset with seed 2026. <a href="https://github.com/JacobiusMakes/betting-model-starter/blob/71e307c64fbede680266ac98c63753b5cc440e10/04-nba-spread-model.ipynb">Inspect the generator</a> · <a href="https://github.com/JacobiusMakes/betting-model-starter/blob/71e307c64fbede680266ac98c63753b5cc440e10/LICENSE">MIT license</a> · <a href="https://github.com/JacobiusMakes/betting-model-starter/blob/71e307c64fbede680266ac98c63753b5cc440e10/examples/fictional/nba_games.csv">View the CSV on GitHub</a></p></footer>
+</main>
+</body>
+</html>
