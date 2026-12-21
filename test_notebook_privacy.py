@@ -109,6 +109,38 @@ class NotebookPrivacyTests(unittest.TestCase):
         self.assertEqual(kwargs['headers']['X-API-Key'], CANARY)
         self.assertFalse(kwargs['allow_redirects'])
 
+    def test_quickstart_mode_switch_keeps_the_selected_sport(self):
+        setup, fetch = cells(ROOT / "01-quickstart.ipynb")[1:3]
+        for override in (None, "icehockey_nhl"):
+            sport = override or "basketball_nba"
+            namespace = {}
+            for mode in ("demo", "account"):
+                with self.subTest(mode=mode, sport=sport):
+                    # Re-run the configuration as a reader would, changing just MODE.
+                    source = "".join(setup["source"]).replace('MODE = "offline"', f'MODE = "{mode}"')
+                    if override:
+                        source += f'\nSPORT = "{override}"\n'
+                    private = mode == "account"
+                    payload = [] if private else {"demo": True, "events": []}
+                    out = io.StringIO()
+                    with contextlib.redirect_stdout(out), \
+                         patch.object(getpass, "getpass", return_value=CANARY) as prompt, \
+                         patch.object(requests, "request", return_value=Response(payload)) as network:
+                        run_cell({"source": [source]}, namespace)
+                        run_cell(fetch, namespace)
+                    network.assert_called_once()
+                    route = "sports" if private else "try"
+                    self.assertEqual(network.call_args.args, ("GET", f"https://parlay-api.com/v1/{route}/{sport}/odds"))
+                    opts = network.call_args.kwargs
+                    self.assertEqual(prompt.call_count, int(private))
+                    self.assertEqual(opts["headers"].get("X-API-Key"), CANARY if private else None)
+                    if private:
+                        self.assertEqual(opts["params"]["markets"], "h2h")
+                        self.assertIn(f"Account request for {sport} (h2h)", out.getvalue())
+                    else:
+                        self.assertIsNone(opts["params"])
+                    self.assertNotIn(CANARY, out.getvalue())
+
     def test_first_request_uses_one_market_and_distinguishes_failure_from_empty(self):
         setup, fetch = cells(ROOT / "01-quickstart.ipynb")[1:3]
         for status in (200, 403):
