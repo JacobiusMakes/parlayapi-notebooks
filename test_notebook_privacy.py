@@ -109,6 +109,65 @@ class NotebookPrivacyTests(unittest.TestCase):
         self.assertEqual(kwargs['headers']['X-API-Key'], CANARY)
         self.assertFalse(kwargs['allow_redirects'])
 
+    def test_moneyline_lessons_follow_mode_and_selected_sport(self):
+        for path in sorted(ROOT.glob("0[235]-*.ipynb")):
+            polling = path.name.startswith("03-")
+            for mode in ("demo", "account"):
+                for override in (None, "icehockey_nhl"):
+                    sport = override or "basketball_nba"
+                    with self.subTest(lesson=path.name, mode=mode, sport=sport):
+                        ns = {"display": lambda *args: None}
+                        private = mode == "account"
+                        payload = [] if private else {"demo": True, "events": []}
+                        out = io.StringIO()
+                        with patch.object(requests, "request", return_value=Response(payload)) as calls, \
+                             patch.object(getpass, "getpass", return_value=CANARY) as prompt, \
+                             patch("time.sleep"), contextlib.redirect_stdout(out):
+                            for cell in cells(path):
+                                if cell["cell_type"] != "code":
+                                    continue
+                                code = "".join(cell["source"])
+                                code = code.replace('MODE = "offline"', f'MODE = "{mode}"')
+                                if override:
+                                    code = code.replace('SPORT = "basketball_nba"', f'SPORT = "{sport}"')
+                                if polling:
+                                    code = code.replace("RUN_POLLING = False", "RUN_POLLING = True")
+                                exec(code, ns)
+                        self.assertEqual(calls.call_count, 5 if polling else 1)
+                        self.assertEqual(prompt.call_count, int(private))
+                        self.assertNotIn(CANARY, out.getvalue())
+                        route = "sports" if private else "try"
+                        for call in calls.call_args_list:
+                            self.assertEqual(call.args, ("GET", f"https://parlay-api.com/v1/{route}/{sport}/odds"))
+                            self.assertFalse(call.kwargs["allow_redirects"])
+                            self.assertEqual(call.kwargs["headers"].get("X-API-Key"), CANARY if private else None)
+                            if private:
+                                self.assertEqual(call.kwargs["params"],
+                                                 {"markets": "h2h", "regions": "us", "oddsFormat": "american"})
+                            else:
+                                self.assertIsNone(call.kwargs["params"])
+
+    def test_polling_stops_on_refusal_without_reporting_an_empty_board(self):
+        lesson = cells(ROOT / "03-line-movement.ipynb")
+        for status in (403, 429):
+            with self.subTest(status=status):
+                refused = Response({})
+                refused.status_code = status
+                out = io.StringIO()
+                ns = {}
+                with patch.object(requests, "request", return_value=refused) as calls, \
+                     patch.object(getpass, "getpass", return_value=CANARY), \
+                     patch("time.sleep") as sleep, contextlib.redirect_stdout(out):
+                    run_cell(lesson[1], ns)
+                    ns.update(MODE="account", RUN_POLLING=True)
+                    run_cell(lesson[2], ns)
+                    run_cell(lesson[4], ns)
+                self.assertEqual(calls.call_count, 1)
+                sleep.assert_not_called()
+                self.assertIn(str(status), out.getvalue())
+                self.assertNotIn("not on the board", out.getvalue())
+                self.assertNotIn(CANARY, out.getvalue())
+
     def test_quickstart_mode_switch_keeps_the_selected_sport(self):
         setup, fetch = cells(ROOT / "01-quickstart.ipynb")[1:3]
         for override in (None, "icehockey_nhl"):
