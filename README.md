@@ -5,6 +5,8 @@ an account. Open a notebook in Colab and choose **Run all**: the default `offlin
 mode runs the local mathematical examples without API calls or key prompts.
 Illustrative calculations are not current market observations.
 
+**[Hit OUT_OF_USAGE_CREDITS on The Odds API?](https://jacobiusmakes.github.io/parlayapi-notebooks/the-odds-api-credits/)** Check whether twelve copies of the same dashboard are paying for the same minute of basketball. [Replay it in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/credit-audit/duplicate-polls.ipynb) without a key.
+
 **Can NBA and NFL odds share 1,000 credits?**
 
 A daily NBA moneyline check and four Sundays of NFL spreads and totals fit with **24 credits left**. Add a 5% retry allowance to each job and you're **26 credits over**. [Run both jobs in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/request-budget/request-budget.ipynb) or [edit the NBA schedule](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/15/6/30/1/h2h) in the browser. Neither example needs an API key.
