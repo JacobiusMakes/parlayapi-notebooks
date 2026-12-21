@@ -1,0 +1,11 @@
+team,opponent,books,best_price_ties,market_clock_span_seconds
+Brooklyn Nets,Portland Trail Blazers,9,2,121
+Charlotte Hornets,Philadelphia 76ers,9,1,121
+Cleveland Cavaliers,New York Knicks,9,1,97
+Denver Nuggets,LA Clippers,9,1,1905
+Indiana Pacers,Los Angeles Lakers,9,2,121
+LA Clippers,Denver Nuggets,9,5,1905
+Los Angeles Lakers,Indiana Pacers,9,1,121
+New York Knicks,Cleveland Cavaliers,9,2,97
+Philadelphia 76ers,Charlotte Hornets,9,3,121
+Portland Trail Blazers,Brooklyn Nets,9,5,121
