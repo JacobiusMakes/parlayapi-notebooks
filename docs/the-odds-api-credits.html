@@ -1,0 +1,71 @@
+---
+layout: null
+title: "The Odds API OUT_OF_USAGE_CREDITS | How to trace duplicate polls"
+permalink: /the-odds-api-credits/
+field_note_updated: "2026-12-21T23:27:10Z"
+description: "Test how 12 NBA dashboard tabs could burn 388,800 credits. Trace x-requests-last in Python and compare the same schedule with a single refresh job."
+---
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Odds API OUT_OF_USAGE_CREDITS? Find the duplicate poll | ParlayAPI</title>
+<meta name="description" content="Replay an NBA dashboard with 12 tabs. Check x-requests-last, identify duplicate polls in Python and budget a single refresh job.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/the-odds-api-credits/">
+<link rel="alternate" type="application/atom+xml" href="../field-notes.atom.xml" title="ParlayAPI Field Notes">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#12221f;background:#faf8f1;font:18px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:840px;padding:0 5% 56px;margin:auto;box-sizing:content-box}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav,footer{padding:20px 0;font-size:15px;border-bottom:1px solid #b7c0b7}nav b{font-size:21px;letter-spacing:-1px}a{color:#00604e;text-underline-offset:4px}a:focus-visible,input:focus-visible{outline:4px solid #e67a35;outline-offset:4px}h1,h2{letter-spacing:-.047em;line-height:1.06;text-wrap:balance}h1{font-size:clamp(38px,6vw,68px);margin:14px 0 22px}h2{font-size:clamp(28px,4vw,39px);margin:44px 0 12px}.tag,small,label{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}.tag{margin:38px 0 0;color:#945026}section{background:#102e2a;color:#faf8f1;border-radius:16px;padding:clamp(18px,4vw,32px);margin:28px 0 18px;font-variant-numeric:tabular-nums}section b{font-size:clamp(22px,4vw,34px);letter-spacing:-1px}input{margin:15px 0;width:100%;height:26px;accent-color:#caff72;cursor:pointer}.bar{height:13px;border-radius:3px;background:#ff9465;margin:5px 0 14px}.green{background:#caff72;width:8.33333%}section p{margin:20px 0 0;border-top:1px solid #48685e;padding-top:14px;color:#caff72}p{max-width:69ch}code{font-size:.93em}pre{background:#e9ebe2;font-size:15px;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid #187862}.button{display:inline-block;background:#12624d;color:white;padding:12px 17px;border-radius:8px;text-decoration:none;font-weight:700}aside{padding:22px;background:#e8efdf;border-radius:12px;margin-top:32px}aside h2{margin-top:0}footer{margin-top:26px;border-top:1px solid #c7cec7;border-bottom:0}small{font-size:12px}@media(max-width:500px){body{font-size:16px}.row{gap:4px}section small{font-size:11px}}
+</style>
+<main>
+<nav><b>ParlayAPI</b><a href="../">All field guides ↗</a></nav>
+<p class="tag">The Odds API &nbsp; / &nbsp; OUT_OF_USAGE_CREDITS</p>
+<h1>How many times did you pay for the same minute of basketball?</h1>
+<p>Your NBA dashboard works beautifully until eleven friends open it too. By the end of the night you’ve used twelve times as many credits. What changed?</p>
+<p>Say you left the refresh timer inside the page and your server forwards every request. Now you’re buying the exact same board once for every open tab.</p>
+<section aria-label="Illustrative monthly credits">
+<div class="row"><label for="tabs">Open tabs</label><b id="count">12</b></div>
+<input id="tabs" type="range" min="1" max="30" value="12" disabled>
+<div class="row"><small>One poll per tab</small><b id="before">388,800</b></div>
+<div class="bar"></div>
+<div class="row"><small>One shared poll</small><b>32,400</b></div>
+<div class="bar green" id="after"></div>
+<p aria-live="polite" id="gap">356,400 credits a month go to duplicate requests.</p>
+</section>
+<noscript>The example shows twelve tabs. Run the notebook to change that number.</noscript>
+<p>Assume every tab polls once a minute for six hours a day, 30 days straight. One region, moneylines, spreads and totals, three credits each time. That’s 60 × 6 × 30 × 3 = <strong>32,400 credits</strong> per independent timer. The example assumes every refresh is billed at that rate.</p>
+<a class="button" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/credit-audit/duplicate-polls.ipynb">Run the Python replay in Colab ↗</a>
+<p>The replay uses made-up responses. It needs no API key.</p>
+<h2>Check the bill before changing the code</h2>
+<p>If The Odds API returns <code>OUT_OF_USAGE_CREDITS</code>, pause retries. You’ve reached the allowance for this month. Fixing duplicate calls can prevent a repeat after your allowance resets or you change plans.</p>
+<p>Look at a successful v4 response you already have. This Python snippet reads only the three usage counters from a <code>requests</code> response. Keep the URL out of logs because it can contain your key.</p>
+<pre><code>for counter in ("last", "used", "remaining"):
+    name = "x-requests-" + counter
+    print(name, response.headers.get(name, "unknown"))</code></pre>
+<p><code>x-requests-last</code> gives you the cost of that call. Count it once per upstream response. Adding up <code>x-requests-used</code> would count earlier calls over and over. Missing headers leave the cost unknown.</p>
+<p>Open a second tab on your own dashboard and watch the outbound request count on your server for a full minute. Does it double? Check for a timer per browser, a scheduler running on each server replica, or a retry loop that never stops. A single timer can still be expensive if it pulls a separate prop board for every game.</p>
+<h2>What I’d change first</h2>
+<p>For identical requests inside a private project, let one worker refresh the board. Have the other readers use that result with the original observation time visible. If a refresh fails, show its age. Only reuse a result when the market, access scope, region and timing requirements all match. Check your provider’s storage and display terms before sharing data.</p>
+<p>For player props, check the event odds route separately. The Odds API charges that route by distinct markets returned and regions. A game lines estimate can miss an entire loop over event IDs.</p>
+<p><a href="https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html">The Odds API error codes</a> · <a href="https://the-odds-api.com/liveapi/guides/v4/">v4 usage rules by endpoint</a></p>
+<aside>
+<h2>Price the single worker on ParlayAPI</h2>
+<p>We publish this guide. Our calculator opens with the same NBA game markets and six-hour schedule. It assumes one worker regardless of the tab count above. Check the books and markets your project needs before switching.</p>
+<a class="button" id="worksheet" href="https://parlay-api.com/playground?sport=basketball_nba&amp;markets=h2h%2Cspreads%2Ctotals&amp;interval=1&amp;hours=6&amp;days=30&amp;live=0&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=duplicate_poll_audit&amp;utm_content=shared_schedule#plan">Check the 32,400-credit schedule ↗</a>
+<p>Already verified coverage? <a id="monthly" href="https://parlay-api.com/signup?tier=pro&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=duplicate_poll_audit&amp;utm_content=pro_monthly">Choose Pro monthly</a> for this workload. See current pricing in the calculator. Allow extra room for retries or other sports.</p>
+</aside>
+<footer><a href="../request-budget/">Budget two sports</a><a href="../first-response-recovery/">Diagnose a failed request</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),slider=el("tabs");
+function draw(){
+  const n=Number(slider.value), fmt=x=>x.toLocaleString('en-US');
+  el('count').textContent=n;
+  el('before').textContent=fmt(n*32400);
+  el('after').style.width=(100/n)+'%';
+  el('gap').textContent=n===1?'One tab, one timer. No duplicates.':fmt((n-1)*32400)+' credits a month go to duplicate requests.';
+}
+slider.addEventListener('input',draw);
+draw();
+slider.disabled=false;
+</script>
+</html>
