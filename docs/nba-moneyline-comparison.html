@@ -1,0 +1,114 @@
+---
+layout: null
+title: "How often did three sportsbooks miss the best NBA moneyline?"
+permalink: /nba-moneyline-comparison/
+field_note_updated: "2026-12-21T18:54:46Z"
+description: "In a five-game NBA snapshot, 357 of 840 three-book comparisons missed the highest recorded payout. Reproduce the count with a ten-row CSV and Python."
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How often did three sportsbooks miss the best NBA moneyline? | ParlayAPI</title>
+<meta name="description" content="In a five-game NBA snapshot, 357 of 840 three-book comparisons missed the highest recorded payout. Reproduce the count with a ten-row CSV and Python.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/nba-moneyline-comparison/">
+<link rel="alternate" type="application/atom+xml" title="ParlayAPI Field Notes" href="../field-notes.atom.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How often did three sportsbooks miss the best NBA moneyline?", "description": "In a five-game NBA snapshot, 357 of 840 three-book comparisons missed the highest recorded payout. Reproduce the count with a ten-row CSV and Python.", "datePublished": "2026-12-21T18:54:46Z", "author": {"@type": "Organization", "name": "ParlayAPI", "url": "https://parlay-api.com/"}, "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/nba-moneyline-comparison/"}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(16px,4vw,40px);max-width:835px;color:#13263b;background:#fcfbf7;font:17px/1.54 system-ui,sans-serif}
+header,footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:1px solid #9caeb2;padding-bottom:12px;font-size:14px}
+a{color:#00605d;text-underline-offset:3px;text-decoration-thickness:1px}
+h1{font:700 clamp(34px,5.7vw,54px)/1.04 Georgia,serif;letter-spacing:-.036em;margin:.6em 0 .3em}
+h2{font:700 26px/1.2 Georgia,serif;margin-top:1.5em}
+p{margin:.7em 0 1em}
+figure{margin:1.2em 0;padding:clamp(10px,3vw,24px);background:white;border:1px solid #d6dbda;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px 0;border-bottom:1px solid #e4e7e7}
+th:first-child{text-align:left}
+td:nth-child(2){width:50%;padding:0 10px}
+td div{height:11px;background:#eaf0ef}
+i{height:100%;display:block;background:#728891}
+tr:nth-child(3) i,tr:nth-child(5) i{background:#007169}
+tr:nth-child(3),tr:nth-child(5){font-weight:750;color:#00605d}
+figcaption{font-size:14px;margin-top:14px;color:#435567}
+pre{background:#13263b;color:#fbfffc;padding:16px;overflow:auto;border-radius:6px;font-size:14px}
+aside{border-left:4px solid #007169;padding:1px 18px;background:#e5f4ef}
+footer{margin:2em 0;border:0;border-top:1px solid #9caeb2;padding:1em 0}
+@media(max-width:540px){body{font-size:16px}td:nth-child(2){width:27%;padding:0 5px}table{font-size:13px}pre{font-size:12px;padding:10px}}
+@media print{body{background:white;padding:0;font-size:11pt}figure,pre,aside{break-inside:avoid;print-color-adjust:exact}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><a href="../"><b>ParlayAPI</b> / Field guides</a><span>NBA research · 21 December 2026</span></header>
+<main>
+<h1>How often did three sportsbooks miss the best NBA moneyline?</h1>
+<p>Imagine your app checks three sportsbooks for a Pacers win. Two of the nine books in our sample tied for the highest payout on Indiana. If your app checked three of the other seven, it missed that price. There were 35 ways to do that out of 84 possible groups.</p>
+<p>We repeated the comparison for both teams in five games. <strong>Three-book groups missed the highest recorded price 42.5% of the time. With five books the share fell to 23.3%.</strong> Those percentages describe one snapshot. They tell you how the choice of sources can change a result.</p>
+<p><a href="../downloads/nba-moneyline-groups.csv" download>Download the 10-row CSV</a> · <a href="#python">Run the Python example</a></p>
+<figure>
+<table aria-label="Groups missing every book tied for the best price">
+<thead><tr><th scope="col">Books</th><th scope="col" aria-label="Miss rate on a scale from zero to 100 percent"></th><th scope="col">Misses / total</th><th scope="col">Rate</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td><div><i style="width:74.4444%"></i></div></td><td>67 / 90</td><td>74.4%</td></tr>
+<tr><th scope="row">2</th><td><div><i style="width:56.1111%"></i></div></td><td>202 / 360</td><td>56.1%</td></tr>
+<tr><th scope="row">3</th><td><div><i style="width:42.5000%"></i></div></td><td>357 / 840</td><td>42.5%</td></tr>
+<tr><th scope="row">4</th><td><div><i style="width:31.9048%"></i></div></td><td>402 / 1,260</td><td>31.9%</td></tr>
+<tr><th scope="row">5</th><td><div><i style="width:23.2540%"></i></div></td><td>293 / 1,260</td><td>23.3%</td></tr>
+<tr><th scope="row">6</th><td><div><i style="width:15.9524%"></i></div></td><td>134 / 840</td><td>16.0%</td></tr>
+<tr><th scope="row">7</th><td><div><i style="width:9.7222%"></i></div></td><td>35 / 360</td><td>9.7%</td></tr>
+<tr><th scope="row">8</th><td><div><i style="width:4.4444%"></i></div></td><td>4 / 90</td><td>4.4%</td></tr>
+<tr><th scope="row">9</th><td><div><i style="width:0.0000%"></i></div></td><td>0 / 10</td><td>0.0%</td></tr>
+</tbody>
+</table>
+<figcaption>Each team gets equal weight. Each group of a given size appears once per team. With all nine books the rate is zero by definition. A better price could exist elsewhere.</figcaption>
+</figure>
+<h2>How much did timing matter?</h2>
+<p>The earliest and latest market timestamps for Denver at the Clippers differed by 31 minutes and 45 seconds. That gap describes clocks on quotes from different sources. It cannot tell us how long a feed took to deliver a change.</p>
+<p>We tried excluding games whose market timestamps spanned more than five minutes. Only that game dropped out. Across the remaining four games, three-book groups missed <b>297 of 672</b> comparisons (44.2%) and five-book groups missed <b>237 of 1,008</b> (23.5%). This is one sensitivity check. We did not independently verify simultaneous availability.</p>
+<h2 id="python">Reproduce the counts</h2>
+<p>Save the CSV beside this script and run it from that folder with Python 3.10 or later. The column <code>best_price_ties</code> counts all books tied at the top, including a sole leader. To count misses, form groups using only the remaining books.</p>
+<pre tabindex="0"><code>import csv
+from math import comb
+
+file = &quot;nba-moneyline-groups.csv&quot;
+with open(file) as f:
+    rows = list(csv.DictReader(f))
+
+def compare(rows, size):
+    missed = total = 0
+    for row in rows:
+        books = int(row[&quot;books&quot;])
+        field = &quot;best_price_ties&quot;
+        ties = int(row[field])
+        other = books - ties
+        missed += comb(other, size)
+        total += comb(books, size)
+    rate = missed / total
+    print(size, missed, total,
+          f&quot;{rate:.1%}&quot;)
+
+for size in (3, 5):
+    compare(rows, size)
+
+span = &quot;market_clock_span_seconds&quot;
+filtered = [
+    r for r in rows
+    if int(r[span]) &lt;= 300
+]
+for size in (3, 5):
+    compare(filtered, size)</code></pre>
+<p>The output gives the group size, misses, comparisons and miss rate. The last two lines use the five-minute cutoff. Change the first pair of group sizes to explore another row in the chart.</p>
+<h2>What we measured</h2>
+<p>ParlayAPI analyzed one <a href="https://parlay-api.com/v1/try/basketball_nba/odds">public NBA preview</a> saved at 15:50 UTC on December 21, 2026. The response changes over time. We selected bet365, BetMGM, BetRivers, Caesars, DraftKings, Fanatics, FanDuel, Hard Rock and Parx. All nine showed both teams in each game. We compared returns on equal stakes for the same event and team before rounding.</p>
+<p>The CSV contains summary counts and timestamp spans. It lets you check the group math without reconstructing individual quotes. The groups overlap. We measured neither real app usage nor bets placed, and these five games cannot establish a league-wide rate. ParlayAPI sells sports data and supplied the underlying sample.</p>
+<aside>
+<h2>Try this on your own board</h2>
+<p>Start with the <a href="../moneyline-coverage/">two-sided coverage check</a>. If you want to save your own snapshots, <a href="https://parlay-api.com/playground?sport=basketball_nba&amp;markets=h2h&amp;interval=1&amp;hours=4&amp;days=20&amp;live=0#project">open the Python starter for NBA moneylines</a>. The full request uses your own key and runs once.</p>
+<p>One US moneyline request each minute for four hours on 20 nights uses <strong>4,800 credits</strong> before retries. That fits the 20,000-credit monthly allowance on Starter. Check which books appear in your games before scheduling repeated calls.</p>
+<p><a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nba_book_sample&amp;utm_content=starter_monthly"><b>Choose Starter monthly</b></a> · <a href="https://parlay-api.com/pricing">Compare plans</a></p>
+</aside>
+</main>
+<footer><a href="../basketball-spread-dataset/">Next exercise · Model NBA margins</a><a href="../field-notes.atom.xml">Subscribe via Atom</a></footer>
+</body>
+</html>

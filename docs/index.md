@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [How often did three books miss the best NBA price?]({{ "/nba-moneyline-comparison/" | relative_url }}) Reproduce a five-game comparison with ten rows and Python.
+
 - [Download 360 fictional basketball games]({{ "/basketball-spread-dataset/" | relative_url }}) Find the two results that flip when a spread moves one point, then train a model in Python.
 
 - [Why a Premier League backtest picked Burnley]({{ "/premier-league-backtest/" | relative_url }}) Switch between the original and corrected dates, then replay 26 matches in Python.
