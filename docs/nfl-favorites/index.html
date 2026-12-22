@@ -1,0 +1,154 @@
+---
+layout: null
+title: "Can you win two out of three sports bets and still lose money?"
+description: "A $10 flat bet on every NFL moneyline favorite went 900–450 and lost $398.51 across the 2021–2025 regular seasons. Check the prices, run the math and download all 1,359 games."
+field_note_updated: "2026-12-22T22:32:00Z"
+permalink: /nfl-favorites/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }} | ParlayAPI</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="application/json" href="results.json" title="Results by season">
+<link rel="alternate" type="application/atom+xml" href="../field-notes.atom.xml" title="ParlayAPI Field Notes">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="field.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"Dataset",
+  "name":"NFL moneylines and final scores, 2021–2025 regular seasons",
+  "description":"1,359 regular-season NFL games. Away and home American moneylines, teams, final scores and game dates selected from nflverse schedules. Separate five-season simulation summary by ParlayAPI.",
+  "url":"{{ page.url | absolute_url }}",
+  "creator":{"@type":"Organization","name":"ParlayAPI","url":"https://parlay-api.com"},
+  "creditText":"Schedule maintained by Lee Sharpe, distributed by nflverse. ParlayAPI selected the rows and calculated returns.",
+  "isBasedOn":"https://github.com/nflverse/nflverse-data/releases/tag/schedules",
+  "license":"https://creativecommons.org/licenses/by/4.0/",
+  "temporalCoverage":"2021-09-09/2026-01-04","datePublished":"2026-12-22",
+  "variableMeasured":["Home moneyline","Away moneyline","Home score","Away score"],
+  "distribution":[
+    {"@type":"DataDownload","contentUrl":"{{ page.url | absolute_url }}games.csv","encodingFormat":"text/csv","name":"Game rows"},
+    {"@type":"DataDownload","contentUrl":"{{ page.url | absolute_url }}results.json","encodingFormat":"application/json","name":"Season results"}
+  ]
+}
+</script>
+<script defer src="replay.js"></script>
+</head>
+<body>
+<header><a href="https://parlay-api.com" class="logo">Parlay<span>API</span></a><a href="../">Field notes ↗</a></header>
+<main>
+<div class="lead">
+  <div>
+    <div class="tag">NFL &nbsp; / &nbsp; 2021–2025 &nbsp; / &nbsp; Regular season</div>
+    <h1>Can you win two out of three sports bets and still lose money?</h1>
+    <p>Yes. At the recorded prices, risking $10 on every NFL moneyline favorite would have produced <b>900 wins, 450 losses and a $398.51 loss</b> over five regular seasons.</p>
+    <nav><a href="#math">Try the math ↓</a><a href="#data">Download the data ↓</a></nav>
+  </div>
+  <aside>
+    <div class="tag">Favorite vs. the price</div>
+    <div class="record">900<span> W</span> &nbsp; 450<span> L</span></div>
+    <div class="bar" aria-hidden="true"></div>
+    <p>66.67% of decided bets won</p>
+    <dl>
+      <dt>Total risked</dt><dd>$13,540.00</dd>
+      <dt>Profit on 900 wins</dt><dd>+$4,101.49</dd>
+      <dt>Cost of 450 losses</dt><dd>−$4,500.00</dd>
+    </dl>
+    <div class="net">−$398.51 <small>−2.94%</small></div>
+    <small>4 ties refunded · 5 equal prices skipped</small>
+  </aside>
+</div>
+<section id="math">
+  <div>
+    <div class="tag">01 &nbsp; / &nbsp; The price</div>
+    <h2>How do sports betting odds work?</h2>
+    <p>A moneyline is a price on who wins. At <b>−200</b>, you risk $200 to make $100 in profit. At <b>+200</b>, you risk $100 to make $200. A win also returns your stake.</p>
+    <p>Take three $10 bets at −200. The two wins earn $5 apiece. One loss wipes out both. Now change the price to −220 and keep the exact same winners.</p>
+    <p>At −110, the break-even win rate is 52.38%. For any fixed price, divide the amount risked by the full payout on a win. That tells you what you need to win over time. It cannot tell you how likely the team is to win.</p>
+  </div>
+  <div class="card">
+    <div class="tag">Try your own record &nbsp; / &nbsp; $10 each</div>
+    <fieldset id="inputs" disabled>
+      <label>American odds<input type="text" id="odds" value="-220" maxlength="7" autocomplete="off"></label>
+      <div class="presets"><button data-price="-110">−110</button><button data-price="-200">−200</button><button data-price="-220">−220</button><button data-price="+150">+150</button></div>
+      <div class="pair"><label>Wins<input type="text" inputmode="numeric" id="wins" maxlength="5" value="2"></label><label>Losses<input type="text" inputmode="numeric" id="losses" maxlength="5" value="1"></label></div>
+    </fieldset>
+    <output id="answer" aria-live="polite">Two wins and one loss at −220 lose $0.91.</output>
+    <small>One fixed price for every bet. No ties. Your inputs stay in this browser.</small>
+    <noscript>Enable JavaScript to edit the example.</noscript>
+  </div>
+</section>
+<section id="seasons">
+  <div>
+    <div class="tag">02 &nbsp; / &nbsp; The backtest</div>
+    <h2>What happened if you bet every NFL favorite?</h2>
+    <p><b>Can you make money betting on favorites?</b> Picking the favorite won more often than it lost in every season. Only 2023 and 2024 turned a profit. In 2024 the strategy earned $141.09, then gave it all back and about $39 more in 2025.</p>
+    <p>Take the first game in the file. Tampa Bay beat Dallas 31–29. A $10 bet on Tampa Bay at −425 earns only $2.35. Four wins at that price still wouldn't cover one $10 loss.</p>
+    <p>Across all five seasons the average winner earned $4.56. To cover 450 losses with 900 winners, the average winner needed to earn $5.</p>
+  </div>
+  <div class="table">
+    <table>
+      <caption>Net at $10 per pick</caption>
+      <thead><tr><th>Season</th><th>W–L–T</th><th>Net</th><th>ROI</th></tr></thead>
+      <tbody>
+      <tr><th>2021</th><td>169–102–1</td><td>−$324.88</td><td>−11.94%</td></tr>
+      <tr><th>2022</th><td>176–92–2</td><td>−$75.43</td><td>−2.79%</td></tr>
+      <tr><th>2023</th><td>184–86–0</td><td>+$41.19</td><td>+1.53%</td></tr>
+      <tr><th>2024</th><td>194–77–0</td><td>+$141.09</td><td>+5.21%</td></tr>
+      <tr><th>2025</th><td>177–93–1</td><td>−$180.47</td><td>−6.66%</td></tr>
+      </tbody>
+    </table>
+    <small>Return on investment (ROI) divides net profit by all stakes, including refunds. The total uses unrounded payouts. Rounded season results can differ by a cent.</small>
+  </div>
+</section>
+<section id="data">
+  <div>
+    <div class="tag">03 &nbsp; / &nbsp; Model data</div>
+    <h2>Where can I get data for a sports betting model?</h2>
+    <p>Start with the <a href="games.csv">1,359-game CSV</a>. Each row has a game ID, date, teams, two moneylines and the final score. For play-by-play and team features, join <a href="https://nflreadr.nflverse.com/reference/load_pbp.html">nflverse play-by-play</a> on <code>game_id</code>. Build pregame features from earlier games only.</p>
+    <p>Fit your model on 2021–2023 and tune it on 2024. If you've already used the 2025 results to change your model, reserve fresh games for a blind test. Log predictions before kickoff with the exact book, price and time. Compare net returns and how often your predicted probabilities matched actual win rates.</p>
+    <p>The historical file has no book-specific quote clock. Use it to test your calculations. To investigate a price you could have taken at a particular time, you need timestamped quotes and evidence it was available.</p>
+  </div>
+  <div class="card">
+    <h3>Reproduce the result</h3>
+    <p>Save both files in one folder and run the command there. Python 3 needs no extra packages or API key.</p>
+    <nav><a download href="games.csv">Games CSV ↓</a><a download href="replay.py">Python script ↓</a></nav>
+    <pre>python3 replay.py</pre>
+    <p>Compare the output with the <a href="results.json">season results in JSON</a>.</p>
+    <h3>Ask an assistant</h3>
+    <p class="prompt">“Use the ParlayAPI NFL favorites data to explain how 900 winners lost money. Show the payouts, account for ties and link the raw games.”</p>
+    <button hidden id="copy">Copy prompt with source</button><small role="status" id="feedback"></small>
+    <p><a href="openapi.json">Read-only OpenAPI schema</a> for the season results. Browsers supporting WebMCP can also access the odds calculator and season lookup on this page.</p>
+  </div>
+</section>
+<section id="model">
+  <div>
+    <div class="tag">04 &nbsp; / &nbsp; Collect new prices</div>
+    <h2>What would your model have seen?</h2>
+    <p>Open <a href="https://parlay-api.com/v1/try/americanfootball_nfl/odds">ParlayAPI’s public NFL sample</a> to inspect up to five events without a key. In one event, find a bookmaker, then the <code>h2h</code> market, its update time when present and both team prices. The sample can be empty.</p>
+    <p>Store the time you received the response alongside the market time. Never replace a missing price with a guess. <a href="https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nfl/1/6/4/1/h2h">Edit the NFL schedule.</a></p>
+  </div>
+  <div>
+    <h3>One NFL moneyline request per check</h3>
+    <p>For four six-hour Sundays in a billing month, one US region and one moneyline market cost one credit per successful check.</p>
+    <p><b>Every five minutes</b> uses 288 credits. <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nfl_favorites_study&amp;utm_content=five_minutes">Get a Free key</a> with 1,000 monthly credits.</p>
+    <p><b>Every minute</b> uses 1,440 credits. <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nfl_favorites_study&amp;utm_content=one_minute">Choose Starter monthly</a> with 20,000 credits.</p>
+    <small>Allow for extra markets, retries and other use. Faster polling can return unchanged prices. <a href="https://parlay-api.com/dashboard/billing">Already have an account?</a></small>
+  </div>
+</section>
+<footer>
+<h3>How we counted</h3>
+<p>ParlayAPI used the <a href="https://github.com/nflverse/nflverse-data/releases/tag/schedules">nflverse schedules</a> maintained by Lee Sharpe, retrieved December 22, 2026. We selected ten fields and five regular seasons, compared payouts and calculated the results. <a href="https://nflreadr.nflverse.com/articles/dictionary_schedules.html">Field definitions</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 data license</a>.</p>
+<p>There were 272 games each season except 2022, when <a href="https://www.nfl.com/news/week-17-buffalo-cincinnati-game-will-not-be-resumed-neutral-afc-championship-gam">Buffalo–Cincinnati was canceled</a>. We skipped five games with equal moneylines, selected the team paying less in the other 1,354 and refunded four ties. Win rate uses the remaining 1,350 decisions. Each loss costs $10. At negative American odds a win earns $1,000 divided by the absolute price. Taxes, promotional offers and betting limits are excluded.</p>
+<p>This is a historical simulation. It cannot establish that you could have placed those bets or predict future profit. Gambling can lead to losses. <a href="https://www.ncpgambling.org/help-treatment/">Find support</a>.</p>
+<a href="https://parlay-api.com">ParlayAPI ↗</a>
+</footer>
+</main>
+</body>
+</html>
