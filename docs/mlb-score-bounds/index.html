@@ -3,7 +3,7 @@ layout: null
 permalink: /mlb-score-bounds/
 title: Three games can flip a baseball forecast verdict
 description: Test the effect of missing scores on a Brier score with 982 baseball games in base R.
-field_note_updated: "2026-12-12T11:48:24Z"
+field_note_updated: "2026-12-22T12:51:24Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -30,6 +30,7 @@ table{width:100%;font-size:.96rem;border-collapse:collapse;font-variant-numeric:
 code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}pre{background:#e7ede4;padding:1rem;border-radius:.6rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
 .links{justify-content:flex-start}.button{background:var(--teal);color:white;padding:.65em 1em;display:inline-block;border-radius:.45rem;font-weight:650;text-decoration:none;font-size:.98rem}.button:hover{background:var(--ink);color:white}
 aside{border-left:4px solid var(--teal);padding:0 0 0 1rem}footer{margin:2.1rem auto;border-top:1px solid var(--rim);padding-top:1rem;padding-bottom:2rem}
+summary{cursor:pointer;color:var(--teal);text-decoration:underline;text-underline-offset:.2em}details{padding-block:.6rem}summary:focus-visible{outline:3px solid #db6304;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -85,16 +86,44 @@ total &lt;- sum(loss) + sum(graded)
 <pre><code>Rscript score-bounds.R</code></pre>
 <p class="fine">Data from <a href="https://ndhorizon.com/">Leo by New Dawn Horizon, ndhorizon.com</a>. <a href="https://huggingface.co/datasets/flychico/leo-graded-predictions-2026">Leo Graded Sports Predictions 2026</a>, revision e8fec749, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We selected the single-ID games and calculated the scores and hypothetical scenarios above. The original file is unchanged.</p>
 <aside>
-<h2>Building your own game log?</h2>
-<p>Open <a href="https://parlay-api.com/try?sport=baseball_mlb">ParlayAPI’s MLB preview</a>. Save the event ID, teams, start time and the time you saw the price. Keep your model probability and the eventual final score in separate fields. A blank result can then stay blank until you verify it.</p>
-<p class="fine">The MLB preview can be empty in the offseason. The audit above still runs for free.</p>
-<p>In R, pass <code>baseball_mlb</code> to <a href="https://jacobiusmakes.github.io/parlayapiR/reference/pa_odds.html"><code>pa_odds</code></a> with your API key configured. One request covers the league, so you can save a snapshot for every game returned.</p>
-<p>What would a month of snapshots cost? Say you check US moneylines for six hours a day on 20 game days. At one credit per request, before retries, the timing matters.</p>
+<h2 id="game-log">What if your benchmark is a sportsbook?</h2>
+<p>The Comets play the Owls twice on Friday. A sportsbook quotes the Owls at 1.80 and the Comets at 2.10 for the opener. For the night game you only have the Owls price. Joining on team names and date could put the opener’s prices on both games.</p>
+<div class="links"><a class="button" id="browser-demo" href="https://webr.r-wasm.org/latest/#code=eNp9V2uP2zYW%2FSuM00HlrS0%2F2qTFoPNhkN3sBpvNLJIJsK09MGiJttiRSIWk4nHS%2FPc9l6QediYdBI50eXmf5z60%2BjxSvBKjy9Ee%2F01LvU%2FfjiajmrsCtFmhKzE7iO2mscLMTliceHBgecqu2ZZbseVlyXLdbEtRCJ4Lw6TyB%2Bwt%2Byld%2FJCyt41SUu2ZK6RlO1kKBqGWKc2UcAdt7idr9ZTxLNONckwbVvPsnu%2BFTdkrxzIjuAM7VxA8rUSlzZGJB17VpZhAwkdo5F5sSmJuaie14mUnTyrrTJMR1V6ywrnaXs5mf%2FBMb2VjK34PPXvpimabSj2ruSn5kddyqrQTW63v7awqt1ObaSOmW0jM7expG4%2B1IpX%2FFqIm82AK9Bl98E%2FsUODH%2B0xiWC5z9b1jtqnr8sjgN6LAETRWG5nBBpL0xntjm6110jVO4LpgGj%2BGOcGr721gphhx9qGBhWxndAXlgYkUQVCllTiWUolNzaVhv07ZrlE%2BAon3aOIZJ4ySPGH8wI9j9nmtGKuktZQp3MiSN9cbhL7cTFj7NCYeuWPJE2nTnDue7gwiEYSOx8wI1xiVRCmee0uyDoXMisC1Wq1H9%2BK4Ht3dsasrb0cntRRq78A3Zk%2Bu2OL1o%2FIqbu6FsyS1kxdpJHO12t7dfcPKyPa4nVVvZ%2BQ7s3Q9KpbFenRubPVXxlqZC2%2FqQKRuXIawR2urb1rr747Zn38yBUS1r9C1fFyXVLl4CLocnMiSQXInwRJSTzVPqv2dACbc6Y49hc5bq7g6vrlOvHBvDFmpmkqAL%2FHMnhqDEQneSJBJBv1BhvduJ5V0InL5e3QSjUAQH8%2BMP195C2DVFyo5Kr8Nyu8M2dzkLbL1Fm3ro8g33EVoW6druUOdJLAkK7jhmRPGgxLxaaFHb5TtxetJcJW3HOoTXUqckdXBBuJ40noY%2FqRCDUpnk4H2CYDz35t3r%2F6XOYCnU3RiX9TXR2h42gEOKVJOZrxsPS2ldcl4HP0DhIW16JrJenSLrmHEh0ZYFyMqcvZJGB1aFPrqGx3bDjsIQ8xob7nI0whw1iZiAMhgyRf62UlR5jZ0ifVI5usRuWlrbdzGlwy9EvI21LXCK8Exvn67jcCvgDKP%2Be69DfMTjBogO6gnoaikSqgMgiXBmkiUGWrqBhU2ZhdSXTDCvI3S%2BnARIGD9eyUeagEs5MxzpOxFIbJ733mNgE8Kk2wrdmj%2FjNe1UDk1SAAXnV3t24CFsKAtB%2BNoBAYrO3UPoWVBw2rlj0KNfROYDwDLk1B99Eien0LwAb70unspxOn1fNclJPSvdlhvMM88Fkn835u6BKjgfrwk83NY9wK7HFKJB1KX5XFfrB4ZLvnIadIlVnzYAPXJIKXQ3ZWt7PF7MrWiyj6dq5W8u2vr%2B8weHE3ODQIthAe1GxvWMkYMg1abipfyU5iwNIwl9gkJENRGb%2FlWltJJOII8gkBxhK3MaWKXNKGrNAgKpWabEosGdpTY6QEYlRX0DOXagb5vkFjlBDQcgtCo5egFkScUtQWbxRiuJmzhEUIOfXW09EfntbP6i9oYx9ixMHTPctw3TIwnsOwoPu68kV38Nr2ophf57cW%2FLi%2F%2Bc3lx8%2B7H36nq3CdGAHt%2F%2B4JwdSbZJykXmUTAwTbwLkynx86Wd%2BdSQlw3Pk5XIVwz5mcc%2B6EdcpXORdmydNvLY%2BYckEzPIpGSvTDYcbAkop7ttX2J%2BtPG4vzl9et3%2FxjHmfOUvZRZXC3j9knoIPgo9FnkNcSM6R32143Oc5ukaYpRhKdNPKMoRXcRKb%2Fy%2FRPZ8wAsuF%2BJ41Los%2B7jkbJbLLxG1CXPqPW0jgFjJVbNA1ZXtkx%2FmkNatGvj8zycjT7OcTp%2FPtlMBhCiNgkLqaW%2FQJBooaKk3xxK69tFGNTE0ItDGtNf5uPz1Wwg1befdntCNOL6A9qrxE%2BwsNkEEY%2Fcs94lutrK7252C13IEW0F59r9pMmjVzm%2BHaaL4JV%2FXnq%2FBm3yqy45aSswtD1i6GPTt8OrLk7%2BwknpReXL%2BfL5dP7zdDG%2FXfx8OZ%2Fj3%2B%2FBlMHJ8sfuJNRR3%2F56t4dZTpbpYg4fTmjduk6BGfewiBtTuz0lPmCTkxhzm8Zt5cRktngWDPuq2iEeQFC9VRC8Gm4Fw%2FIfLAYnlEFxU6Mah3p7UXC1Dw3aZoXIG5QFOrDfb9lRN4a66B8Y3Sm7UZjRsixRhe%2Ff9YMkjASSVePjKKO5ToXO0c1phrvweYWZTq%2BVVPTFxVXuh2lNtDj3iQ2Dn76sPFNcfRbPJuxZF4AB6qirmI%2FIQMt%2BFaUj2viczaVH8XLO%2FsYygSGg9slzPD%2Bfo6dFRp%2B70Ze7%2FwNGWTKE&amp;jz">Run in your browser</a><a id="game-script" href="game-log.R" download>Download the doubleheader example</a></div>
+<p>In the browser editor, press <strong>Run</strong>. Both games are fictional. You need no account or key. For offline use, save the file in your working directory and run this in R 4.1 or later.</p>
+<pre><code>source("game-log.R")
+example_log[c("id", "market_home")]</code></pre>
+<p>The first row gives the Owls <strong>53.85%</strong> after dividing their implied probability by the sum for both sides. The second stays <code>NA</code>. Replace <code>example_book(NA_real_)</code> with <code>example_book(2.40)</code> and run it again. Only game two should change, to <strong>57.14%</strong>.</p>
+<details id="mlb-account">
+<summary><strong>Use one MLB board from your account</strong></summary>
+<p>Open <a href="https://parlay-api.com/try?sport=baseball_mlb">ParlayAPI’s MLB preview</a> to check for games. It can be empty in the offseason. The example above works year-round.</p>
+<p>Keep credentials out of the browser demo. On your own computer, <a href="https://github.com/JacobiusMakes/parlayapiR#installation">install parlayapiR</a>, set <code>PARLAY_API_KEY</code> in your private <code>~/.Renviron</code> and restart R. Keep the key out of the script. Run <code>source("game-log.R")</code> again after restarting. The next block makes one metered <a href="https://jacobiusmakes.github.io/parlayapiR/reference/pa_odds.html"><code>pa_odds</code></a> call for US moneylines. The client can retry a transient failure.</p>
+<pre><code id="account-code">snapshot &lt;- NULL
+snapshot &lt;- local({
+  if (!nzchar(trimws(Sys.getenv("PARLAY_API_KEY")))) {
+    stop("Set PARLAY_API_KEY and restart R first.")
+  }
+  board &lt;- parlayapiR::pa_odds(
+    "baseball_mlb", regions = "us", markets = "h2h",
+    odds_format = "decimal", sandbox = FALSE
+  )
+  list(board = board, observed = Sys.time())
+})</code></pre>
+<p>Run the first block below to list the books in the response. Then replace <code>sample</code> with one of those keys in the second block. Change books without fetching again.</p>
+<pre><code id="books-code">if (is.data.frame(snapshot$board)) {
+  print(unique(unlist(lapply(snapshot$board$bookmakers,
+    function(b) if (is.data.frame(b)) b$key))))
+}</code></pre>
+<pre><code id="log-code">log_rows &lt;- NULL
+log_rows &lt;- game_log(snapshot$board, "sample", snapshot$observed)
+print(log_rows)</code></pre>
+<p>To keep the original prices and response time, save <code>snapshot</code> privately with <code>saveRDS()</code> under a fresh filename. The time records when R finished reading the response. Check it against scheduled start and any available market timestamps before treating a row as pregame. Keep your own forecast time and probability separate, then fill in the result only after checking the event ID. The script leaves the price pair blank when it cannot match both sides at the selected book.</p>
+</details>
+<p>What would a month of snapshots cost? The last two rows printed by the script cover six hours of US moneylines on 20 game days. Count one billable request per check, starting at the first minute and stopping before the end. Each costs one credit. Retries and other calls can add to the total.</p>
 <ul>
 <li><strong>Every 15 minutes</strong> takes 480 credits. That fits the 1,000 included on Free.</li>
 <li><strong>Every 5 minutes</strong> takes 1,440 credits. That fits the 20,000 on Starter.</li>
 </ul>
-<p class="fine">Check coverage before paying. This example covers one market in one region for internal research. See <a href="https://parlay-api.com/pricing">current prices and usage rights</a>.</p>
+<p class="fine">Five-minute checks give you 48 more snapshots per day. Prices can stay the same across checks. Check coverage for the games you need. This example covers one market in one region for internal research. See <a href="https://parlay-api.com/pricing">current prices and usage rights</a>.</p>
 <div class="links"><a class="button" id="signup" href="https://parlay-api.com/signup?utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=mlb_score_bounds&amp;utm_content=game_log">Get a free API key</a><a id="starter-monthly" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github&amp;utm_medium=field_guide&amp;utm_campaign=mlb_score_bounds&amp;utm_content=monthly_starter">Sign up for Starter monthly</a></div>
 </aside>
 </main>
