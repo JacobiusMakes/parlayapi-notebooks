@@ -1,0 +1,134 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ParlayAPI NFL favorites study",
+    "version": "1.0.0",
+    "description": "Five NFL regular seasons of realized scores and recorded moneylines. Read-only historical simulation with $10 risked per favorite."
+  },
+  "servers": [
+    {
+      "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites"
+    }
+  ],
+  "paths": {
+    "/results.json": {
+      "get": {
+        "operationId": "readNflFavoritesStudy",
+        "summary": "Compare NFL favorite win rates and returns from 2021 to 2025",
+        "description": "Returns all five season records and the aggregate, methods, limitations and source links. No credentials needed.",
+        "responses": {
+          "200": {
+            "description": "Simulated record using nflverse schedules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "all": {
+                      "$ref": "#/components/schemas/Record"
+                    },
+                    "seasons": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Record"
+                      }
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "rules": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "source_url": {
+                      "type": "string"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "guide": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "all",
+                    "seasons",
+                    "scope",
+                    "rules",
+                    "source",
+                    "source_url",
+                    "license",
+                    "guide",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Record": {
+        "type": "object",
+        "properties": {
+          "season": {
+            "type": "string"
+          },
+          "games": {
+            "type": "integer"
+          },
+          "bets": {
+            "type": "integer"
+          },
+          "wins": {
+            "type": "integer"
+          },
+          "losses": {
+            "type": "integer"
+          },
+          "pushes": {
+            "type": "integer"
+          },
+          "skipped": {
+            "type": "integer"
+          },
+          "decided_win_pct": {
+            "type": "number"
+          },
+          "net_units": {
+            "type": "number"
+          },
+          "net_usd_at_10": {
+            "type": "number"
+          },
+          "roi_pct": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "season",
+          "games",
+          "bets",
+          "wins",
+          "losses",
+          "pushes",
+          "skipped",
+          "decided_win_pct",
+          "net_units",
+          "net_usd_at_10",
+          "roi_pct"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

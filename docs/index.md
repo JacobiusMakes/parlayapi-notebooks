@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+- [Can you win two out of three sports bets and still lose money?]({{ "/nfl-favorites/" | relative_url }}) Replay five NFL seasons, edit the price and download 1,359 games with moneylines and scores.
+
 - [Where did my odds API credits go?]({{ "/the-odds-api-credits/" | relative_url }}) Change the number of open tabs and replay duplicate polls in Python.
 
 - [How often did three books miss the best NBA price?]({{ "/nba-moneyline-comparison/" | relative_url }}) Reproduce a five-game comparison with ten rows and Python.

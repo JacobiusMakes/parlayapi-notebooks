@@ -1,0 +1,89 @@
+{
+  "all": {
+    "season": "2021-2025",
+    "games": 1359,
+    "bets": 1354,
+    "wins": 900,
+    "losses": 450,
+    "pushes": 4,
+    "skipped": 5,
+    "decided_win_pct": 66.67,
+    "net_units": -39.850601,
+    "net_usd_at_10": -398.51,
+    "roi_pct": -2.94
+  },
+  "seasons": [
+    {
+      "season": "2021",
+      "games": 272,
+      "bets": 272,
+      "wins": 169,
+      "losses": 102,
+      "pushes": 1,
+      "skipped": 0,
+      "decided_win_pct": 62.36,
+      "net_units": -32.487705,
+      "net_usd_at_10": -324.88,
+      "roi_pct": -11.94
+    },
+    {
+      "season": "2022",
+      "games": 271,
+      "bets": 270,
+      "wins": 176,
+      "losses": 92,
+      "pushes": 2,
+      "skipped": 1,
+      "decided_win_pct": 65.67,
+      "net_units": -7.543015,
+      "net_usd_at_10": -75.43,
+      "roi_pct": -2.79
+    },
+    {
+      "season": "2023",
+      "games": 272,
+      "bets": 270,
+      "wins": 184,
+      "losses": 86,
+      "pushes": 0,
+      "skipped": 2,
+      "decided_win_pct": 68.15,
+      "net_units": 4.118753,
+      "net_usd_at_10": 41.19,
+      "roi_pct": 1.53
+    },
+    {
+      "season": "2024",
+      "games": 272,
+      "bets": 271,
+      "wins": 194,
+      "losses": 77,
+      "pushes": 0,
+      "skipped": 1,
+      "decided_win_pct": 71.59,
+      "net_units": 14.108509,
+      "net_usd_at_10": 141.09,
+      "roi_pct": 5.21
+    },
+    {
+      "season": "2025",
+      "games": 272,
+      "bets": 271,
+      "wins": 177,
+      "losses": 93,
+      "pushes": 1,
+      "skipped": 1,
+      "decided_win_pct": 65.56,
+      "net_units": -18.047143,
+      "net_usd_at_10": -180.47,
+      "roi_pct": -6.66
+    }
+  ],
+  "scope": "NFL regular seasons only. Historical simulation by ParlayAPI. No evidence of fillable odds or future returns.",
+  "rules": "One unit risked on the shorter moneyline. Skip equal payouts. Refund ties. Win percentage excludes pushes. ROI divides unrounded net by all units risked including pushes.",
+  "source": "Lee Sharpe / nflverse schedules, retrieved 2026-12-22. CC BY 4.0. Selected and grouped by ParlayAPI.",
+  "source_url": "https://github.com/nflverse/nflverse-data/releases/tag/schedules",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "guide": "https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/",
+  "data": "https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/games.csv"
+}
