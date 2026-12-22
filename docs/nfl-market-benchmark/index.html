@@ -1,0 +1,136 @@
+---
+layout: null
+title: "When an NFL model disagrees with the market, who wins?"
+description: "An NFL model picked the opposite winner from the moneyline favorite in 200 games. The favorite won 118, yet both sides lost money in a flat-stake replay. Download the forecasts and run the Python notebook."
+permalink: /nfl-market-benchmark/
+field_note_updated: "2026-12-22T23:10:00Z"
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When an NFL model disagrees with the market, who wins? | ParlayAPI</title>
+<meta name="description" content="An NFL model picked the opposite winner from the moneyline favorite in 200 games. The favorite won 118, yet both sides lost money in a flat-stake replay. Download the forecasts and run the Python notebook.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/">
+<link rel="alternate" type="application/atom+xml" href="../field-notes.atom.xml" title="ParlayAPI Field Notes">
+<meta property="og:type" content="article"><meta property="og:url" content="https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/">
+<meta property="og:title" content="When an NFL model disagrees with the market, who wins?"><meta property="og:description" content="An NFL model picked the opposite winner from the moneyline favorite in 200 games. The favorite won 118, yet both sides lost money in a flat-stake replay. Download the forecasts and run the Python notebook.">
+<link rel="stylesheet" href="../nfl-favorites/field.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "ParlayAPI NFL forecast disagreement benchmark, 2022 to 2025",
+  "version": "1.0.0",
+  "description": "An NFL model picked the opposite winner from the moneyline favorite in 200 games. The favorite won 118, yet both sides lost money in a flat-stake replay. Download the forecasts and run the Python notebook.",
+  "url": "https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/",
+  "creator": {
+    "@type": "Organization",
+    "name": "ParlayAPI",
+    "url": "https://parlay-api.com"
+  },
+  "creditText": "Derived by ParlayAPI from Lee Sharpe's schedules via nflverse.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isBasedOn": "https://github.com/nflverse/nflverse-data/releases/tag/schedules",
+  "datePublished": "2026-12-22",
+  "temporalCoverage": "2021-09-09/2026-01-04",
+  "measurementTechnique": "Expanding-window logistic regression on pre-week Elo differences and a two-outcome normalized market benchmark.",
+  "variableMeasured": [
+    "Home win probability",
+    "Actual home win",
+    "Simulated net USD"
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "name": "All 1,084 paired forecasts",
+      "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/forecasts.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "name": "The 200 opposite picks",
+      "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/disagreements.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "name": "Training rows 2021 to 2024",
+      "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/train.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "name": "Test rows 2025",
+      "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/test.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "name": "Season scores for four methods",
+      "contentUrl": "https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/scores.csv"
+    }
+  ]
+}</script>
+<style>
+.bar{background:linear-gradient(90deg,var(--lime) 59%,#ff936e 59%)}
+a,code{overflow-wrap:anywhere}.lead>*,section>*{min-width:0}.tag{letter-spacing:.04em}
+.live{border-radius:7px;background:var(--ink);color:white;text-decoration:none;padding:.69rem .95rem}.live:hover{background:#145953}
+dd{margin:0}dl{grid-template-columns:minmax(0,1fr) auto;gap:.65rem}
+.chart{font-variant-numeric:tabular-nums;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.5rem 1rem;align-items:baseline}
+.chart b{color:var(--leaf)}.chart span{text-align:right}.chart strong,.chart span{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.kick{background:#e3efdd;padding:1.1rem;border-radius:.65rem}
+@media(max-width:420px){.chart{font-size:.86rem;gap:.4rem}.card{padding:.85rem}h1{font-size:2.17rem}}
+</style></head><body>
+<header><a class="logo" href="../">Parlay<span>API</span></a><nav><a href="#data">Dataset</a><a href="#method">Methods</a><a href="#collect">Get odds</a></nav></header>
+<main>
+<div class="lead"><div><div class="tag">NFL / Research note 01 / 2022 to 2025</div>
+<h1>When an NFL model disagrees with the market, who wins?</h1>
+<p>The market went 118 for 200. A simulated $10 on the favorite each time still lost <strong>$47.31</strong>. Taking the model’s side lost $72.60. Then we took out the last week of the regular season and the order flipped.</p>
+<nav><a class="live" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/nfl-market-benchmark/market-vs-model.ipynb">Run in Colab ↗</a><a download href="disagreements.csv">200 games ↓</a></nav></div>
+<aside><div class="tag">Opposite picks / 200 games</div>
+<div class="record">118 <span>Market</span> &nbsp; 82 <span>Model</span></div>
+<div class="bar" aria-hidden="true"></div>
+<p>59% picked correctly by the market and 41% by the model.</p>
+<dl><dt>Simulated stake per method</dt><dd>$2,000</dd><dt>Market return on stake</dt><dd>−2.37%</dd><dt>Model return on stake</dt><dd>−3.63%</dd></dl>
+<small>Regular seasons only. Both methods risked the same amount on each game, at the archived prices.</small></aside>
+</div>
+<section><div><div class="tag">The biggest disagreement</div>
+<h2>Denver won 38 to 0. What did the model miss?</h2>
+<p>Before the final week of the 2024 season, our results-only model gave Denver <strong>30.3%</strong> against Kansas City. The archived prices of −485 and +370 put Denver at <strong>79.6%</strong> after removing the margin.</p>
+<p>Kansas City had secured the AFC’s top seed and <a href="https://www.chiefs.com/news/chiefs-fall-to-broncos-in-regular-season-finale-">rested several key players</a>. Our model knew who won earlier games. It had no idea who would suit up.</p>
+<p>The 49.3 percentage point gap was the largest among the opposite picks. The archive has no exact quote clock, so we cannot tell when the price reflected that news.</p></div>
+<div class="card"><h3>What if we skip Week 18?</h3><p>Fifteen of the 200 disagreements came in Week 18. Just those 15 changed which method lost less.</p>
+<div class="chart"><b>Sample</b><b>Market</b><b>Model</b>
+<strong>All 200</strong><span>−$47.31</span><span>−$72.60</span>
+<strong>15 finales</strong><span>+$14.72</span><span>−$49.10</span>
+<strong>Other 185</strong><span>−$62.03</span><span>−$23.50</span></div>
+<p>Across the other 185 games, the model picked only 78 winners. Its larger payouts made up much of the difference.</p>
+<small>We chose this comparison after seeing Denver’s result. It is an exploratory check. Testing a rule built from it requires new games.</small></div></section>
+<section id="data"><div><div class="tag">Download / version 1.0.0</div>
+<h2>Try your own model</h2><p>Open the <a href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/nfl-market-benchmark/market-vs-model.ipynb">notebook</a>, choose Run all, then change <code>last_week</code> from 18 to 17. You can replace the example forecasts with your own 2025 home win probabilities. No key or package installs required.</p>
+<p><a href="forecasts.csv">1,084 forecast pairs</a> include every decided game from the four evaluation seasons, with model and market probabilities. <a href="disagreements.csv">200 opposite picks</a> add each method’s simulated net dollars.</p>
+<p><a href="train.csv">Training CSV</a> and <a href="test.csv">test CSV</a> contain the pre-week rating difference, game identifier, season, week and outcome. Use only the rating difference as a feature. Train on 2021 to 2024 and test on 2025.</p>
+<nav><a href="https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/nfl-market-benchmark">Code and data dictionary ↗</a><a href="scores.csv">Season scores ↓</a></nav></div>
+<div class="card"><h3>How good were the probabilities?</h3>
+<p>On all decisions the market had the smaller Brier score every year. The score averages the squared difference between the predicted home win probability and the actual outcome, coded 1 or 0.</p>
+<div class="chart"><b>Season</b><b>Market</b><b>Model</b>
+<strong>2022</strong><span>0.2108</span><span>0.2320</span>
+<strong>2023</strong><span>0.2187</span><span>0.2358</span>
+<strong>2024</strong><span>0.2002</span><span>0.2152</span>
+<strong>2025</strong><span>0.2121</span><span>0.2256</span></div>
+<p><b>732 vs. 698</b> winners in 1,084 games. The full scorecard picks home at exactly 50%. Our disagreement test excludes the five games with an even market and the 879 where both picked the same team.</p></div></section>
+<section id="collect"><div><div class="tag">A forward test</div><h2>What was the price when you made your pick?</h2>
+<p>Save a prediction before kickoff, then record which prices were available at that moment. <a href="https://parlay-api.com/v1/try/americanfootball_nfl/odds">Open ParlayAPI’s public NFL JSON</a>. Look for one event, one bookmaker, the <code>h2h</code> market, both outcomes and the market clock if supplied. Save your own receipt time separately.</p>
+<p>The preview returns up to five events and may be empty. Keep missing observations in your log. Never fill an earlier gap with a later price.</p></div>
+<div class="card"><h3>Price a private NFL project</h3>
+<p>One sport, one US region and one moneyline market at one credit per successful check. Four six-hour sessions each month give these estimates.</p>
+<p><b>Every five minutes</b> uses 288 credits. <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nfl_disagreement_v1&amp;utm_content=study_free">Get a Free key</a> with 1,000 monthly credits.</p>
+<p><b>Every minute</b> uses 1,440 credits. <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nfl_disagreement_v1&amp;utm_content=study_starter">Choose Starter monthly</a> with 20,000 credits.</p>
+<small>Allow for retries, other usage and additional markets. <a href="https://parlay-api.com/pricing">Check coverage, terms and current pricing</a>.</small></div></section>
+<footer id="method"><h3>Method and limitations</h3>
+<p>ParlayAPI selected 1,359 regular-season games from the <a href="../nfl-favorites/games.csv">five-season source file</a>. The schedule comes from Lee Sharpe via <a href="https://github.com/nflverse/nflverse-data/releases/tag/schedules">nflverse</a>, retrieved December 22, 2026. The selected data and derived tables are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>We began in 2021 with equal ratings. Each season’s logistic regression used only earlier seasons. Each week’s ratings used only earlier weeks. Ties updated ratings but were excluded from scoring. The market estimate divides the home side’s inverse decimal price by the sum for both sides. See the <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/nfl-market-benchmark/STUDY.md">model specification</a>.</p>
+<p>To simulate a decision we risked $10 at the archived American price, so a wrong pick cost $10 and a correct pick at −200 earned $5. Net amounts are summed before rounding. Prices lack book and capture identifiers. The archive cannot establish a fill at a specific time. No wagers were placed.</p>
+<p><a href="https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf">Gneiting and Raftery</a> explain proper scoring rules. <a href="https://arxiv.org/abs/2303.06021">Walsh and Joshi</a> examine calibration in basketball. Our NFL exercise is a retrospective analysis by a data vendor and has not been peer reviewed.</p>
+<p>ParlayAPI Research (2026). <em>NFL forecast disagreement benchmark, 2022 to 2025</em>, v1.0.0. <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/nfl-market-benchmark/CITATION.cff">Citation file</a>.</p>
+<a href="../nfl-favorites/">Return to the NFL favorites replay</a></footer></main></body></html>

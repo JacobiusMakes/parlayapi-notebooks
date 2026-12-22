@@ -5,6 +5,8 @@ an account. Open a notebook in Colab and choose **Run all**: the default `offlin
 mode runs the local mathematical examples without API calls or key prompts.
 Illustrative calculations are not current market observations.
 
+**[What happens when the model picks the underdog?](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/) See the 200 games an NFL model called differently from the market, then [change the test in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/nfl-market-benchmark/market-vs-model.ipynb).
+
 **[Why did 900 winning NFL picks lose $398.51?](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/)** Replay five regular seasons at $10 per favorite. Change the price in your browser or download the [game rows](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/games.csv) and [Python script](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/replay.py). A [read-only OpenAPI definition](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/openapi.json) returns the season records, sources and calculation rules.
 
 **[Hit OUT_OF_USAGE_CREDITS on The Odds API?](https://jacobiusmakes.github.io/parlayapi-notebooks/the-odds-api-credits/)** Check whether twelve copies of the same dashboard are paying for the same minute of basketball. [Replay it in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/credit-audit/duplicate-polls.ipynb) without a key.
