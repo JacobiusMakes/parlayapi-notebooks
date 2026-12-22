@@ -48,7 +48,7 @@ field_note_updated: "2026-12-05T02:44:29+00:00"
 <main>
   <header class="mast"><a href="https://jacobiusmakes.github.io/parlayapi-notebooks/">ParlayAPI / Field Notes</a><span>Italian football · 2024/25</span></header>
   <section class="opening">
-    <div><h1>The missing draw.</h1><p class="intro">Genoa scored twice on opening day. So did Inter. A feed with a price for each team to win would leave this finish uncovered.</p><a class="jump" href="#boards">Try the three price boards ↓</a></div>
+    <div><h1>The missing draw.</h1><p class="intro">Genoa scored twice on opening day. So did Inter. A feed with a price for each team to win would leave this finish uncovered.</p><a class="jump" href="#boards">Try the three price boards ↓</a> <a class="jump" href="#serie-a-python">Check a draw in Python ↓</a></div>
     <div class="scoreboard" aria-label="Genoa two, Inter two, full time">
       <div class="stadium"><span>Serie A · Matchday 1</span><span>17 Aug 2024</span></div>
       <div class="score"><span>2</span><b>–</b><span>2</span></div>
@@ -130,6 +130,28 @@ field_note_updated: "2026-12-05T02:44:29+00:00"
     <p><a href="https://github.com/JacobiusMakes/parlayapi-arb-scanner/releases/download/book-selection-v1.1/book-selection-kit.zip">Download the Python replay kit (ZIP)</a>. Extract it, then run the same board locally with your own selection.</p>
     <pre><code id="replay-command">uv run arb_scanner.py seriea --input examples/soccer.json --books north,south,west --odds-format decimal</code></pre>
     <p>Ready to evaluate a real response? <a id="exercise-signup" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=interactive_lesson&amp;utm_campaign=filtered_soccer_board">Create a ParlayAPI account</a> and check your plan’s coverage and request costs before fetching odds. The exercise above works without an account.</p>
+  </section>
+  <section id="serie-a-python" aria-labelledby="python-title">
+    <h2 id="python-title">Which book actually priced the draw?</h2>
+    <p>Take the fictional Riva FC match above. Both books show +120 on each team. Only the first offers +300 on the draw. If your model treats the other book as a complete market, it drops one way the match can end.</p>
+    <p><a href="../league-check/check_board.py" download="check_board.py">Download the Python checker</a> and run it in that folder with Python 3.9 or newer. The first command works offline. Look for <strong>1 of 2</strong>. In the Serie A branch of <code>practice()</code>, change the last <code>[a, b]</code> on the <code>complete, incomplete</code> line to <code>[a, {"name": "Draw", "price": 300}, b]</code>. Run it again to see <strong>2 of 2</strong>.</p>
+    <pre><code>python3 check_board.py seriea</code></pre>
+    <p>The next command checks the Serie A archive without a key. It reports the row count and date range. A row can contain only a score, so check actual prices separately.</p>
+    <pre><code>python3 check_board.py seriea --archive</code></pre>
+    <details><summary>Check a current Serie A response with one metered request</summary>
+      <p>On your own computer, <a href="https://parlay-api.com/getting-started">set PARLAY_API_KEY privately</a>. The command requests pregame moneylines for <code>soccer_italy_serie_a</code> in the US region. It checks each book’s market separately for two team prices and one draw price. Book coverage varies. A complete set can still be stale.</p>
+      <pre><code>python3 check_board.py seriea --odds</code></pre>
+      <p>If the response has no events, you have no prices to compare on that request. An HTTP error leaves the count unknown. The script stops after one request.</p>
+    </details>
+    <h3>How often could you check two leagues?</h3>
+    <p>Say you follow Serie A and <a href="../ligue-1-odds-api/#run">Ligue 1</a> for four hours on 12 matchdays in one month. Each league needs its own request. One billable market in one region costs <a href="https://parlay-api.com/docs#credits">one credit</a>, even when several games share the response.</p>
+    <div class="matchday-plans">
+      <div><strong>Every 6 minutes</strong><p>40 checks per league each day. Both leagues use 960 credits, leaving 40 of the 1,000 on Free.</p>
+        <a id="two-league-free" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=two_league_draws&amp;utm_content=six_minutes">Start with Free</a></div>
+      <div><strong>Every 5 minutes</strong><p>48 checks per league each day. Both leagues use 1,152 credits. Starter includes 20,000 for $5 a month.</p>
+        <a id="two-league-starter" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=two_league_draws&amp;utm_content=five_minutes">Choose Starter monthly</a></div>
+    </div>
+    <p class="source">Serie A alone uses 576 credits at five minutes. These estimates assume every check is billable, with no retries or other usage. Checking more often can return the same price. <a href="https://parlay-api.com/pricing">Compare plans</a> or <a href="https://parlay-api.com/dashboard/billing">manage an existing plan</a>.</p>
   </section>
   <section aria-labelledby="german-title"><h2 id="german-title">What changes when a draw becomes a win?</h2>
     <p>Dortmund finished level with Bayern in 2023. <a href="../bundesliga-title-race/">Give Dortmund one more goal against Mainz</a> and watch the points and goal difference change. The full season is available as CSV and SQLite.</p>

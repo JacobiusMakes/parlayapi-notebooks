@@ -67,3 +67,11 @@ summary { cursor: pointer; font-weight: 650; padding-block: .6rem }
 .source-table :is(th,td):nth-child(2) { width: 10% }
 .source-table :is(th,td):nth-child(n+2) { text-align: center; font-variant-numeric: tabular-nums }
 .source-table .away-club { color: #40584e }
+
+#serie-a-python { overflow-wrap: anywhere }
+#serie-a-python pre { white-space: pre-wrap; padding: .85rem 1rem; background: #e4ebd9; max-width: 66ch }
+.opening .jump { display: inline-block; margin: .35rem .8rem .35rem 0 }
+.matchday-plans { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: .7rem; max-width: 76ch }
+.matchday-plans > div { display: flex; flex-direction: column; padding: 1.2rem; background: #123d35; color: #fcf8e9 }
+.matchday-plans strong { font-size: 1.28rem }
+.matchday-plans a { color: #d7fa84; font-weight: 700; margin-top: auto; padding-block: .55rem }

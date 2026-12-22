@@ -11,6 +11,7 @@ import sys
 from datetime import date
 
 LEAGUES = {
+    "seriea": ("soccer_italy_serie_a", "h2h"),
     "ligue1": ("soccer_france_ligue_one", "h2h"),
     "ncaab": ("basketball_ncaab", "spreads"),
 }
@@ -155,7 +156,11 @@ def count_board(board, league):
 
 
 def practice(league):
-    if league == "ligue1":
+    if league == "seriea":
+        home, away = "Riva FC", "Sporting Olmo"
+        a, b = {"name": home, "price": 120}, {"name": away, "price": 120}
+        complete, incomplete = [a, {"name": "Draw", "price": 300}, b], [a, b]
+    elif league == "ligue1":
         home, away = "Port FC", "Valley AC"
         a, b = {"name": home, "price": 135}, {"name": away, "price": 215}
         complete, incomplete = [a, {"name": "Draw", "price": 240}, b], [a, b]
