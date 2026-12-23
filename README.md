@@ -1,5 +1,7 @@
 # ParlayAPI notebooks: private sports-data research in Python
 
+**ParlayAPI account:** Free 1,000 credits a month, no card. Starter is $5 a month for 20,000 credits ([all plans](https://parlay-api.com/pricing)).
+
 Five self-contained notebooks for learning the analysis code before connecting
 an account. Open a notebook in Colab and choose **Run all**: the default `offline`
 mode runs the local mathematical examples without API calls or key prompts.
