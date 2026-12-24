@@ -86,7 +86,7 @@ Use the [Sports Data Project Brief](https://parlayapi-project-brief.jgalperin98.
 
 [Watch the five-minute Python walkthrough](https://jacobiusmakes.github.io/parlayapi-notebooks/first-request/) to see the public request and the private-account rehearsal.
 
-In the [DataFrame quickstart](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb), **Run all** compares four fictional prices for the Comets–Owls game and shows the leading bookmaker for each team. To see a public board, change the first setting to `MODE = "demo"` and rerun. The example requests NBA moneylines. If that board is empty, the sport is out of season or between games: set `SPORT` in the same cell to one of `basketball_nba`, `basketball_ncaab`, `americanfootball_nfl`, `americanfootball_ncaaf`, `icehockey_nhl`, `soccer_epl`, `baseball_mlb` or `mma_mixed_martial_arts`.
+In the [DataFrame quickstart](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb), **Run all** compares four fictional prices for the Comets and Owls game and shows the leading bookmaker for each team. To see a public board, change the first setting to `MODE = "demo"` and rerun. The example requests NBA moneylines. If that board is empty, the sport is out of season or between games: set `SPORT` in the same cell to one of `basketball_nba`, `basketball_ncaab`, `americanfootball_nfl`, `americanfootball_ncaaf`, `icehockey_nhl`, `soccer_epl`, `baseball_mlb` or `mma_mixed_martial_arts`.
 
 The configuration cell has three modes:
 
