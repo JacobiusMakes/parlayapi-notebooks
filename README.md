@@ -7,7 +7,19 @@ an account. Open a notebook in Colab and choose **Run all**: the default `offlin
 mode runs the local mathematical examples without API calls or key prompts.
 Illustrative calculations are not current market observations.
 
-**[What happens when the model picks the underdog?](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/) See the 200 games an NFL model called differently from the market, then [change the test in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/nfl-market-benchmark/market-vs-model.ipynb).
+| Notebook | Topic | Run in Colab |
+|---|---|---|
+| [01 Quickstart](01-quickstart.ipynb) | Nested event data, a DataFrame, and an optional private CSV | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb) |
+| [02 No-vig and EV](02-no-vig-and-ev.ipynb) | Existing proportional and additive examples and their test cases | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/02-no-vig-and-ev.ipynb) |
+| [03 Line movement](03-line-movement.ipynb) | Optional polling and a movement chart | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/03-line-movement.ipynb) |
+| [04 Closing line value](04-closing-line-value.ipynb) | Local grading examples and an optional account archive request | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/04-closing-line-value.ipynb) |
+| [05 Parlay pricing](05-parlay-pricing.ipynb) | Compare the independent price of two +100 legs with three fictional joint win frequencies | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/05-parlay-pricing.ipynb) |
+
+The same first request is also available in Spanish: [primera-consulta-nba.ipynb](primera-consulta-nba.ipynb) ([open in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/primera-consulta-nba.ipynb)).
+
+To see real prices without a key in notebooks 01, 02 or 05, set `MODE = "demo"` in the first code cell and run all again. Notebook 03 also needs `RUN_POLLING = True`. To run on your own computer, see [Local use and checks](#local-use-and-checks).
+
+**[What happens when the model picks the underdog?](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/)** See the 200 games an NFL model called differently from the market, then [change the test in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/nfl-market-benchmark/market-vs-model.ipynb).
 
 **[Why did 900 winning NFL picks lose $398.51?](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/)** Replay five regular seasons at $10 per favorite. Change the price in your browser or download the [game rows](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/games.csv) and [Python script](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/replay.py). A [read-only OpenAPI definition](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/openapi.json) returns the season records, sources and calculation rules.
 
@@ -26,14 +38,6 @@ A daily NBA moneyline check and four Sundays of NFL spreads and totals fit with 
 - [Check college basketball spreads](https://jacobiusmakes.github.io/parlayapi-notebooks/college-basketball-odds-api/) Spot a one-point mismatch and run a public NCAAB archive lookup.
 
 [Check moneyline coverage in your browser](https://jacobiusmakes.github.io/parlayapi-notebooks/moneyline-coverage/) before loading a board into Python. Count sources with both teams priced for each game, or require all three outcomes for the Premier League. The public sample needs no API key.
-
-| Notebook | Topic | Run in Colab |
-|---|---|---|
-| [01 Quickstart](01-quickstart.ipynb) | Nested event data, a DataFrame, and an optional private CSV | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb) |
-| [02 No-vig and EV](02-no-vig-and-ev.ipynb) | Existing proportional and additive examples and their test cases | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/02-no-vig-and-ev.ipynb) |
-| [03 Line movement](03-line-movement.ipynb) | Optional polling and a movement chart | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/03-line-movement.ipynb) |
-| [04 Closing line value](04-closing-line-value.ipynb) | Local grading examples and an optional account archive request | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/04-closing-line-value.ipynb) |
-| [05 Parlay pricing](05-parlay-pricing.ipynb) | Compare the independent price of two +100 legs with three fictional joint win frequencies | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/05-parlay-pricing.ipynb) |
 
 [Explore the sports data field guides](https://jacobiusmakes.github.io/parlayapi-notebooks/) for short exercises in report writing, quote freshness, request budgets, World Cup results and broadcast rehearsal.
 
@@ -82,7 +86,7 @@ Use the [Sports Data Project Brief](https://parlayapi-project-brief.jgalperin98.
 
 [Watch the five-minute Python walkthrough](https://jacobiusmakes.github.io/parlayapi-notebooks/first-request/) to see the public request and the private-account rehearsal.
 
-In the [DataFrame quickstart](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb), **Run all** compares four fictional prices for the Comets–Owls game and shows the leading bookmaker for each team. To see a public board, change the first setting to `MODE = "demo"` and rerun. The example requests NBA moneylines. If that board is empty, set `SPORT = "icehockey_nhl"` or another supported sport in the same cell.
+In the [DataFrame quickstart](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb), **Run all** compares four fictional prices for the Comets–Owls game and shows the leading bookmaker for each team. To see a public board, change the first setting to `MODE = "demo"` and rerun. The example requests NBA moneylines. If that board is empty, the sport is out of season or between games: set `SPORT` in the same cell to one of `basketball_nba`, `basketball_ncaab`, `americanfootball_nfl`, `americanfootball_ncaaf`, `icehockey_nhl`, `soccer_epl`, `baseball_mlb` or `mma_mixed_martial_arts`.
 
 The configuration cell has three modes:
 
@@ -99,6 +103,10 @@ their own [account and key](https://parlay-api.com/signup). Current endpoint
 access, source coverage and allowances are described in the
 [API docs](https://parlay-api.com/docs) and [pricing](https://parlay-api.com/pricing).
 A free account does not promise every event, source, or market.
+
+When a request is refused, the notebook prints the status code and what to do: 401 means the key was not
+accepted, 403 usually means the monthly credits are used up or the plan does not include the request, and
+429 means too many requests.
 
 Additional actions have separate switches, all off by default:
 `RUN_EXTRA_API_CHECKS`, `RUN_POLLING`, and `SAVE_PRIVATE_CSV`.
@@ -128,7 +136,13 @@ and any written agreement. These defaults do not amend existing customer contrac
 
 ## Local use and checks
 
+You need Git and Python 3 (on Windows, use `py` in place of `python3` and `.venv\Scripts\activate`):
+
 ```bash
+git clone https://github.com/JacobiusMakes/parlayapi-notebooks.git
+cd parlayapi-notebooks
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 jupyter lab
 ```
@@ -136,7 +150,7 @@ jupyter lab
 Run the offline tests after installing the dependencies:
 
 ```bash
-MPLBACKEND=Agg python -m unittest -v test_notebook_privacy.py
+MPLBACKEND=Agg python -m unittest -v test_notebook_privacy.py test_closing_grade.py
 ```
 
 The tests execute every default notebook cell with network and key prompts

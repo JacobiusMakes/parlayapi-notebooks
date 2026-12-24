@@ -322,6 +322,28 @@ class NotebookPrivacyTests(unittest.TestCase):
         self.assertEqual(exported[1]['bookmaker_last_update'], '')
         self.assertEqual(exported[1]['market_last_update'], '')
 
+    def test_refusal_and_empty_board_say_what_to_do(self):
+        setup, fetch = cells(ROOT / "01-quickstart.ipynb")[1:3]
+        empty = {"demo": True, "events": [], "try_sport": "basketball_ncaab"}
+        for status, payload, mode, words in (
+                (401, {}, "account", "key was not accepted"),
+                (403, {}, "account", "credits may be used up"),
+                (429, {}, "demo", "Too many requests"),
+                (200, empty, "demo", 'set SPORT = "basketball_ncaab"'),
+                (200, empty, "demo", "out of season or between games")):
+            with self.subTest(status=status, words=words):
+                response = Response(payload)
+                response.status_code = status
+                namespace, out = {}, io.StringIO()
+                with contextlib.redirect_stdout(out), \
+                     patch.object(getpass, "getpass", return_value=CANARY), \
+                     patch.object(requests, "request", return_value=response):
+                    run_cell(setup, namespace)
+                    namespace["MODE"] = mode
+                    run_cell(fetch, namespace)
+                self.assertIn(words, out.getvalue())
+                self.assertNotIn(CANARY, out.getvalue())
+
     def test_published_notebooks_have_no_outputs_or_literal_keys(self):
         import ast
         for path in NOTEBOOKS:
