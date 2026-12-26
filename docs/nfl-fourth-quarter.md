@@ -1,14 +1,14 @@
 ---
 layout: default
 title: Which NFL games got close in the fourth quarter?
-description: Look up the third-quarter and final scores for all 272 games in the 2025 regular season. See which teams erased a deficit and which only closed the gap.
+description: Compare 2025 against a decade of NFL scores and win probabilities. Download 2,895 games and see how often a late rally turned into a win.
 permalink: /nfl-fourth-quarter/
 image:
   path: /nfl-score-assets/baltimore-buffalo-scorecard.png
   width: 1200
   height: 630
   alt: "Baltimore led Buffalo 34–19 after three quarters. Buffalo won 41–40."
-field_note_updated: "2026-12-05T10:32:51Z"
+field_note_updated: "2026-12-26T02:10:16Z"
 ---
 
 # Which NFL games got close in the fourth quarter?
@@ -23,6 +23,42 @@ Across the 2025 NFL regular season, **145 of 272 games** finished tied or within
 | 9+ apart | 37 | 99 | 136 |
 
 [Download the Baltimore–Buffalo score graphic (PNG)]({{ '/nfl-score-assets/baltimore-buffalo-scorecard.png' | relative_url }}).
+
+## Was 65 unusual?
+
+For every Buffalo fan who remembers the 15-point comeback, there’s a Carolina fan who watched an 18-point deficit turn into a five-point loss. Both games helped push the count of close finishes up. Elsewhere, 28 games that started the fourth within eight ended at least nine apart. The net increase was nine, but **65 games switched groups**.
+
+That’s **23.9%**, the second-lowest share across these eleven regular seasons. Only 2021 had a smaller share of games switch groups. The ten seasons before 2025 combined for 726 changes in 2,623 games (27.7%). Each game counts once, even if the lead changed hands five times.
+
+| Season | Games | In | Out | Changed |
+| --- | ---: | ---: | ---: | ---: |
+| 2015 | 256 | 41 | 30 | 27.7% |
+| 2016 | 256 | 43 | 24 | 26.2% |
+| 2017 | 256 | 39 | 44 | 32.4% |
+| 2018 | 256 | 46 | 30 | 29.7% |
+| 2019 | 256 | 40 | 31 | 27.7% |
+| 2020 | 256 | 46 | 33 | 30.9% |
+| 2021 | 272 | 30 | 33 | 23.2% |
+| 2022 | 271 | 40 | 34 | 27.3% |
+| 2023 | 272 | 37 | 33 | 25.7% |
+| 2024 | 272 | 41 | 31 | 26.5% |
+| **2025** | **272** | **37** | **28** | **23.9%** |
+
+### What would the scores alone predict?
+
+Take Buffalo. Of the 44 earlier games with a 15-point gap after three quarters, 14 finished within eight. So Buffalo’s game contributes 14/44, or about 0.32, to the number we’d expect to move in. Now take an eight-point game. Of 111 such games, 36 moved out.
+
+Repeat that calculation for all 272 games using only 2015–24 to estimate each rate. Match the exact absolute margin through 16 points, then pool gaps of 17 or more because large deficits get rare. We’d expect **41.9 to move in and 33.7 to move out**, about 76 changes in all. Both directions came in below that benchmark. Switching the cutoff to seven points gives 68 actual changes against about 76 expected.
+
+### How often did the team behind actually win?
+
+Start with all 136 teams down nine or more, including the ones that never got close. At the third-quarter marker, nflverse put Buffalo’s win probability at 6.2%. Denver, down 19–0 to the Giants in Week 7, was at 3.9%. Both won by a point.
+
+Adding the trailing teams’ win probabilities across those 136 games gives **8.75 expected wins**. They won **12**, with no ties. Counting only the 37 games that finished close would let the final score decide who got into the forecast.
+
+The first calculation asks where the final margin lands. The second asks who wins. The NFL had fewer games cross the eight-point boundary than the score comparison suggested, even as more big comebacks succeeded than the win probabilities suggested. One season is too little evidence to conclude the model consistently underrates comebacks.
+
+[Download all 2,895 games (CSV)]({{ '/nfl-score-assets/2015-2025.csv' | relative_url }}) · [Reproduce both comparisons in Python](https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/nfl-fourth-quarter#compare-eleven-seasons)
 
 ## Find a game
 
