@@ -13,7 +13,7 @@ Illustrative calculations are not current market observations.
 | [02 No-vig and EV](02-no-vig-and-ev.ipynb) | Existing proportional and additive examples and their test cases | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/02-no-vig-and-ev.ipynb) |
 | [03 Line movement](03-line-movement.ipynb) | Optional polling and a movement chart | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/03-line-movement.ipynb) |
 | [04 Closing line value](04-closing-line-value.ipynb) | Local grading examples and an optional account archive request | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/04-closing-line-value.ipynb) |
-| [05 Parlay pricing](05-parlay-pricing.ipynb) | Compare the independent price of two +100 legs with three fictional joint win frequencies | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/05-parlay-pricing.ipynb) |
+| [05 Parlay pricing](05-parlay-pricing.ipynb) | Why the best two prices can overstate a $50 parlay return by $25 in a fictional example. Compare one book, joint wins and the cost of tracking 45 pairs. | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/05-parlay-pricing.ipynb) |
 
 The same first request is also available in Spanish: [primera-consulta-nba.ipynb](primera-consulta-nba.ipynb) ([open in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/primera-consulta-nba.ipynb)).
 
