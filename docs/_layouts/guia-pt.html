@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ page.lang | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% seo %}
+  <style>
+    body{margin:0;color:#112d28;background:#fcfcf7;font:1.1rem/1.62 system-ui,sans-serif}
+    main,nav,footer{max-width:42rem;margin:auto;padding:1.2rem clamp(1rem,5vw,3rem)}
+    nav{border-bottom:2px solid #166447;font-size:.94rem}
+    nav a,footer a{font-weight:700}
+    h1,h2{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+    h1{font-size:clamp(2rem,6vw,3rem);margin-top:1rem}
+    h2{margin-top:2.2rem;font-size:1.55rem}
+    a{color:#00604e;text-underline-offset:.15em}
+    a:hover{color:#8d3100}
+    a:focus-visible{outline:3px solid #9e5100;outline-offset:3px}
+    code{background:#e4f1ea;padding:0 .2em}
+    table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:clamp(.85rem,3vw,1rem)}
+    td,th{border-bottom:1px solid #bfcfc7;padding:.55rem .35rem;line-height:1.35}
+    th{background:#0f4539;color:white}
+    tbody tr:first-child{background:#e2f0e3;font-weight:650}
+    li{margin-bottom:.65rem}
+    footer{border-top:1px solid #bbccc5;font-size:.95rem}
+  </style>
+</head>
+<body>
+  <nav><a href="{{ '/' | relative_url }}">ParlayAPI</a> · Futebol brasileiro</nav>
+  <main>{{ content }}</main>
+  <footer><a href="{{ page.path | prepend: 'https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/' }}">Ver o código do guia</a></footer>
+</body>
+</html>
