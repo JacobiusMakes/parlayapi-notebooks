@@ -11,6 +11,24 @@ Suppose your dashboard needs one number, the decimal moneyline for Mesa at a par
 
 [Run the eight cases in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/response-triage/first-response-recovery.ipynb) or [read the Python notebook on GitHub](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/response-triage/first-response-recovery.ipynb). The examples use invented teams and responses. Every cell runs offline with Python’s standard library.
 
+<a id="csv"></a>
+
+## Why does my CSV only have column names?
+
+The [PyPI 0.3.3 starter](https://pypi.org/project/parlay-api/0.3.3/) requests MLB by default. On December 28, 2026, the command finished successfully and wrote the header with zero data rows. In the same session, choosing a sport explicitly returned 150 NBA rows, 180 NHL rows and 135 Premier League rows. Each sample covered at most five events. The number of rows changes with the selections available.
+
+[Pick a sport and compare monthly plans in your language](../first-odds/). For Python, use the environment where you installed the package. Run one of these commands and leave your previous CSV untouched.
+
+```sh
+python -m parlay_api --sport basketball_nba
+python -m parlay_api --sport icehockey_nhl
+python -m parlay_api --sport soccer_epl
+```
+
+Look for the exported row count in the terminal, then check an event ID, book, outcome and price in the CSV. An empty export alone cannot tell you why a quote is missing. An HTTP 429 means you should pause. These public examples need no key. The [GitHub 0.3.7 release](https://github.com/JacobiusMakes/parlay-api-python/releases/tag/v0.3.7) defaults to NBA. Naming the sport makes the command unambiguous across both versions.
+
+For a single market in one region at one credit per standard account request, 20 four-hour sessions a month cost 960 credits at five-minute intervals, or 4,800 at one-minute intervals. The calculation excludes the end of each session, extra pages, retries and other calls. The free public preview has its own limits. For a full project, check the [cost calculator](https://parlay-api.com/cost?utm_source=github_pages&utm_medium=developer_guide&utm_campaign=csv_recovery_033&utm_content=calculator) against your actual schedule.
+
 ## Two HTTP 403s with different remedies
 
 <video controls playsinline preload="none" width="270" height="480" aria-label="Why two HTTP 403 responses need different fixes, 38 seconds" poster="{{ '/first-response-assets/two-403-responses.jpg' | relative_url }}" style="max-width:100%;height:auto;display:block">
