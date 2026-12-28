@@ -25,7 +25,7 @@ Choose a task to try with a public dataset or a fictional example. Each guide li
 
 - [Check table tennis odds API coverage]({{ "/table-tennis-odds-api/" | relative_url }}) Pick a game date, compare archive ranges and run the public lookup without a key.
 
-- [Try the Ligue 1 odds API in Python]({{ "/ligue-1-odds-api/" | relative_url }}) Find a missing draw, then check French league archive dates without a key.
+- [Try the Ligue 1 odds API in Python]({{ "/ligue-1-odds-api/" | relative_url }}) [Tester le filtre France](https://jacobiusmakes.github.io/parlayapi-notebooks/ligue-1-odds-api/#france) · [Preview a UK Premier League request](https://jacobiusmakes.github.io/parlayapi-notebooks/ligue-1-odds-api/#uk).
 
 - [Check college basketball spreads]({{ "/college-basketball-odds-api/" | relative_url }}) Spot a one-point mismatch and run a public NCAAB archive lookup.
 

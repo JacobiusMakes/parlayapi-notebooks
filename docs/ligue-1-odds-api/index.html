@@ -3,7 +3,7 @@ layout: null
 permalink: /ligue-1-odds-api/
 title: "Ligue 1 odds API in Python"
 description: "Try a French Ligue 1 API request without a key. Read the archive dates, test a three-way moneyline and check how to handle a missing draw in Python."
-field_note_updated: "2026-12-15T06:50:18Z"
+field_note_updated: "2026-12-28T11:28:16Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -26,6 +26,7 @@ field_note_updated: "2026-12-15T06:50:18Z"
   <p class="eyebrow">Ligue 1 odds API in Python</p>
   <h1>Where’s the draw?</h1>
   <p>If Port FC and Valley AC finish 1–1, neither team wins. A three-way moneyline needs a third price for the draw. Switch books to see what your code should count.</p>
+  <p class="links"><a href="#france" lang="fr-FR">Cotes de Ligue 1 en français</a><a href="#uk">Premier League · UK</a></p>
   <div class="key"><code id="sport">soccer_france_ligue_one</code></div>
  </div>
  <div class="board">
@@ -52,10 +53,48 @@ field_note_updated: "2026-12-15T06:50:18Z"
   <div class="status" id="status" role="status"></div>
  </aside>
 </section>
+<section class="row" id="france" lang="fr-FR">
+ <div>
+  <p class="eyebrow">France · Ligue 1 · Python</p>
+  <h2>Votre script cherche-t-il les cotes en France ou aux États-Unis ?</h2>
+  <p>Choisir la Ligue 1 détermine les matchs. Le paramètre <code>regions=fr</code> sélectionne les opérateurs du groupe France. Sans option, ce script utilise le groupe américain, même pour un match à Lyon.</p>
+  <p>Le 28 décembre 2026 à 11 h 26 UTC, le <a href="https://parlay-api.com/v1/meta/regions">relevé des régions</a> indiquait quatre opérateurs déclarés en France. Seul PMU figurait dans le filtre des cotes et avait transmis des données au cours des 24 heures précédentes, tous sports confondus. Il reste à vérifier les trois cotes du match voulu.</p>
+  <p>Dans l’exemple fictif, un seul des deux opérateurs propose les trois issues du marché 1N2. Si vous ne trouvez pas le nul (<code>Draw</code>), laissez la ligne incomplète. <a href="#uk" lang="en-GB">UK example ↓</a></p>
+ </div>
+ <div class="panel">
+  <div class="record">Essai local · sans clé</div>
+  <h3>Vérifiez la requête avant de l’envoyer</h3>
+  <p><a download="check_board.py" href="../league-check/check_board.py">Télécharger le script Python 3.9+</a></p>
+  <pre><code>python3 check_board.py ligue1 --region fr</code></pre>
+  <p>Le résultat affiche <b>1 of 2</b> et le chemin prévu. Aucun appel réseau. Pour tester le marché réel, <a href="https://parlay-api.com/getting-started">configurez votre clé en privé</a>, puis ajoutez <code>--odds</code>. Cette option envoie une requête décomptée de votre forfait.</p>
+  <p>Un marché, une région, un crédit par requête standard. Quatre heures par jour pendant 15 jours représentent 720 crédits toutes les cinq minutes, ou 3 600 à la minute. Ajoutez les éventuelles relances et les autres appels.</p>
+  <div class="links"><a class="button" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=ligue1_fr_pair&amp;utm_content=free">Gratuit · 1 000 crédits par mois</a><a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=ligue1_fr_pair&amp;utm_content=starter">Starter · 20 000 crédits par mois</a></div>
+  <p class="note"><a href="https://parlay-api.com/pricing">Consulter les tarifs</a> · Vérifiez les règles de règlement et l’heure de mise à jour séparément.</p>
+ </div>
+</section>
+<section class="row" id="uk" lang="en-GB">
+ <div>
+  <p class="eyebrow">Premier League · UK and Ireland</p>
+  <h2>Does the UK filter include a price for the draw?</h2>
+  <p>At 11:26 UTC on 28 December 2026, the <a href="https://parlay-api.com/regions#uk">UK and Ireland filter</a> accepted 14 book keys. The public report confirmed writes for three across all sports in the previous 24 hours. One book’s status was unknown. Those counts can’t tell you who priced a particular match.</p>
+  <p>Look for the home team, <code>Draw</code> and the away team together at one book. A two-price draw-no-bet market answers a different question. Check the settlement period and the quote time before comparing feeds.</p>
+  <p>For example, compare Premier League prices from the UK group with Ligue 1 prices from the French group. At five-minute intervals over 16 five-hour windows, the first schedule uses 960 credits. Running both once per interval uses 1,920.</p>
+ </div>
+ <div class="panel">
+  <div class="record">Offline check · no account</div>
+  <h3>Preview a UK request</h3>
+  <p><a download="check_board.py" href="../league-check/check_board.py">Download the Python 3.9+ checker</a></p>
+  <pre><code>python3 check_board.py epl --region uk</code></pre>
+  <p>Expect <b>1 of 2</b> on the fictional board and a path containing <code>soccer_epl</code> and <code>regions=uk</code>. To make one metered call, <a href="https://parlay-api.com/getting-started">set your key privately</a> and add <code>--odds</code>.</p>
+  <p>Each standard request covers one market in one region for one credit. Allow for retries and other calls. <a href="https://parlay-api.com/pricing">Check current prices</a>.</p>
+  <div class="links"><a class="button" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=epl_uk_pair&amp;utm_content=free">Free · 1,000 credits/month</a><a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=epl_uk_pair&amp;utm_content=starter">Starter · 20,000 credits/month</a></div>
+  <p class="note">The count covers market blocks in one response. An empty response leaves future availability open.</p>
+ </div>
+</section>
 <section class="row" id="run">
  <div>
   <p class="eyebrow">Python 3.9+ · No packages</p>
-  <h2>Try both examples offline</h2>
+  <h2>Try the offline example and public archive</h2>
   <p>Save the script, open a terminal in that folder and run the first command. It uses the two fictional books above. Your result should be <b>1 of 2</b>. Only Example A includes the draw.</p>
   <p><a download="check_board.py" href="../league-check/check_board.py">Download check_board.py ↓</a></p>
  </div>
@@ -75,7 +114,7 @@ field_note_updated: "2026-12-15T06:50:18Z"
  </div>
  <div class="panel">
   <div class="record">Optional · Metered request</div>
-  <h3>Check a current board</h3>
+  <h3>Check the default US region</h3>
   <p>After signup, <a href="https://parlay-api.com/getting-started">set PARLAY_API_KEY privately</a> in your terminal. Keep it out of notebooks, chats and URLs.</p>
   <pre><code>python3 check_board.py ligue1 --odds</code></pre>
   <p>This sends one request for <code>h2h</code> in the US region with <code>include_live=false</code>. Check <a href="https://parlay-api.com/pricing">your plan</a> and <a href="https://parlay-api.com/docs#credits">request costs</a> first.</p>
