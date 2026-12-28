@@ -22,6 +22,24 @@ moneyline_pair <- function(books, book, home, away) {
   price[index]
 }
 
+# A clock without a zone is ambiguous. Accept UTC text, including fractions.
+scheduled_utc <- function(x) {
+  if (inherits(x, "POSIXct")) return(as.numeric(x))
+  out <- rep(NA_real_, length(x))
+  if (!is.character(x)) return(out)
+  ok <- which(grepl(paste0("^[0-9]{4}-[0-9]{2}-[0-9]{2}T",
+                           "[0-9]{2}:[0-5][0-9]:[0-5][0-9]",
+                           "([.][0-9]+)?(Z|[+]00:00)$"), x))
+  if (!length(ok)) return(out)
+  fmt <- "%Y-%m-%dT%H:%M:%S"
+  whole <- substr(x[ok], 1, 19)
+  t <- as.POSIXct(whole, format = fmt, tz = "UTC")
+  valid <- which(is.finite(t) & format(t, fmt, tz = "UTC") == whole)
+  fraction <- sub("(Z|[+]00:00)$", "", substring(x[ok], 20))
+  out[ok[valid]] <- as.numeric(t[valid]) + as.numeric(paste0("0", fraction[valid]))
+  out
+}
+
 game_log <- function(board, book, observed_at) {
   stopifnot(is.character(book), length(book) == 1L, !is.na(book), nzchar(trimws(book)),
             inherits(observed_at, "POSIXct"), length(observed_at) == 1L, is.finite(observed_at))
@@ -43,12 +61,19 @@ game_log <- function(board, book, observed_at) {
   prices <- t(vapply(seq_len(nrow(board)), function(i) {
     moneyline_pair(board$bookmakers[[i]], book, board$home_team[i], board$away_team[i])
   }, numeric(2)))
+  # Never use the later game's deadline for the opener.
+  start <- scheduled_utc(board$commence_time)
+  status <- ifelse(!is.finite(start), "unknown_start",
+                   ifelse(as.numeric(observed_at) >= start, "at_or_after_start",
+                          ifelse(is.na(prices[, 1]), "missing_pair", "before_start")))
+  prices[status != "before_start", ] <- NA_real_
   # Normalize the two implied probabilities in proportion to their sum.
   # The result is a market benchmark, not a guaranteed win probability.
   home <- 1 / prices[, 1]
   away <- 1 / prices[, 2]
   data.frame(board[c(fields, "commence_time")], book = book,
              observed_utc = format(observed_at, "%Y-%m-%dT%H:%M:%OS3Z", tz = "UTC"),
+             benchmark_status = status,
              home_decimal = prices[, 1], away_decimal = prices[, 2],
              market_home = home / (home + away), model_home = NA_real_,
              home_won = NA_integer_, stringsAsFactors = FALSE)
@@ -56,8 +81,8 @@ game_log <- function(board, book, observed_at) {
 
 # Fictional example in the nested format of pa_odds(..., odds_format = "decimal").
 # Game two has no usable away price. Try replacing NA_real_ below with 2.40.
-example_book <- function(away_price) {
-  sides <- data.frame(name = c("Comets", "Owls"), price = c(away_price, 1.80))
+example_book <- function(away_price, home_price = 1.80) {
+  sides <- data.frame(name = c("Comets", "Owls"), price = c(away_price, home_price))
   markets <- data.frame(key = "h2h", outcomes = I(list(sides)))
   data.frame(key = "sample", markets = I(list(markets)))
 }
@@ -68,9 +93,23 @@ games <- data.frame(
   bookmakers = I(list(example_book(2.10), example_book(NA_real_)))
 )
 example_log <- game_log(games, "sample", as.POSIXct("2026-07-10 15:00:00", tz = "UTC"))
-print(example_log[c("id", "home_decimal", "away_decimal", "market_home")])
 
-# Change the schedule to match your project. One billed US moneyline board
-# per check, starting at the opening minute and stopping before the end.
-minutes <- c(15, 5)
-print(data.frame(interval_minutes = minutes, credits = 20 * ceiling(6 * 60 / minutes)))
+# At 18:00 UTC both games have prices. Only game two is still before its
+# scheduled start. Keep the raw response separate from the filtered log.
+later <- games
+later$bookmakers[[1]] <- example_book(5.00, 1.20)
+later$bookmakers[[2]] <- example_book(2.40)
+later_log <- game_log(later, "sample", as.POSIXct("2026-07-10 18:00:00", tz = "UTC"))
+
+# One US moneyline board per check, regardless of the number of games on it.
+# Start at the first minute and stop before the end of each window.
+days <- 20
+hours <- c(6, 4, 6)
+minutes <- c(15, 5, 5)
+budget <- data.frame(hours, interval_minutes = minutes,
+                     credits = days * ceiling(hours * 60 / minutes))
+# Keep the two snapshots together in the browser console.
+audit <- function(x) x[c("id", "benchmark_status", "market_home")]
+print(rbind(data.frame(utc = "15:00", audit(example_log)),
+            data.frame(utc = "18:00", audit(later_log))), row.names = FALSE)
+print(budget, row.names = FALSE)
