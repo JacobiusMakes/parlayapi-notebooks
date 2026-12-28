@@ -2,8 +2,8 @@
 layout: null
 permalink: /moneyline-coverage/
 title: How many sources priced the whole moneyline?
-description: Count sources with a complete moneyline for each game in a public NBA, NFL, NHL, MLB or Premier League sample. Check both teams and the soccer draw without an API key.
-field_note_updated: "2026-12-13T06:38:02Z"
+description: Count sources with a complete moneyline for each game in a public NBA, NFL, NHL, MLB or Premier League sample. Compare one-minute and five-minute polling costs for your league.
+field_note_updated: "2026-12-28T15:50:44Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -58,6 +58,12 @@ button:hover,.cta:hover{filter:brightness(.92)}
 .action{padding:19px 24px;background:#e7f4e2;border-top:1px solid var(--line)}
 .action p{font-size:.93rem;max-width:460px;margin-top:6px}
 .cta{display:inline-block;text-align:center;background:var(--green);color:#fff;text-decoration:none}
+#budget{border-top:1px solid var(--line);padding-top:20px;margin-top:12px}
+#budget p{margin-top:8px}
+.schedules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:16px 0}
+.schedules a{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#f4faf6;text-decoration:none}
+.schedules a:hover{text-decoration:underline}
+.schedules strong{display:block;font-size:1.45rem;color:var(--ink);letter-spacing:-.025em}
 .sections{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:28px 2px}
 .sections p{margin-top:10px}
 code{font-size:.92em}
@@ -71,7 +77,7 @@ main{width:96%}nav{font-size:.9rem}nav a:first-child{font-size:16px}
 .fixture{grid-template-columns:1fr;gap:9px}.fixture b{font-size:1.17rem}
 }
 </style>
-<script src="coverage.js" defer></script>
+<script src="coverage.js?v=20261228" defer></script>
 </head>
 <body>
 <main>
@@ -108,6 +114,15 @@ main{width:96%}nav{font-size:.9rem}nav a:first-child{font-size:16px}
     <p id="shared" hidden></p>
     <a id="jump" href="#project" hidden>Start a project with this league ↓</a>
     <div id="results"></div>
+    <section id="budget" aria-labelledby="budget-title" hidden>
+      <h2 id="budget-title">What would regular checks cost?</h2>
+      <p>Follow <strong id="budget-league"></strong> for four hours a day on 20 days a month. A standard pregame odds request covers the league board in one call. One market in one region costs one credit, regardless of the number of games returned.</p>
+      <div class="schedules">
+        <a id="five-minute">Every 5 minutes <strong>960 credits</strong>Check the free allowance →</a>
+        <a id="one-minute">Every minute <strong>4,800 credits</strong>See the monthly plan →</a>
+      </div>
+      <p class="note">Both estimates exclude retries and extra requests. Adjust the schedule to see current prices. A faster check can return the same quote.</p>
+    </section>
     <template id="row">
       <div class="fixture">
         <div><strong></strong><small></small></div>
