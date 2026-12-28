@@ -6,6 +6,11 @@ Of the 96 knockout-stage matches in the men's World Cups from 2010 through 2026,
 
 The explorer loads SQLite in your browser. You can search, filter and run SQL without an account. For offline work, download the [360-match CSV][csv] or the [SQLite database][db]. Both contain the group stage as well as the knockout rounds.
 
+**How many games had at least three goals in regulation?** Of 96 knockout games, 44 did. Including extra time gives 52. Incorrectly adding the shoot-out kicks too gives 68. [Download the 24 games that change labels](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-totals-25.csv) or rerun the calculation in Python.
+
+- <span lang="pt-BR">Brasil x Croácia, oito gols?</span> [Português · Python](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/gols.pt-BR.ipynb) · [Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/gols.pt-BR.ipynb)
+- <span lang="es">¿Marruecos ganó 3-0 a España en 90 minutos?</span> [Español · Python](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/goles.es.ipynb) · [Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/goles.es.ipynb)
+
 [Replay Portugal–United States at the 2023 Women’s World Cup](https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/). Use six results from the women’s tournament to see how a 1–0 finish would have changed the two qualifiers in Group E. For the December 11 Brazil 2027 draw, use the printable position sheet and pot lookup in [English](https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/#rio-2027) or [Português](https://jacobiusmakes.github.io/parlayapi-notebooks/womens-world-cup-group-e/pt-br/#rio-2027).
 
 | Tournament | Knockout matches | Decided in regulation | Decided in extra time | Decided on penalties |
