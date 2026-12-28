@@ -21,6 +21,8 @@ The Owls host the Foxes. Your screen shows **Owls −2.5 at +260**. A few rows d
 
 The clubs, books and quotes are fictional. The goal handicap tells you how the score is adjusted. The price is a separate number. For Owls −1.5, the Owls need to win by at least two goals to cover.
 
+For a two-sided moneyline example, [change Colorado’s odds](../downloads/odds-practice/nhl-odds-canada.html) and see why Anaheim’s adjusted probability moves. [Version française](../downloads/odds-practice/cotes-lnh.html).
+
 ## Check a saved board
 
 [Download the checker and sample CSV together]({{ '/hockey-assets/puck-line-check.zip' | relative_url }}). Extract the two files into one folder, open a terminal there and run this with Python 3.8 or later. It uses the standard library and reads the file locally.

@@ -7,6 +7,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 # Sports data field guides
 
+[Why do the Ducks move when only Colorado’s price changes?](odds-practice/) Try the hockey and football worksheets in English, français, español or português.
+
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
 [Brasileirão em Python]({{ "/pt-br/brasileirao-1x2/" | relative_url }}) · Por que o Flamengo aparece com 100% de vitórias em casa? [Recalcule os 380 jogos de 2025 no Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/docs/pt-br/brasileirao-1x2/empate.ipynb).
