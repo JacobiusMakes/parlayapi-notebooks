@@ -55,7 +55,21 @@
   function url(key) {
     return 'https://parlay-api.com/v1/try/' + key + '/odds';
   }
+  function showBudget(key) {
+    if (!el('budget')) return;
+    el('budget-league').textContent = leagues.get(key);
+    for (const [id, interval] of [['five-minute', '5'], ['one-minute', '1']]) {
+      const params = new URLSearchParams({
+        sport:key, markets:'h2h', interval, hours:'4', days:'20', live:'0',
+        utm_source:'github_pages', utm_medium:'field_guide',
+        utm_campaign:'complete_board_budget', utm_content:key + '_' + interval + 'm'
+      });
+      el(id).href = 'https://parlay-api.com/playground?' + params + '#plan';
+    }
+    el('budget').hidden = false;
+  }
   function clearResults() {
+    if (el('budget')) el('budget').hidden = true;
     el('results').replaceChildren();
     el('shared').hidden = true;
     el('jump').hidden = true;
@@ -118,6 +132,7 @@
       if (run.signal.aborted) throw new Error('Timed out');
       const {rows, shared} = inspect(data, key);
       el('results').replaceChildren(...rows.map(row));
+      if (rows.some(entry => entry.full > 0)) showBudget(key);
       if (rows.length > 1) {
         el('shared').textContent = shared + (shared === 1 ? ' source key has' : ' source keys have') +
           ' a full moneyline in all ' + rows.length + ' games.';
