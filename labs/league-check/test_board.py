@@ -87,6 +87,34 @@ class Tests(unittest.TestCase):
                              "&oddsFormat=american&dateFormat=iso&include_live=false")
             self.assertEqual(req.call_args.kwargs["headers"]["X-API-Key"], "example-key")
 
+    def test_regional_dry_run_matches_the_metered_request(self):
+        for league, sport in (("ligue1", "soccer_france_ligue_one"), ("epl", "soccer_epl")):
+            for region in ("fr", "uk"):
+                path = (f"/v1/sports/{sport}/odds?regions={region}&markets=h2h"
+                        "&oddsFormat=american&dateFormat=iso&include_live=false")
+                req, rc, msg = self.run_cli(league, "--region", region, key="example-key")
+                req.assert_not_called()
+                self.assertEqual(rc, 0)
+                self.assertIn("1 of 2", msg)
+                self.assertIn("GET " + path, msg)
+                req, rc, msg = self.run_cli(league, "--region", region, "--odds",
+                                            key="example-key", body=json.dumps(check.practice(league)).encode())
+                self.assertEqual(rc, 0)
+                self.assertEqual(req.call_args.args[1], path)
+                self.assertEqual(req.call_args.kwargs["headers"]["X-API-Key"], "example-key")
+                self.assertIn("Requested region " + region, msg)
+
+    def test_archive_cannot_claim_a_region(self):
+        req, rc, msg = self.run_cli("ligue1", "--archive", "--region", "fr")
+        req.assert_not_called()
+        self.assertEqual(rc, 1)
+        self.assertIn("no region", msg)
+
+    def test_region_must_be_a_single_known_value(self):
+        for region in ("fr,uk", "fr&regions=us", "", "ca"):
+            with self.assertRaises(ValueError):
+                check.request_path("ligue1", False, region)
+
     def test_errors_do_not_appear_empty(self):
         for options in (dict(short=True), dict(fault=TimeoutError()), dict(status=301),
                         dict(status=403), dict(status=429), dict(status=500)):

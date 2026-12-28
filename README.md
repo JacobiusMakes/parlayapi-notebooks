@@ -35,7 +35,7 @@ A daily NBA moneyline check and four Sundays of NFL spreads and totals fit with 
 
 - [Check table tennis odds API coverage](https://jacobiusmakes.github.io/parlayapi-notebooks/table-tennis-odds-api/) Pick a game date, compare archive ranges and run the public lookup without a key.
 
-- [Try the Ligue 1 odds API in Python](https://jacobiusmakes.github.io/parlayapi-notebooks/ligue-1-odds-api/) Find a missing draw, then check French league archive dates without a key.
+- [Try the Ligue 1 odds API in Python](https://jacobiusmakes.github.io/parlayapi-notebooks/ligue-1-odds-api/) [Tester le filtre France](https://jacobiusmakes.github.io/parlayapi-notebooks/ligue-1-odds-api/#france) · [Preview a UK Premier League request](https://jacobiusmakes.github.io/parlayapi-notebooks/ligue-1-odds-api/#uk).
 
 - [Check college basketball spreads](https://jacobiusmakes.github.io/parlayapi-notebooks/college-basketball-odds-api/) Spot a one-point mismatch and run a public NCAAB archive lookup.
 

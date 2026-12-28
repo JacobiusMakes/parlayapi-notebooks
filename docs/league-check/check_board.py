@@ -11,23 +11,28 @@ import sys
 from datetime import date
 
 LEAGUES = {
+    "epl": ("soccer_epl", "h2h"),
     "seriea": ("soccer_italy_serie_a", "h2h"),
     "ligue1": ("soccer_france_ligue_one", "h2h"),
     "ncaab": ("basketball_ncaab", "spreads"),
 }
+REGIONS = ("us", "fr", "uk")
 HOST = "parlay-api.com"
 MAX_BYTES = 8_000_000
 
 
-def request_path(league, archive):
+def request_path(league, archive, region=None):
+    if region is not None and (archive or region not in REGIONS):
+        raise ValueError("Select a single supported odds region. Archive summaries have no region.")
     sport, market = LEAGUES[league]
     if archive:
         return "/v1/historical/coverage?sport_key=" + sport
-    return (f"/v1/sports/{sport}/odds?regions=us&markets={market}"
+    return (f"/v1/sports/{sport}/odds?regions={region or 'us'}&markets={market}"
             "&oddsFormat=american&dateFormat=iso&include_live=false")
 
 
-def fetch(league, archive):
+def fetch(league, archive, region=None):
+    path = request_path(league, archive, region)
     headers = {"Accept": "application/json", "User-Agent": "ParlayAPI-league-check/1"}
     if not archive:
         key = os.environ.get("PARLAY_API_KEY", "")
@@ -36,7 +41,7 @@ def fetch(league, archive):
         headers["X-API-Key"] = key
     conn = http.client.HTTPSConnection(HOST, timeout=15)
     try:
-        conn.request("GET", request_path(league, archive), headers=headers)
+        conn.request("GET", path, headers=headers)
         res = conn.getresponse()
         if res.status != 200:
             raise ValueError(f"HTTP {res.status}. Result unknown. No retry.")
@@ -160,7 +165,7 @@ def practice(league):
         home, away = "Riva FC", "Sporting Olmo"
         a, b = {"name": home, "price": 120}, {"name": away, "price": 120}
         complete, incomplete = [a, {"name": "Draw", "price": 300}, b], [a, b]
-    elif league == "ligue1":
+    elif league in ("ligue1", "epl"):
         home, away = "Port FC", "Valley AC"
         a, b = {"name": home, "price": 135}, {"name": away, "price": 215}
         complete, incomplete = [a, {"name": "Draw", "price": 240}, b], [a, b]
@@ -179,17 +184,23 @@ def practice(league):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("league", choices=LEAGUES)
+    parser.add_argument("--region", choices=REGIONS,
+                        help="One book region for odds (default us). Without --odds, print the path offline.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--archive", action="store_true", help="One public summary request without a key")
     mode.add_argument("--odds", action="store_true", help="One metered request using PARLAY_API_KEY")
     args = parser.parse_args(argv)
     try:
         if args.archive:
-            result = coverage(fetch(args.league, True), args.league)
+            result = coverage(fetch(args.league, True, args.region), args.league)
         elif args.odds:
-            result = count_board(fetch(args.league, False), args.league)
+            result = count_board(fetch(args.league, False, args.region), args.league)
+            if args.region:
+                result = f"Requested region {args.region} | {result}"
         else:
             result = "Fictional practice. " + count_board(practice(args.league), args.league)
+            if args.region:
+                result += "\nOffline preview (no request sent)\nGET " + request_path(args.league, False, args.region)
     except (OSError, http.client.HTTPException):
         print("Request failed. Result unknown. No retry.", file=sys.stderr)
         return 1
