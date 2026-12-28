@@ -21,7 +21,7 @@ The Owls host the Foxes. Your screen shows **Owls −2.5 at +260**. A few rows d
 
 The clubs, books and quotes are fictional. The goal handicap tells you how the score is adjusted. The price is a separate number. For Owls −1.5, the Owls need to win by at least two goals to cover.
 
-For a two-sided moneyline example, [change Colorado’s odds](../downloads/odds-practice/nhl-odds-canada.html) and see why Anaheim’s adjusted probability moves. [Version française](../downloads/odds-practice/cotes-lnh.html).
+For a two-sided moneyline example, [change Colorado’s odds](https://parlay-api.com/tools/nhl-odds-canada?utm_source=field_notes&utm_medium=lesson&utm_campaign=field_pair_nhl_en_ca) and see why Anaheim’s adjusted probability moves. [Version française](https://parlay-api.com/tools/cotes-lnh?utm_source=field_notes&utm_medium=lesson&utm_campaign=field_pair_lnh_fr_ca).
 
 ## Check a saved board
 
