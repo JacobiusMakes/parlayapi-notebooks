@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+[Brasileirão em Python]({{ "/pt-br/brasileirao-1x2/" | relative_url }}) · Por que o Flamengo aparece com 100% de vitórias em casa? [Recalcule os 380 jogos de 2025 no Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/docs/pt-br/brasileirao-1x2/empate.ipynb).
+
 - [When should I trust my NFL model over the market?]({{ "/nfl-market-benchmark/" | relative_url }}) Check 200 disagreements and rerun four seasons with your own predictions.
 
 - [Can you win two out of three sports bets and still lose money?]({{ "/nfl-favorites/" | relative_url }}) Replay five NFL seasons, edit the price and download 1,359 games with moneylines and scores.

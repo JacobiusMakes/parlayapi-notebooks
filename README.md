@@ -15,6 +15,8 @@ Illustrative calculations are not current market observations.
 | [04 Closing line value](04-closing-line-value.ipynb) | Local grading examples and an optional account archive request | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/04-closing-line-value.ipynb) |
 | [05 Parlay pricing](05-parlay-pricing.ipynb) | Why the best two prices can overstate a $50 parlay return by $25 in a fictional example. Compare one book, joint wins and the cost of tracking 45 pairs. | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/05-parlay-pricing.ipynb) |
 
+[Brasileirão em Python](https://jacobiusmakes.github.io/parlayapi-notebooks/pt-br/brasileirao-1x2/) · Por que o Flamengo aparece com 100% de vitórias em casa? [Recalcule os 380 jogos de 2025 no Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/docs/pt-br/brasileirao-1x2/empate.ipynb).
+
 The same first request is also available in Spanish: [primera-consulta-nba.ipynb](primera-consulta-nba.ipynb) ([open in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/primera-consulta-nba.ipynb)).
 
 To see real prices without a key in notebooks 01, 02 or 05, set `MODE = "demo"` in the first code cell and run all again. Notebook 03 also needs `RUN_POLLING = True`. To run on your own computer, see [Local use and checks](#local-use-and-checks).
