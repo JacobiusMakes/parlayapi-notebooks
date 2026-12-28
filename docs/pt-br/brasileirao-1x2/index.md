@@ -37,6 +37,8 @@ Na amostra da FanDuel de 28/12/2026 às 03h13 UTC, o Everton aparecia a +410, o 
 
 [Consulte uma nova amostra pública em Python, sem chave](https://github.com/JacobiusMakes/parlay-api-python/blob/main/examples/football-1x2.pt-BR.md). O exemplo da ParlayAPI procura `Draw` pelo nome e pula mercados incompletos. As partidas e as casas disponíveis variam.
 
+Faça o teste com as odds da Premier League. [Mude só a cotação do empate](../../downloads/odds-practice/odds-futebol-1x2.html) e veja o que acontece com a probabilidade do Everton.
+
 ## Quanto custa atualizar um painel de odds?
 
 Com um esporte, um mercado por consulta e uma região, cada consulta padrão de odds custa um crédito. Para acompanhar quatro horas por dia em 20 dias do mês, sem contar outras chamadas ou novas tentativas, o consumo fica assim.

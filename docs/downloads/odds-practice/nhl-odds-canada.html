@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHL odds in Python | ParlayAPI</title>
+<meta name="description" content="Why do the Ducks and the Avalanche add up to 105.91%? Change either American price and see how each team’s share moves after removing the margin.">
+<meta property="og:title" content="NHL odds in Python | ParlayAPI">
+<meta property="og:description" content="Why do the Ducks and the Avalanche add up to 105.91%? Change either American price and see how each team’s share moves after removing the margin.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://parlay-api.com/static/og-default.png">
+<style>:root{color-scheme:dark;--mint:#70f0c9;--muted:#bbcadb;--line:#34455b;--sky:#93baff;--gold:#ffd584}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 84% 5%,#113044,transparent 46rem),#08111e;color:#f4f7fa;font:17px/1.6 system-ui,sans-serif}
+main,header,footer{width:min(1140px,92%);margin:auto}
+header,.links,.total{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap}
+header,footer{padding:1rem 0;font-size:.94rem}
+.brand{margin-right:auto;color:white;font-size:1.28rem;font-weight:800;letter-spacing:-.04em;text-decoration:none}
+b,a,small,output{color:var(--mint)}
+a{text-underline-offset:4px}
+a:hover{color:white}
+section,footer{border-top:1px solid var(--line);padding:clamp(2rem,5vw,4.2rem) 0}
+.intro{display:grid;grid-template-columns:.95fr 1.2fr;align-items:center;gap:4vw}
+small{text-transform:uppercase;font-weight:750;letter-spacing:.12em}
+h1,h2{line-height:1.07;letter-spacing:-.044em;text-wrap:balance;margin:.6em 0 .35em}
+h1{font-size:clamp(2.15rem,4.05vw,3.65rem)}
+h2{font-size:clamp(1.6rem,3vw,2.35rem);margin-top:0}
+p,footer,.columns{color:var(--muted);max-width:78ch}
+article,pre{border-radius:20px;border:1px solid var(--line);padding:clamp(15px,2.4vw,30px);background:#101e2f;box-shadow:0 20px 60px #0002}
+article{font-size:1rem;font-variant-numeric:tabular-nums}
+.columns,.row{display:grid;grid-template-columns:1.45fr 1fr .85fr 1fr;gap:.5em;text-align:right;align-items:center}
+.columns{font-size:.88em}
+.columns span:first-child{grid-column:span 2}
+.row{padding:14px 0;border-bottom:1px solid var(--line)}
+label{text-align:left;font-weight:650}
+input,button,.primary{font:inherit;border:1px solid #57708a;border-radius:8px;padding:.48em .65em}
+input{min-width:0;width:100%;text-align:right;background:#071323;color:white}
+button{background:transparent;color:var(--mint);cursor:pointer;font-size:.9rem}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+[role=alert]{color:#ffc28d}
+.track{height:12px;display:flex;overflow:hidden;border-radius:6px;margin:24px 0 10px;background:var(--line)}
+i{background:var(--mint)}
+i:nth-child(2){background:var(--sky)}
+i:nth-child(3){background:var(--gold)}
+.row strong{color:var(--mint)}
+.row+.row strong{color:var(--sky)}
+.row+.row+.row strong{color:var(--gold)}
+.total{justify-content:space-between;gap:.2rem;margin-bottom:1rem}
+output{font-size:1.25rem;font-weight:800}
+.note{font-size:.83rem;margin:1rem 0 0}
+pre{overflow:auto;background:#040e19;color:#cceaf1;font:14px/1.65 ui-monospace,monospace;max-height:30rem}
+.primary{background:var(--mint);color:#08111e;font-weight:750;text-decoration:none}
+.primary:hover{background:white;color:#071323}
+@media(max-width:950px){.intro{grid-template-columns:100%}article{max-width:640px}}
+@media(max-width:560px){header{gap:.8rem}article{font-size:.94rem}.row,.columns{grid-template-columns:1.15fr .89fr 1fr;gap:.24em}.columns span:first-child{grid-column:auto;text-align:left}.row label{grid-column:1/-1}.row input{text-align:left}.row,.columns{overflow-wrap:anywhere}.links{gap:.85rem}}
+.task{border-top:1px solid var(--line);padding-top:1em;margin-top:1em;font-size:.95rem}.task summary{cursor:pointer;color:var(--gold);margin-top:.4em}.task p{margin:.3em 0}@media print{body{background:white;color:black}article,.plans,pre{background:white;color:black}a,b,h1,output,strong,.task summary,.task p,small,.note{color:black!important}header,button{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}}</style>
+
+
+</head>
+<body>
+<header><a class="brand" href="https://parlay-api.com/?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_nhl_en_ca&amp;utm_content=home">Parlay<b>API</b></a><a href="https://parlay-api.com/tools?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_nhl_en_ca&amp;utm_content=tools">Tools</a><a lang="fr-CA" hreflang="fr-CA" href="cotes-lnh.html">Français</a></header>
+<main>
+<section class="intro">
+<div><small>NHL • Canada</small><h1>Convert NHL odds to probabilities</h1><p>Why do the Ducks and the Avalanche add up to 105.91%? Change either American price and see how each team’s share moves after removing the margin.</p><a href="#python">Calculate it in Python ↓</a></div>
+<article aria-label="Convert NHL odds to probabilities">
+<div class="columns"><span>American odds</span><span>Decimal</span><span>Adjusted</span></div>
+<div class="row"><label for="price0">Anaheim Ducks</label><input readonly id="price0" type="text" inputmode="text" autocomplete="off" maxlength="8" aria-label="Anaheim Ducks, American odds" value="-250"><span>1.400</span><strong>67.44%</strong></div>
+<div class="row"><label for="price1">Colorado Avalanche</label><input readonly id="price1" type="text" inputmode="text" autocomplete="off" maxlength="8" aria-label="Colorado Avalanche, American odds" value="+190"><span>2.900</span><strong>32.56%</strong></div>
+
+<div class="track" aria-hidden="true"><i style="width:67.44186%"></i><i style="width:32.55814%"></i></div>
+<div class="total">Combined implied probability <output>105.91%</output></div>
+<p role="alert" hidden>Enter whole numbers of at least +100 or at most −100.</p>
+<button type="button" hidden>Restore example</button>
+<div class="task"><b>Set Colorado to +200. Anaheim stays at −250. Does Anaheim’s adjusted share move?</b><details><summary>Check the answer</summary><p>Yes. It rises from 67.44% to 68.18%. Colorado’s raw share shrinks, so Anaheim gets a larger fraction of the new total.</p></details></div>
+<p class="note">Saved FanDuel example, 28 Dec 2026, 03:13 UTC. Prices may change. Availability depends on the event and region. The calculation runs in this tab.</p>
+</article>
+</section>
+<section id="python"><h2>NHL odds in Python</h2><p>The Ducks at −250 imply 71.43%. The Avalanche at +190 imply 34.48%. Divide each by their sum to get 67.44% and 32.56%. This assumes the margin is proportional. Check overtime and shootout rules before comparing sources.</p><p>One public request, up to five games, no key. Find a complete two-team market, then read each price by team name.</p>
+<div class="links"><a href="https://parlay-api.com/v1/try/icehockey_nhl/odds">Open NHL JSON ↗</a><a href="https://github.com/JacobiusMakes/parlay-api-python/blob/main/examples/nhl.en-CA.md">Full Python example ↗</a></div>
+<pre tabindex="0"><code>import json
+from urllib.request import urlopen
+
+sport = &quot;icehockey_nhl&quot;
+with urlopen(f&quot;https://parlay-api.com/v1/try/{sport}/odds&quot;, timeout=10) as r:
+    board = json.load(r)
+if board.get(&quot;sport_key&quot;) != sport or not isinstance(board.get(&quot;events&quot;), list):
+    raise ValueError(&quot;sport / events&quot;)
+
+rows = 0
+for game in board[&quot;events&quot;]:
+    home, away = game[&quot;home_team&quot;], game[&quot;away_team&quot;]
+    names = [home, away]
+    for book in game[&quot;bookmakers&quot;]:
+        for m in book[&quot;markets&quot;]:
+            if m.get(&quot;key&quot;) != &quot;h2h&quot;:
+                continue
+            prices = m[&quot;outcomes&quot;]
+            odds = {o[&quot;name&quot;]: o[&quot;price&quot;] for o in prices}
+            if len(prices) != len(names) or set(odds) != set(names):
+                continue
+            if any(type(x) != int or abs(x) &lt; 100 for x in odds.values()):
+                continue
+            dec = {k: 1 + (x / 100 if x &gt; 0 else 100 / -x) for k, x in odds.items()}
+            total = sum(1 / d for d in dec.values())
+            print(game[&quot;id&quot;], book[&quot;key&quot;], m.get(&quot;last_update&quot;) or &quot;?&quot;)
+            for k in names:
+                print(f&quot;  {k}  {odds[k]:+d}  {dec[k]:.3f}  {1 / dec[k] / total:.2%}&quot;)
+            rows += 1
+print(&quot;Complete markets&quot;, rows)</code></pre>
+</section>
+<section class="plans"><h2>Plan your next 20 game nights</h2><p>One standard odds market in one region uses one credit per request. Four hours per night at five-minute intervals uses 960 credits over 20 nights. Every minute uses 4,800. Allow extra for retries.</p>
+<div class="links"><a href="https://parlay-api.com/signup?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_nhl_en_ca&amp;utm_content=free">Free • 1,000 credits/month</a><a class="primary" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_nhl_en_ca&amp;utm_content=starter">Starter • 20,000 credits/month</a><a href="https://parlay-api.com/pricing?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_nhl_en_ca&amp;utm_content=plans">Pricing</a></div>
+</section></main><footer>ParlayAPI · Probabilities are estimates.</footer><script>(() => {
+  const rows = Array.from(document.querySelectorAll('article .row'));
+  const prices = rows.map(row => row.querySelector('input'));
+  const bars = document.querySelectorAll('.track i');
+  const reset = document.querySelector('article button');
+  const error = document.querySelector('[role=alert]');
+  const language = document.documentElement.lang;
+  const percent = new Intl.NumberFormat(language, {
+    style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+  const decimal = new Intl.NumberFormat(language, {
+    minimumFractionDigits: 3, maximumFractionDigits: 3
+  });
+
+  function recalculate() {
+    const odds = prices.map(input => {
+      const text = input.value.trim().replace('−', '-');
+      const n = Number(text);
+      const ok = /^[+-]?[0-9]+$/.test(text) && Math.abs(n) >= 100;
+      input.setAttribute('aria-invalid', String(!ok));
+      return ok ? 1 + (n > 0 ? n / 100 : 100 / -n) : NaN;
+    });
+    const sum = odds.reduce((acc, value) => acc + 1 / value, 0);
+    const valid = Number.isFinite(sum);
+    error.hidden = valid;
+    rows.forEach((row, index) => {
+      const p = 1 / odds[index] / sum;
+      row.querySelector('span').textContent = valid ? decimal.format(odds[index]) : '?';
+      row.querySelector('strong').textContent = valid ? percent.format(p) : '?';
+      bars[index].style.width = valid ? (100 * p) + '%' : '0%';
+    });
+    document.querySelector('output').textContent = valid ? percent.format(sum) : '?';
+  }
+  reset.addEventListener('click', () => {
+    prices.forEach(input => { input.value = input.defaultValue; });
+    recalculate();
+  });
+  reset.hidden = false;
+  prices.forEach(input => {
+    input.readOnly = false;
+    input.addEventListener('input', recalculate);
+  });
+  recalculate();
+})();
+</script></body></html>

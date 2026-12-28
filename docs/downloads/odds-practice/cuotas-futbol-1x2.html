@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuotas de fútbol 1X2 en Python | ParlayAPI</title>
+<meta name="description" content="¿El Everton tiene un 23,95 % o un 18,65 % de opciones de ganar? Con las mismas cuotas, basta con olvidar el empate para cambiar la respuesta. Prueba otras cuotas americanas.">
+<meta property="og:title" content="Cuotas de fútbol 1X2 en Python | ParlayAPI">
+<meta property="og:description" content="¿El Everton tiene un 23,95 % o un 18,65 % de opciones de ganar? Con las mismas cuotas, basta con olvidar el empate para cambiar la respuesta. Prueba otras cuotas americanas.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://parlay-api.com/static/og-default.png">
+<style>:root{color-scheme:dark;--mint:#70f0c9;--muted:#bbcadb;--line:#34455b;--sky:#93baff;--gold:#ffd584}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 84% 5%,#113044,transparent 46rem),#08111e;color:#f4f7fa;font:17px/1.6 system-ui,sans-serif}
+main,header,footer{width:min(1140px,92%);margin:auto}
+header,.links,.total{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap}
+header,footer{padding:1rem 0;font-size:.94rem}
+.brand{margin-right:auto;color:white;font-size:1.28rem;font-weight:800;letter-spacing:-.04em;text-decoration:none}
+b,a,small,output{color:var(--mint)}
+a{text-underline-offset:4px}
+a:hover{color:white}
+section,footer{border-top:1px solid var(--line);padding:clamp(2rem,5vw,4.2rem) 0}
+.intro{display:grid;grid-template-columns:.95fr 1.2fr;align-items:center;gap:4vw}
+small{text-transform:uppercase;font-weight:750;letter-spacing:.12em}
+h1,h2{line-height:1.07;letter-spacing:-.044em;text-wrap:balance;margin:.6em 0 .35em}
+h1{font-size:clamp(2.15rem,4.05vw,3.65rem)}
+h2{font-size:clamp(1.6rem,3vw,2.35rem);margin-top:0}
+p,footer,.columns{color:var(--muted);max-width:78ch}
+article,pre{border-radius:20px;border:1px solid var(--line);padding:clamp(15px,2.4vw,30px);background:#101e2f;box-shadow:0 20px 60px #0002}
+article{font-size:1rem;font-variant-numeric:tabular-nums}
+.columns,.row{display:grid;grid-template-columns:1.45fr 1fr .85fr 1fr;gap:.5em;text-align:right;align-items:center}
+.columns{font-size:.88em}
+.columns span:first-child{grid-column:span 2}
+.row{padding:14px 0;border-bottom:1px solid var(--line)}
+label{text-align:left;font-weight:650}
+input,button,.primary{font:inherit;border:1px solid #57708a;border-radius:8px;padding:.48em .65em}
+input{min-width:0;width:100%;text-align:right;background:#071323;color:white}
+button{background:transparent;color:var(--mint);cursor:pointer;font-size:.9rem}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+[role=alert]{color:#ffc28d}
+.track{height:12px;display:flex;overflow:hidden;border-radius:6px;margin:24px 0 10px;background:var(--line)}
+i{background:var(--mint)}
+i:nth-child(2){background:var(--sky)}
+i:nth-child(3){background:var(--gold)}
+.row strong{color:var(--mint)}
+.row+.row strong{color:var(--sky)}
+.row+.row+.row strong{color:var(--gold)}
+.total{justify-content:space-between;gap:.2rem;margin-bottom:1rem}
+output{font-size:1.25rem;font-weight:800}
+.note{font-size:.83rem;margin:1rem 0 0}
+pre{overflow:auto;background:#040e19;color:#cceaf1;font:14px/1.65 ui-monospace,monospace;max-height:30rem}
+.primary{background:var(--mint);color:#08111e;font-weight:750;text-decoration:none}
+.primary:hover{background:white;color:#071323}
+@media(max-width:950px){.intro{grid-template-columns:100%}article{max-width:640px}}
+@media(max-width:560px){header{gap:.8rem}article{font-size:.94rem}.row,.columns{grid-template-columns:1.15fr .89fr 1fr;gap:.24em}.columns span:first-child{grid-column:auto;text-align:left}.row label{grid-column:1/-1}.row input{text-align:left}.row,.columns{overflow-wrap:anywhere}.links{gap:.85rem}}
+.task{border-top:1px solid var(--line);padding-top:1em;margin-top:1em;font-size:.95rem}.task summary{cursor:pointer;color:var(--gold);margin-top:.4em}.task p{margin:.3em 0}@media print{body{background:white;color:black}article,.plans,pre{background:white;color:black}a,b,h1,output,strong,.task summary,.task p,small,.note{color:black!important}header,button{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}}</style>
+
+
+</head>
+<body>
+<header><a class="brand" href="https://parlay-api.com/?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_futbol_es&amp;utm_content=home">Parlay<b>API</b></a><a href="https://parlay-api.com/tools?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_futbol_es&amp;utm_content=tools">Herramientas</a><a lang="pt-BR" hreflang="pt-BR" href="odds-futebol-1x2.html">Português</a></header>
+<main>
+<section class="intro">
+<div><small>Fútbol • Premier League</small><h1>Calcular probabilidades 1X2 sin margen</h1><p>¿El Everton tiene un 23,95 % o un 18,65 % de opciones de ganar? Con las mismas cuotas, basta con olvidar el empate para cambiar la respuesta. Prueba otras cuotas americanas.</p><a href="#python">Cómo leer las tres cuotas en Python ↓</a></div>
+<article aria-label="Calcular probabilidades 1X2 sin margen">
+<div class="columns"><span>Cuota americana</span><span>Decimal</span><span>Ajustada</span></div>
+<div class="row"><label for="price0">Everton</label><input readonly id="price0" type="text" inputmode="text" autocomplete="off" maxlength="8" aria-label="Everton, Cuota americana" value="+410"><span>5,100</span><strong>18,65 %</strong></div>
+<div class="row"><label for="price1">Empate</label><input readonly id="price1" type="text" inputmode="text" autocomplete="off" maxlength="8" aria-label="Empate, Cuota americana" value="+330"><span>4,300</span><strong>22,12 %</strong></div>
+<div class="row"><label for="price2">Manchester City</label><input readonly id="price2" type="text" inputmode="text" autocomplete="off" maxlength="8" aria-label="Manchester City, Cuota americana" value="-165"><span>1,606</span><strong>59,23 %</strong></div>
+
+<div class="track" aria-hidden="true"><i style="width:18.65143%"></i><i style="width:22.12147%"></i><i style="width:59.22710%"></i></div>
+<div class="total">Suma de probabilidades implícitas <output>105,13 %</output></div>
+<p role="alert" hidden>Usa números enteros de +100 en adelante o iguales o inferiores a −100.</p>
+<button type="button" hidden>Restaurar ejemplo</button>
+<div class="task"><b>Cambia solo el empate de +330 a +300. ¿Qué pasa con la probabilidad ajustada del Everton?</b><details><summary>Ver la respuesta</summary><p>Baja del 18,65 % al 18,35 %. El empate pesa más en la suma aunque la cuota del Everton siga en +410.</p></details></div>
+<p class="note">Ejemplo de FanDuel del 28 dic 2026 a las 03:13 UTC. Las cuotas pueden cambiar y la disponibilidad depende del partido y la región. El cálculo se hace en esta pestaña.</p>
+</article>
+</section>
+<section id="python"><h2>Cuotas de fútbol 1X2 en Python</h2><p>Calcula el inverso de cada cuota decimal y divídelo por la suma de los tres inversos. El resultado para el Everton es 18,65 %. Si omites el empate, el 23,95 % solo se aplica si hay un ganador. Este ajuste reparte el margen de forma proporcional.</p><p>Una consulta pública devuelve hasta cinco partidos sin clave. Busca el empate por el nombre Draw, aunque aparezca al final. Comprueba que las reglas del mercado coincidan.</p>
+<div class="links"><a href="https://parlay-api.com/v1/try/soccer_epl/odds">Ver el JSON ↗</a><a href="https://github.com/JacobiusMakes/parlay-api-python/blob/main/examples/football-1x2.es.md">Ejemplo completo en Python ↗</a></div>
+<pre tabindex="0"><code>import json
+from urllib.request import urlopen
+
+sport = &quot;soccer_epl&quot;
+with urlopen(f&quot;https://parlay-api.com/v1/try/{sport}/odds&quot;, timeout=10) as r:
+    board = json.load(r)
+if board.get(&quot;sport_key&quot;) != sport or not isinstance(board.get(&quot;events&quot;), list):
+    raise ValueError(&quot;sport / events&quot;)
+
+rows = 0
+for game in board[&quot;events&quot;]:
+    home, away = game[&quot;home_team&quot;], game[&quot;away_team&quot;]
+    names = [home, &quot;Draw&quot;, away]
+    for book in game[&quot;bookmakers&quot;]:
+        for m in book[&quot;markets&quot;]:
+            if m.get(&quot;key&quot;) != &quot;h2h&quot;:
+                continue
+            prices = m[&quot;outcomes&quot;]
+            odds = {o[&quot;name&quot;]: o[&quot;price&quot;] for o in prices}
+            if len(prices) != len(names) or set(odds) != set(names):
+                continue
+            if any(type(x) != int or abs(x) &lt; 100 for x in odds.values()):
+                continue
+            dec = {k: 1 + (x / 100 if x &gt; 0 else 100 / -x) for k, x in odds.items()}
+            total = sum(1 / d for d in dec.values())
+            print(game[&quot;id&quot;], book[&quot;key&quot;], m.get(&quot;last_update&quot;) or &quot;?&quot;)
+            for k in names:
+                print(f&quot;  {k}  {odds[k]:+d}  {dec[k]:.3f}  {1 / dec[k] / total:.2%}&quot;)
+            rows += 1
+print(&quot;Mercados completos&quot;, rows)</code></pre>
+</section>
+<section class="plans"><h2>¿Cuánto cuesta seguir 20 jornadas?</h2><p>Una consulta estándar de un mercado en una región consume un crédito. Cuatro horas por jornada durante 20 jornadas son 960 créditos cada cinco minutos o 4.800 cada minuto. Reserva créditos para reintentos.</p>
+<div class="links"><a href="https://parlay-api.com/signup?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_futbol_es&amp;utm_content=free">Gratis • 1.000 créditos al mes</a><a class="primary" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_futbol_es&amp;utm_content=starter">Starter • 20.000 créditos al mes</a><a href="https://parlay-api.com/pricing?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_futbol_es&amp;utm_content=plans">Planes</a></div>
+</section></main><footer>ParlayAPI · Las probabilidades son estimaciones.</footer><script>(() => {
+  const rows = Array.from(document.querySelectorAll('article .row'));
+  const prices = rows.map(row => row.querySelector('input'));
+  const bars = document.querySelectorAll('.track i');
+  const reset = document.querySelector('article button');
+  const error = document.querySelector('[role=alert]');
+  const language = document.documentElement.lang;
+  const percent = new Intl.NumberFormat(language, {
+    style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+  const decimal = new Intl.NumberFormat(language, {
+    minimumFractionDigits: 3, maximumFractionDigits: 3
+  });
+
+  function recalculate() {
+    const odds = prices.map(input => {
+      const text = input.value.trim().replace('−', '-');
+      const n = Number(text);
+      const ok = /^[+-]?[0-9]+$/.test(text) && Math.abs(n) >= 100;
+      input.setAttribute('aria-invalid', String(!ok));
+      return ok ? 1 + (n > 0 ? n / 100 : 100 / -n) : NaN;
+    });
+    const sum = odds.reduce((acc, value) => acc + 1 / value, 0);
+    const valid = Number.isFinite(sum);
+    error.hidden = valid;
+    rows.forEach((row, index) => {
+      const p = 1 / odds[index] / sum;
+      row.querySelector('span').textContent = valid ? decimal.format(odds[index]) : '?';
+      row.querySelector('strong').textContent = valid ? percent.format(p) : '?';
+      bars[index].style.width = valid ? (100 * p) + '%' : '0%';
+    });
+    document.querySelector('output').textContent = valid ? percent.format(sum) : '?';
+  }
+  reset.addEventListener('click', () => {
+    prices.forEach(input => { input.value = input.defaultValue; });
+    recalculate();
+  });
+  reset.hidden = false;
+  prices.forEach(input => {
+    input.readOnly = false;
+    input.addEventListener('input', recalculate);
+  });
+  recalculate();
+})();
+</script></body></html>
