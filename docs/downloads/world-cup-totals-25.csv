@@ -1,0 +1,25 @@
+tournament,source_row,team1,team2,goals_90,goals_through_extra_time,incorrect_total_with_shootout,first_error
+2010,50,USA,Ghana,2,3,3,extra_time
+2010,55,Paraguay,Japan,0,0,8,shootout
+2010,58,Uruguay,Ghana,2,2,8,shootout
+2014,49,Brazil,Chile,2,2,7,shootout
+2014,52,Costa Rica,Greece,2,2,10,shootout
+2014,54,Germany,Algeria,0,3,3,extra_time
+2014,56,Belgium,USA,0,3,3,extra_time
+2014,60,Netherlands,Costa Rica,0,0,7,shootout
+2014,62,Netherlands,Argentina,0,0,6,shootout
+2018,51,Spain,Russia,2,2,9,shootout
+2018,52,Croatia,Denmark,2,2,7,shootout
+2018,56,Colombia,England,2,2,9,shootout
+2018,60,Russia,Croatia,2,4,11,extra_time
+2018,62,Croatia,England,2,3,3,extra_time
+2022,53,Japan,Croatia,2,2,6,shootout
+2022,55,Morocco,Spain,0,0,3,shootout
+2022,57,Croatia,Brazil,0,2,8,shootout
+2026,74,Germany,Paraguay,2,2,9,shootout
+2026,75,Netherlands,Morocco,2,2,7,shootout
+2026,86,Argentina,Cape Verde,2,5,5,extra_time
+2026,88,Australia,Egypt,2,2,8,shootout
+2026,96,Switzerland,Colombia,0,0,7,shootout
+2026,99,Norway,England,2,3,3,extra_time
+2026,100,Argentina,Switzerland,2,4,4,extra_time

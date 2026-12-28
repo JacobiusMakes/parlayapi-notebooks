@@ -3,7 +3,7 @@ layout: default
 title: Which World Cup scorelines became more common?
 description: "Query 360 men's World Cup matches in DuckDB, compare scorelines across five tournaments and download the match-level Parquet data."
 permalink: /world-cup-scorelines-duckdb/
-field_note_updated: "2026-12-13T08:12:51Z"
+field_note_updated: "2026-12-28T13:02:02Z"
 croissant: /downloads/world-cup-matches.croissant.json
 ---
 
@@ -64,6 +64,11 @@ In this file, counting a draw only when `winner` is empty finds **62 of 93** reg
 ## Load the matches in Python
 
 Download the 360 matches as [CSV](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/world-cup-scorelines-v1/matches.csv) for a spreadsheet or [Parquet]({{ '/downloads/world-cup-matches.parquet' | relative_url }}) for DuckDB or pandas. Each row is one match. Use `tournament` and `source_row` together to identify it across both files.
+
+**How many games had at least three goals in regulation?** Of 96 knockout games, 44 did. Including extra time gives 52. Incorrectly adding the shoot-out kicks too gives 68. [Download the 24 games that change labels](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/world-cup-totals-25.csv) or rerun the calculation in Python.
+
+- <span lang="pt-BR">Brasil x Croácia, oito gols?</span> [Português · Python](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/gols.pt-BR.ipynb) · [Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/gols.pt-BR.ipynb)
+- <span lang="es">¿Marruecos ganó 3-0 a España en 90 minutos?</span> [Español · Python](https://github.com/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/goles.es.ipynb) · [Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/world-cup-scorelines/goles.es.ipynb)
 
 [Play the five-finals quiz]({{ '/world-cup-finals-quiz/' | relative_url }}). Pick the one men's World Cup final since 2010 that was settled in regulation, then open its scorecard.
 
