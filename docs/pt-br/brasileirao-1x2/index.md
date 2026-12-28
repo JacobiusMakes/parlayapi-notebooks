@@ -1,7 +1,7 @@
 ---
-layout: default
+layout: guia-pt
 lang: pt-BR
-title: "Brasileirão em Python | Como calcular o 1X2 com o empate"
+title: "Brasileirão em Python · Como calcular o 1X2 com o empate"
 description: "Recalcule os 380 jogos de 2025, escolha seu time no Colab e descubra por que uma taxa de 100% pode esconder cinco empates."
 permalink: /pt-br/brasileirao-1x2/
 ---
