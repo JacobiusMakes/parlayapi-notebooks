@@ -1,0 +1,126 @@
+---
+layout: null
+permalink: /first-odds/
+title: Compare sports odds and estimate monthly credits in Python
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sports odds in Python • NBA, NHL and Premier League | ParlayAPI</title>
+<meta name="description" content="Start with a public odds sample without a key. Get past an empty CSV and compare monthly credit estimates for one-minute and five-minute schedules in your language.">
+<link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/first-odds/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#082d31;--accent:#adf5bc;--green:#065949;--line:#c3d9d0}
+body{background:#f2f6f2;color:var(--ink);margin:0;font:1.05rem/1.48 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(100% - 2rem,51rem);margin:auto;padding-bottom:2.2rem}
+nav,footer,.sports,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+nav{padding:1rem 0;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:1.35rem;font-weight:850;letter-spacing:-.05em}
+a{color:var(--green);font-weight:650;text-underline-offset:.18em}
+select{max-width:100%;font:inherit;color:inherit;border:1px solid var(--line);background:white;padding:.6rem;border-radius:.5rem}
+label{display:flex;align-items:center;gap:.55rem;min-width:0}
+header{position:relative;background:var(--ink);border-radius:1.2rem;color:white;padding:clamp(1.1rem,4vw,2.4rem);overflow:hidden}
+header svg{position:absolute;inset-inline-end:-2rem;top:-1rem;width:16rem;color:var(--accent);opacity:.18;pointer-events:none}
+h1,h2,p{margin:0}
+h1{position:relative;font-weight:800;max-width:19ch;font-size:clamp(2rem,5vw,3.4rem);line-height:1.12}
+header p{position:relative;margin:.8rem 0 1.15rem;max-width:49ch;color:#e6fff3}
+.sports{position:relative;justify-content:flex-start;flex-wrap:wrap;gap:.5rem}
+.sports a{background:var(--accent);color:var(--ink);padding:.62rem .94rem;border-radius:2rem;text-decoration:none}
+.sports a:hover{background:#fff}
+section{border-radius:1.2rem;background:white;padding:clamp(1rem,4vw,2rem);margin-top:1rem;border:1px solid var(--line)}
+h2{font-size:1.5rem;line-height:1.25;margin-bottom:.5rem}
+.head,.row{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:.86rem 0;border-block-end:1px solid var(--line);text-align:center}
+.head{font-size:.9rem;color:#34534c}
+.head span:first-child,.row span:first-child{text-align:start}
+.row bdi{font-size:1.25rem;font-weight:760;font-variant-numeric:tabular-nums}
+.row a{display:block;border:1px solid var(--green);padding:.55rem .2rem;border-radius:.62rem;text-decoration:none}
+.row strong,.row small{display:block}
+#starter{background:var(--green);color:white}
+.row a:hover{box-shadow:0 0 0 2px #63caa3}
+.row:last-child{border:0;padding-bottom:0}
+.code{margin-top:1rem;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.1rem;background:#e5efe7}
+summary{font-weight:700;cursor:pointer}
+code{display:block;font-size:.9rem;white-space:pre-wrap;margin:.65rem 0}
+footer{margin-top:1.4rem;flex-wrap:wrap;font-size:.92rem}
+a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f39143;outline-offset:3px}
+html[dir=rtl] h1{line-height:1.45}
+@media(max-width:450px){.row,.head{gap:.35rem;grid-template-columns:.85fr 1fr 1fr}.row a{font-size:.94rem}.head{font-size:.8rem}main{width:calc(100% - 1.25rem)}.sports a{font-size:.96rem;padding:.62rem .73rem}header svg{opacity:.09}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../" dir="ltr">ParlayAPI</a><label id="chooser" hidden style="display:none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="5" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></svg><select aria-label="Language" id="language"></select></label></nav>
+<header>
+<svg viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><g transform="rotate(28 110 110)"><circle cx="110" cy="110" r="101"/><ellipse cx="110" cy="110" rx="48" ry="101"/><path d="M9 110h202M110 9v202M29 50Q110 108 191 50M29 170Q110 112 191 170"/></g></svg>
+<h1 id="lead">Compare sports odds</h1>
+<p id="intro">Preview up to five games without a key. If your CSV only has headers, try another sport.</p>
+<div class="sports" dir="ltr">
+<a id="nba" href="https://parlay-api.com/try?sport=basketball_nba&amp;utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=nba">NBA ↗</a>
+<a id="nhl" href="https://parlay-api.com/try?sport=icehockey_nhl&amp;utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=nhl">NHL ↗</a>
+<a id="epl" href="https://parlay-api.com/try?sport=soccer_epl&amp;utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=epl">Premier League ↗</a>
+</div></header>
+<details class="code" dir="ltr">
+<summary>Python · CSV</summary>
+<a href="https://pypi.org/project/parlay-api/0.3.3/">parlay-api 0.3.3</a>
+<code>python -m parlay_api --sport basketball_nba</code>
+<code>python -m parlay_api --sport icehockey_nhl</code>
+<code>python -m parlay_api --sport soccer_epl</code>
+<a href="../first-response-recovery/#csv">CSV · Python 3.9+ ↗</a>
+</details>
+<section>
+<h2 id="plans">Choose a monthly plan</h2>
+<p id="schedule">20 days × 4 hours. One market in one region.</p>
+<div class="head"><span id="interval">Every</span><span id="credits">Credits per month</span><span dir="ltr">USD</span></div>
+<div class="row"><span><bdi>5 min</bdi></span><bdi>960</bdi><a dir="ltr" id="free" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=free"><strong>Free</strong><small>$0 ↗</small></a></div>
+<div class="row"><span><bdi>1 min</bdi></span><bdi>4 800</bdi><a dir="ltr" id="starter" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=starter"><strong>Starter</strong><small>$5 ↗</small></a></div>
+</section>
+<footer dir="ltr"><a id="calculator" href="https://parlay-api.com/cost?utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=calculator">API · 20 × 4 × 60 ÷ 5 = 960 ↗</a><a id="rates" href="https://parlay-api.com/pricing?utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=rates">Free · 1 000 &nbsp; Starter · 20 000 ↗</a></footer>
+</main>
+<script type="application/json" id="languages">{{ site.data.odds_languages | jsonify }}</script>
+<script>
+const get=id=>document.getElementById(id);
+const all=JSON.parse(get("languages").textContent);
+const langs=new Map(all.map(row=>[row[0].toLowerCase(),row]));
+const menu=get('language');
+for(const [key,name] of all){
+ const option=new Option(name,key);
+ option.lang=key;option.dir="auto";menu.add(option);
+}
+function choose(){
+ const hash=location.hash.slice(1).toLowerCase();
+ if(langs.has(hash))return langs.get(hash);
+ for(const pref of navigator.languages||[]){
+  const code=pref.toLowerCase(),lang=code.split('-')[0];
+  if(langs.has(code))return langs.get(code);
+  if(lang==='zh')return langs.get(/-(tw|hk|mo|hant)(-|$)/.test(code)?'zh-hant':'zh-hans');
+  if(lang==='pt')return langs.get(code==='pt-br'?'pt-br':'pt-pt');
+  if(lang==='no')return langs.get('nb');
+  if(lang==='tl')return langs.get('fil');
+  if(langs.has(lang))return langs.get(lang);
+ }
+ return langs.get('en');
+}
+function render(){
+ const [key,name,...labels]=choose();
+ menu.value=key;
+ document.documentElement.lang=key;
+ document.documentElement.dir=['ar','he','fa','ur'].includes(key)?'rtl':'ltr';
+ ['lead','intro','schedule','interval','credits','plans'].forEach((id,i)=>get(id).textContent=labels[i]);
+ document.title=labels[0]+' | ParlayAPI';
+ for(const id of ['nba','nhl','epl','free','starter','calculator','rates']){
+  const url=new URL(get(id).href);
+  url.searchParams.set('utm_campaign','csv_lang_'+key.toLowerCase().replaceAll('-','_'));
+  get(id).href=url.href;
+ }
+}
+menu.addEventListener('change',()=>{location.hash=menu.value;render()});
+window.addEventListener('hashchange',render);
+render();
+get('chooser').hidden=false;
+get('chooser').style.display='flex';
+</script>
+</body>
+</html>

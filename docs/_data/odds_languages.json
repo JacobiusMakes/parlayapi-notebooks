@@ -1,0 +1,602 @@
+[
+ [
+  "en",
+  "English",
+  "Compare sports odds",
+  "Preview up to five games without a key. If your CSV only has headers, try another sport.",
+  "20 days × 4 hours. One market in one region.",
+  "Every",
+  "Credits per month",
+  "Choose a monthly plan"
+ ],
+ [
+  "fr",
+  "Français",
+  "Comparer les cotes sportives",
+  "Consultez jusqu’à cinq matchs sans clé. Si le CSV ne contient que les en-têtes, essayez un autre sport.",
+  "20 jours × 4 heures. Un seul marché dans une région.",
+  "Intervalle",
+  "Crédits par mois",
+  "Choisir un forfait mensuel"
+ ],
+ [
+  "es",
+  "Español",
+  "Compara cuotas deportivas",
+  "Consulta hasta cinco partidos sin clave. Si el CSV solo tiene encabezados, prueba otro deporte.",
+  "20 días × 4 horas. Un mercado en una región.",
+  "Intervalo",
+  "Créditos al mes",
+  "Elige un plan mensual"
+ ],
+ [
+  "pt-BR",
+  "Português do Brasil",
+  "Compare odds esportivas",
+  "Veja até cinco jogos sem chave. Se o CSV tiver só o cabeçalho, tente outro esporte.",
+  "20 dias × 4 horas. Um mercado em uma região.",
+  "Intervalo",
+  "Créditos por mês",
+  "Escolha um plano mensal"
+ ],
+ [
+  "pt-PT",
+  "Português de Portugal",
+  "Compare as cotas desportivas",
+  "Consulte até cinco jogos sem chave. Se o CSV só tiver o cabeçalho, experimente outro desporto.",
+  "20 dias × 4 horas. Um mercado numa região.",
+  "Intervalo",
+  "Créditos por mês",
+  "Escolha um plano mensal"
+ ],
+ [
+  "de",
+  "Deutsch",
+  "Sportwetten-Quoten vergleichen",
+  "Bis zu fünf Spiele ohne API-Schlüssel ansehen. Enthält die CSV nur Spaltennamen, probiere eine andere Sportart aus.",
+  "20 Tage × 4 Stunden. Ein Wettmarkt in einer Region.",
+  "Intervall",
+  "Credits pro Monat",
+  "Monatstarif wählen"
+ ],
+ [
+  "it",
+  "Italiano",
+  "Confronta le quote sportive",
+  "Consulta fino a cinque partite senza chiave. Se il CSV contiene solo le intestazioni, prova un altro sport.",
+  "20 giorni × 4 ore. Un mercato in una regione.",
+  "Intervallo",
+  "Crediti al mese",
+  "Scegli un piano mensile"
+ ],
+ [
+  "nl",
+  "Nederlands",
+  "Vergelijk sportquoteringen",
+  "Bekijk maximaal vijf wedstrijden zonder API-sleutel. Staan er alleen kolomnamen in de CSV? Probeer een andere sport.",
+  "20 dagen × 4 uur. Eén markt in één regio.",
+  "Interval",
+  "Credits per maand",
+  "Kies een maandabonnement"
+ ],
+ [
+  "zh-Hant",
+  "繁體中文",
+  "比較體育賠率",
+  "免用 API 金鑰即可查看最多五場比賽。若 CSV 只有欄位名稱，請試試其他運動。",
+  "20 天，每天 4 小時。單一地區、單一投注市場。",
+  "查詢間隔",
+  "每月點數",
+  "選擇月費方案"
+ ],
+ [
+  "zh-Hans",
+  "简体中文",
+  "比较体育赔率",
+  "无需 API 密钥即可查看最多五场比赛。如果 CSV 只有列名，请试试其他运动项目。",
+  "20 天，每天 4 小时。一个地区、一个投注市场。",
+  "查询间隔",
+  "每月点数",
+  "选择包月方案"
+ ],
+ [
+  "ja",
+  "日本語",
+  "スポーツのオッズを比較",
+  "API キーなしで最大5試合を確認できます。CSV に見出ししかない場合は、別の競技をお試しください。",
+  "20日間、1日4時間。1地域、1市場での試算です。",
+  "取得間隔",
+  "月間クレジット数",
+  "月額プランを選択"
+ ],
+ [
+  "ko",
+  "한국어",
+  "스포츠 배당률 비교",
+  "API 키 없이 최대 5경기를 확인하세요. CSV에 열 이름만 있다면 다른 종목을 선택하세요.",
+  "20일간 하루 4시간, 한 지역의 한 마켓 기준입니다.",
+  "조회 간격",
+  "월간 크레딧",
+  "월간 요금제 선택"
+ ],
+ [
+  "pl",
+  "Polski",
+  "Porównaj kursy sportowe",
+  "Sprawdź do pięciu meczów bez klucza API. Jeśli CSV zawiera tylko nagłówki, wybierz inną dyscyplinę.",
+  "20 dni × 4 godziny. Jeden rynek w jednym regionie.",
+  "Odstęp",
+  "Kredyty miesięcznie",
+  "Wybierz plan miesięczny"
+ ],
+ [
+  "el",
+  "Ελληνικά",
+  "Σύγκρινε αθλητικές αποδόσεις",
+  "Δες έως πέντε αγώνες χωρίς κλειδί API. Αν το CSV έχει μόνο επικεφαλίδες, δοκίμασε άλλο άθλημα.",
+  "20 ημέρες × 4 ώρες. Μία αγορά σε μία περιοχή.",
+  "Διάστημα",
+  "Μονάδες ανά μήνα",
+  "Επίλεξε μηνιαίο πρόγραμμα"
+ ],
+ [
+  "vi",
+  "Tiếng Việt",
+  "So sánh tỷ lệ cược thể thao",
+  "Xem tối đa năm trận mà không cần khóa API. Nếu tệp CSV chỉ có tiêu đề cột, hãy thử môn khác.",
+  "20 ngày × 4 giờ. Một thị trường trong một khu vực.",
+  "Khoảng cách giữa các lần gọi",
+  "Tín dụng mỗi tháng",
+  "Chọn gói theo tháng"
+ ],
+ [
+  "az",
+  "Azərbaycanca",
+  "İdman əmsallarını müqayisə edin",
+  "API açarı olmadan beşədək oyuna baxın. CSV faylında yalnız sütun adları varsa, başqa idman növünü sınayın.",
+  "20 gün × 4 saat. Bir regionda bir bazar.",
+  "İnterval",
+  "Aylıq kreditlər",
+  "Aylıq plan seçin"
+ ],
+ [
+  "th",
+  "ไทย",
+  "เปรียบเทียบอัตราต่อรองกีฬา",
+  "ดูการแข่งขันได้สูงสุด 5 นัดโดยไม่ต้องใช้คีย์ API หากไฟล์ CSV มีแต่ชื่อคอลัมน์ ให้ลองเลือกกีฬาอื่น",
+  "20 วัน วันละ 4 ชั่วโมง สำหรับหนึ่งตลาดในหนึ่งภูมิภาค",
+  "ช่วงเวลา",
+  "เครดิตต่อเดือน",
+  "เลือกแผนรายเดือน"
+ ],
+ [
+  "tk",
+  "Türkmençe",
+  "Sport koeffisiýentlerini deňeşdiriň",
+  "API açary bolmazdan bäşe çenli oýna serediň. CSV faýlynda diňe sütün atlary bar bolsa, başga sport görnüşini synap görüň.",
+  "20 gün × 4 sagat. Bir sebitde bir bazar.",
+  "Aralyk",
+  "Aýlyk kreditler",
+  "Aýlyk meýilnamany saýlaň"
+ ],
+ [
+  "uk",
+  "Українська",
+  "Порівняйте спортивні коефіцієнти",
+  "Перегляньте до п’яти матчів без ключа API. Якщо CSV містить лише заголовки, спробуйте інший вид спорту.",
+  "20 днів × 4 години. Один ринок в одному регіоні.",
+  "Інтервал",
+  "Кредити на місяць",
+  "Оберіть місячний план"
+ ],
+ [
+  "lv",
+  "Latviešu",
+  "Salīdzini sporta likmju koeficientus",
+  "Apskati līdz piecām spēlēm bez API atslēgas. Ja CSV failā ir tikai kolonnu nosaukumi, izmēģini citu sporta veidu.",
+  "20 dienas × 4 stundas. Viens tirgus vienā reģionā.",
+  "Intervāls",
+  "Kredīti mēnesī",
+  "Izvēlies mēneša plānu"
+ ],
+ [
+  "fi",
+  "Suomi",
+  "Vertaa vedonlyöntikertoimia",
+  "Katso enintään viisi ottelua ilman API-avainta. Jos CSV-tiedostossa on vain otsikot, kokeile toista lajia.",
+  "20 päivää × 4 tuntia. Yksi kohdemarkkina yhdellä alueella.",
+  "Aikaväli",
+  "Krediittiä kuukaudessa",
+  "Valitse kuukausitilaus"
+ ],
+ [
+  "tr",
+  "Türkçe",
+  "Spor bahis oranlarını karşılaştırın",
+  "API anahtarı olmadan en fazla beş maçı inceleyin. CSV dosyasında yalnızca başlıklar varsa başka bir spor deneyin.",
+  "20 gün × 4 saat. Tek bölgede tek bahis pazarı.",
+  "Sorgu aralığı",
+  "Aylık kredi",
+  "Aylık plan seçin"
+ ],
+ [
+  "ro",
+  "Română",
+  "Compară cotele sportive",
+  "Vezi până la cinci meciuri fără cheie API. Dacă fișierul CSV are doar antetul, încearcă alt sport.",
+  "20 de zile × 4 ore. O piață într-o singură regiune.",
+  "Interval",
+  "Credite pe lună",
+  "Alege un plan lunar"
+ ],
+ [
+  "fil",
+  "Filipino",
+  "Ihambing ang mga odds sa sports",
+  "Tumingin ng hanggang limang laro nang walang API key. Kung mga pangalan lang ng column ang nasa CSV, sumubok ng ibang sport.",
+  "20 araw × 4 na oras. Isang merkado sa isang rehiyon.",
+  "Pagitan",
+  "Mga credit bawat buwan",
+  "Pumili ng buwanang plan"
+ ],
+ [
+  "hi",
+  "हिन्दी",
+  "खेलों के ऑड्स की तुलना करें",
+  "बिना API कुंजी के पाँच मैच तक देखें। अगर CSV में केवल कॉलम के नाम हैं तो कोई दूसरा खेल चुनें।",
+  "20 दिन × 4 घंटे। एक क्षेत्र में एक बाज़ार।",
+  "अंतराल",
+  "हर महीने के क्रेडिट",
+  "मासिक प्लान चुनें"
+ ],
+ [
+  "id",
+  "Bahasa Indonesia",
+  "Bandingkan odds olahraga",
+  "Lihat hingga lima pertandingan tanpa kunci API. Jika CSV hanya berisi judul kolom, coba olahraga lain.",
+  "20 hari × 4 jam. Satu pasar di satu wilayah.",
+  "Interval",
+  "Kredit per bulan",
+  "Pilih paket bulanan"
+ ],
+ [
+  "ar",
+  "العربية",
+  "قارن احتمالات المراهنات الرياضية",
+  "اطّلع على خمس مباريات كحد أقصى دون مفتاح API. إذا كان ملف CSV يحتوي على أسماء الأعمدة فقط، فجرّب رياضة أخرى.",
+  "٢٠ يومًا × ٤ ساعات. سوق واحدة في منطقة واحدة.",
+  "الفاصل الزمني",
+  "الأرصدة الشهرية",
+  "اختر خطة شهرية"
+ ],
+ [
+  "sq",
+  "Shqip",
+  "Krahaso kuotat sportive",
+  "Shiko deri në pesë ndeshje pa çelës API. Nëse skedari CSV ka vetëm titujt e kolonave, provo një sport tjetër.",
+  "20 ditë × 4 orë. Një treg në një rajon.",
+  "Intervali",
+  "Kredite në muaj",
+  "Zgjidh një plan mujor"
+ ],
+ [
+  "hu",
+  "Magyar",
+  "Sportfogadási oddsok összehasonlítása",
+  "API-kulcs nélkül legfeljebb öt meccset nézhetsz meg. Ha a CSV csak oszlopneveket tartalmaz, próbálj ki egy másik sportágat.",
+  "20 nap × 4 óra. Egy piac egy régióban.",
+  "Időköz",
+  "Havi kreditek",
+  "Válassz havi csomagot"
+ ],
+ [
+  "sv",
+  "Svenska",
+  "Jämför sportodds",
+  "Se upp till fem matcher utan API-nyckel. Om CSV-filen bara innehåller kolumnnamn kan du prova en annan sport.",
+  "20 dagar × 4 timmar. En marknad i en region.",
+  "Intervall",
+  "Krediter per månad",
+  "Välj månadsplan"
+ ],
+ [
+  "hy",
+  "Հայերեն",
+  "Համեմատեք սպորտային գործակիցները",
+  "Առանց API բանալու դիտեք մինչև հինգ խաղ։ Եթե CSV ֆայլում միայն սյունակների վերնագրերն են, փորձեք այլ մարզաձև։",
+  "20 օր × 4 ժամ։ Մեկ շուկա մեկ տարածաշրջանում։",
+  "Հարցումների միջակայք",
+  "Ամսական կրեդիտներ",
+  "Ընտրեք ամսական պլան"
+ ],
+ [
+  "bs",
+  "Bosanski",
+  "Uporedi sportske kvote",
+  "Pogledaj do pet utakmica bez API ključa. Ako CSV ima samo naslove kolona, probaj drugi sport.",
+  "20 dana × 4 sata. Jedno tržište u jednoj regiji.",
+  "Interval",
+  "Krediti mjesečno",
+  "Izaberi mjesečni paket"
+ ],
+ [
+  "hr",
+  "Hrvatski",
+  "Usporedi sportske koeficijente",
+  "Pogledaj do pet utakmica bez API ključa. Ako CSV ima samo zaglavlja stupaca, pokušaj s drugim sportom.",
+  "20 dana × 4 sata. Jedno tržište u jednoj regiji.",
+  "Interval",
+  "Krediti mjesečno",
+  "Odaberi mjesečni paket"
+ ],
+ [
+  "da",
+  "Dansk",
+  "Sammenlign sportsodds",
+  "Se op til fem kampe uden en API-nøgle. Prøv en anden sportsgren, hvis CSV-filen kun indeholder kolonnenavne.",
+  "20 dage × 4 timer. Ét marked i én region.",
+  "Interval",
+  "Kreditter pr. måned",
+  "Vælg et månedsabonnement"
+ ],
+ [
+  "am",
+  "አማርኛ",
+  "የስፖርት ውርርድ ዋጋዎችን ያወዳድሩ",
+  "ያለ API ቁልፍ እስከ አምስት ጨዋታዎችን ይመልከቱ። የCSV ፋይሉ የዓምድ ስሞችን ብቻ ከያዘ ሌላ ስፖርት ይሞክሩ።",
+  "20 ቀናት × 4 ሰዓት። በአንድ ክልል አንድ ገበያ።",
+  "የጊዜ ክፍተት",
+  "ወርሃዊ ክሬዲቶች",
+  "ወርሃዊ ዕቅድ ይምረጡ"
+ ],
+ [
+  "he",
+  "עברית",
+  "השוואת יחסי הימורים בספורט",
+  "אפשר לראות עד חמישה משחקים בלי מפתח API. אם קובץ ה־CSV מכיל רק כותרות, כדאי לנסות ענף אחר.",
+  "20 ימים × 4 שעות. שוק אחד באזור אחד.",
+  "מרווח זמן",
+  "קרדיטים בחודש",
+  "בחירת מסלול חודשי"
+ ],
+ [
+  "sw",
+  "Kiswahili",
+  "Linganisha viwango vya dau za michezo",
+  "Angalia hadi mechi tano bila ufunguo wa API. Ikiwa faili ya CSV ina vichwa vya safu pekee, jaribu mchezo mwingine.",
+  "Siku 20 × saa 4. Soko moja katika eneo moja.",
+  "Kipindi",
+  "Krediti kwa mwezi",
+  "Chagua mpango wa mwezi"
+ ],
+ [
+  "ms",
+  "Bahasa Melayu",
+  "Bandingkan odds sukan",
+  "Lihat sehingga lima perlawanan tanpa kunci API. Jika fail CSV hanya mengandungi tajuk lajur, cuba sukan lain.",
+  "20 hari × 4 jam. Satu pasaran di satu rantau.",
+  "Selang masa",
+  "Kredit sebulan",
+  "Pilih pelan bulanan"
+ ],
+ [
+  "ne",
+  "नेपाली",
+  "खेलका अड्स तुलना गर्नुहोस्",
+  "API कुञ्जीबिना पाँचवटासम्म खेल हेर्नुहोस्। CSV मा स्तम्भका नाम मात्र छन् भने अर्को खेल छान्नुहोस्।",
+  "२० दिन × ४ घण्टा। एउटै क्षेत्रमा एउटा बजार।",
+  "अन्तराल",
+  "मासिक क्रेडिट",
+  "मासिक योजना छान्नुहोस्"
+ ],
+ [
+  "mk",
+  "Македонски",
+  "Споредете спортски коефициенти",
+  "Погледнете до пет натпревари без API клуч. Ако CSV содржи само заглавија на колони, пробајте друг спорт.",
+  "20 дена × 4 часа. Еден пазар во еден регион.",
+  "Интервал",
+  "Кредити месечно",
+  "Изберете месечен план"
+ ],
+ [
+  "ru",
+  "Русский",
+  "Сравните спортивные коэффициенты",
+  "Посмотрите до пяти матчей без ключа API. Если в CSV только заголовки столбцов, выберите другой вид спорта.",
+  "20 дней × 4 часа. Один рынок в одном регионе.",
+  "Интервал",
+  "Кредиты в месяц",
+  "Выберите месячный тариф"
+ ],
+ [
+  "sl",
+  "Slovenščina",
+  "Primerjaj športne kvote",
+  "Oglej si do pet tekem brez ključa API. Če CSV vsebuje le glave stolpcev, poskusi drug šport.",
+  "20 dni × 4 ure. En trg v eni regiji.",
+  "Interval",
+  "Krediti na mesec",
+  "Izberi mesečni paket"
+ ],
+ [
+  "bn",
+  "বাংলা",
+  "খেলার অডস তুলনা করুন",
+  "API কী ছাড়াই সর্বোচ্চ পাঁচটি ম্যাচ দেখুন। CSV ফাইলে শুধু কলামের নাম থাকলে অন্য খেলা বেছে নিন।",
+  "২০ দিন × ৪ ঘণ্টা। একটি অঞ্চলে একটি বাজার।",
+  "বিরতি",
+  "মাসিক ক্রেডিট",
+  "মাসিক প্ল্যান বেছে নিন"
+ ],
+ [
+  "be",
+  "Беларуская",
+  "Параўнайце спартыўныя каэфіцыенты",
+  "Паглядзіце да пяці матчаў без ключа API. Калі ў CSV толькі загалоўкі слупкоў, выберыце іншы від спорту.",
+  "20 дзён × 4 гадзіны. Адзін рынак у адным рэгіёне.",
+  "Інтэрвал",
+  "Крэдыты на месяц",
+  "Выберыце месячны тарыф"
+ ],
+ [
+  "bg",
+  "Български",
+  "Сравнете спортни коефициенти",
+  "Вижте до пет мача без API ключ. Ако CSV файлът съдържа само заглавията на колоните, опитайте друг спорт.",
+  "20 дни × 4 часа. Един пазар в един регион.",
+  "Интервал",
+  "Кредити на месец",
+  "Изберете месечен план"
+ ],
+ [
+  "km",
+  "ខ្មែរ",
+  "ប្រៀបធៀបអត្រាភ្នាល់កីឡា",
+  "មើលការប្រកួតរហូតដល់ប្រាំដោយមិនចាំបាច់ប្រើសោ API។ បើឯកសារ CSV មានតែចំណងជើងជួរឈរ សូមសាកល្បងកីឡាផ្សេង។",
+  "២០ ថ្ងៃ × ៤ ម៉ោង។ ទីផ្សារមួយក្នុងតំបន់មួយ។",
+  "ចន្លោះពេល",
+  "ក្រេឌីតក្នុងមួយខែ",
+  "ជ្រើសរើសគម្រោងប្រចាំខែ"
+ ],
+ [
+  "cs",
+  "Čeština",
+  "Porovnejte sportovní kurzy",
+  "Prohlédněte si až pět zápasů bez klíče API. Pokud soubor CSV obsahuje jen názvy sloupců, zkuste jiný sport.",
+  "20 dní × 4 hodiny. Jeden trh v jednom regionu.",
+  "Interval",
+  "Kredity za měsíc",
+  "Vyberte měsíční tarif"
+ ],
+ [
+  "fa",
+  "فارسی",
+  "ضرایب ورزشی را مقایسه کنید",
+  "بدون کلید API تا پنج مسابقه را ببینید. اگر فایل CSV فقط عنوان ستون‌ها را دارد، ورزش دیگری را امتحان کنید.",
+  "۲۰ روز × ۴ ساعت. یک بازار در یک منطقه.",
+  "فاصله زمانی",
+  "اعتبار ماهانه",
+  "طرح ماهانه را انتخاب کنید"
+ ],
+ [
+  "lt",
+  "Lietuvių",
+  "Palyginkite sporto lažybų koeficientus",
+  "Peržiūrėkite iki penkių rungtynių be API rakto. Jei CSV faile yra tik stulpelių pavadinimai, išbandykite kitą sporto šaką.",
+  "20 dienų × 4 valandos. Viena rinka viename regione.",
+  "Intervalas",
+  "Kreditai per mėnesį",
+  "Pasirinkite mėnesinį planą"
+ ],
+ [
+  "sr",
+  "Српски",
+  "Упоредите спортске квоте",
+  "Погледајте до пет утакмица без API кључа. Ако CSV садржи само називе колона, пробајте други спорт.",
+  "20 дана × 4 сата. Једно тржиште у једном региону.",
+  "Интервал",
+  "Кредити месечно",
+  "Изаберите месечни пакет"
+ ],
+ [
+  "sk",
+  "Slovenčina",
+  "Porovnajte športové kurzy",
+  "Pozrite si až päť zápasov bez kľúča API. Ak CSV obsahuje iba názvy stĺpcov, skúste iný šport.",
+  "20 dní × 4 hodiny. Jeden trh v jednom regióne.",
+  "Interval",
+  "Kredity za mesiac",
+  "Vyberte si mesačný plán"
+ ],
+ [
+  "nb",
+  "Norsk bokmål",
+  "Sammenlign sportsodds",
+  "Se opptil fem kamper uten API-nøkkel. Hvis CSV-filen bare viser kolonnenavn, kan du prøve en annen idrett.",
+  "20 dager × 4 timer. Ett marked i én region.",
+  "Intervall",
+  "Kreditter per måned",
+  "Velg månedsabonnement"
+ ],
+ [
+  "et",
+  "Eesti",
+  "Võrdle spordiennustuse koefitsiente",
+  "Vaata kuni viit mängu ilma API võtmeta. Kui CSV-failis on ainult veerupäised, proovi teist spordiala.",
+  "20 päeva × 4 tundi. Üks turg ühes piirkonnas.",
+  "Intervall",
+  "Krediiti kuus",
+  "Vali kuuplaan"
+ ],
+ [
+  "ur",
+  "اردو",
+  "کھیلوں کے اوڈز کا موازنہ کریں",
+  "API کلید کے بغیر پانچ میچ تک دیکھیں۔ اگر CSV فائل میں صرف کالموں کے نام ہیں تو کوئی اور کھیل منتخب کریں۔",
+  "۲۰ دن × ۴ گھنٹے۔ ایک خطے میں ایک مارکیٹ۔",
+  "وقفہ",
+  "ماہانہ کریڈٹس",
+  "ماہانہ پلان منتخب کریں"
+ ],
+ [
+  "ta",
+  "தமிழ்",
+  "விளையாட்டுப் பந்தய விகிதங்களை ஒப்பிடுங்கள்",
+  "API சாவி இல்லாமல் ஐந்து போட்டிகள் வரை பார்க்கலாம். CSV கோப்பில் நெடுவரிசைப் பெயர்கள் மட்டும் இருந்தால் வேறு விளையாட்டைத் தேர்ந்தெடுக்கவும்.",
+  "20 நாட்கள் × 4 மணி நேரம். ஒரு பகுதியில் ஒரு சந்தை.",
+  "இடைவெளி",
+  "மாதாந்திர கிரெடிட்கள்",
+  "மாதத் திட்டத்தைத் தேர்ந்தெடுக்கவும்"
+ ],
+ [
+  "mr",
+  "मराठी",
+  "खेळांचे ऑड्स तुलना करा",
+  "API की शिवाय पाच सामने पाहा. CSV मध्ये फक्त स्तंभांची नावे असल्यास दुसरा खेळ निवडा.",
+  "२० दिवस × ४ तास. एका प्रदेशातील एक बाजार.",
+  "अंतर",
+  "दर महिन्याचे क्रेडिट",
+  "मासिक योजना निवडा"
+ ],
+ [
+  "te",
+  "తెలుగు",
+  "క్రీడల ఆడ్స్‌ను పోల్చండి",
+  "API కీ లేకుండా ఐదు మ్యాచ్‌ల వరకు చూడండి. CSVలో కాలమ్ పేర్లు మాత్రమే ఉంటే మరొక క్రీడను ఎంచుకోండి.",
+  "20 రోజులు × 4 గంటలు. ఒక ప్రాంతంలో ఒక మార్కెట్.",
+  "వ్యవధి",
+  "నెలకు క్రెడిట్‌లు",
+  "నెలవారీ ప్లాన్ ఎంచుకోండి"
+ ],
+ [
+  "ml",
+  "മലയാളം",
+  "കായിക മത്സരങ്ങളുടെ ഓഡ്സ് താരതമ്യം ചെയ്യുക",
+  "API കീ ഇല്ലാതെ അഞ്ച് മത്സരങ്ങൾ വരെ കാണുക. CSV ഫയലിൽ തലക്കെട്ടുകൾ മാത്രമാണെങ്കിൽ മറ്റൊരു കായിക ഇനം തിരഞ്ഞെടുക്കുക.",
+  "20 ദിവസം × 4 മണിക്കൂർ. ഒരു മേഖലയിലെ ഒരു മാർക്കറ്റ്.",
+  "ഇടവേള",
+  "പ്രതിമാസ ക്രെഡിറ്റുകൾ",
+  "പ്രതിമാസ പ്ലാൻ തിരഞ്ഞെടുക്കുക"
+ ],
+ [
+  "af",
+  "Afrikaans",
+  "Vergelyk sportweddenskappe se kansverhoudings",
+  "Bekyk tot vyf wedstryde sonder ’n API-sleutel. As die CSV net kolomname bevat, probeer ’n ander sportsoort.",
+  "20 dae × 4 uur. Een mark in een streek.",
+  "Interval",
+  "Krediete per maand",
+  "Kies ’n maandelikse plan"
+ ],
+ [
+  "ca",
+  "Català",
+  "Compara les quotes esportives",
+  "Consulta fins a cinc partits sense clau API. Si el CSV només té capçaleres, prova un altre esport.",
+  "20 dies × 4 hores. Un mercat en una regió.",
+  "Interval",
+  "Crèdits al mes",
+  "Tria un pla mensual"
+ ]
+]
