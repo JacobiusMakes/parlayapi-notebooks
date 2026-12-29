@@ -3,7 +3,7 @@ layout: null
 title: "When an NFL model disagrees with the market, who wins?"
 description: "An NFL model picked the opposite winner from the moneyline favorite in 200 games. The favorite won 118, yet both sides lost money in a flat-stake replay. Download the forecasts and run the Python notebook."
 permalink: /nfl-market-benchmark/
-field_note_updated: "2026-12-22T23:10:00Z"
+field_note_updated: "2026-12-29T01:49:05Z"
 ---
 <!doctype html>
 <html lang="en"><head>
@@ -120,6 +120,7 @@ dd{margin:0}dl{grid-template-columns:minmax(0,1fr) auto;gap:.65rem}
 <strong>2025</strong><span>0.2121</span><span>0.2256</span></div>
 <p><b>732 vs. 698</b> winners in 1,084 games. The full scorecard picks home at exactly 50%. Our disagreement test excludes the five games with an even market and the 879 where both picked the same team.</p></div></section>
 <section id="collect"><div><div class="tag">A forward test</div><h2>What was the price when you made your pick?</h2>
+<p>In 2025 the market picked just two more winners than the model, 177 to 175. <a href="https://parlay-api.com/tools/sports-prediction-leaderboard?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=field_nfl_score_check">Switch between accuracy and Brier score</a> for those same 271 games. The market scored 0.2121 against the model’s 0.2256. Lower is better. For a quick check, find Dallas at Philadelphia in Week 1 and square each forecast’s distance from 1, the home win.</p>
 <p>Save a prediction before kickoff, then record which prices were available at that moment. <a href="https://parlay-api.com/v1/try/americanfootball_nfl/odds">Open ParlayAPI’s public NFL JSON</a>. Look for one event, one bookmaker, the <code>h2h</code> market, both outcomes and the market clock if supplied. Save your own receipt time separately.</p>
 <p>The preview returns up to five events and may be empty. Keep missing observations in your log. Never fill an earlier gap with a later price.</p></div>
 <div class="card"><h3>Price a private NFL project</h3>

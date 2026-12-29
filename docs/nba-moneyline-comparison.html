@@ -2,7 +2,7 @@
 layout: null
 title: "How often did three sportsbooks miss the best NBA moneyline?"
 permalink: /nba-moneyline-comparison/
-field_note_updated: "2026-12-21T18:54:46Z"
+field_note_updated: "2026-12-29T01:49:06Z"
 description: "In a five-game NBA snapshot, 357 of 840 three-book comparisons missed the highest recorded payout. Reproduce the count with a ten-row CSV and Python."
 ---
 <!doctype html>
@@ -104,6 +104,7 @@ for size in (3, 5):
 <p>The CSV contains summary counts and timestamp spans. It lets you check the group math without reconstructing individual quotes. The groups overlap. We measured neither real app usage nor bets placed, and these five games cannot establish a league-wide rate. ParlayAPI sells sports data and supplied the underlying sample.</p>
 <aside>
 <h2>Try this on your own board</h2>
+<p>How can three books post nine best prices on eight NBA sides? <a href="https://parlay-api.com/tools/best-sportsbook-odds?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=field_nba_tie_check">Choose NBA in the three-book comparison</a> and add up the counts. DraftKings led on four, FanDuel on two and BetMGM on three. Two books tied for the top price on one side. Count that side once when you measure coverage. This separate December 22 sample uses four games.</p>
 <p>Start with the <a href="../moneyline-coverage/">two-sided coverage check</a>. If you want to save your own snapshots, <a href="https://parlay-api.com/playground?sport=basketball_nba&amp;markets=h2h&amp;interval=1&amp;hours=4&amp;days=20&amp;live=0#project">open the Python starter for NBA moneylines</a>. The full request uses your own key and runs once.</p>
 <p>One US moneyline request each minute for four hours on 20 nights uses <strong>4,800 credits</strong> before retries. That fits the 20,000-credit monthly allowance on Starter. Check which books appear in your games before scheduling repeated calls.</p>
 <p><a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nba_book_sample&amp;utm_content=starter_monthly"><b>Choose Starter monthly</b></a> · <a href="https://parlay-api.com/pricing">Compare plans</a></p>
