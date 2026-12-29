@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 [Choose leagues and estimate your monthly credits in 60 languages](first-odds/) · [Français](first-odds/#fr) · [Español](first-odds/#es) · [Português](first-odds/#pt-BR) · [繁體中文](first-odds/#zh-Hant)
 
+[Two books agree on every price. Why does the model show a 25% edge?](nba-moneyline-margin/#rematch) Run two fictional games in Colab and change the grouping key.
+
 [Did a hockey line really sit still for 48 seconds?](nhl-line-movement/) · [Les cinq relevés en français](nhl-line-movement/#fr)
 
 Open an NBA, NHL or Premier League preview and compare two monthly schedules. [Only got a CSV header?](first-response-recovery/#csv) Choose the sport explicitly in Python.

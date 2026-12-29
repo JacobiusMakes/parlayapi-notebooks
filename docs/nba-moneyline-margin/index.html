@@ -3,7 +3,7 @@ layout: null
 permalink: /nba-moneyline-margin/
 title: Why can −120 and −105 both mean 50%?
 description: Compare both sides of two basketball moneylines. Change the American odds, remove the margin and try the same calculation on a saved NBA response.
-field_note_updated: "2026-12-13T02:58:02Z"
+field_note_updated: "2026-12-29T21:02:49Z"
 ---
 <!doctype html>
 <html lang="en"><head>
@@ -37,6 +37,13 @@ input[aria-invalid=true]{border-color:#ad3921;background:#fff2e9}
 .next{border-top:1px solid #bdccc6;padding-top:20px}.cta{background:#04674f;color:white;padding:11px 17px;display:inline-block;font-weight:700;border-radius:8px;margin-top:15px;text-decoration:none}
 [hidden]{display:none!important}
 @media(max-width:640px){main{padding:0 16px 36px}.cards{grid-template-columns:1fr;gap:10px}article,.summary{padding:16px}.pair{margin-top:10px}header{margin-top:20px}header p{font-size:16px}button{font-size:13px;padding:9px 11px}.top{gap:5px}.summary b{font-size:31px}}
+#rematch{margin-top:24px;scroll-margin-top:16px}#rematch h2{line-height:1.15}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px;margin:18px 0}
+.games>div{border:1px solid #bdccc6;border-radius:12px;padding:16px;background:#fff}
+.games strong{display:block;font-size:24px;letter-spacing:-.03em}
+.games span{font-size:14px}
+.games .credit{background:#102e34;color:#fff}.credit a{display:inline-block;margin-top:10px;color:#91e4ca;font-weight:700}
+#rematch li{margin:10px 0}#rematch ul{padding-left:20px}
 </style><script src="margin.js" defer></script></head>
 <body><main>
 <nav><b>ParlayAPI</b><a href="../">All field guides ↗</a></nav>
@@ -60,6 +67,26 @@ input[aria-invalid=true]{border-color:#ad3921;background:#fff2e9}
 <p>For −120, divide 120 by 220 to get 54.55%. For +120, divide 100 by 220 to get 45.45%. The overround is the sum of both implied probabilities minus 100%. North’s initial two prices sum to 109.09% before rounding.</p>
 <p>Divide the Comets’ implied probability by the sum for that book. With equal prices, each team gets half. Moving South to +120 / −140 gives the Comets 43.80%, a gap of 6.20 percentage points (pp) from North. Calculations use unrounded values.</p>
 <p>This method distributes the margin proportionally. The result is an estimate. It cannot establish the true chance of winning. A negative overround means the two implied probabilities sum to less than 100%. Check that you matched the same game, period, market and time.</p></details>
+<section class="next" id="rematch">
+<h2>How a rematch created a fictional 25% edge</h2>
+<p>The Owls host the Comets twice. Two fictional books, North and South, agree on both games. These example prices have zero margin so you can see what happens when you group the wrong rows.</p>
+<div class="games">
+<div><span>Friday · Game 1</span><strong>Owls −150</strong>Comets +150 · Owls 60%</div>
+<div><span>Sunday · Game 2</span><strong>Owls +150</strong>Comets −150 · Owls 40%</div>
+</div>
+<p>Matching on team names puts both nights in the same group. That gives the Owls a 50% chance on Sunday. At +150 the resulting estimate is 0.50 × 2.50 − 1 = <b>+25%</b>.</p>
+<p>Keep only Sunday’s game ID and the estimate is 0.40 × 2.50 − 1 = <b>0%</b>. The supposed advantage disappears. When you use real quotes, also check the time and settlement rules.</p>
+<a class="cta" id="rematch-notebook" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/02-no-vig-and-ev.ipynb#scrollTo=same-teams">Run the two games in Colab ↗</a>
+<p class="note">Choose Run all in the default offline mode. The notebook also counts eligible books separately for each fixture. No API key required for the exercise.</p>
+<p><strong>Why count each game separately?</strong> The <a href="https://parlay-api.com/v1/try/basketball_nba/odds">public NBA preview</a> on December 28, 2026 at 15:53 UTC had 17, 16, 17, 17 and 3 complete source keys across its five games, respectively. The fifth game had just three usable pairs. This is one snapshot. The link returns the latest sample.</p>
+<h3>What would it cost to follow a league?</h3>
+<p>For two hours on 20 game nights, allow one credit per request for one league, one region and one moneyline market. Add retries and any other usage separately.</p>
+<div class="games">
+<div class="credit"><span>Every three minutes</span><strong>800 credits</strong><a id="free-slot" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=worked_example&amp;utm_campaign=game_id_field&amp;utm_content=free_3m">Free · 1,000 per month ↗</a></div>
+<div class="credit"><span>Every minute</span><strong>2,400 credits</strong><a id="starter-slot" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=worked_example&amp;utm_campaign=game_id_field&amp;utm_content=starter_1m">Starter · 20,000 for $5/mo ↗</a></div>
+</div>
+<p><a href="https://parlay-api.com/cost">Change the schedule</a> · <a href="https://parlay-api.com/upgrade">Review upgrade options</a></p>
+<ul><li lang="en"><a href="https://parlay-api.com/tools/nhl-odds-canada?utm_source=github_pages&amp;utm_medium=worked_example&amp;utm_campaign=game_id_field_en">NHL in Canada</a> · Compare both team prices at one book before combining books.</li><li lang="fr"><a href="https://parlay-api.com/tools/cotes-lnh?utm_source=github_pages&amp;utm_medium=worked_example&amp;utm_campaign=game_id_field_fr">LNH au Canada</a> · Vérifiez que les deux cotes visent le même match et que les règles de prolongation concordent.</li><li lang="es"><a href="https://parlay-api.com/tools/cuotas-futbol-1x2?utm_source=github_pages&amp;utm_medium=worked_example&amp;utm_campaign=game_id_field_es">Fútbol en España</a> · Incluye el empate y comprueba que las tres cuotas sean del mismo partido y de la misma casa.</li><li lang="pt-BR"><a href="https://parlay-api.com/tools/odds-futebol-1x2?utm_source=github_pages&amp;utm_medium=worked_example&amp;utm_campaign=game_id_field_pt_br">Futebol no Brasil</a> · Confira se as três odds, inclusive a do empate, são da mesma casa e do mesmo jogo.</li></ul></section>
 <section class="next"><h2>Try it with an NBA game</h2>
 <p><a id="sample" href="https://jacobiusmakes.github.io/parlayapi-collections/two-books/">Compare DraftKings and FanDuel</a> in a public sample of up to five games. For the interactive calculation, enter prices from the same game in away / home order. Check both market timestamps. Two prices from different times may never have been available together.</p>
 <p>Save the public sample as <code>board.json</code>. The <a id="worked" href="https://nbviewer.org/github/JacobiusMakes/betting-model-starter/blob/main/03-nba-odds-margin.ipynb">worked Python notebook</a> shows how to check every game and keep incomplete pairs visible. <a id="colab" href="https://colab.research.google.com/github/JacobiusMakes/betting-model-starter/blob/main/03-nba-odds-margin.ipynb">Run it in Colab</a>.</p>
