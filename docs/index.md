@@ -9,6 +9,8 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 [Compare sports odds in your language](first-odds/) · [Français](first-odds/#fr) · [Español](first-odds/#es) · [Português](first-odds/#pt-BR) · [繁體中文](first-odds/#zh-Hant)
 
+[Did a hockey line really sit still for 48 seconds?](nhl-line-movement/) · [Les cinq relevés en français](nhl-line-movement/#fr)
+
 Open an NBA, NHL or Premier League preview and compare two monthly schedules. [Only got a CSV header?](first-response-recovery/#csv) Choose the sport explicitly in Python.
 
 [Why do the Ducks move when only Colorado’s price changes?](odds-practice/) Try the hockey and football worksheets in English, français, español or português.

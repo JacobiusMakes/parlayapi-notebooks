@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 328" role="img" aria-labelledby="title desc">
+<title id="title">North · Foxes moneyline</title>
+<desc id="desc">At 0, 12, 24, 36 and 48 seconds the prices were minus 105, plus 105, missing, plus 100 and minus 105. Lines stop at the gap.</desc>
+<rect width="660" height="328" rx="18" fill="#0b1b29"/>
+<g font-family="system-ui, sans-serif" font-size="22" text-anchor="middle" fill="#f7fcff">
+<text x="30" y="41" text-anchor="start" font-weight="700" font-size="23">FOXES</text>
+<text x="625" y="41" text-anchor="end" fill="#aed2e8">NORTH   /   DEMO</text>
+<path d="M50 112H610 M50 170H610 M50 228H610" stroke="#2a465c" stroke-width="2"/>
+<rect x="268" y="62" width="124" height="204" rx="10" fill="#1e3546"/>
+<path d="M80 112L205 228 M455 170L580 112" stroke="#3fe1be" stroke-width="5" fill="none"/>
+<g fill="#3fe1be"><circle cx="80" cy="112" r="8"/><circle cx="205" cy="228" r="8"/><circle cx="455" cy="170" r="8"/><circle cx="580" cy="112" r="8"/></g>
+<g font-size="28" font-weight="700">
+<text x="80" y="90">−105</text><text x="215" y="197">+105</text><text x="330" y="174" fill="#ffcc78">?</text><text x="446" y="136">+100</text><text x="580" y="90">−105</text>
+</g>
+<text x="68" y="154">51.22%</text><text x="205" y="262">48.78%</text><text x="455" y="207">50%</text><text x="593" y="157">51.22%</text>
+<g fill="#aed2e8"><text x="80" y="302">0 s</text><text x="205" y="302">12 s</text><text x="330" y="302">24 s</text><text x="455" y="302">36 s</text><text x="580" y="302">48 s</text></g>
+</g></svg>
