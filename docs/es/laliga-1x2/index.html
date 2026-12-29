@@ -3,7 +3,7 @@ layout: null
 permalink: /es/laliga-1x2/
 title: "La Liga 2024/25: ¿y si siempre eliges al local?"
 description: "Comprueba cuántos pronósticos 1X2 aciertas en 380 partidos. Elige equipo, jornada y fuente. Descarga los datos o repite el cálculo en Python."
-field_note_updated: "2026-12-11T03:45:00Z"
+field_note_updated: "2026-12-28T23:48:26Z"
 ---
 <!doctype html>
 <html lang="es">
@@ -142,6 +142,9 @@ field_note_updated: "2026-12-11T03:45:00Z"
 <p><strong>¿Bastaban cuatro aciertos para recuperar lo apostado?</strong> En la jornada 38 hubo cuatro victorias locales. Con una unidad al 1 en cada uno de los diez partidos y una cuota fija de +150 (2,50 en decimal), habrías recuperado 4 × 2,50 = 10 unidades. A +125 (2,25), solo nueve. Ambas cuotas son ficticias.</p>
 <p>Prueba estas cuotas ficticias en la <a href="https://jacobiusmakes.github.io/parlayapi-collections/es/cuotas-futbol/">calculadora de cuotas 1X2</a>. Pon +150 para el local, +220 para el empate y +180 para el visitante. El margen teórico de la casa es del 6,96 %. La muestra opcional es de la Premier League inglesa. El archivo de La Liga no incluye las cuotas de aquel Athletic–Barça.</p>
 <p>Para calcular el rendimiento de una estrategia necesitas también la cuota disponible cuando hiciste el pronóstico y la regla de liquidación. Estos archivos contienen resultados deportivos. El <a href="../cuotas-nba-python/">ejemplo de cuotas en Python</a> enseña a leer un precio y su hora de actualización.</p>
+<h3>¿Cuántas fuentes distintas hay para los próximos partidos?</h3>
+<p>El 28 de diciembre de 2026 a las 23:41 UTC, el informe de LaLiga incluía 34 registros entre <code>moneyline</code> y <code>h2h</code>. Quince identificadores se repetían entre ambos grupos. Quedaban 19 distintos, de los que seis figuraban en el filtro europeo. Tres de esos seis eran variantes de Unibet.</p>
+<p>Si comparas casas, revisa las marcas antes de promediar las cuotas. <a href="https://parlay-api.com/tools/la-liga-api?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=field_laliga_sources_es">Repite el cruce en Python sin clave</a> y comprueba después si tu partido tiene los tres precios en la misma casa. Este recuento corresponde a una ventana de 15 minutos en 2026. Las cuotas de la temporada 2024/25 requieren una consulta histórica aparte.</p>
 <p>Para un proyecto con cuotas históricas, <a href="https://parlay-api.com/historical-coverage">consulta el alcance del archivo</a> y comprueba tu mercado con una muestra fechada. Si te sirve, <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=laliga_1x2">crea una cuenta de ParlayAPI</a>.</p>
 </section></main>
 <script type="application/json" id="season">{{ site.data.laliga_2024_25_revisada | jsonify }}</script>
