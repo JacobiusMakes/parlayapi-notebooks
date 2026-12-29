@@ -1,5 +1,7 @@
 ---
 layout: null
+field_note_updated: "2026-12-29T18:03:13Z"
+description: "One league uses 960 monthly credits at five-minute intervals in this example. Add the NHL to the NBA and see why the same schedule needs 1,920."
 permalink: /first-odds/
 title: Compare sports odds and estimate monthly credits in Python
 ---
@@ -11,6 +13,7 @@ title: Compare sports odds and estimate monthly credits in Python
 <title>Sports odds in Python • NBA, NHL and Premier League | ParlayAPI</title>
 <meta name="description" content="Start with a public odds sample without a key. Get past an empty CSV and compare monthly credit estimates for one-minute and five-minute schedules in your language.">
 <link rel="canonical" href="https://jacobiusmakes.github.io/parlayapi-notebooks/first-odds/">
+<link rel="alternate" type="application/atom+xml" href="../field-notes.atom.xml" title="ParlayAPI Field Notes">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--ink:#082d31;--accent:#adf5bc;--green:#065949;--line:#c3d9d0}
@@ -38,7 +41,7 @@ h2{font-size:1.5rem;line-height:1.25;margin-bottom:.5rem}
 .row bdi{font-size:1.25rem;font-weight:760;font-variant-numeric:tabular-nums}
 .row a{display:block;border:1px solid var(--green);padding:.55rem .2rem;border-radius:.62rem;text-decoration:none}
 .row strong,.row small{display:block}
-#starter{background:var(--green);color:white}
+.row a.paid{background:var(--green);color:white}
 .row a:hover{box-shadow:0 0 0 2px #63caa3}
 .row:last-child{border:0;padding-bottom:0}
 .code{margin-top:1rem;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.1rem;background:#e5efe7}
@@ -48,6 +51,17 @@ footer{margin-top:1.4rem;flex-wrap:wrap;font-size:.92rem}
 a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f39143;outline-offset:3px}
 html[dir=rtl] h1{line-height:1.45}
 @media(max-width:450px){.row,.head{gap:.35rem;grid-template-columns:.85fr 1fr 1fr}.row a{font-size:.94rem}.head{font-size:.8rem}main{width:calc(100% - 1.25rem)}.sports a{font-size:.96rem;padding:.62rem .73rem}header svg{opacity:.09}}
+.pick{border:0;padding:0;margin:1rem 0 .5rem;min-width:0}
+.pick legend{font-weight:700;padding:0 0 .55rem}
+.pick div{display:flex;gap:.5rem;flex-wrap:wrap}
+.pick label{font-size:.94rem;border:1px solid var(--line);border-radius:.65rem;padding:.64rem .8rem;cursor:pointer}
+.pick label:has(:checked){background:#ddf7e3;border-color:var(--green)}
+.pick input{margin:0;width:1.15rem;height:1.15rem;accent-color:var(--green)}
+.pick label:focus-within{outline:3px solid #f39143;outline-offset:2px}
+#budget,#worked{font-size:.95rem;margin-top:.7rem}
+#worked{display:block}
+#worked[hidden],.row a[hidden]{display:none}
+#formula{display:block;margin-block:.85rem .3rem;padding:.6rem;font-weight:690;font-variant-numeric:tabular-nums;background:#e5efe7;border-radius:.45rem;text-align:center;font-size:.94rem}
 </style>
 </head>
 <body>
@@ -70,12 +84,24 @@ html[dir=rtl] h1{line-height:1.45}
 <code>python -m parlay_api --sport soccer_epl</code>
 <a href="../first-response-recovery/#csv">CSV · Python 3.9+ ↗</a>
 </details>
-<section>
+<a id="worked" href="https://parlay-api.com/tools/nhl-odds-canada?utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lesson_en">NHL odds to probabilities in Python →</a>
+<section id="monthly">
 <h2 id="plans">Choose a monthly plan</h2>
 <p id="schedule">20 days × 4 hours. One market in one region.</p>
+<p id="budget">For one league, each scheduled request uses one credit. Include retries separately.</p>
+<noscript>NBA · <bdi>20 × 4 × 60 ÷ 5 = 960</bdi></noscript>
+<fieldset class="pick" id="leagues" hidden>
+<legend dir="ltr">API · h2h</legend>
+<div dir="ltr">
+<label><input type="checkbox" value="nba" checked>NBA</label>
+<label><input type="checkbox" value="nhl">NHL</label>
+<label><input type="checkbox" value="epl">Premier League</label>
+</div>
+<output id="formula" dir="ltr" aria-live="polite"></output>
+</fieldset>
 <div class="head"><span id="interval">Every</span><span id="credits">Credits per month</span><span dir="ltr">USD</span></div>
-<div class="row"><span><bdi>5 min</bdi></span><bdi>960</bdi><a dir="ltr" id="free" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=free"><strong>Free</strong><small>$0 ↗</small></a></div>
-<div class="row"><span><bdi>1 min</bdi></span><bdi>4 800</bdi><a dir="ltr" id="starter" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=starter"><strong>Starter</strong><small>$5 ↗</small></a></div>
+<div class="row"><span><bdi>5 min</bdi></span><bdi id="slow">960</bdi><a dir="ltr" id="free" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=free"><strong>Free</strong><small>$0 ↗</small></a></div>
+<div class="row"><span><bdi>1 min</bdi></span><bdi id="fast">4 800</bdi><a dir="ltr" id="starter" class="paid" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=starter"><strong>Starter</strong><small>$5 ↗</small></a></div>
 </section>
 <footer dir="ltr"><a id="calculator" href="https://parlay-api.com/cost?utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=calculator">API · 20 × 4 × 60 ÷ 5 = 960 ↗</a><a id="rates" href="https://parlay-api.com/pricing?utm_source=github_pages&amp;utm_medium=first_csv&amp;utm_campaign=csv_lang_en&amp;utm_content=rates">Free · 1 000 &nbsp; Starter · 20 000 ↗</a></footer>
 </main>
@@ -103,22 +129,69 @@ function choose(){
  }
  return langs.get('en');
 }
+const defaults = {free:get('free').href, starter:get('starter').href};
+const examples = new Map([
+ ['en',['nhl-odds-canada','NHL odds to probabilities in Python']],
+ ['fr',['cotes-lnh','Convertir les cotes de la LNH en probabilités avec Python']],
+ ['es',['cuotas-futbol-1x2','Calcular probabilidades 1X2 sin margen con Python']],
+ ['pt-BR',['odds-futebol-1x2','Como tirar a margem das odds 1X2 em Python']]
+]);
+function quote(){
+ const chosen=[...get('leagues').querySelectorAll('input:checked')].map(el=>el.value);
+ const n=chosen.length;
+ const lang=menu.value.toLowerCase().replaceAll('-','_');
+ const calls=n*20*4*60;
+ const formula=n+' × 20 × 4 × 60 ÷ 5 = '+(calls/5);
+ get('formula').textContent=n ? formula : '0 × API = 0';
+ get('calculator').textContent='API · '+formula+' ↗';
+ for(const [minutes,amount,slot] of [[5,'slow','free'],[1,'fast','starter']]){
+  const need=calls/minutes;
+  get(amount).textContent=String(need).replace(/(\d)(?=(\d{3})+$)/g,'$1 ');
+  const link=get(slot);
+  link.hidden=!n;
+  if(!n){link.removeAttribute('href');continue;}
+  const paid=need>1000;
+  const plan=paid?'starter':'free';
+  const url=new URL(defaults[plan]);
+  url.searchParams.set('utm_campaign',(n===1?'csv_lang_':'csv_mix_')+lang);
+  if(n>1)url.searchParams.set('utm_content',chosen.join('_')+'_'+minutes+'m');
+  link.href=url.href;
+  link.classList.toggle('paid',paid);
+  link.querySelector('strong').textContent=paid?'Starter':'Free';
+  link.querySelector('small').textContent=paid?'$5 ↗':'$0 ↗';
+ }
+}
 function render(){
  const [key,name,...labels]=choose();
  menu.value=key;
  document.documentElement.lang=key;
  document.documentElement.dir=['ar','he','fa','ur'].includes(key)?'rtl':'ltr';
- ['lead','intro','schedule','interval','credits','plans'].forEach((id,i)=>get(id).textContent=labels[i]);
+ ['lead','intro','schedule','interval','credits','plans','budget'].forEach((id,i)=>get(id).textContent=labels[i]);
  document.title=labels[0]+' | ParlayAPI';
- for(const id of ['nba','nhl','epl','free','starter','calculator','rates']){
+ for(const id of ['nba','nhl','epl','calculator','rates']){
   const url=new URL(get(id).href);
   url.searchParams.set('utm_campaign','csv_lang_'+key.toLowerCase().replaceAll('-','_'));
   get(id).href=url.href;
  }
+ const example=examples.get(key);
+ const worked=get('worked');
+ worked.hidden=!example;
+ if(example){
+  const url=new URL('https://parlay-api.com/tools/'+example[0]);
+  url.searchParams.set('utm_source','github_pages');
+  url.searchParams.set('utm_medium','first_csv');
+  url.searchParams.set('utm_campaign','csv_lesson_'+key.toLowerCase().replaceAll('-','_'));
+  worked.href=url.href;
+  worked.textContent=example[1]+' →';
+ }else{worked.removeAttribute('href');}
+ quote();
 }
+get('leagues').addEventListener('change',quote);
+window.addEventListener('pageshow',render);
 menu.addEventListener('change',()=>{location.hash=menu.value;render()});
 window.addEventListener('hashchange',render);
 render();
+get('leagues').hidden=false;
 get('chooser').hidden=false;
 get('chooser').style.display='flex';
 </script>

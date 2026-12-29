@@ -7,7 +7,7 @@ description: "Choose sports data exercises covering fixture identity, quote timi
 
 # Sports data field guides
 
-[Compare sports odds in your language](first-odds/) · [Français](first-odds/#fr) · [Español](first-odds/#es) · [Português](first-odds/#pt-BR) · [繁體中文](first-odds/#zh-Hant)
+[Choose leagues and estimate your monthly credits in 60 languages](first-odds/) · [Français](first-odds/#fr) · [Español](first-odds/#es) · [Português](first-odds/#pt-BR) · [繁體中文](first-odds/#zh-Hant)
 
 [Did a hockey line really sit still for 48 seconds?](nhl-line-movement/) · [Les cinq relevés en français](nhl-line-movement/#fr)
 
