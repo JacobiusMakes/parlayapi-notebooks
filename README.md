@@ -2,6 +2,8 @@
 
 **ParlayAPI account:** Free 1,000 credits a month, no card. Starter is $5 a month for 20,000 credits ([all plans](https://parlay-api.com/pricing)).
 
+[What does a second league cost?](https://jacobiusmakes.github.io/parlayapi-notebooks/first-odds/#monthly) Run the public CSV examples and estimate a monthly schedule for the NBA, NHL and Premier League.
+
 [Hockey and football odds worksheets](https://jacobiusmakes.github.io/parlayapi-notebooks/odds-practice/) · Change one quote, check every probability and run the Python example. English, français, español and português.
 
 Five self-contained notebooks for learning the analysis code before connecting
