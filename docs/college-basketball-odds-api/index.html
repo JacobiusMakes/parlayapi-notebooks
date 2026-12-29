@@ -2,8 +2,8 @@
 layout: null
 permalink: /college-basketball-odds-api/
 title: "College basketball odds API in Python"
-description: "Try a college basketball API request without a key. Read NCAAB archive dates and use Python to see why −4.5 and +5.5 are different spread lines."
-field_note_updated: "2026-12-15T06:50:18Z"
+description: "Compare NCAAB spreads across sportsbooks in Python. Match the same team and line, run a four-book example offline and estimate monthly requests before tipoff."
+field_note_updated: "2026-12-29T16:30:54Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +17,16 @@ field_note_updated: "2026-12-15T06:50:18Z"
 <link rel="alternate" type="application/atom+xml" href="../field-notes.atom.xml" title="ParlayAPI Field Notes">
 <link rel="stylesheet" href="../league-check/field.css">
 <script defer src="../league-check/field.js"></script>
+<style>
+#tipoff .button{margin:12px 0 16px}#tipoff h3{margin:14px 0 7px}
+#line-shopping table{width:100%;margin:18px 0;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(.82rem,2.5vw,1rem)}
+#line-shopping td,#line-shopping th{padding:12px 3px;text-align:right;border-bottom:1px solid #bcc1d8}
+#line-shopping th:first-child{text-align:left;padding-left:6px}
+#line-shopping tr>:last-child{padding-right:6px}
+#line-shopping .same{background:var(--night);color:white}
+#line-shopping .same td:last-child{font-weight:750;color:var(--bright)}
+@media(max-width:375px){#line-shopping table{table-layout:fixed;font-size:.8rem}#line-shopping th:first-child{width:17%}}
+</style>
 </head>
 <body class="hoops">
 <main class="wrap">
@@ -27,6 +37,7 @@ field_note_updated: "2026-12-15T06:50:18Z"
   <h1>Do these spreads match?</h1>
   <p>Harbor has to cover 4½ points. Summit gets 5½. A five-point Harbor win would cover both sides. Switch books to see how a one-point difference changes the comparison.</p>
   <div class="key"><code id="sport">basketball_ncaab</code></div>
+  <p><a href="#line-shopping">Compare four books in Python ↓</a></p>
  </div>
  <div class="board">
   <svg class="pitch" viewBox="0 0 420 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="white" stroke-width="2"><path d="M12,12 H408 V308 H12 Z M210,12 V308 M12,100 H107 V220 H12 M408,100 H313 V220 H408 M12,39 A125,125 0 0 1 12,281 M408,39 A125,125 0 0 0 408,281"/><circle cx="210" cy="160" r="36"/></svg>
@@ -57,7 +68,7 @@ field_note_updated: "2026-12-15T06:50:18Z"
   <p class="eyebrow">Python 3.9+ · No packages</p>
   <h2>Try both examples offline</h2>
   <p>Save the script, open a terminal in that folder and run the first command. It uses the two fictional books above. Your result should be <b>1 of 2</b>. Only Example A has opposite points.</p>
-  <p><a download="check_board.py" href="../league-check/check_board.py">Download check_board.py ↓</a></p>
+  <p><a download="check_board.py" href="../league-check/check_board.py?v=242e7e94">Download check_board.py ↓</a></p>
  </div>
  <div class="example">
   <strong>1. Run the fictional comparison</strong>
@@ -65,6 +76,31 @@ field_note_updated: "2026-12-15T06:50:18Z"
   <strong>2. Request the archive summary once</strong>
   <pre><code>python3 check_board.py ncaab --archive</code></pre>
   <p class="note">The second command calls the public coverage endpoint without a key. It returns archive counts and dates. Current prices require an account.</p>
+ </div>
+</section>
+<section class="row" id="line-shopping">
+ <div>
+  <p class="eyebrow">Line shopping · Fictional example</p>
+  <h2>Would you take +100 over −105?</h2>
+  <p>Harbor won by five. At Book C, Harbor −4.5 wins. At Book D, Harbor −5.5 loses. That plus sign only tells you what a win pays.</p>
+  <p>Compare A and C instead. Both offer Harbor −4.5. On a winning $100 stake the profit is $90.91 at −110 and $95.24 at −105. That’s <strong>$4.33 more</strong> for the same result.</p>
+  <p><a download="check_board.py" href="../league-check/check_board.py?v=242e7e94">Download the Python example</a> and run it without a key.</p>
+  <pre><code>python3 check_board.py ncaab --compare</code></pre>
+  <p>Three of four books have matching sides. Only one line appears at two books, and the home payouts differ.</p>
+ </div>
+ <div class="panel">
+  <div class="record">Harbor 75 · Summit 70</div>
+  <table aria-label="Four fictional full game spreads with American odds for Harbor">
+   <thead><tr><th>Book</th><th>Harbor</th><th>Summit</th><th>Harbor odds</th></tr></thead>
+   <tbody>
+    <tr class="same"><th scope="row">A</th><td>−4.5</td><td>+4.5</td><td>−110</td></tr>
+    <tr><th scope="row">B</th><td>−4.5</td><td>+5.5</td><td>−110</td></tr>
+    <tr class="same"><th scope="row">C</th><td>−4.5</td><td>+4.5</td><td>−105</td></tr>
+    <tr><th scope="row">D</th><td>−5.5</td><td>+5.5</td><td>+100</td></tr>
+   </tbody>
+  </table>
+  <p class="note">B fails the first check because the points don’t cancel. D passes that check, but no other book offers the same line.</p>
+  <p class="note">Python groups by event and signed home spread. It counts repeated book keys once and skips conflicting price pairs at the same book and line. Distinct keys alone can’t confirm independent sources, synchronized prices or identical settlement rules.</p>
  </div>
 </section>
 <section class="row">
@@ -77,10 +113,31 @@ field_note_updated: "2026-12-15T06:50:18Z"
   <div class="record">Optional · Metered request</div>
   <h3>Check a current board</h3>
   <p>After signup, <a href="https://parlay-api.com/getting-started">set PARLAY_API_KEY privately</a> in your terminal. Keep it out of notebooks, chats and URLs.</p>
-  <pre><code>python3 check_board.py ncaab --odds</code></pre>
+  <pre><code>python3 check_board.py ncaab --odds --compare</code></pre>
+  <p>Run it once. The same response supplies both counts. Omit <code>--compare</code> for the original block count alone.</p>
   <p>This sends one request for <code>spreads</code> in the US region with <code>include_live=false</code>. Check <a href="https://parlay-api.com/pricing">your plan</a> and <a href="https://parlay-api.com/docs#credits">request costs</a> first.</p>
   <p class="note">The output counts market blocks with the expected price fields. It cannot confirm quote freshness. Availability varies by fixture and book. An error leaves the result unknown.</p>
   <div class="links"><a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=league_first_request&amp;utm_content=ncaab_spread" class="button">Get a key for college basketball odds →</a></div>
+ </div>
+</section>
+<section class="row" id="tipoff">
+ <div>
+  <p class="eyebrow">Monthly cost · One US region</p>
+  <h2>How often do you check before tipoff?</h2>
+  <p>If 12 games are in the same response, read it once and check all 12 locally. The script runs once each time you call it.</p>
+  <p>Imagine checking every three minutes from 3 pm until 2 am. That’s 220 requests in 11 hours. Over 30 days you’d use <strong>6,600 credits</strong> at one credit per billed spread request.</p>
+  <p class="note">An observation at 6:57 pm can miss a 6:59 pm change. Keep the time you checked and any quote timestamps. Your last observation before tipoff may differ from the closing line.</p>
+  <p><a href="https://parlay-api.com/cost">Try a different workload</a> · <a href="https://parlay-api.com/upgrade">Already have a key?</a></p>
+ </div>
+ <div class="panel">
+  <div class="record">One league · 30 days</div>
+  <h3>90 minutes a day</h3>
+  <p>Every 3 minutes · 900 credits</p>
+  <a class="button" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=ncaab_tipoff&amp;utm_content=free_90m">Free · 1,000 credits</a>
+  <h3>11 hours a day</h3>
+  <p>Every 3 minutes · 6,600 credits<br>Every minute · 19,800 credits</p>
+  <a class="button" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=ncaab_tipoff&amp;utm_content=starter_11h">Starter · $5/month · 20,000 credits</a>
+  <p class="note">The one-minute schedule leaves just 200 credits. Count additional pages, markets, other requests and billable retries before choosing. These estimates assume one response per check and no other use.</p>
  </div>
 </section>
 <footer><a href="../ligue-1-odds-api/">Test a three-way Ligue 1 moneyline</a><a href="../league-key-finder/">Find another sport key</a></footer>

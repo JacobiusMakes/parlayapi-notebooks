@@ -1,5 +1,6 @@
 """Offline tests. All connections below are simulated."""
 import io
+from copy import deepcopy
 import json
 import os
 import sys
@@ -34,6 +35,67 @@ class Tests(unittest.TestCase):
             self.assertEqual(bool(rc), bool(err.getvalue()))
             self.assertEqual(bool(out.getvalue()), not rc)
             return client.request, rc, out.getvalue() + err.getvalue()
+
+    def test_compare_fixture(self):
+        req, rc, msg = self.run_cli("ncaab", "--compare")
+        req.assert_not_called()
+        self.assertEqual(rc, 0)
+        self.assertIn("3 of 4", msg)
+        self.assertIn("Lines at 2+ book keys: 1", msg)
+        self.assertIn("different home payouts: 1", msg)
+
+    def test_never_match_across_events_or_points(self):
+        event = check.compare_practice()[0]
+        a, _, c, d = event["bookmakers"]
+        for point in (4.5, -5.5):
+            d["markets"][0]["outcomes"][0]["point"] = point
+            d["markets"][0]["outcomes"][1]["point"] = -point
+            board = [dict(event, bookmakers=[a, d]), dict(event, id="elsewhere", bookmakers=[c])]
+            self.assertIn("Lines at 2+ book keys: 0", check.same_lines(board))
+        d["markets"][0]["outcomes"][0]["point"] = -4.5
+        d["markets"][0]["outcomes"][1]["point"] = 4.5
+        d["markets"][0]["period"] = "1H"
+        self.assertIn("Lines at 2+ book keys: 0", check.same_lines(board))
+
+    def test_duplicate_and_conflicting_book_keys(self):
+        event = check.compare_practice()[0]
+        a, _, c, _ = event["bookmakers"]
+        other = dict(deepcopy(a), key=a["key"].upper())
+        event["bookmakers"] = [a, other]
+        self.assertIn("Lines at 2+ book keys: 0", check.same_lines([event]))
+        event["bookmakers"].append(c)
+        self.assertIn("Lines at 2+ book keys: 1", check.same_lines([event]))
+        other["markets"][0]["outcomes"][1]["price"] = -119
+        for _ in range(2):
+            result = check.same_lines([event])
+            self.assertIn("Lines at 2+ book keys: 0", result)
+            self.assertIn("groups skipped: 1", result)
+            event["bookmakers"].reverse()
+
+    def test_payout_equivalence_and_team_order(self):
+        board = check.compare_practice()
+        a, _, c, _ = board[0]["bookmakers"]
+        a["markets"][0]["outcomes"][0]["price"] = 100
+        c["markets"][0]["outcomes"][0]["price"] = -100
+        duplicate = deepcopy(a)
+        duplicate["markets"][0]["outcomes"][0]["price"] = -100
+        board[0]["bookmakers"].append(duplicate)
+        c["markets"][0]["outcomes"].reverse()
+        self.assertIn("different home payouts: 0", check.same_lines(board))
+        self.assertIn("Lines at 2+ book keys: 1", check.same_lines(board))
+
+    def test_compare_uses_one_board_or_stops(self):
+        for payload, code, expected in [(check.compare_practice(), 0, "3 of 4"),
+                                        ([], 0, "No events"), ([{}], 1, "unknown")]:
+            req, rc, msg = self.run_cli("ncaab", "--compare", "--odds",
+                                        key="example-key", body=json.dumps(payload).encode())
+            req.assert_called_once()
+            self.assertEqual(rc, code)
+            self.assertIn(expected, msg)
+        for args in (("ncaab", "--compare", "--archive"), ("epl", "--compare", "--odds")):
+            req, rc, _ = self.run_cli(*args, key="example-key")
+            req.assert_not_called()
+            self.assertEqual(rc, 1)
 
     def test_default_is_offline(self):
         for league in check.LEAGUES:

@@ -181,24 +181,76 @@ def practice(league):
              "away_team": away, "bookmakers": books}]
 
 
+def same_lines(board):
+    """Count full-game spread candidates within one response, never across games."""
+    summary = count_board(board, "ncaab")
+    if not board:
+        return summary
+    matched = different = conflicts = 0
+    for event in board:
+        home, away = event["home_team"], event["away_team"]
+        lines = {}
+        for book in event["bookmakers"]:
+            for market in book["markets"]:
+                if not full_set(market, home, away, "ncaab"):
+                    continue
+                # Only the default game-level schema. Do not mix explicit periods.
+                if any(k in part for part in [market, *market["outcomes"]]
+                       for k in ("period", "period_key", "period_name")):
+                    continue
+                by_team = {o["name"]: o for o in market["outcomes"]}
+                point = by_team[home]["point"]
+                # American +100 and -100 have the same payout.
+                prices = tuple(100 if side["price"] == -100 else side["price"]
+                               for side in (by_team[home], by_team[away]))
+                books = lines.setdefault(point, {})
+                books.setdefault(book["key"].casefold(), set()).add(prices)
+        for books in lines.values():
+            conflicts += sum(len(v) > 1 for v in books.values())
+            # A repeated book counts once. A conflicting pair has no reliable order.
+            prices = [next(iter(v))[0] for v in books.values() if len(v) == 1]
+            if len(prices) >= 2:
+                matched += 1
+                different += int(len(set(prices)) > 1)
+    return (f"{summary}\nLines at 2+ book keys: {matched}"
+            f"\nOf those, different home payouts: {different}"
+            f"\nConflicting book/line groups skipped: {conflicts}")
+
+
+def compare_practice():
+    board = practice("ncaab")
+    books = board[0]["bookmakers"]
+    for key, point, price in (("example_c", -4.5, -105), ("example_d", -5.5, 100)):
+        outcomes = [{"name": "Harbor", "price": price, "point": point},
+                    {"name": "Summit", "price": -115, "point": -point}]
+        books.append({"key": key, "markets": [{"key": "spreads", "outcomes": outcomes}]})
+    return board
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("league", choices=LEAGUES)
     parser.add_argument("--region", choices=REGIONS,
                         help="One book region for odds (default us). Without --odds, print the path offline.")
+    parser.add_argument("--compare", action="store_true",
+                        help="NCAAB only. Count same-line spreads across book keys, offline unless --odds.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--archive", action="store_true", help="One public summary request without a key")
     mode.add_argument("--odds", action="store_true", help="One metered request using PARLAY_API_KEY")
     args = parser.parse_args(argv)
     try:
+        if args.compare and (args.league != "ncaab" or args.archive):
+            raise ValueError("Use --compare with ncaab and no --archive.")
         if args.archive:
             result = coverage(fetch(args.league, True, args.region), args.league)
         elif args.odds:
-            result = count_board(fetch(args.league, False, args.region), args.league)
+            board = fetch(args.league, False, args.region)
+            result = same_lines(board) if args.compare else count_board(board, args.league)
             if args.region:
                 result = f"Requested region {args.region} | {result}"
         else:
-            result = "Fictional practice. " + count_board(practice(args.league), args.league)
+            example = same_lines(compare_practice()) if args.compare else count_board(practice(args.league), args.league)
+            result = "Fictional practice. " + example
             if args.region:
                 result += "\nOffline preview (no request sent)\nGET " + request_path(args.league, False, args.region)
     except (OSError, http.client.HTTPException):
