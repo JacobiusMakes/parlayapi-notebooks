@@ -49,3 +49,5 @@ Check the scoring times in the [NHL’s official play-by-play report](https://ww
 ## Compare a current hockey quote
 
 This historical record contains the game clock and score. For bookmaker prices, [open ParlayAPI’s public preview](https://parlay-api.com/try?utm_source=field_guides&utm_medium=hockey_lesson&utm_campaign=nhl_game7_clock) and choose **Hockey (NHL)**. Pick a team, bookmaker and money line. Record the price and any supplied market timestamp. A quote’s timestamp and the time remaining in a period answer different questions.
+
+[What happened between checks?](../nhl-line-movement/) Replay five checks with a missing quote in the fictional hockey example.
