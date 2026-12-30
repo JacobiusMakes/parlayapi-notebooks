@@ -47,6 +47,8 @@ Each poll reads the latest available row, including its source clock. The first 
 
 At ten-second intervals the two prices look identical. Their row clocks show that an update occurred. Those two polls alone cannot recover the −115 quote at second 4. Even when every change in this example happens to be captured, a faster change between real polls can still be missed.
 
+[Run a football dashboard handoff in Brazilian Portuguese](../pt-br/aceite-1x2/). A missed draw price, one duplicated message and a late update give the client three ways to check the work.
+
 ## Match the transport to the job
 
 | Your job | What to compare before you commit |

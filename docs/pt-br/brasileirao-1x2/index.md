@@ -39,6 +39,8 @@ Na amostra da FanDuel de 28/12/2026 às 03h13 UTC, o Everton aparecia a +410, o 
 
 Faça o teste com as odds da Premier League. [Mude só a cotação do empate](https://parlay-api.com/tools/odds-futebol-1x2?utm_source=field_notes&utm_medium=lesson&utm_campaign=field_brasileirao_futebol_br) e veja o que acontece com a probabilidade do Everton.
 
+Vai entregar um painel a um cliente? [Teste uma queda de conexão com oito mensagens e leve a ficha de aceite à reunião](../aceite-1x2/).
+
 ## Quanto custa atualizar um painel de odds?
 
 Com um esporte, um mercado por consulta e uma região, cada consulta padrão de odds custa um crédito. Para acompanhar quatro horas por dia em 20 dias do mês, sem contar outras chamadas ou novas tentativas, o consumo fica assim.

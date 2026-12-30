@@ -1,0 +1,95 @@
+---
+layout: guia-pt
+lang: pt-BR
+title: "Como testar uma integração de odds 1X2 por WebSocket | ParlayAPI"
+description: "Roteiro de aceite para freelancers e clientes. Simule uma queda, uma duplicata e um empate ausente em 12 segundos de futebol fictício. Inclui CSV e exemplo em Python."
+permalink: /pt-br/aceite-1x2/
+---
+<article>
+<style>
+#aceite{border-top:5px solid #005443;padding-top:.7rem}
+#aceite header{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.8rem;letter-spacing:.06em;font-weight:750}
+#aceite h1{font-size:clamp(1.9rem,5vw,2.75rem)}
+#aceite .placar{padding:.9em;background:#073d35;color:white;font-variant-numeric:tabular-nums}
+#aceite .placar strong{color:#cefa77}
+#aceite td:first-child{white-space:nowrap}
+#aceite td{font-weight:450}
+#aceite .proposta{border-left:4px solid #208269;padding-left:1rem}
+article pre{font-size:.87rem;background:#edf4f0;line-height:1.5;overflow:auto;padding:.8rem}
+.papel{display:none}
+@media print {
+ .papel{display:block;border-top:1px solid #0e6251;margin-top:1.2rem;font-size:10pt}
+ @page{size:A4;margin:16mm}
+ nav,footer,.tela{display:none}
+ main{max-width:none;padding:0}
+ #aceite{font-size:11pt;line-height:1.34}
+ #aceite h1{font-size:23pt}
+ #aceite h2{font-size:15pt;margin-top:1em}
+ #aceite .placar,#aceite .placar strong{color:#073d35;background:white;padding:0}
+ #aceite table{font-size:10pt}
+ #aceite td,#aceite th{padding:5pt;color:#101010;background:white}
+}
+</style>
+<section id="aceite">
+<header><span>PARLAYAPI / FUTEBOL</span><span>TESTE DE ACEITE · DADOS FICTÍCIOS</span></header>
+<h1>A conexão voltou. E a cotação do empate?</h1>
+<p>Imagine que você vai entregar um painel de futebol. Aos 8 segundos, a luz da conexão fica verde de novo. Pergunte ao cliente quanto deveria aparecer na coluna do empate. Se ele responder “3,15”, vale abrir o arquivo juntos.</p>
+<p class="placar">Serra × Porto · Casa A · Resultado no tempo regulamentar<br><strong>1 &nbsp; 2,10 &nbsp; / &nbsp; X &nbsp; 3,40 &nbsp; / &nbsp; 2 &nbsp; 3,50</strong> &nbsp; no início</p>
+<p class="tela"><a href="roteiro.csv" download>Baixar os oito registros em CSV</a> · <a href="#python">Rodar em Python</a> · <a href="ficha.pdf" download>Ficha de aceite em PDF para enviar ao cliente</a></p>
+<table>
+<thead><tr><th>Tempo</th><th>O que chega</th><th>O que o painel deve fazer</th></tr></thead>
+<tbody>
+<tr><td>0 s</td><td>Três preços</td><td>Exibir o empate a 3,40.</td></tr>
+<tr><td>4 s</td><td>Empate a 3,15</td><td>Emitir um alerta de queda.</td></tr>
+<tr><td>5 s</td><td>Mensagem repetida</td><td>Manter 3,15 sem novo alerta.</td></tr>
+<tr><td>6 s</td><td>Conexão caiu</td><td>Retirar os preços da tela.</td></tr>
+<tr><td>8 s</td><td>Sinal de conexão</td><td>Aguardar novas cotações.</td></tr>
+<tr><td>9 s</td><td>Falta o empate</td><td>Manter o 1X2 indisponível.</td></tr>
+<tr><td>11 s</td><td>Três preços novos</td><td>Exibir 3,60 como nova referência.</td></tr>
+<tr><td>12 s</td><td>Chega a versão antiga</td><td>Manter 3,60 sem novo alerta.</td></tr>
+</tbody>
+</table>
+<h2>O que entra na proposta</h2>
+<p class="proposta">“Na demonstração, vamos interromper a conexão e reenviar uma mensagem antiga. O painel passa se, ao final, mostrar 3,60 no empate e tiver emitido um único alerta. Durante a falha, as cotações ficam ocultas. A recuperação do histórico perdido exige uma etapa à parte.”</p>
+<p>Antes de fechar o orçamento, combinem a liga, as casas, o período do jogo, o limite de idade da cotação e quem pode ver os dados. Confirmem por escrito as permissões necessárias para uso por terceiros ou exibição ao público.</p>
+<div class="papel">
+<p><strong>Projeto</strong> _____________________________________ &nbsp; <strong>Data</strong> ____ / ____ / ______</p>
+<p><strong>Liga e casas</strong> _______________________________ &nbsp; <strong>Idade máxima</strong> ______ s</p>
+<p><strong>Decisão</strong> &nbsp; [ &nbsp; ] Aprovado &nbsp;&nbsp; [ &nbsp; ] Repetir o teste &nbsp;&nbsp; <strong>Responsável</strong> __________________</p>
+</div>
+<p><strong>Para repetir com a equipe</strong> · <a href="https://jacobiusmakes.github.io/parlayapi-notebooks/pt-br/aceite-1x2/">Roteiro, arquivo e condições de uso</a></p>
+</section>
+<section class="tela">
+<h2 id="python">Faça o teste sem conta</h2>
+<p>Baixe o CSV. Na mesma pasta, salve o código abaixo como <code>aceite.py</code>. Nessa pasta, rode <code>python3 aceite.py</code>. Antes de adaptar seu painel, compare a saída com a ficha acima. Para simular a chegada fora de ordem, mantenha a ordem das linhas do arquivo.</p>
+<p>O CSV usa ponto decimal e versões inventadas para um único jogo, casa e mercado. Cada quadro substitui o anterior por inteiro. Na integração real, confira como a fonte identifica a ordem, as atualizações parciais e as remoções. O ensaio roda localmente e não mede cobertura nem velocidade do serviço.</p>
+<pre aria-label="Exemplo em Python" tabindex="0">import csv
+from decimal import Decimal
+
+anterior = None
+alertas = 0
+versao = -1
+with open("roteiro.csv", encoding="utf-8") as arq:
+    for r in csv.DictReader(arq):
+        if r["tipo"] == "queda":
+            anterior = None
+        elif r["tipo"] == "quadro" and int(r["versao"]) &gt; versao:
+            versao = int(r["versao"])
+            completo = all(r[k] for k in ("mandante", "empate", "visitante"))
+            atual = Decimal(r["empate"]) if completo else None
+            if atual is not None and anterior is not None and atual &lt; anterior:
+                alertas += 1
+            anterior = atual
+        print(r["segundo"], anterior if anterior is not None else "-", alertas)</pre>
+<p>Cada linha mostra o segundo, a cotação do empate e o total de alertas. Confira a última linha, <code>12 3.60 1</code>. Retire o registro de 11 segundos e rode de novo. Agora o empate deve continuar indisponível, mesmo depois de chegar a mensagem antiga.</p>
+<h2>Quem contrata os dados?</h2>
+<p>O cliente pode testar com a própria conta para uso interno permitido. Mantenha a chave no servidor do titular. Use apenas os dados fictícios na proposta. Para prestar serviço em nome de terceiros, exibir dados a clientes ou redistribuí-los, é preciso um acordo separado assinado pela ParlayAPI, inclusive no Business. <a href="https://parlay-api.com/terms">Consulte os termos</a> e <a href="https://parlay-api.com/support?utm_source=field_notes&amp;utm_medium=proposal&amp;utm_campaign=br_aceite_licenca">descreva o projeto para a equipe</a> antes de prometer a entrega.</p>
+<p>Para uma consulta periódica de odds pré-jogo, considere uma liga, um mercado e uma região na rota padrão de um crédito. São 20 dias de quatro horas, sem chamadas extras.</p>
+<ul>
+<li>A cada cinco minutos, 960 créditos. <a href="https://parlay-api.com/signup?utm_source=field_notes&amp;utm_medium=proposal&amp;utm_campaign=br_aceite_1x2&amp;utm_content=rest_5min">Free · 1.000 créditos por mês</a>.</li>
+<li>A cada minuto, 4.800 créditos. <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_notes&amp;utm_medium=proposal&amp;utm_campaign=br_aceite_1x2&amp;utm_content=rest_1min">Starter · US$ 5 por mês</a>, com 20.000 créditos.</li>
+</ul>
+<p>Para receber <a href="https://parlay-api.com/live-odds-api">odds via WebSocket ou SSE</a>, os planos começam no <a href="https://parlay-api.com/signup?tier=business&amp;billing_interval=month&amp;utm_source=field_notes&amp;utm_medium=proposal&amp;utm_campaign=br_aceite_1x2&amp;utm_content=fluxo">Business · US$ 40 por mês</a>. A transmissão de lances no Starter é um serviço diferente. Verifique o <a href="https://parlay-api.com/pricing">plano atual</a> e confirme a disponibilidade da casa, liga e mercado antes de assinar.</p>
+<p><a href="https://parlay-api.com/tools/odds-futebol-1x2?utm_source=field_notes&amp;utm_medium=proposal&amp;utm_campaign=br_aceite_amostra">Testar um exemplo de futebol 1X2 na ParlayAPI</a></p>
+</section>
+</article>
