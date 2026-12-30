@@ -19,6 +19,8 @@ Open an NBA, NHL or Premier League preview and compare two monthly schedules. [O
 
 Choose a task to try with a public dataset or a fictional example. Each guide links to the data or tools you need.
 
+[Brasileirão 2026 · Fantasy em Python]({{ "/pt-br/brasileirao-sg/" | relative_url }}) · O Palmeiras fez seis e perdeu o SG. O que muda na sua liga se o bônus da defesa subir um ponto?
+
 [Brasileirão em Python]({{ "/pt-br/brasileirao-1x2/" | relative_url }}) · Por que o Flamengo aparece com 100% de vitórias em casa? [Recalcule os 380 jogos de 2025 no Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/docs/pt-br/brasileirao-1x2/empate.ipynb).
 
 - [When should I trust my NFL model over the market?]({{ "/nfl-market-benchmark/" | relative_url }}) Check 200 disagreements and rerun four seasons with your own predictions.

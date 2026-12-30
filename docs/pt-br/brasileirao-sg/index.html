@@ -1,0 +1,58 @@
+---
+layout: guia-pt
+lang: pt-BR
+title: "Saldo de gols no fantasy do Brasileirão 2026 | ParlayAPI"
+description: "Em 56 partidas com um grande favorito em casa, 41 mandantes venceram e só 25 não sofreram gol. Confira como testar o bônus de SG na sua liga."
+permalink: /pt-br/brasileirao-sg/
+---
+<article>
+  <p><strong>BRASILEIRÃO 2026 · FANTASY</strong></p>
+  <h1>O Palmeiras fez seis. E quem escalou a defesa perdeu o SG.</h1>
+  <p>O 6 a 1 sobre o Remo valeu três pontos na tabela. Já na liga de fantasy, aquele gol do Remo podia tirar o bônus de todos os defensores do Palmeiras que você escalou.</p>
+  <p>Com as <a href="https://www.capitaocartoleiro.com.br/sugestoes">regras de 2027 em discussão</a>, vale perguntar quem ganha se o bônus por sair de campo sem sofrer gol (SG) subir um ponto. Será que basta escolher a defesa do favorito?</p>
+  <h2>Os 56 grandes favoritos em casa</h2>
+  <p>Separamos as partidas em que a cotação decimal média de fechamento para a vitória do mandante era de até 1,50. Em <strong>18 das 41 vitórias</strong>, o favorito sofreu gol. Em dois empates por 0 a 0, a defesa fez a sua parte e o ataque ficou devendo.</p>
+  <table>
+    <caption>Jogos em que o mandante não sofreu gol</caption>
+    <thead><tr><th scope="col">Cotação da vitória</th><th scope="col">Jogos com SG</th><th scope="col">Taxa</th></tr></thead>
+    <tbody><tr><th scope="row">Até 1,50</th><td>25 de 56</td><td>44,6%</td></tr>
+      <tr><th scope="row">Acima de 1,50</th><td>91 de 324</td><td>28,1%</td></tr></tbody>
+  </table>
+  <p>Os grandes favoritos tiveram uma taxa maior de SG, mas sofreram gol em 31 dos 56 jogos. <a href="estudo.pdf">Baixe o resumo de uma página para a sua liga (PDF)</a>.</p>
+  <h2>Quanto mudaria a classificação da sua liga?</h2>
+  <p>Use as escalações originais e aplique a regra de minutos da sua liga. Para cada time de fantasy, conte os defensores elegíveis que receberam SG em cada rodada e some um ponto por ocorrência. Reordene a tabela. Se o vice terminou quatro pontos atrás e acumulou seis bônus a mais que o campeão, agora ele ganha por dois.</p>
+  <p>O exemplo é fictício. Os 380 placares permitem contar jogos com SG por clube. Para calcular a pontuação individual, você também precisa dos minutos e das regras sobre substituições.</p>
+  <h2>Confira os números em Python</h2>
+  <p>Salve o <a href="https://www.football-data.co.uk/new/BRA.csv">arquivo do Football-Data</a> como <code>BRA.csv</code>. Na pasta do arquivo, rode o trecho abaixo com Python 3. A coluna <code>AG</code> traz os gols do visitante e <code>AvgCH</code> traz a cotação média de fechamento da vitória do mandante.</p>
+  <pre style="overflow:auto;padding:1em;background:#102424;color:#fff;font-size:.88rem;line-height:1.55" tabindex="0" aria-label="Exemplo em Python">import csv
+from decimal import Decimal
+
+with open("BRA.csv", encoding="utf-8-sig") as f:
+    jogos = [j for j in csv.DictReader(f)
+             if j["Season"] == "2026"]
+pares = {(j["Home"], j["Away"]) for j in jogos}
+if len(jogos) != 380 or len(pares) != 380:
+    raise ValueError("Confira os 380 jogos")
+
+def favorito(j):
+    preco = Decimal(j["AvgCH"])
+    if preco &lt;= 1:
+        raise ValueError("Cotação inválida")
+    return preco &lt;= Decimal("1.50")
+
+for grupo in (True, False):
+    recorte = [j for j in jogos if favorito(j) == grupo]
+    sg = sum(int(j["AG"]) == 0 for j in recorte)
+    print(sg, "de", len(recorte))</pre>
+  <p>Na edição de 30/12/2026, o código imprime <strong>25 de 56</strong> e <strong>91 de 324</strong>.</p>
+  <p>Conferimos os placares com o <a href="https://github.com/adaoduque/Brasileirao_Dataset">Brasileirão Dataset de Adaoduque</a> e a <a href="https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026">classificação da CBF</a>. Também enviamos <a href="https://github.com/openfootball/south-america/pull/11">103 resultados que faltavam no OpenFootball</a>. As cotações deste estudo vêm do Football-Data.</p>
+  <h2>Como testar antes de fechar as escalações</h2>
+  <p>A cotação de fechamento pode ter saído depois do prazo da sua liga. Para a próxima rodada, salve a cotação disponível antes do prazo, com horário, partida, casa e as três opções do mercado 1X2. Se faltar o empate, separe o registro. A chance de vitória sozinha não mede a chance de terminar sem sofrer gol.</p>
+  <p><a href="https://parlay-api.com/tools/odds-futebol-1x2?utm_source=github_pages&amp;utm_medium=research&amp;utm_campaign=br_sg_ensaio">Teste o formato 1X2 em português</a> com uma amostra da Premier League. Confira primeiro se os jogos e mercados de que você precisa estão disponíveis no Brasileirão.</p>
+  <p>Para um painel de um campeonato, um mercado e uma região, uma consulta padrão de odds custa um crédito. Em dez janelas de três horas por mês, sem outras chamadas ou repetições extras, o consumo fica assim.</p>
+  <ul>
+    <li>A cada cinco minutos, 360 créditos. <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=research&amp;utm_campaign=br_sg_rodada&amp;utm_content=cinco_min">Criar conta Free com 1.000 créditos mensais</a>.</li>
+    <li>A cada minuto, 1.800 créditos. <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=research&amp;utm_campaign=br_sg_rodada&amp;utm_content=um_min">Escolher Starter com 20.000 créditos mensais</a>.</li>
+  </ul>
+  <p>Uma consulta por minuto não garante uma mudança de preço a cada minuto. <a href="https://parlay-api.com/pricing">Confira os planos</a>.</p>
+</article>
