@@ -90,3 +90,61 @@ class ClosingGradeTests(unittest.TestCase):
         self.assertIn("No matching rows on this page", log)
         self.assertNotIn("paid tier", log)
         self.assertFalse(views)
+
+    def test_one_page_receipt(self):
+        for rows, cost, note in [([FIXTURE], "10", ""), ([], "0", "empty"),
+                                  ([FIXTURE], "0", "repeat"), ([], "10", "")]:
+            with self.subTest(cost=cost, note=note):
+                r = Response(rows)
+                r.headers = requests.structures.CaseInsensitiveDict({
+                    "X-Requests-Last": cost, "x-requests-remaining": "0",
+                    "X-Charge-Note": note, "x-archive-truncated": "false", "private": CANARY})
+                _, _, log = self.replay(r)
+                self.net.assert_called_once()
+                self.assertIn(f"Credits charged: {cost} | Remaining: 0", log)
+                if note:
+                    self.assertIn("Charge note: " + note, log)
+                self.assertNotIn("Page cap reached", log)
+
+    def test_no_charge_inference_or_raw_headers(self):
+        for headers in [{}, {"x-requests-last": "-1", "x-requests-remaining": "2, 3",
+                             "X-Charge-Note": CANARY, "x-archive-truncated": CANARY}]:
+            r = Response([])
+            r.headers = headers
+            _, _, log = self.replay(r)
+            self.net.assert_called_once()
+            self.assertIn("Credits charged: unavailable | Remaining: unavailable", log)
+            self.assertIn("Page status unavailable", log)
+
+    def test_empty_page_at_cap(self):
+        r = Response([])
+        r.headers = {"x-archive-truncated": "game_lines", "x-archive-next-offset": "200",
+                     "x-requests-last": "0", "x-requests-remaining": "970"}
+        _, _, log = self.replay(r)
+        self.net.assert_called_once()
+        self.assertIn("Credits charged: 0 | Remaining: 970", log)
+        self.assertIn("Page cap reached", log)
+        self.assertIn("Next offset: 200", log)
+        self.assertIn("No matching rows on this page", log)
+
+    def test_nhl_requested_book_and_day_only(self):
+        row = dict(FIXTURE, sport_key="icehockey_nhl", game_date="2026-12-29", draw_odds=None)
+        r = Response([row, dict(row, bookmaker="other"), dict(row, game_date="2026-12-28")])
+        ns, _, log = self.replay(r, sport="icehockey_nhl", date="2026-12-29")
+        self.net.assert_called_once()
+        self.assertEqual(len(ns["graded"]), 1)
+        self.assertIn("Graded 1 of 3", log)
+
+    def test_historical_keys_remain_separate(self):
+        books = ["draftkings", "draftkings_an", "draftkings_espn"]
+        rows = [dict(FIXTURE, bookmaker=b) for b in books + ["draftkings_extra"]]
+        ns, _, _ = self.replay(Response(rows))
+        self.assertEqual([r["bookmaker"] for r in ns["graded"]], books)
+
+    def test_skip_known_non_closes(self):
+        blocked = [dict(FIXTURE, **flag) for flag in [
+            dict(closing_confirmed=False), dict(after_start=True),
+            dict(start_known=False), dict(is_opening=True), dict(closing_confirmed="false")]]
+        ns, _, log = self.replay(Response(blocked + [FIXTURE, dict(FIXTURE, closing_confirmed=True)]))
+        self.assertEqual([r["close_status"] for r in ns["graded"]], ["unverified", "confirmed"])
+        self.assertIn("Graded 2 of 7", log)
