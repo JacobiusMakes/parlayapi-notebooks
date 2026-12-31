@@ -2,8 +2,8 @@
 layout: null
 permalink: /ligue-1-odds-api/
 title: "Ligue 1 odds API in Python"
-description: "Try a French Ligue 1 API request without a key. Read the archive dates, test a three-way moneyline and check how to handle a missing draw in Python."
-field_note_updated: "2026-12-28T23:48:26Z"
+description: "Check Ligue 1 and Premier League archive dates for PMU, bet365 and Unibet before choosing a plan. Test a missing draw in Python without a key."
+field_note_updated: "2026-12-31T15:17:10Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -60,6 +60,8 @@ field_note_updated: "2026-12-28T23:48:26Z"
   <p>Choisir la Ligue 1 détermine les matchs. Le paramètre <code>regions=fr</code> sélectionne les opérateurs du groupe France. Sans option, ce script utilise le groupe américain, même pour un match à Lyon.</p>
   <p>Le 28 décembre 2026 à 11 h 26 UTC, le <a href="https://parlay-api.com/v1/meta/regions">relevé des régions</a> indiquait quatre opérateurs déclarés en France. Seul PMU figurait dans le filtre des cotes et avait transmis des données au cours des 24 heures précédentes, tous sports confondus. Il reste à vérifier les trois cotes du match voulu.</p>
   <p>Pour limiter la recherche à la Ligue 1, croisez les clés de la compétition avec celles du filtre France. Le 28 décembre 2026 à 23 h 41 UTC, le rapport sur quinze minutes donnait 19 identifiants distincts pour les rubriques <code>h2h</code> et <code>moneyline</code>. Un seul figurait aussi dans le filtre France, <code>pmu</code>. Ses deux lignes désignent le même opérateur. <a href="https://parlay-api.com/tools/ligue-1-api?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=field_ligue1_sources_fr">Refaire le calcul en Python sans clé</a>.</p>
+  <p id="dates-pmu"><b>Vous cherchez les cotes de décembre chez PMU ?</b> Au 31 décembre 2026, le <a href="https://parlay-api.com/v1/historical/coverage?sport_key=soccer_france_ligue_one&amp;source=pmu">bilan des 130 lignes</a> et la <a href="https://parlay-api.com/v1/historical/coverage?sport_key=soccer_france_ligue_one&amp;source=pmu&amp;prices=true">dernière date avec une cote</a> s’arrêtaient tous deux au 13 décembre. Pour un match du 20, changer de forfait ne comblerait pas ce manque.</p>
+  <p><a href="https://parlay-api.com/historical-coverage?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=ligue1_pmu_dates#lookup-title">Vérifier les dates et le forfait nécessaire</a>. Saisissez <code>soccer_france_ligue_one</code> et <code>pmu</code>, puis cliquez sur « Check coverage ». Choisissez les dates du match en UTC. Une seule cote suffit pour figurer dans la plage. Vérifiez les trois issues du 1N2 sur la même ligne du match.</p>
   <p>Dans l’exemple fictif, un seul des deux opérateurs propose les trois issues du marché 1N2. Si vous ne trouvez pas le nul (<code>Draw</code>), laissez la ligne incomplète. <a href="#uk" lang="en-GB">UK example ↓</a></p>
  </div>
  <div class="panel">
@@ -79,6 +81,8 @@ field_note_updated: "2026-12-28T23:48:26Z"
   <h2>Does the UK filter include a price for the draw?</h2>
   <p>At 11:26 UTC on 28 December 2026, the <a href="https://parlay-api.com/regions#uk">UK and Ireland filter</a> accepted 14 book keys. The public report confirmed writes for three across all sports in the previous 24 hours. One book’s status was unknown. Those counts can’t tell you who priced a particular match.</p>
   <p>Look for the home team, <code>Draw</code> and the away team together at one book. A two-price draw-no-bet market answers a different question. Check the settlement period and the quote time before comparing feeds.</p>
+  <p id="epl-archive"><b>Could you backtest December with bet365?</b> On 31 December 2026, the <a href="https://parlay-api.com/v1/historical/coverage?sport_key=soccer_epl&amp;source=bet365">8,038 archive rows</a> ran through 29 December. The <a href="https://parlay-api.com/v1/historical/coverage?sport_key=soccer_epl&amp;source=bet365&amp;prices=true">last game date with a moneyline price</a> was 8 November. A longer lookback wouldn’t fill that gap.</p>
+  <p>If your study allows another source, <a href="https://parlay-api.com/v1/historical/coverage?sport_key=soccer_epl&amp;source=unibet&amp;prices=true">Unibet’s moneyline dates</a> reached 30 December. <a href="https://parlay-api.com/historical-coverage?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=epl_book_dates#lookup-title">Check the dates and plan for your study</a> with <code>soccer_epl</code> and <code>unibet</code> or <code>bet365</code>. Choose “Check coverage”, then enter the UTC game dates. A single price counts towards the span. Check the teams, date and all three prices on one match row before including it.</p>
   <p>For example, compare Premier League prices from the UK group with Ligue 1 prices from the French group. At five-minute intervals over 16 five-hour windows, the first schedule uses 960 credits. Running both once per interval uses 1,920.</p>
  </div>
  <div class="panel">
