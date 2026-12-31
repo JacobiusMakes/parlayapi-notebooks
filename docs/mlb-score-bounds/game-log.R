@@ -4,16 +4,21 @@
 
 # Keep an event row even when this book didn't supply two usable prices.
 # Never substitute the other team's price or a quote from another book.
-moneyline_pair <- function(books, book, home, away) {
-  missing <- c(NA_real_, NA_real_)
-  if (!is.data.frame(books)) return(missing)
+moneyline_market <- function(books, book) {
+  if (!is.data.frame(books)) return(NULL)
   b <- which(books[["key"]] == book)
-  if (length(b) != 1L) return(missing)
+  if (length(b) != 1L || !"markets" %in% names(books)) return(NULL)
   markets <- books[["markets"]][[b]]
-  if (!is.data.frame(markets)) return(missing)
+  if (!is.data.frame(markets)) return(NULL)
   m <- which(markets[["key"]] == "h2h")
-  if (length(m) != 1L) return(missing)
-  sides <- markets[["outcomes"]][[m]]
+  if (length(m) != 1L) return(NULL)
+  markets[m, , drop = FALSE]
+}
+
+moneyline_pair <- function(market, home, away) {
+  missing <- c(NA_real_, NA_real_)
+  if (is.null(market) || !"outcomes" %in% names(market)) return(missing)
+  sides <- market[["outcomes"]][[1L]]
   if (!is.data.frame(sides) || nrow(sides) != 2L) return(missing)
   index <- match(c(home, away), sides[["name"]])
   price <- sides[["price"]]
@@ -58,8 +63,18 @@ game_log <- function(board, book, observed_at) {
   }
   stopifnot(all(board$sport_key == "baseball_mlb"), !anyDuplicated(board$id),
             all(board$home_team != board$away_team))
+  selected <- lapply(board$bookmakers, moneyline_market, book = book)
+  # Seconds back from the local read. A negative gap signals a clock conflict.
+  gaps <- t(vapply(selected, function(market) {
+    shown <- scheduled_utc(market[["last_update"]])
+    if (length(shown) != 1L || !is.finite(shown)) shown <- NA_real_
+    oldest <- market[["oldest_price_ms"]]
+    if (!is.numeric(oldest) || length(oldest) != 1L ||
+        !is.finite(oldest) || oldest <= 0) oldest <- NA_real_
+    as.numeric(observed_at) - c(shown, oldest / 1000)
+  }, numeric(2)))
   prices <- t(vapply(seq_len(nrow(board)), function(i) {
-    moneyline_pair(board$bookmakers[[i]], book, board$home_team[i], board$away_team[i])
+    moneyline_pair(selected[[i]], board$home_team[i], board$away_team[i])
   }, numeric(2)))
   # Never use the later game's deadline for the opener.
   start <- scheduled_utc(board$commence_time)
@@ -73,6 +88,7 @@ game_log <- function(board, book, observed_at) {
   away <- 1 / prices[, 2]
   data.frame(board[c(fields, "commence_time")], book = book,
              observed_utc = format(observed_at, "%Y-%m-%dT%H:%M:%OS3Z", tz = "UTC"),
+             update_gap_s = gaps[, 1], oldest_gap_s = gaps[, 2],
              benchmark_status = status,
              home_decimal = prices[, 1], away_decimal = prices[, 2],
              market_home = home / (home + away), model_home = NA_real_,
@@ -99,6 +115,11 @@ example_log <- game_log(games, "sample", as.POSIXct("2026-07-10 15:00:00", tz = 
 later <- games
 later$bookmakers[[1]] <- example_book(5.00, 1.20)
 later$bookmakers[[2]] <- example_book(2.40)
+# Two clocks on the second game. The older record is 65 seconds before our read.
+night <- later$bookmakers[[2]]$markets[[1]]
+night$last_update <- "2026-07-10T17:59:55Z"
+night$oldest_price_ms <- 1000 * scheduled_utc("2026-07-10T17:58:55Z")
+later$bookmakers[[2]]$markets[[1]] <- night
 later_log <- game_log(later, "sample", as.POSIXct("2026-07-10 18:00:00", tz = "UTC"))
 
 # One US moneyline board per check, regardless of the number of games on it.
@@ -109,7 +130,12 @@ minutes <- c(15, 5, 5)
 budget <- data.frame(hours, interval_minutes = minutes,
                      credits = days * ceiling(hours * 60 / minutes))
 # Keep the two snapshots together in the browser console.
+# Keep gaps separate from the benchmark. Neither clock proves availability.
+print(later_log[2, c("id", "update_gap_s", "oldest_gap_s")], row.names = FALSE)
 audit <- function(x) x[c("id", "benchmark_status", "market_home")]
 print(rbind(data.frame(utc = "15:00", audit(example_log)),
             data.frame(utc = "18:00", audit(later_log))), row.names = FALSE)
 print(budget, row.names = FALSE)
+# One extra four-hour shift. How many calls exceed the monthly Free allowance?
+extra_shift <- (days + 1) * ceiling(4 * 60 / 5)
+print(c(checks = extra_shift, over_free = max(0, extra_shift - 1000)))
