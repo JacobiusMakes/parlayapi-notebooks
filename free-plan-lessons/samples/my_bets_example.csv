@@ -1,0 +1,12 @@
+game_date,sport_key,away_team,home_team,book,market,pick,line,odds
+2026-12-24,basketball_nba,Amber Herons,Birch Otters,sandbox_book_1,h2h,Birch Otters,,-143
+2026-12-24,basketball_nba,Amber Herons,Birch Otters,sandbox_book_2,h2h,Amber Herons,,145
+2026-12-24,basketball_nba,Cedar Foxes,Dune Larks,sandbox_book_1,spreads,Cedar Foxes,-10.5,-112
+2026-12-24,basketball_nba,Cedar Foxes,Dune Larks,sandbox_book_4,spreads,Dune Larks,9.5,-110
+2026-12-24,basketball_nba,Elm Badgers,Flint Ravens,sandbox_book_2,h2h,Elm Badgers,,118
+2026-12-24,basketball_nba,Elm Badgers,Flint Ravens,sandbox_book_4,spreads,Flint Ravens,-2.5,-118
+2026-12-24,basketball_nba,Amber Herons,Birch Otters,sandbox_book_1,totals,Over,211.5,-106
+2026-12-24,basketball_nba,Cedar Foxes,Dune Larks,sandbox_book_2,totals,Under,224.5,-118
+2026-12-24,basketball_ncaab,Granite Moths,Harbor Pikes,sandbox_book_1,h2h,Harbor Pikes,,-1350
+2026-12-24,basketball_ncaab,Granite Moths,Harbor Pikes,sandbox_book_2,h2h,Granite Moths,,1150
+2026-12-24,basketball_nba,Iris Wolves,Juniper Cranes,sandbox_book_1,h2h,Juniper Cranes,,-118

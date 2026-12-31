@@ -25,6 +25,20 @@ The same first request is also available in Spanish: [primera-consulta-nba.ipynb
 
 To see real prices without a key in notebooks 01, 02 or 05, set `MODE = "demo"` in the first code cell and run all again. Notebook 03 also needs `RUN_POLLING = True`. To run on your own computer, see [Local use and checks](#local-use-and-checks).
 
+## Studies and lessons on made-up samples
+
+These run without a key on **made-up** samples: invented books, players and prices, so what a sample shows says nothing about a real market. With your own key they read real data, and each says what that costs in credits.
+
+| Question | What you practise | Run in Colab |
+|---|---|---|
+| [How far apart are books on one player line?](06-player-line-gaps.ipynb) | Find each book's main line, then compare numbers and prices | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/06-player-line-gaps.ipynb) |
+| [How does a closing line move in the last three hours?](07-last-three-hours.ipynb) | Measure the distance to the close and test whether an early move continues | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/07-last-three-hours.ipynb) |
+| [How to test a betting idea without fooling yourself](08-testing-a-betting-idea.ipynb) | Compare an idea with random picks. Part 1 uses real NFL results from nflverse, where the best of 60 rules was what luck alone gives | [Open](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/08-testing-a-betting-idea.ipynb) |
+
+In these three, set `MODE = "account"` for fresh data. Betting is for adults (21+ in most US states). If gambling is a problem for you, in the US call 1-800-MY-RESET.
+
+**[Three lessons on the Free plan](free-plan-lessons/)** Take the margin out of two-way and three-way prices, grade your own bet list against the close, and see how far apart books are on one player prop.
+
 **[What happens when the model picks the underdog?](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-market-benchmark/)** See the 200 games an NFL model called differently from the market, then [change the test in Colab](https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/nfl-market-benchmark/market-vs-model.ipynb).
 
 **[Why did 900 winning NFL picks lose $398.51?](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/)** Replay five regular seasons at $10 per favorite. Change the price in your browser or download the [game rows](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/games.csv) and [Python script](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/replay.py). A [read-only OpenAPI definition](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/openapi.json) returns the season records, sources and calculation rules.
@@ -125,7 +139,8 @@ redirects, bounds response size and time, and does not retry automatically.
 
 ## Keep keys and results out of shared code
 
-Published notebooks have empty outputs and execution counts. Colab's output
+Published notebooks have empty outputs and execution counts, except the three
+lessons in `free-plan-lessons/`, whose saved outputs come from made-up samples. Colab's output
 omission setting is enabled as an additional precaution. Other notebook hosts
 may handle this differently; it is not access control or a guarantee that a
 modified notebook cannot save output.
@@ -156,7 +171,7 @@ jupyter lab
 Run the offline tests after installing the dependencies:
 
 ```bash
-MPLBACKEND=Agg python -m unittest -v test_notebook_privacy.py test_closing_grade.py
+MPLBACKEND=Agg python -m unittest -v test_notebook_privacy.py test_closing_grade.py test_study_notebooks.py
 ```
 
 The tests execute every default notebook cell with network and key prompts

@@ -1,0 +1,3 @@
+# The repository ignores *.csv. The invented example list belongs to the lesson; your own list never does.
+!samples/my_bets_example.csv
+my_bets.csv
