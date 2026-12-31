@@ -6,7 +6,7 @@ FanDuel and DraftKings pre-match delivery was verified on September 9, 2026. Nov
 
 ## Try the code without an account
 
-[Download the Python recipe](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/ufc-methods-reader-v1/ufc_methods.py). Open a terminal in the folder containing `ufc_methods.py`. The file runs with Python 3.10 or newer and uses only the standard library.
+[Download the Python recipe](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/ufc-methods-reader-v2/ufc_methods.py). Open a terminal in the folder containing `ufc_methods.py`. The file runs with Python 3.10 or newer and uses only the standard library.
 
 ```sh
 python3 ufc_methods.py --demo
@@ -27,6 +27,17 @@ python3 ufc_methods.py --demo --player "Example Fighter B"
 ```
 
 The list is empty. Every fictional selection names Fighter A. Switch the filter to `"Example Fighter A"` to see all three groups, including the two distinct knockout rules.
+
+## What would it cost to monitor four fight nights?
+
+A successful page costs **3 credits** across the three requested books, even when it returns an empty list. One run checks the whole returned page. Running the command separately for ten fighters requests that page ten times.
+
+For four fight nights in one UTC calendar month, monitoring for five hours each night:
+
+- Every five minutes, 240 checks cost 720 credits. For personal research, that fits the [1,000-credit Free plan](https://parlay-api.com/signup?utm_source=github&utm_medium=coverage_recipe&utm_campaign=mma_card_5m).
+- Every minute, 1,200 checks cost 3,600 credits. [Starter at US$5 per month](https://parlay-api.com/signup?tier=starter&utm_source=github&utm_medium=coverage_recipe&utm_campaign=mma_card_1m) includes 20,000 credits.
+
+These examples assume one successful page per check, with no other usage. The script runs once. Free is for personal evaluation and noncommercial research. Starter allows internal analysis within one organization. Customer-facing use requires a separate signed agreement. See the [terms](https://parlay-api.com/legal/terms).
 
 ## Check your own coverage
 
@@ -53,7 +64,13 @@ The script never merges KO/TKO with KO/TKO/DQ. Check each sportsbook's settlemen
 
 The recipe sends a GET to `/v1/sports/mma_mixed_martial_arts/props` with your key in the `X-API-Key` header. It sets `bookmakers=fanduel,draftkings,novig`, `markets=method_of_victory`, `oddsFormat=american` and `limit=500`. The API response can contain prices. The report prints aggregate counts, label mismatches and observation ages. A count alone cannot establish that a selection has a usable price.
 
-Use the Python script for bounded coverage counts: it caps the body at 2 MiB, uses a 15-second socket timeout and body-read deadline, makes no retries or redirects, and requires `x-result-has-more: false` and checks the received byte count when the server supplies a content length. It validates timestamps and required labels, and reports exact fighter-label disagreements alongside counts. A short transfer or an unconfirmed final page exits with an error and withholds the counts. The script makes no additional page requests.
+## When the report withholds counts
+
+A final page can still be incomplete. For example, a source failure can leave one sportsbook missing even when `x-result-has-more` is false. If you downloaded version 1, replace it with the version 2 file linked above.
+
+Version 2 requires an explicit final page and rejects marked source failures, truncation, stale fallback, a next offset, or a conflicting offset or row count. A valid empty list reports empty coverage. A rejected response prints no counts. A billed page can still fail these local checks.
+
+The reader checks the declared length when supplied, caps the body at 2 MiB and checks the 15-second read budget between reads. It validates timestamps and required labels and reports fighter-label disagreements. It makes no retries, redirects or additional page requests.
 
 Keep your account responses and executed outputs private. Do not publish live data, screenshots of account results, or keys in shared notebooks, repositories or websites. This is a bring-your-own-key client recipe, not a public odds feed or permission to redistribute data.
 

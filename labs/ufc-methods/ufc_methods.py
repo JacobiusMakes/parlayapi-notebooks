@@ -17,6 +17,7 @@ HOST = "parlay-api.com"
 PATH = "/v1/sports/mma_mixed_martial_arts/props"
 MAX_BYTES = 2 * 1024 * 1024
 TIMEOUT = 15
+PAGE_LIMIT = 500
 BOOKS = ("fanduel", "draftkings", "novig")
 METHODS = {
     "method_of_victory_decision",
@@ -38,7 +39,7 @@ def fetch(key):
             bookmakers=",".join(BOOKS),
             markets="method_of_victory",
             oddsFormat="american",
-            limit=500,
+            limit=PAGE_LIMIT,
         )
     )
     connection = http.client.HTTPSConnection(HOST, timeout=TIMEOUT)
@@ -58,6 +59,22 @@ def fetch(key):
             raise IncompleteCoverage(
                 "Incomplete or unconfirmed result set. Refusing coverage counts."
             )
+        # The last page can still be a sample, miss a source, or be an older
+        # fallback. Never interpret those responses as a coverage result.
+        truncated = response.getheader("x-result-truncated")
+        if (
+            (truncated is not None and truncated.strip().lower() != "false")
+            or any(
+                response.getheader(name) is not None
+                for name in (
+                    "x-result-degraded",
+                    "x-result-cut-books",
+                    "x-parlay-stale",
+                    "x-next-offset",
+                )
+            )
+        ):
+            raise IncompleteCoverage("Partial or stale coverage response.")
         if "application/json" not in (response.getheader("Content-Type") or "").lower():
             raise ValueError("Expected JSON response.")
         length = response.getheader("Content-Length")
@@ -83,7 +100,20 @@ def fetch(key):
             chunks.append(chunk)
         if length is not None and total != length:
             raise IncompleteCoverage("Response ended before the declared length.")
-        return json.loads(b"".join(chunks))
+        rows = json.loads(b"".join(chunks))
+        if not isinstance(rows, list) or len(rows) > PAGE_LIMIT:
+            raise IncompleteCoverage("Expected one bounded flat page.")
+        # This request is ungrouped, with offset zero. When present, both
+        # counts describe the entire received array before any local filter.
+        for name, expected in (
+            ("x-result-offset", 0),
+            ("x-result-row-count", len(rows)),
+            ("x-result-page-size", len(rows)),
+        ):
+            value = response.getheader(name)
+            if value is not None and value.strip() != str(expected):
+                raise IncompleteCoverage("Unexpected flat page size or offset.")
+        return rows
     finally:
         connection.close()
 

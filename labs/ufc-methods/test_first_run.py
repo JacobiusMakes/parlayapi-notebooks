@@ -99,3 +99,33 @@ class FirstRunTests(unittest.TestCase):
         ):
             self.assertEqual(recipe.main(), 1)
             connection.assert_not_called()
+
+    def test_last_page_can_still_be_partial_or_stale(self):
+        for header in (
+            b"X-Result-Truncated: true",
+            b"X-Result-Degraded: fanduel",
+            b"X-Result-Cut-Books: novig",
+            b"X-Parlay-Stale: busy",
+            b"X-Next-Offset: 500",
+            b"X-Result-Offset: 500",
+            b"X-Result-Row-Count: 1",
+            b"X-Result-Page-Size: 1",
+            b"X-Result-Has-More: true",
+            b"X-Result-Truncated: false\r\nX-Result-Truncated: true",
+        ):
+            with self.subTest(header=header), self.assertRaises(recipe.IncompleteCoverage):
+                self.read_response(b"[]", header + b"\r\n")
+
+    def test_final_flat_page_counts_match(self):
+        for body, n in ((b"[]", b"0"), (b"[{}]", b"1")):
+            fields = (
+                b"X-Result-Truncated: false\r\nX-Result-Offset: 0\r\n"
+                b"X-Result-Page-Size: " + n + b"\r\nX-Result-Row-Count: " + n + b"\r\n"
+            )
+            self.assertEqual(self.read_response(body, fields), [] if n == b"0" else [{}])
+
+    def test_reject_an_oversized_or_explicitly_degraded_nonempty_card(self):
+        with self.assertRaises(recipe.IncompleteCoverage):
+            self.read_response(b"[{}]", b"X-Result-Degraded: draftkings\r\n")
+        with self.assertRaises(recipe.IncompleteCoverage):
+            self.read_response(b"[" + b",".join([b"{}"] * 501) + b"]", b"")
