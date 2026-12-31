@@ -89,15 +89,31 @@ if board.get(&quot;sport_key&quot;) != sport or not isinstance(board.get(&quot;e
 
 rows = 0
 for game in board[&quot;events&quot;]:
-    home, away = game[&quot;home_team&quot;], game[&quot;away_team&quot;]
+    if not isinstance(game, dict) or not game.get(&quot;id&quot;):
+        continue
+    home, away = game.get(&quot;home_team&quot;), game.get(&quot;away_team&quot;)
     names = [home, away]
+    if any(not isinstance(n, str) or not n.strip() for n in names):
+        continue
+    if len({n.strip().casefold() for n in names}) != len(names):
+        continue
+    if not isinstance(game.get(&quot;bookmakers&quot;), list):
+        continue
     for book in game[&quot;bookmakers&quot;]:
+        if not isinstance(book, dict) or not book.get(&quot;key&quot;):
+            continue
+        if not isinstance(book.get(&quot;markets&quot;), list):
+            continue
         for m in book[&quot;markets&quot;]:
-            if m.get(&quot;key&quot;) != &quot;h2h&quot;:
+            if not isinstance(m, dict) or m.get(&quot;key&quot;) != &quot;h2h&quot;:
                 continue
-            prices = m[&quot;outcomes&quot;]
-            odds = {o[&quot;name&quot;]: o[&quot;price&quot;] for o in prices}
-            if len(prices) != len(names) or set(odds) != set(names):
+            prices = m.get(&quot;outcomes&quot;)
+            if not isinstance(prices, list) or len(prices) != len(names):
+                continue
+            if any(not isinstance(o, dict) or o.get(&quot;name&quot;) not in names for o in prices):
+                continue
+            odds = {o[&quot;name&quot;]: o.get(&quot;price&quot;) for o in prices}
+            if len(odds) != len(names):
                 continue
             if any(type(x) != int or abs(x) &lt; 100 for x in odds.values()):
                 continue
@@ -109,7 +125,7 @@ for game in board[&quot;events&quot;]:
             rows += 1
 print(&quot;Complete markets&quot;, rows)</code></pre>
 </section>
-<section class="plans"><h2>Plan your next 20 game nights</h2><p>One standard odds market in one region uses one credit per request. Four hours per night at five-minute intervals uses 960 credits over 20 nights. Every minute uses 4,800. Allow extra for retries.</p>
+<section class="plans"><h2>How many hockey nights this month?</h2><p>One standard request for one market in one region uses one credit. Check every minute for four hours and you use 240 credits per night. Four nights in one month use 960 of the 1,000 Free credits. A fifth brings you to 1,200. At 20 nights, budget 4,800 on Starter or check every five minutes for 960. Leave room for retries and other requests.</p>
 <div class="links"><a href="https://parlay-api.com/signup?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_nhl_en_ca&amp;utm_content=free">Free • 1,000 credits/month</a><a class="primary" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_nhl_en_ca&amp;utm_content=starter">Starter • 20,000 credits/month</a><a href="https://parlay-api.com/pricing?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_nhl_en_ca&amp;utm_content=plans">Pricing</a></div>
 </section></main><footer>ParlayAPI · Probabilities are estimates.</footer><script>(() => {
   const rows = Array.from(document.querySelectorAll('article .row'));

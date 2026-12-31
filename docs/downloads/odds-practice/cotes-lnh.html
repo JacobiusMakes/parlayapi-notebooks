@@ -89,15 +89,31 @@ if board.get(&quot;sport_key&quot;) != sport or not isinstance(board.get(&quot;e
 
 rows = 0
 for game in board[&quot;events&quot;]:
-    home, away = game[&quot;home_team&quot;], game[&quot;away_team&quot;]
+    if not isinstance(game, dict) or not game.get(&quot;id&quot;):
+        continue
+    home, away = game.get(&quot;home_team&quot;), game.get(&quot;away_team&quot;)
     names = [home, away]
+    if any(not isinstance(n, str) or not n.strip() for n in names):
+        continue
+    if len({n.strip().casefold() for n in names}) != len(names):
+        continue
+    if not isinstance(game.get(&quot;bookmakers&quot;), list):
+        continue
     for book in game[&quot;bookmakers&quot;]:
+        if not isinstance(book, dict) or not book.get(&quot;key&quot;):
+            continue
+        if not isinstance(book.get(&quot;markets&quot;), list):
+            continue
         for m in book[&quot;markets&quot;]:
-            if m.get(&quot;key&quot;) != &quot;h2h&quot;:
+            if not isinstance(m, dict) or m.get(&quot;key&quot;) != &quot;h2h&quot;:
                 continue
-            prices = m[&quot;outcomes&quot;]
-            odds = {o[&quot;name&quot;]: o[&quot;price&quot;] for o in prices}
-            if len(prices) != len(names) or set(odds) != set(names):
+            prices = m.get(&quot;outcomes&quot;)
+            if not isinstance(prices, list) or len(prices) != len(names):
+                continue
+            if any(not isinstance(o, dict) or o.get(&quot;name&quot;) not in names for o in prices):
+                continue
+            odds = {o[&quot;name&quot;]: o.get(&quot;price&quot;) for o in prices}
+            if len(odds) != len(names):
                 continue
             if any(type(x) != int or abs(x) &lt; 100 for x in odds.values()):
                 continue
@@ -109,7 +125,7 @@ for game in board[&quot;events&quot;]:
             rows += 1
 print(&quot;Marchés complets&quot;, rows)</code></pre>
 </section>
-<section class="plans"><h2>Prévoir les coûts pour 20 soirs de hockey</h2><p>Une requête standard pour un marché et une région coûte un crédit. Pour quatre heures par soir pendant 20 soirs, comptez 960 crédits aux cinq minutes ou 4 800 à la minute. Prévoyez un supplément pour les reprises.</p>
+<section class="plans"><h2>Combien de soirs de hockey ce mois-ci ?</h2><p>Une requête standard pour un marché dans une région coûte un crédit. À raison d’une requête par minute pendant quatre heures, comptez 240 crédits par soir. Quatre soirs dans le mois utilisent 960 des 1 000 crédits gratuits. Un cinquième soir porte le total à 1 200. Pour 20 soirs, prévoyez 4 800 crédits avec Starter ou espacez les requêtes de cinq minutes pour rester à 960. Gardez une marge pour les reprises et les autres requêtes.</p>
 <div class="links"><a href="https://parlay-api.com/signup?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_lnh_fr_ca&amp;utm_content=free">Gratuit • 1 000 crédits par mois</a><a class="primary" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_lnh_fr_ca&amp;utm_content=starter">Starter • 20 000 crédits par mois</a><a href="https://parlay-api.com/pricing?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_lnh_fr_ca&amp;utm_content=plans">Tarifs</a></div>
 </section></main><footer>ParlayAPI · Les probabilités sont des estimations.</footer><script>(() => {
   const rows = Array.from(document.querySelectorAll('article .row'));

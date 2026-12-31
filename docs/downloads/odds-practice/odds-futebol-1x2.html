@@ -90,15 +90,31 @@ if board.get(&quot;sport_key&quot;) != sport or not isinstance(board.get(&quot;e
 
 rows = 0
 for game in board[&quot;events&quot;]:
-    home, away = game[&quot;home_team&quot;], game[&quot;away_team&quot;]
+    if not isinstance(game, dict) or not game.get(&quot;id&quot;):
+        continue
+    home, away = game.get(&quot;home_team&quot;), game.get(&quot;away_team&quot;)
     names = [home, &quot;Draw&quot;, away]
+    if any(not isinstance(n, str) or not n.strip() for n in names):
+        continue
+    if len({n.strip().casefold() for n in names}) != len(names):
+        continue
+    if not isinstance(game.get(&quot;bookmakers&quot;), list):
+        continue
     for book in game[&quot;bookmakers&quot;]:
+        if not isinstance(book, dict) or not book.get(&quot;key&quot;):
+            continue
+        if not isinstance(book.get(&quot;markets&quot;), list):
+            continue
         for m in book[&quot;markets&quot;]:
-            if m.get(&quot;key&quot;) != &quot;h2h&quot;:
+            if not isinstance(m, dict) or m.get(&quot;key&quot;) != &quot;h2h&quot;:
                 continue
-            prices = m[&quot;outcomes&quot;]
-            odds = {o[&quot;name&quot;]: o[&quot;price&quot;] for o in prices}
-            if len(prices) != len(names) or set(odds) != set(names):
+            prices = m.get(&quot;outcomes&quot;)
+            if not isinstance(prices, list) or len(prices) != len(names):
+                continue
+            if any(not isinstance(o, dict) or o.get(&quot;name&quot;) not in names for o in prices):
+                continue
+            odds = {o[&quot;name&quot;]: o.get(&quot;price&quot;) for o in prices}
+            if len(odds) != len(names):
                 continue
             if any(type(x) != int or abs(x) &lt; 100 for x in odds.values()):
                 continue
@@ -110,7 +126,7 @@ for game in board[&quot;events&quot;]:
             rows += 1
 print(&quot;Mercados completos&quot;, rows)</code></pre>
 </section>
-<section class="plans"><h2>Quanto custa acompanhar 20 rodadas?</h2><p>Uma consulta padrão de um mercado em uma região usa um crédito. Em quatro horas por rodada durante 20 rodadas, são 960 créditos com consultas a cada cinco minutos ou 4.800 a cada minuto. Reserve créditos para novas tentativas.</p>
+<section class="plans"><h2>Quantas rodadas você acompanha por mês?</h2><p>Uma consulta padrão de um mercado em uma região consome um crédito. Uma consulta por minuto durante quatro horas consome 240 créditos por rodada. Quatro rodadas no mês usam 960 dos 1.000 créditos grátis. A quinta leva o total a 1.200. Para 20 rodadas no mesmo mês, reserve 4.800 créditos no Starter ou consulte a cada cinco minutos para ficar em 960. Deixe uma folga para novas tentativas e outras consultas.</p>
 <div class="links"><a href="https://parlay-api.com/signup?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_futebol_br&amp;utm_content=free">Grátis • 1.000 créditos por mês</a><a class="primary" href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_futebol_br&amp;utm_content=starter">Starter • 20.000 créditos por mês</a><a href="https://parlay-api.com/pricing?utm_source=field_notes&amp;utm_medium=workshop&amp;utm_campaign=lab_futebol_br&amp;utm_content=plans">Planos</a></div>
 </section></main><footer>ParlayAPI · As probabilidades são estimativas.</footer><script>(() => {
   const rows = Array.from(document.querySelectorAll('article .row'));
