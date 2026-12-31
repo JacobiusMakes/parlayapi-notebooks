@@ -11,7 +11,7 @@
     "test": "node --test --test-concurrency=1"
   },
   "dependencies": {
-    "@mastra/core": "1.66.0",
-    "zod": "4.3.6"
+    "@mastra/core": "1.91.0",
+    "zod": "4.6.7"
   }
 }
