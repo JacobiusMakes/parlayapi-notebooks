@@ -2,8 +2,8 @@
 layout: default
 title: Can your application use this player prop?
 permalink: /player-props-checklist/
-description: Can Friday’s reference price be compared with Sunday’s quote for the same player? Try a two-game exercise, then check identity, period, price and report scope.
-field_note_updated: "2026-12-13T04:25:35Z"
+description: Two sportsbooks agree on 25 points but disagree on 35. Replay alternate player lines in SQLite, test what arrived in time and compare the exact line at close.
+field_note_updated: "2026-12-31T18:09:23Z"
 ---
 
 # Can your application use this player prop?
@@ -11,6 +11,31 @@ field_note_updated: "2026-12-13T04:25:35Z"
 [Download the six-page buyer checklist (PDF)]({{ "/downloads/player-props-buyer-checklist.pdf" | relative_url }}). Use it with the analyst, engineer and editor who will sign off on the same report.
 
 [Play the last two free throws]({{ "/last-two-shots/" | relative_url }}). A guard finishes with 26 points. See why two Overs win while the highest price loses.
+
+<section id="alternate-lines" style="overflow-wrap:anywhere">
+<h2>Both books say 50% for 25 points. What about 35?</h2>
+<p>Imagine a guard with a points line of 24.5 at two sportsbooks. Both offer −110 on each side. If you only save the main line, these markets look identical. At 34.5, one book offers +450 on the Over and the other offers +650.</p>
+<figure style="margin:1em 0;padding:1em;background:#0b2236;color:#fff;border-radius:12px;font-variant-numeric:tabular-nums">
+<figcaption style="color:#fff"><strong style="color:#fff">Fictional NBA example · 18:05 UTC</strong><br/>Full game including overtime. Each bar spans 100%.</figcaption>
+<div style="margin-top:1em">Book A · Over +450 / Under −650</div>
+<div aria-hidden="true" style="height:20px;background:linear-gradient(to right,#86a4bf 50%,#50dfc3 50% 82.66%,#ffd36c 82.66%)"></div>
+<div>Under 25 · 50%<br/><span style="color:#50dfc3">25–34 · 32.66%</span><br/><strong style="color:#ffd36c">35+ · 17.34%</strong></div>
+<div style="margin-top:1em">Book B · Over +650 / Under −1000</div>
+<div aria-hidden="true" style="height:20px;background:linear-gradient(to right,#86a4bf 50%,#50dfc3 50% 87.21%,#ffd36c 87.21%)"></div>
+<div>Under 25 · 50%<br/><span style="color:#50dfc3">25–34 · 37.21%</span><br/><strong style="color:#ffd36c">35+ · 12.79%</strong></div>
+</figure>
+<p>That’s a <strong>4.55 percentage point gap</strong> on 35+. For each book and line, divide the Over’s implied probability by the sum of both sides’ implied probabilities to estimate the chance after removing the margin. These are estimates from prices. Subtract the 35+ estimate from 25+ to get the 25–34 band. Want exactly 25? You need 26+ too.</p>
+<p><a href="{{ '/downloads/alternate-points.sql' | relative_url }}" download="alternate-points.sql">Download the two snapshots and closing prices (SQLite script)</a>. Run it offline in the download folder. The example uses fictional data and requires no account.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>sqlite3 -header -column :memory: &lt; alternate-points.sql</code></pre>
+<p><strong>Why the blanks?</strong> At 18:00, Book B’s 34.5 line was four seconds old but reached us two seconds after the decision. The replay leaves it out. At the close, B only has 35.5 for the higher line. A player scoring 35 would win one Over and lose the other, so we leave B’s 34.5 closing comparison blank too.</p>
+<p>Book A closes at +350 / −500 on 34.5. Its margin-adjusted estimate is 21.05%. The original +450 needed 18.18% to break even. Here we measure closing line value as that difference, <strong>+2.87 percentage points</strong>. The change between the two margin-adjusted estimates was 3.71 points. Neither figure measures realized profit.</p>
+<details>
+<summary>How would I collect this for my own games?</summary>
+<p>Start recording ahead of time. Use the <a href="https://parlay-api.com/player-props-api">NBA props guide</a> and keep your key private. Save both sides at each available threshold with the event, player, book, period, market, rules, source observation time and your UTC receipt time. Look for separately named alternate markets too. Check for missing pages, stale data and unresolved identities before using a row.</p>
+<p>Compare with a <a href="https://github.com/JacobiusMakes/parlay-api-python/tree/main/examples/historical-export#did-all-the-player-prop-rows-arrive">closing export</a> only when you can confirm the same selection and a pregame observation. A closing record alone cannot reconstruct the earlier ladder. Some books may never quote both sides. The example assumes resolved local identifiers and one observation per book and threshold in each pull.</p>
+</details>
+<p><strong>Budget for ten games a month.</strong> Track one game at a time for four hours each. Assuming one three-credit props page per check, every ten minutes takes 720 credits (<a href="https://parlay-api.com/signup?utm_source=field_guide&amp;utm_medium=checklist&amp;utm_campaign=nba_ladder_10m">Free, 1,000 monthly</a>). Every five minutes takes 1,440 (<a href="https://parlay-api.com/signup?tier=starter&amp;utm_source=field_guide&amp;utm_medium=checklist&amp;utm_campaign=nba_ladder_5m">Starter, $5 monthly for 20,000</a>). This covers forward collection only. Allow extra for pagination, retries and archive requests. Check <a href="https://parlay-api.com/pricing">plan access</a> and actual availability for your game first.</p>
+</section>
 
 ## Which price belongs to Friday?
 
