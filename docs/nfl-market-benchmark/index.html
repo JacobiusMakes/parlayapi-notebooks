@@ -1,9 +1,9 @@
 ---
 layout: null
 title: "When an NFL model disagrees with the market, who wins?"
-description: "An NFL model picked the opposite winner from the moneyline favorite in 200 games. The favorite won 118, yet both sides lost money in a flat-stake replay. Download the forecasts and run the Python notebook."
+description: "An NFL model picked the opposite winner from the moneyline favorite in 200 games. The favorite won 118, yet both sides lost money in a flat-stake replay. Changing how we removed the margin changed 12 alerts at 60% and zero picks at 50%. Run the NFL comparison in Colab."
 permalink: /nfl-market-benchmark/
-field_note_updated: "2026-12-29T01:49:05Z"
+field_note_updated: "2026-12-31T16:45:38Z"
 ---
 <!doctype html>
 <html lang="en"><head>
@@ -81,7 +81,7 @@ dd{margin:0}dl{grid-template-columns:minmax(0,1fr) auto;gap:.65rem}
 .kick{background:#e3efdd;padding:1.1rem;border-radius:.65rem}
 @media(max-width:420px){.chart{font-size:.86rem;gap:.4rem}.card{padding:.85rem}h1{font-size:2.17rem}}
 </style></head><body>
-<header><a class="logo" href="../">Parlay<span>API</span></a><nav><a href="#data">Dataset</a><a href="#method">Methods</a><a href="#collect">Get odds</a></nav></header>
+<header><a class="logo" href="../">Parlay<span>API</span></a><nav><a href="#data">Dataset</a><a href="#margin">60% test</a><a href="#method">Methods</a><a href="#collect">Get odds</a></nav></header>
 <main>
 <div class="lead"><div><div class="tag">NFL / Research note 01 / 2022 to 2025</div>
 <h1>When an NFL model disagrees with the market, who wins?</h1>
@@ -119,6 +119,17 @@ dd{margin:0}dl{grid-template-columns:minmax(0,1fr) auto;gap:.65rem}
 <strong>2024</strong><span>0.2002</span><span>0.2152</span>
 <strong>2025</strong><span>0.2121</span><span>0.2256</span></div>
 <p><b>732 vs. 698</b> winners in 1,084 games. The full scorecard picks home at exactly 50%. Our disagreement test excludes the five games with an even market and the 879 where both picked the same team.</p></div></section>
+<section id="margin"><div><div class="tag">December 31 follow-up · NFL moneylines</div>
+<h2>Would Washington make your 60% cutoff?</h2>
+<p>Washington was −159 against Jacksonville at +143 in Week 1 of 2022. Strip out the bookmaker’s margin proportionally and Washington gets <b>59.87%</b>. Use the power method on the same prices and you get <b>60.24%</b>. Only the second estimate triggers the alert.</p>
+<p>A <a href="https://discuss.huggingface.co/t/194744/1">reader on Hugging Face</a> asked how much the method matters. We checked our own 1,084 decided games. Neither method changed a single pick at 50%, but 12 more home teams cleared the 60% cutoff with power.</p>
+<nav><a class="live" href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/labs/nfl-market-benchmark/margin-methods.ipynb">Change the cutoff in Colab ↗</a><a href="#collect">Track the next game ↓</a></nav></div>
+<div class="card"><h3>Which probabilities held up?</h3>
+<div class="chart"><b>Method</b><b>≥60%</b><b>Log loss</b>
+<strong>Proportional</strong><span>450</span><span>0.60819</span>
+<strong>Power</strong><span>462</span><span>0.60752</span></div>
+<p>The middle column counts home teams. Log loss scores every game and penalizes confident misses. Lower is better. Power did better in 2022 and 2024, proportional in 2023 and 2025.</p>
+<small>The average advantage for power (0.00067) was smaller than one paired standard error (0.00083) assuming independent games. Teams recur. We chose this cutoff after seeing the data. The prices lack timestamps, so this test cannot compare open and close.</small></div></section>
 <section id="collect"><div><div class="tag">A forward test</div><h2>What was the price when you made your pick?</h2>
 <p>In 2025 the market picked just two more winners than the model, 177 to 175. <a href="https://parlay-api.com/tools/sports-prediction-leaderboard?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=field_nfl_score_check">Switch between accuracy and Brier score</a> for those same 271 games. The market scored 0.2121 against the model’s 0.2256. Lower is better. For a quick check, find Dallas at Philadelphia in Week 1 and square each forecast’s distance from 1, the home win.</p>
 <p>Save a prediction before kickoff, then record which prices were available at that moment. <a href="https://parlay-api.com/v1/try/americanfootball_nfl/odds">Open ParlayAPI’s public NFL JSON</a>. Look for one event, one bookmaker, the <code>h2h</code> market, both outcomes and the market clock if supplied. Save your own receipt time separately.</p>
