@@ -25,4 +25,12 @@ Paste both lines into a custom HTML block on a page that permits external script
 
 If your editor removes scripts, link readers to the [widget builder](https://parlay-api.com/widget?utm_source=github_pages&utm_medium=field_guide&utm_campaign=api-evaluation&utm_content=publisher_widget_builder). You can also use the builder to choose a different sport.
 
-For a custom product that displays raw API data to customers, check the [data-use terms](https://parlay-api.com/legal/terms) for the agreement your use requires.
+<section id="custom-display" aria-labelledby="custom-title">
+<h2 id="custom-title">What would a custom scoreboard cost?</h2>
+<p>A sports desk with 20,000 readers can have its server fetch the NBA board once per refresh. With a single request every five minutes for six hours on 20 game days, that comes to <strong>1,440 scheduled requests a month</strong>. Add any extra pages and retries. Ask for a quote to find out what display rights would cost.</p>
+<p>Keep the branded widget and its credit together. If you build your own public table, sell alerts to subscribers or build a product for a client using API data, you need a separate agreement signed by ParlayAPI. A paid key alone does not grant those rights. See <a href="https://parlay-api.com/legal/terms">section 4 of the terms</a>.</p>
+<h3>Ask for a quote before promising a launch date</h3>
+<p>Adapt this example with your actual audience, territory, sources, delivery method and dates. Include your organization and whether you need to store the data. Leave out credentials and customer information.</p>
+<blockquote><p>Could you quote a license for our NBA scoreboard? We want to show pregame moneylines and book names from three US sportsbooks on a public, ad-supported website in Canada. We expect 20,000 readers per month. Our server would refresh every five minutes for six hours on 20 game days per month, with no download or historical archive. We'd like to run it for three months. Which books could we show, what attribution would you require and what would the license and API access cost?</p></blockquote>
+<p><a href="https://parlay-api.com/support?utm_source=field_guides&amp;utm_medium=referral&amp;utm_campaign=publisher_display_scope"><strong>Request a display quote from ParlayAPI Support</strong></a>. Choose <strong>Integration / API</strong> and use the subject <strong>Scoreboard license inquiry</strong>. For an existing ticket, reply in the same email thread with its number.</p>
+</section>
