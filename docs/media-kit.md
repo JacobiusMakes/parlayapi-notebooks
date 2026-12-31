@@ -7,9 +7,9 @@ description: A short founder bio, product facts, downloadable screenshots, capti
 
 # ParlayAPI media kit
 
-**Updated December 11, 2026.** For an interview, a product question or an image in a different format, email [outreach@parlay-api.com](mailto:outreach@parlay-api.com).
+**Updated December 31, 2026.** For an interview, a product question or an image in a different format, email [outreach@parlay-api.com](mailto:outreach@parlay-api.com).
 
-[Download the media kit (ZIP)](parlayapi-media-kit.zip). It contains two screenshots, the channel’s square logo, suggested image captions and a plain-text fact sheet.
+[Download the media kit (ZIP)](parlayapi-media-kit.zip). It contains two screenshots, the channel’s square logo, suggested image captions, a plain-text fact sheet and a sample licensing inquiry.
 
 ## Download captioned sports graphics
 
@@ -82,6 +82,8 @@ Jacob Galperin built ParlayAPI. He maintains open-source tools for working with 
 ## Embed a moneyline table
 
 [Preview the branded NBA table on a publisher page]({{ '/publisher-widget/' | relative_url }}). Copy the two HTML elements into an article and check the team, bookmaker, price and attribution in the published layout.
+
+Building a custom scoreboard for readers or alerts for paying subscribers? [See a sample display request and ask for a quote]({{ '/publisher-widget/' | relative_url }}#custom-display). The example separates monthly requests from display rights.
 
 ## Product screenshots
 
