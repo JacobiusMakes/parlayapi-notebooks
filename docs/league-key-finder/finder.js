@@ -5,7 +5,7 @@
     'americanfootball_nfl','soccer_epl','mma_mixed_martial_arts']);
   const base = 'https://parlay-api.com';
   const $ = id => document.getElementById(id);
-  const terms = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const terms = s => s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
   function validate(rows) {
     const seen = new Set();
     if (!Array.isArray(rows)) throw Error('shape');
@@ -34,15 +34,25 @@
       prompt:'Call only parlayapi_live_sports once with {}. Find the exact key "'+key+
       '". Report the event_count and UTC receipt time if available. Distinguish a listed zero from an absent key. On an error, duplicate key or malformed response, say the count is unknown. Do not infer prices or in-play status.'};
   }
-  const eplName = s => s==='premierleague' || s==='englishpremierleague';
+  // Match full local names only. "Serie A" alone does not identify a country.
+  const leagues = new Map([
+    ['premierleague','soccer_epl'], ['englishpremierleague','soccer_epl'],
+    ['lnh','icehockey_nhl'], ['liguenationaledehockey','icehockey_nhl'],
+    ['laliga','soccer_spain_la_liga'], ['laligaeasports','soccer_spain_la_liga'],
+    ['ligaespanola','soccer_spain_la_liga'], ['laliga2','soccer_spain_segunda_division'],
+    ['brasileirao','soccer_brazil_campeonato'], ['campeonatobrasileiro','soccer_brazil_campeonato']
+  ]);
+  const category = s => s==='futbol' || s==='futebol';
   const matches = (rows,q) => {
     const text=q.trim();
     if(!text) return rows;
     const s=terms(text);
     if(!s) return [];
+    if(category(s)) return rows.filter(r=>r.key==='soccer'||r.key.startsWith('soccer_'));
     const hits=rows.filter(r=>terms(r.title).includes(s)||terms(r.key).includes(s));
-    const epl=eplName(s) && rows.find(r=>r.key==='soccer_epl');
-    return epl ? [epl,...hits.filter(r=>r!==epl)] : hits;
+    const target=leagues.get(s);
+    const first=target && rows.find(r=>r.key===target);
+    return first ? [first,...hits.filter(r=>r!==first)] : hits;
   };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {validate,matches,setup};
@@ -70,17 +80,22 @@
       preview.removeAttribute('href');
       preview.textContent='';
     }
+    for(const [id,league] of [['nhl-lessons','icehockey_nhl'],['epl-lessons','soccer_epl']]) {
+      if($(id)) $(id).hidden=!row || key!==league;
+    }
     const check=$('league-check');
     if(check) {
-      const uk=key==='soccer_epl', fr=key==='soccer_france_ligue_one';
-      check.hidden=!row || !(uk || fr);
+      const guides=new Map([
+        ['soccer_epl',['../ligue-1-odds-api/#uk','Check one UK bookmaker for all three prices →']],
+        ['soccer_france_ligue_one',['../ligue-1-odds-api/#france','Vérifier les trois cotes chez un opérateur français →']],
+        ['soccer_spain_la_liga',['../es/laliga-1x2/','Revisar los resultados 1X2 de LaLiga 2024/25 →']],
+      ]);
+      const guide=row && guides.get(key);
+      check.hidden=!guide;
       const link=$('checker');
       link.removeAttribute('href');
       link.textContent='';
-      if(!check.hidden) {
-        link.href='../ligue-1-odds-api/'+(uk?'#uk':'#france');
-        link.textContent=uk?'Check one UK bookmaker for all three prices →':'Vérifier les trois cotes chez un opérateur français →';
-      }
+      if(guide) [link.href,link.textContent]=guide;
     }
     if(!row) return;
     $('origin').textContent=$('status').textContent;
@@ -130,13 +145,17 @@
       return;
     }
     const exact=hits.find(r=>r.key===$('query').value.trim().toLowerCase());
-    // A partial query may have selected a different country's Premier League.
-    // Keep a deliberate selection on refresh. Never substitute for a missing EPL.
-    if(!exact && eplName(terms($('query').value)) && !(keep && selected)) {
-      const epl=hits.find(r=>r.key==='soccer_epl');
-      choose(epl ? epl.key : '');
-      if(!epl && hits.length) {
-        $('missing').textContent='This board does not list soccer_epl. Choose a different league below if intended.';
+    const q=terms($('query').value);
+    const target=leagues.get(q);
+    if($('brazil-study')) $('brazil-study').hidden=target!=='soccer_brazil_campeonato';
+    // Do not carry a partial match into a completed league or category query.
+    if(!exact && !(keep && selected) && (target || category(q) || q==='seriea')) {
+      const match=hits.find(r=>r.key===target);
+      choose(match ? match.key : '');
+      if(!match && hits.length) {
+        $('missing').textContent=target
+          ? 'This board does not list '+target+'. Choose a different league below if intended.'
+          : 'Choose a league below to see its key and event count.';
         $('missing').hidden=false;
       }
       return;

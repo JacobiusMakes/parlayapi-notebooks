@@ -57,7 +57,9 @@ input,textarea{width:100%;padding:.75rem}input{margin:.6rem 0;background:#f7faf9
 <div class="grid">
 <section class="panel">
 <div class="line"><label for="query"><strong>Sport or league</strong></label><span id="summary" role="status"></span></div>
-<input id="query" type="search" spellcheck="false" autocomplete="off" placeholder="NBA, hockey, EPL…">
+<input id="query" type="search" spellcheck="false" autocomplete="off" placeholder="NBA, LNH, fútbol, futebol…" aria-describedby="league-help">
+<p id="league-help" class="small">Load the public board for more leagues. Try Liga española, Brasileirão or LNH.</p>
+<p id="brazil-study" hidden lang="pt-BR"><a href="../pt-br/brasileirao-1x2/">Estudar os resultados de 2025 no Python</a> · O exemplo histórico não confirma jogos ou cotações de hoje.</p>
 <p id="missing" role="status" hidden></p>
 <div id="items" role="group" aria-label="Matching sport keys"></div>
 <p id="empty" role="status"></p>
@@ -75,6 +77,8 @@ input,textarea{width:100%;padding:.75rem}input{margin:.6rem 0;background:#f7faf9
 <details><summary>Read the prompt</summary><p id="prompt"></p></details>
 <div class="links"><a class="btn" id="project">Open builder</a><a class="btn" id="signup">Create a ParlayAPI account</a></div>
 <p id="scope" class="small"></p>
+<p id="epl-lessons" class="small" hidden><a lang="es" href="https://parlay-api.com/tools/cuotas-futbol-1x2?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=finder_futbol_es">Comprobar las tres cuotas de la Premier League →</a><br><a lang="pt-BR" href="https://parlay-api.com/tools/odds-futebol-1x2?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=finder_futebol_br">Conferir as três odds da Premier League →</a></p>
+<p id="nhl-lessons" class="small" hidden><a lang="en" href="https://parlay-api.com/tools/nhl-odds-canada?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=finder_nhl_ca">Compare both NHL moneyline prices →</a><br><a lang="fr-CA" href="https://parlay-api.com/tools/cotes-lnh?utm_source=field_notes&amp;utm_medium=lesson&amp;utm_campaign=finder_lnh_ca">Comparer les deux cotes de la LNH →</a></p>
 <p id="league-check" hidden><a id="checker"></a></p>
 </section>
 </div>
@@ -93,6 +97,6 @@ input,textarea{width:100%;padding:.75rem}input{margin:.6rem 0;background:#f7faf9
 </main>
 <footer>Next step &nbsp; <a href="../match-games/">Match events across two feeds</a></footer>
 <script id="sample" type="application/json">[{"key":"basketball_nba","title":"NBA","event_count":48},{"key":"basketball_ncaab","title":"NCAAB","event_count":195},{"key":"icehockey_nhl","title":"NHL","event_count":50},{"key":"americanfootball_nfl","title":"NFL","event_count":74},{"key":"baseball_mlb","title":"MLB","event_count":1},{"key":"soccer_epl","title":"EPL","event_count":22},{"key":"mma_mixed_martial_arts","title":"MMA","event_count":49},{"key":"table_tennis","title":"Table Tennis","event_count":374},{"key":"tabletennis","title":"Tabletennis","event_count":12}]</script>
-<script src="./finder.js?v=premier-20261231"></script>
+<script src="./finder.js?v=leagues-20261231"></script>
 </body>
 </html>
