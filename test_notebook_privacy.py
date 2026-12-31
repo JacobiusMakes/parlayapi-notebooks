@@ -168,6 +168,58 @@ class NotebookPrivacyTests(unittest.TestCase):
                 self.assertNotIn("not on the board", out.getvalue())
                 self.assertNotIn(CANARY, out.getvalue())
 
+    def test_quickstart_reconfiguration_clears_fictional_results(self):
+        lesson = cells(ROOT / '01-quickstart.ipynb')
+        tables = []
+        ns = {'display': tables.append}
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(requests, 'request') as network:
+            for i in (1, 2, 4, 6):
+                run_cell(lesson[i], ns)
+            self.assertEqual(len(ns['best']), 2)
+            tables.clear()
+            setup = ''.join(lesson[1]['source']).replace('MODE = "offline"', 'MODE = "account"')
+            run_cell({'source': [setup]}, ns)
+            run_cell(lesson[6], ns)
+            self.assertFalse(tables, 'A comparison appeared without an account request')
+            self.assertNotIn('best', ns)
+            network.assert_not_called()
+
+    def test_quickstart_refusal_clears_previous_export_and_leaders(self):
+        lesson = cells(ROOT / '01-quickstart.ipynb')
+        ns = {'display': lambda _: None}
+        fixture = [{'id': 'test', 'sport_key': 'basketball_nba', 'home_team': 'A',
+                    'away_team': 'B', 'bookmakers': [{'key': 'sample', 'markets': [
+                        {'key': 'h2h', 'outcomes': [{'name': 'A', 'price': 110}]}]}]}]
+        refused = Response({})
+        refused.status_code = 403
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(getpass, 'getpass', return_value=CANARY), \
+                patch.object(requests, 'request', side_effect=[Response(fixture), refused]) as net, \
+                patch('tempfile.NamedTemporaryFile') as output:
+            run_cell(lesson[1], ns)
+            ns.update(MODE='account', SAVE_PRIVATE_CSV=True)
+            for i in (2, 4, 6):
+                run_cell(lesson[i], ns)
+            self.assertEqual(len(ns['best']), 1)
+            for i in (2, 8):
+                run_cell(lesson[i], ns)
+            output.assert_not_called()
+            self.assertNotIn('best', ns)
+            self.assertEqual(net.call_count, 2)
+
+    def test_quickstart_helper_uses_one_market_by_default(self):
+        lesson = cells(ROOT / '01-quickstart.ipynb')
+        ns = {}
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(getpass, 'getpass', return_value=CANARY), \
+                patch.object(requests, 'request', return_value=Response([])) as net:
+            run_cell(lesson[1], ns)
+            run_cell(lesson[2], ns)
+            ns.update(MODE='account')
+            ns['fetch_odds']()
+            ns['fetch_odds'](markets='h2h,spreads,totals')
+            self.assertTrue(all(c.kwargs["params"]["regions"] == "us" for c in net.call_args_list))
+            self.assertEqual([call.kwargs['params']['markets'] for call in net.call_args_list],
+                             ['h2h', 'h2h,spreads,totals'])
+
     def test_quickstart_mode_switch_keeps_the_selected_sport(self):
         setup, fetch = cells(ROOT / "01-quickstart.ipynb")[1:3]
         for override in (None, "icehockey_nhl"):
