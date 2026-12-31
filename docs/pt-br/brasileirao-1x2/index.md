@@ -45,8 +45,10 @@ Vai entregar um painel a um cliente? [Teste uma queda de conexão com oito mensa
 
 Com um esporte, um mercado por consulta e uma região, cada consulta padrão de odds custa um crédito. Para acompanhar quatro horas por dia em 20 dias do mês, sem contar outras chamadas ou novas tentativas, o consumo fica assim.
 
-- **A cada cinco minutos** · 960 créditos. [Criar conta Free com 1.000 créditos por mês](https://parlay-api.com/signup?utm_source=github&utm_medium=guia&utm_campaign=br_empate_guia&utm_content=free)
+- **A cada cinco minutos** · 960 créditos. Para avaliação pessoal ou pesquisa sem fins comerciais, [crie uma conta Free com 1.000 créditos por mês](https://parlay-api.com/signup?utm_source=github&utm_medium=guia&utm_campaign=br_empate_guia&utm_content=free). Para a empresa analisar os dados internamente, mesmo com 960 créditos, [escolha Starter na conta da empresa](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github&utm_medium=guia&utm_campaign=br_empate_guia&utm_content=interno_5min).
 - **A cada minuto** · 4.800 créditos. [Escolher Starter mensal com 20.000 créditos](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github&utm_medium=guia&utm_campaign=br_empate_guia&utm_content=starter)
+
+Vai mostrar as odds para clientes ou prestar o serviço em nome de terceiros? Antes de fechar a proposta, [confira o tipo de acordo necessário](../aceite-1x2/#contratacao). Um plano pago por si só não autoriza esses usos.
 
 Confira os [planos e preços](https://parlay-api.com/pricing) e a cobertura das partidas que você quer acompanhar antes de assinar.
 
