@@ -36,6 +36,51 @@ class Tests(unittest.TestCase):
             self.assertEqual(bool(out.getvalue()), not rc)
             return client.request, rc, out.getvalue() + err.getvalue()
 
+    def test_select_one_fixture_and_source(self):
+        for league, region in (("epl", "uk"), ("ligue1", "fr")):
+            rows = check.practice(league)
+            second = deepcopy(rows[0])
+            second["id"] = "return"
+            a, b = second["bookmakers"]
+            a["markets"], b["markets"] = b["markets"], a["markets"]
+            rows.append(second)
+            for event, book, result in (("practice", "example_a", "1 of 1"),
+                                        ("return", "example_a", "0 of 1"),
+                                        ("return", "example_b", "1 of 1"),
+                                        ("practice", "other", "No h2h blocks"),
+                                        ("missing", "example_b", "No matching event")):
+                req, rc, out = self.run_cli(league, "--odds", "--region", region,
+                                            "--bookmaker", book, "--event-id", event,
+                                            key="example-key", body=json.dumps(rows).encode())
+                self.assertEqual(req.call_args.args[1], check.request_path(league, False, region))
+                self.assertEqual(rc, 0)
+                self.assertIn(result, out)
+            _, rc, out = self.run_cli(league, "--odds", "--bookmaker", "example_b",
+                                      key="example-key", body=json.dumps(rows).encode())
+            self.assertEqual(rc, 0)
+            self.assertIn("1 of 2", out)
+            self.assertIn("practice | 0 of 1", out)
+            self.assertIn("return | 1 of 1", out)
+
+    def test_selection_errors_before_transport(self):
+        for args in (("--bookmaker", ""), ("--event-id", "  "), ("--bookmaker", "x\ny"),
+                     ("--bookmaker", "x", "--archive"), ("--event-id", "practice", "--compare")):
+            req, rc, _ = self.run_cli("ncaab", *args, key="example-key")
+            req.assert_not_called()
+            self.assertEqual(rc, 1)
+
+    def test_no_false_pass_on_missing_or_duplicate_event(self):
+        board = check.practice("epl")
+        for rows in (board * 2, [dict(board[0], sport_key="bad")]):
+            _, rc, out = self.run_cli("epl", "--odds", "--event-id", "other",
+                                      key="example-key", body=json.dumps(rows).encode())
+            self.assertEqual(rc, 1)
+            self.assertIn("unknown", out)
+        req, rc, out = self.run_cli("epl", "--event-id", "practice", "--bookmaker", "example_b")
+        req.assert_not_called()
+        self.assertEqual(rc, 0)
+        self.assertIn("0 of 1", out)
+
     def test_compare_fixture(self):
         req, rc, msg = self.run_cli("ncaab", "--compare")
         req.assert_not_called()

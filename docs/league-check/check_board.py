@@ -128,12 +128,13 @@ def full_set(market, home, away, league):
     return all(number(p) for p in sides.values()) and sides[home] == -sides[away]
 
 
-def count_board(board, league):
+def count_board(board, league, event_id=None, bookmaker=None):
     sport, kind = LEAGUES[league]
     if not isinstance(board, list):
         raise ValueError("Expected an events array. Count unknown.")
     full = checked = 0
     event_ids = set()
+    details = []
     for event in board:
         if not isinstance(event, dict) or event.get("sport_key") != sport:
             raise ValueError("Unexpected sport or malformed event. Count unknown.")
@@ -143,21 +144,33 @@ def count_board(board, league):
                 or eid in event_ids or not isinstance(books, list)):
             raise ValueError("Check event identity and bookmakers. Count unknown.")
         event_ids.add(eid)
+        if event_id is not None and event_id != eid:
+            continue
+        start_full, start_checked = full, checked
         for book in books:
             if (not isinstance(book, dict) or not label(book.get("key"))
                     or not isinstance(book.get("markets"), list)):
                 raise ValueError("Malformed book. Count unknown.")
+            if bookmaker is not None and book["key"] != bookmaker:
+                continue
             for m in book["markets"]:
                 if not isinstance(m, dict) or not label(m.get("key")):
                     raise ValueError("Malformed market. Count unknown.")
                 if m["key"] == kind:
                     checked += 1
                     full += int(full_set(m, home, away, league))
+        if bookmaker is not None and event_id is None and checked > start_checked:
+            details.append(f"{home} v {away} | {eid} | {full-start_full} of {checked-start_checked}")
+    if event_id is not None and event_id not in event_ids:
+        return f"{sport} | No matching event in this response."
     if not board:
         return f"{sport} | No events in this response."
     if not checked:
+        if event_id is not None or bookmaker is not None:
+            return f"{sport} | No {kind} blocks for this selection."
         return f"{sport} | {len(board)} events. No {kind} blocks in this response."
-    return f"{sport} | {full} of {checked} {kind} market blocks pass the price check."
+    summary = f"{sport} | {full} of {checked} {kind} market blocks pass the price check."
+    return "\n".join([summary] + details)
 
 
 def practice(league):
@@ -234,22 +247,30 @@ def main(argv=None):
                         help="One book region for odds (default us). Without --odds, print the path offline.")
     parser.add_argument("--compare", action="store_true",
                         help="NCAAB only. Count same-line spreads across book keys, offline unless --odds.")
+    parser.add_argument("--event-id", help="Only count blocks for this exact event ID in the response.")
+    parser.add_argument("--bookmaker", help="Only count blocks for this exact book key. Without an event ID, show matching fixtures.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--archive", action="store_true", help="One public summary request without a key")
     mode.add_argument("--odds", action="store_true", help="One metered request using PARLAY_API_KEY")
     args = parser.parse_args(argv)
     try:
+        for value in (args.event_id, args.bookmaker):
+            if value is not None:
+                if args.archive or args.compare:
+                    raise ValueError("Event and book filters require the standard board check.")
+                if not label(value):
+                    raise ValueError("Use a nonblank event ID or book key without surrounding spaces.")
         if args.compare and (args.league != "ncaab" or args.archive):
             raise ValueError("Use --compare with ncaab and no --archive.")
         if args.archive:
             result = coverage(fetch(args.league, True, args.region), args.league)
         elif args.odds:
             board = fetch(args.league, False, args.region)
-            result = same_lines(board) if args.compare else count_board(board, args.league)
+            result = same_lines(board) if args.compare else count_board(board, args.league, args.event_id, args.bookmaker)
             if args.region:
                 result = f"Requested region {args.region} | {result}"
         else:
-            example = same_lines(compare_practice()) if args.compare else count_board(practice(args.league), args.league)
+            example = same_lines(compare_practice()) if args.compare else count_board(practice(args.league), args.league, args.event_id, args.bookmaker)
             result = "Fictional practice. " + example
             if args.region:
                 result += "\nOffline preview (no request sent)\nGET " + request_path(args.league, False, args.region)

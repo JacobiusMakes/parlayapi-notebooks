@@ -34,12 +34,15 @@
       prompt:'Call only parlayapi_live_sports once with {}. Find the exact key "'+key+
       '". Report the event_count and UTC receipt time if available. Distinguish a listed zero from an absent key. On an error, duplicate key or malformed response, say the count is unknown. Do not infer prices or in-play status.'};
   }
+  const eplName = s => s==='premierleague' || s==='englishpremierleague';
   const matches = (rows,q) => {
     const text=q.trim();
     if(!text) return rows;
     const s=terms(text);
     if(!s) return [];
-    return rows.filter(r=>terms(r.title).includes(s)||terms(r.key).includes(s));
+    const hits=rows.filter(r=>terms(r.title).includes(s)||terms(r.key).includes(s));
+    const epl=eplName(s) && rows.find(r=>r.key==='soccer_epl');
+    return epl ? [epl,...hits.filter(r=>r!==epl)] : hits;
   };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {validate,matches,setup};
@@ -66,6 +69,18 @@
       $('price-step').hidden=true;
       preview.removeAttribute('href');
       preview.textContent='';
+    }
+    const check=$('league-check');
+    if(check) {
+      const uk=key==='soccer_epl', fr=key==='soccer_france_ligue_one';
+      check.hidden=!row || !(uk || fr);
+      const link=$('checker');
+      link.removeAttribute('href');
+      link.textContent='';
+      if(!check.hidden) {
+        link.href='../ligue-1-odds-api/'+(uk?'#uk':'#france');
+        link.textContent=uk?'Check one UK bookmaker for all three prices →':'Vérifier les trois cotes chez un opérateur français →';
+      }
     }
     if(!row) return;
     $('origin').textContent=$('status').textContent;
@@ -115,6 +130,17 @@
       return;
     }
     const exact=hits.find(r=>r.key===$('query').value.trim().toLowerCase());
+    // A partial query may have selected a different country's Premier League.
+    // Keep a deliberate selection on refresh. Never substitute for a missing EPL.
+    if(!exact && eplName(terms($('query').value)) && !(keep && selected)) {
+      const epl=hits.find(r=>r.key==='soccer_epl');
+      choose(epl ? epl.key : '');
+      if(!epl && hits.length) {
+        $('missing').textContent='This board does not list soccer_epl. Choose a different league below if intended.';
+        $('missing').hidden=false;
+      }
+      return;
+    }
     choose((exact || hits.find(r=>r.key===selected) || hits[0] || {}).key);
   }
   function useSample() {
@@ -135,6 +161,7 @@
     const timer=setTimeout(()=>token.abort(),12000);
     $('load').disabled=true;
     const prior=selected;
+    const priorQuery=$('query').value;
     mode='loading';
     rows=[];
     $('status').textContent='Requesting the public sports board…';
@@ -148,7 +175,7 @@
       if(request!==token || token.signal.aborted) throw Error('expired');
       rows=data;
       mode='public';
-      selected=prior;
+      selected=priorQuery===$('query').value ? prior : '';
       $('status').textContent='Board received · '+new Date().toISOString().slice(0,19).replace('T',' ')+' UTC';
       render(true);
     } catch(e) {

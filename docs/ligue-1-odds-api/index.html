@@ -70,6 +70,10 @@ field_note_updated: "2026-12-31T15:17:10Z"
   <p><a download="check_board.py" href="../league-check/check_board.py">Télécharger le script Python 3.9+</a></p>
   <pre><code>python3 check_board.py ligue1 --region fr</code></pre>
   <p>Le résultat affiche <b>1 of 2</b> et le chemin prévu. Aucun appel réseau. Pour tester le marché réel, <a href="https://parlay-api.com/getting-started">configurez votre clé en privé</a>, puis ajoutez <code>--odds</code>. Cette option envoie une requête décomptée de votre forfait.</p>
+  <h3>Lequel des deux propose le nul ?</h3>
+  <pre><code>python3 check_board.py ligue1 --region fr --bookmaker example_b --event-id practice</code></pre>
+  <p>Le résultat passe à <b>0 of 1</b>. Il manque le nul chez B. Remplacez <code>example_b</code> par <code>example_a</code> pour obtenir <b>1 of 1</b>.</p>
+  <p>Pour vérifier PMU en une seule requête, utilisez <code>--bookmaker pmu</code> sans <code>--event-id</code>, puis ajoutez <code>--odds</code> uniquement si vous souhaitez dépenser un crédit. Le script détaille les matchs pour lesquels il trouve un bloc de cotes chez PMU. Un match absent reste à vérifier.</p>
   <p>Un marché, une région, un crédit par requête standard. Quatre heures par jour pendant 15 jours représentent 720 crédits toutes les cinq minutes, ou 3 600 à la minute. Ajoutez les éventuelles relances et les autres appels.</p>
   <div class="links"><a class="button" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=ligue1_fr_pair&amp;utm_content=free">Gratuit · 1 000 crédits par mois</a><a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=ligue1_fr_pair&amp;utm_content=starter">Starter · 20 000 crédits par mois</a></div>
   <p class="note"><a href="https://parlay-api.com/pricing">Consulter les tarifs</a> · Vérifiez les règles de règlement et l’heure de mise à jour séparément.</p>
@@ -91,6 +95,10 @@ field_note_updated: "2026-12-31T15:17:10Z"
   <p><a download="check_board.py" href="../league-check/check_board.py">Download the Python 3.9+ checker</a></p>
   <pre><code>python3 check_board.py epl --region uk</code></pre>
   <p>Expect <b>1 of 2</b> on the fictional board and a path containing <code>soccer_epl</code> and <code>regions=uk</code>. To make one metered call, <a href="https://parlay-api.com/getting-started">set your key privately</a> and add <code>--odds</code>.</p>
+  <h3>Which book has the draw?</h3>
+  <pre><code>python3 check_board.py epl --region uk --bookmaker example_b --event-id practice</code></pre>
+  <p>Book B scores <b>0 of 1</b> because it lacks the draw. Switch to <code>example_a</code> for <b>1 of 1</b>. Both examples run offline.</p>
+  <p>To check a real book in one request, replace <code>example_b</code> with its exact key, remove <code>--event-id practice</code> and add <code>--odds</code> only when ready to spend a credit. Each matching fixture shows its ID and the number of complete blocks. A missing match tells you nothing about prices elsewhere.</p>
   <p>Each standard request covers one market in one region for one credit. Allow for retries and other calls. <a href="https://parlay-api.com/pricing">Check current prices</a>.</p>
   <div class="links"><a class="button" href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=epl_uk_pair&amp;utm_content=free">Free · 1,000 credits/month</a><a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=epl_uk_pair&amp;utm_content=starter">Starter · 20,000 credits/month</a></div>
   <p class="note">The count covers market blocks in one response. An empty response leaves future availability open.</p>
