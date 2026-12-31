@@ -58,18 +58,30 @@ JOIN requested AS r ON r.local_roster_id = m.local_roster_id
 -- Start with all four expected cells so a missing side remains visible.
 CREATE VIEW source_prices AS
 WITH sources(source) AS (VALUES ('A'), ('B')),
-     sides(side) AS (VALUES ('over'), ('under'))
-SELECT s.source, t.side, COUNT(q.source) AS matching_rows,
-       CASE
-           WHEN COUNT(q.source) = 0 THEN 'missing_side'
-           WHEN COUNT(q.source) > 1 THEN 'ambiguous'
-           WHEN COUNT(q.american_price) = 0 THEN 'missing_price'
-           ELSE 'priced'
-       END AS status,
-       CASE WHEN COUNT(q.source) = 1 THEN MAX(q.american_price) END AS american_price
-FROM sources AS s CROSS JOIN sides AS t
-LEFT JOIN matching_quotes AS q ON q.source = s.source AND q.side = t.side
-GROUP BY s.source, t.side;
+     sides(side) AS (VALUES ('over'), ('under')),
+     cells AS (
+         SELECT s.source, t.side, COUNT(q.source) AS matching_rows,
+                MAX(q.american_price) AS candidate
+         FROM sources AS s CROSS JOIN sides AS t
+         LEFT JOIN matching_quotes AS q ON q.source = s.source AND q.side = t.side
+         GROUP BY s.source, t.side
+     ),
+     classified AS (
+         -- Check the stored value after SQLite applies integer affinity.
+         -- Never use MAX to choose a winner among duplicates.
+         SELECT *, CASE
+             WHEN matching_rows = 0 THEN 'missing_side'
+             WHEN matching_rows > 1 THEN 'ambiguous'
+             WHEN candidate IS NULL THEN 'missing_price'
+             WHEN typeof(candidate) <> 'integer' OR candidate BETWEEN -99 AND 99
+                 THEN 'invalid_price'
+             ELSE 'priced'
+         END AS status
+         FROM cells
+     )
+SELECT source, side, matching_rows, status,
+       CASE WHEN status = 'priced' THEN candidate END AS american_price
+FROM classified;
 
 SELECT source, side, matching_rows, status, american_price
 FROM source_prices ORDER BY source, side;
