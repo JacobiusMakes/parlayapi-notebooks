@@ -81,9 +81,15 @@ Run the sample with base R and redirect the output to report.csv. The away row k
 
 Your assignment is Harbor FC at home to Valley FC in division T0 on 16 August 2024. Two fictional rows have that date and those teams. One gives the closing draw as 3.25, the other as 3.55. What field settles it?
 
-[Download the classroom workshop (ZIP)](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/football-fixture-workshop-v1/football-fixture-workshop.zip). Unzip it and open `closing-odds.ipynb` in Jupyter. Set `SOURCE = "local"` and run all cells to read the included `season.csv`. The division selects 3.25 for T0. Change the division in `LOCAL_MATCH` to T1 and rerun to reproduce 3.55.
+[Download the classroom workshop (ZIP)](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/football-fixture-workshop-v2/football-fixture-workshop.zip). Unzip it and open `closing-odds.ipynb` in Jupyter. Set `SOURCE = "local"` and run all cells to read the included `season.csv`. The division selects 3.25 for T0. Change the division in `LOCAL_MATCH` to T1 and rerun to reproduce 3.55.
 
 For a second round, return to T0 and set the date in `LOCAL_MATCH` to `30/08/2024`. This time even the division, date and ordered teams match two rows with conflicting prices. The notebook reports the ambiguity. The ZIP includes a printable worksheet and instructor key.
+
+### Did the away price fall from 3.10 to 3?
+
+Try replacing the last `3.10` on the first data row of a **copy** of `season.csv` with `3,10` in a text editor. In a comma-separated file, that extra comma creates a new column. The earlier notebook accepted `3` and dropped the `10`. No price moved. The export changed.
+
+Replace older downloads with the ZIP above. Version 2 stops on the extra column. To fix the file, export with decimal points and keep a blank field for each missing price. Recheck that first row. Its three closing prices should read 2.30, 3.25 and 3.10.
 
 Need API access for your own fixtures? [Create a ParlayAPI account](https://parlay-api.com/signup?utm_source=github&utm_medium=field_guide&utm_campaign=fixture-selection).
 
