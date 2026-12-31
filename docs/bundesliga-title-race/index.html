@@ -1,9 +1,9 @@
 ---
 layout: null
 title: How one goal could have changed the 2023 Bundesliga title
-description: Replay Bayern and Dortmund’s final matchday, change one score, and query all 306 Bundesliga results from 2022/23 in CSV or SQLite.
+description: Use the first 33 Bundesliga rounds in SQLite and estimate how many matches ended level. With a German 1X2 exercise.
 permalink: /bundesliga-title-race/
-field_note_updated: "2026-12-05T18:15:00Z"
+field_note_updated: "2026-12-31T13:33:27Z"
 ---
 <!doctype html>
 <html lang="en">
@@ -98,6 +98,30 @@ ORDER BY points DESC, goal_difference DESC;</code></pre>
   <figcaption>Download the graphic and its embedded source credit in <a href="../media-kit/graphics/bundesliga-title-race-en.png" download>English</a> or <a href="../media-kit/graphics/bundesliga-title-race-de.png" download lang="de" hreflang="de">Deutsch</a>.</figcaption>
 </figure>
 <p>Change <code>final</code> to <code>after_33</code> or <code>dortmund_extra_goal</code> to replay the other tables. <a href="https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/bundesliga-title-race">Inspect the build and scoring SQL.</a></p></section>
+<section id="draw-test">
+<h2>Would you have called the draw in Dortmund?</h2>
+<p>For a simple baseline, set aside the last nine results and ask how often Bundesliga games ended level. Run this in the SQLite download above.</p>
+<pre><code>SELECT CASE WHEN matchday &lt; 34
+            THEN '1-33' ELSE '34' END AS rounds,
+       COUNT(*) AS games,
+       SUM(home_goals = away_goals) AS draws,
+       ROUND(100.0 * AVG(home_goals = away_goals), 1) AS draw_pct
+FROM fixtures
+GROUP BY 1
+ORDER BY 1;</code></pre>
+<p>Through May 21, 73 of 297 games ended level (24.6%). Apply that rate to the last nine games and you’d expect about 2.2 draws. There were two on May 27. Getting that close still tells you very little about <em>which</em> two games would finish level.</p>
+<details lang="de" open>
+<summary><strong>Deutsch · Wie oft endete ein Spiel unentschieden?</strong></summary>
+<p>Bis zum 33. Spieltag gab es in 297 Partien 73 Unentschieden (24,6 %). Hochgerechnet auf die neun Spiele am letzten Spieltag wären das rund 2,2 Remis. Tatsächlich waren es zwei. Hättest du ausgerechnet Dortmund gegen Mainz auf dem Zettel gehabt?</p>
+<p>Für einen eigenen Vergleich vor dem Anpfiff brauchst du beim selben Buchmacher alle drei Quoten (1, X und 2) mit Zeitstempel. Fehlt das X, lass den Vergleich aus. Die SQLite-Datei enthält nur Ergebnisse.</p>
+<p>So viel kostet ein privater Test an 20 Tagen im Monat, jeweils eine Stunde lang. Wir rechnen mit einem Credit pro Abfrage für die Bundesliga, einen Markt (1X2) und eine Region.</p>
+<ul>
+<li>Alle fünf Minuten · 240 Credits · <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=football_data&amp;utm_campaign=bl_draw_de&amp;utm_content=five_min">Free für den privaten Test</a></li>
+<li>Jede Minute · 1.200 Credits · <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=football_data&amp;utm_campaign=bl_draw_de&amp;utm_content=one_min">Starter monatlich ansehen</a></li>
+</ul>
+<p>Jede weitere kostenpflichtige Abfrage zählt extra. Häufigeres Abrufen garantiert keine neuen Quoten. <a href="https://parlay-api.com/tools/odds-api-de">Andere Intervalle für vier Stunden pro Tag durchrechnen</a>.</p>
+</details>
+</section>
 <section><h2>Were odds available for those games?</h2>
 <p>The results file contains no prices. For a separate odds project, <a href="https://parlay-api.com/v1/historical/coverage?sport_key=soccer_germany_bundesliga">check the Bundesliga archive by source</a>. Its row counts and date spans describe the archive. To confirm a particular quote, match the fixture, bookmaker, market and timestamp in a priced record.</p>
 <p><a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=football_data&amp;utm_campaign=bundesliga_title_race">Get an API key for a Bundesliga project</a></p></section>
