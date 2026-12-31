@@ -47,11 +47,38 @@ description: Aprende a leer cuotas de la NBA en pandas. Ejecuta un ejemplo sin c
   </table>
   <p>Las dos filas comparten la hora del mercado. La casa omitió su propia hora de actualización, así que la columna <code>hora_casa</code> queda vacía.</p>
 
+  <p><a href="#dos-casas">Probar qué pasa si falta una cuota</a></p>
   <h2>Consultar la muestra pública</h2>
   <p>Cambia el modo a <code>"muestra"</code> y ejecuta el cuaderno desde el principio. Hará una consulta de hasta cinco partidos y identificará cada fila por partido, casa, mercado y equipo. También puedes <a href="https://parlay-api.com/v1/try/basketball_nba/odds">abrir la respuesta JSON</a> para contrastar una fila.</p>
   <p>Comprueba por separado cuántos partidos llegaron y cuántas filas tienen un equipo identificado. Una respuesta vacía puede ser válida. Si recibes HTTP 429, la muestra alcanzó su límite de consultas. El cuaderno muestra el error y te deja decidir cuándo volver a intentarlo.</p>
 
+  <section id="dos-casas" aria-labelledby="dos-titulo">
+    <h2 id="dos-titulo">¿Cuatro filas bastan para comparar dos casas?</h2>
+    <p>En el apartado 4 del cuaderno en español, el ejemplo da <strong>0 de 1</strong>. Solo hay una casa. Añade esta celda justo debajo y ejecútala. Trabaja con una copia del partido ficticio, sin consultar la API.</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>from copy import deepcopy
+
+prueba = deepcopy(ejemplo)
+casas = prueba["events"][0]["bookmakers"]
+otra = deepcopy(casas[0])
+otra["key"] = "segunda_casa"
+precios = otra["markets"][0]["outcomes"]
+precios[0]["price"] = -115
+casas.append(otra)
+
+print(comparar_casas(prueba))
+precios[1]["price"] = None
+print(comparar_casas(prueba))</code></pre>
+    <p>Primero verás <code>True</code> en <code>al_menos_dos</code>. Los Comets tienen una cuota de −120 en la primera casa y de −115 en la segunda. Al quitar el precio de los Waves en la segunda casa, quedan cuatro filas, pero solo una casa completa. Por eso el resultado cambia a <code>False</code>.</p>
+    <p>Para seguir la NBA durante 20 jornadas de cuatro horas, una consulta estándar del mercado de ganador en una región cubre los partidos disponibles de la liga por un crédito. Para uso personal, antes de reintentos y otras consultas, elige la frecuencia que necesitas.</p>
+    <ul>
+      <li>Cada cinco minutos son 960 créditos al mes. <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nba_tabla_es&amp;utm_content=cinco_minutos">Empezar con Free</a> (1.000 créditos).</li>
+      <li>Cada minuto son 4.800 créditos al mes. <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nba_tabla_es&amp;utm_content=un_minuto">Elegir Starter</a> (20.000 créditos por 5 USD al mes).</li>
+    </ul>
+    <p>Si ya tienes cuenta, <a href="https://parlay-api.com/dashboard/billing">revisa tu plan y tu consumo</a> antes de cambiar de frecuencia.</p>
+  </section>
+
   <h2>Ver el recorrido completo</h2>
+  <p>En el minuto 0:20 del vídeo aparecen dos filas. El <a href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb">cuaderno en inglés</a> ahora usa otro partido ficticio, Comets contra Owls, con cuatro filas y cuotas de −115 y −110 para los Comets. En el cuaderno en español el rival es Waves.</p>
   <video controls playsinline preload="metadata" width="1280" height="720" poster="{{ '/first-request-assets/first-request-preview.jpg' | relative_url }}" aria-label="Primera consulta de la NBA con Python, con subtítulos en español">
     <source src="{{ '/first-request-assets/first-request.mp4' | relative_url }}" type="video/mp4">
     <track kind="subtitles" srclang="es" label="Español" default src="{{ '/first-request-assets/first-request.es.vtt' | relative_url }}">
