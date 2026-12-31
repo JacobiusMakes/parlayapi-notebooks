@@ -29,6 +29,36 @@ Look for the exported row count in the terminal, then check an event ID, book, o
 
 For a single market in one region at one credit per standard account request, 20 four-hour sessions a month cost 960 credits at five-minute intervals, or 4,800 at one-minute intervals. The calculation excludes the end of each session, extra pages, retries and other calls. The free public preview has its own limits. For a full project, check the [cost calculator](https://parlay-api.com/cost?utm_source=github_pages&utm_medium=developer_guide&utm_campaign=csv_recovery_033&utm_content=calculator) against your actual schedule.
 
+<a id="same-sport"></a>
+
+## Why did my first account export switch sports?
+
+The NFL preview in the [0.3.3 package instructions](https://pypi.org/project/parlay-api/0.3.3/) sets the sport for one command. Run the next example with just `--full` and this version requests baseball, even if your last export was football. Check the sport before spending credits.
+
+For an NFL comparison, run this public sample first. It ignores your key.
+
+```sh
+python -m parlay_api --sport americanfootball_nfl
+```
+
+For the account request, set `PARLAY_API_KEY` privately in the same terminal. Choose **one** of the following commands. Each makes one US request and prints CSV. For hockey, replace `americanfootball_nfl` with `icehockey_nhl` in both the preview and your chosen command.
+
+**Moneylines, including scheduled starts that have passed** (1 credit).
+
+```sh
+python -m parlay_api --sport americanfootball_nfl --full
+```
+
+**Pregame moneylines, spreads and totals** (3 credits).
+
+```sh
+python -m parlay_api --sport americanfootball_nfl --full --markets h2h,spreads,totals --no-include-live
+```
+
+Compare the same event ID, bookmaker, market and side. The public sample is limited to five events. A game missing from that sample can still appear in the account response.
+
+For 16 four-hour game days in one month, checking every five minutes means 768 requests. Moneylines alone use 768 credits and fit [Free for personal evaluation](https://parlay-api.com/signup?utm_source=github_pages&utm_medium=developer_guide&utm_campaign=csv_keep_sport&utm_content=nfl_single). All three markets use 2,304 credits and fit [monthly Starter](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github_pages&utm_medium=developer_guide&utm_campaign=csv_keep_sport&utm_content=nfl_three). Allow extra for retries and other calls. The commands above never schedule a second request.
+
 ## Two HTTP 403s with different remedies
 
 <video controls playsinline preload="none" width="270" height="480" aria-label="Why two HTTP 403 responses need different fixes, 38 seconds" poster="{{ '/first-response-assets/two-403-responses.jpg' | relative_url }}" style="max-width:100%;height:auto;display:block">
