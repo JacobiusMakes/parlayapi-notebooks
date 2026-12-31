@@ -17,6 +17,28 @@ def run(index, ns):
 
 
 class ObservedMovement(unittest.TestCase):
+    def test_start_changes_and_identity(self):
+        stamp = "2026-12-28T22:00:00Z"
+        market = dict(key="h2h", last_update=stamp, outcomes=[dict(name="B", price=-112)])
+        def board(start, team="A", quoted=True):
+            books = [dict(key="demo", markets=[market])] if quoted else []
+            return [dict(id="g1", away_team=team, home_team="B",
+                         commence_time=start, bookmakers=books)]
+        boards = iter([board("2026-12-29T00:05:00Z"), board("2026-12-28T19:05:00-05:00"),
+                       board(None), board("2026-12-28T23:55:00Z", quoted=False),
+                       board(stamp, team="C")])
+        ns = dict(RUN_POLLING=True, MODE="demo", SPORT="icehockey_nhl",
+                  fetch_odds=lambda **kw: next(boards))
+        with contextlib.redirect_stdout(io.StringIO()) as log, patch("time.sleep"):
+            run(4, ns)
+        self.assertEqual(ns["schedule_history"].changed.tolist(), [False, False, False, True])
+        self.assertEqual(ns["history"].event_id.tolist(), ["g1"] * 3)
+        self.assertEqual(ns["history"].market_last_update.tolist(), [stamp] * 3)
+        self.assertTrue(ns["history"].book_last_update.isna().all())
+        self.assertTrue(pd.isna(ns["history"].scheduled_start_utc.iloc[2]))
+        self.assertIn("2026-12-28 23:55", log.getvalue())
+        self.assertIn("teams changed", log.getvalue())
+
     def tearDown(self):
         plt.close("all")
 
