@@ -31,6 +31,77 @@ class IncompleteCoverage(ValueError):
     """The response cannot establish complete coverage counts."""
 
 
+class RequestRefused(ValueError):
+    """Only fixed local guidance can be shown to the terminal."""
+
+
+def read_body(connection, response, deadline, cap):
+    length = response.getheader("Content-Length")
+    if length is not None:
+        if not length.isascii() or not length.isdecimal():
+            raise ValueError("Invalid response length.")
+        length = int(length)
+        if length > cap:
+            raise ValueError("Response too large.")
+    chunks, total = [], 0
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ValueError("Response exceeded the 15-second read budget.")
+        if connection.sock is not None:
+            connection.sock.settimeout(remaining)
+        chunk = response.read1(min(65536, cap + 1 - total))
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > cap:
+            raise ValueError("Response too large.")
+        chunks.append(chunk)
+    if length is not None and total != length:
+        raise IncompleteCoverage("Response ended before the declared length.")
+    return b"".join(chunks)
+
+
+def unique_fields(items):
+    fields = dict(items)
+    if len(fields) != len(items):
+        raise ValueError("Ambiguous JSON.")
+    return fields
+
+
+def invalid_number(_):
+    raise ValueError("Invalid JSON number.")
+
+
+def denial(connection, response, deadline):
+    unknown = "HTTP 403. Check key permissions and account access. No retry performed."
+    if (response.getheader("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+        return unknown
+    # A partial or ambiguously framed error must never prompt an upgrade.
+    length = response.getheader("Content-Length")
+    transfer = (response.getheader("Transfer-Encoding") or "").lower()
+    if (length is None and transfer != "chunked") or (length is not None and transfer):
+        return unknown
+    try:
+        data = json.loads(
+            read_body(connection, response, deadline, 16384),
+            object_pairs_hook=unique_fields, parse_constant=invalid_number,
+        )
+    except (ValueError, OSError, http.client.HTTPException, RecursionError):
+        return unknown
+    detail = data.get("detail") if isinstance(data, dict) else None
+    if not isinstance(detail, dict):
+        return unknown
+    code = detail.get("error")
+    if (detail.get("payment_failed") or data.get("payment_failed")
+            or code in ("BILLING_PAST_DUE_SUSPENDED", "BILLING_PAST_DUE_SOFT_CAP")):
+        return "HTTP 403. Check your existing billing account at https://parlay-api.com/dashboard/billing"
+    if code in ("CREDIT_LIMIT_REACHED", "OUT_OF_USAGE_CREDITS"):
+        return ("HTTP 403. This check needs 3 credits. Stop polling and check your balance. "
+                "Wait for the reset or review your current plan at https://parlay-api.com/upgrade")
+    return unknown
+
+
 def fetch(key):
     if not key or not key.strip() or any(ord(c) < 32 or ord(c) > 126 for c in key):
         raise ValueError("Set PARLAY_API_KEY to your own API key.")
@@ -51,6 +122,12 @@ def fetch(key):
             headers={"X-API-Key": key, "Accept": "application/json"},
         )
         response = connection.getresponse()
+        if response.status == 429:
+            raise RequestRefused(
+                "HTTP 429. Pause your polling loop. Wait for Retry-After if provided before trying again."
+            )
+        if response.status == 403:
+            raise RequestRefused(denial(connection, response, deadline))
         if response.status != 200:
             raise ValueError(
                 f"API returned HTTP {response.status}; no redirect or retry attempted."
@@ -77,30 +154,7 @@ def fetch(key):
             raise IncompleteCoverage("Partial or stale coverage response.")
         if "application/json" not in (response.getheader("Content-Type") or "").lower():
             raise ValueError("Expected JSON response.")
-        length = response.getheader("Content-Length")
-        if length is not None:
-            if not length.isascii() or not length.isdecimal():
-                raise ValueError("Invalid response length.")
-            length = int(length)
-            if length > MAX_BYTES:
-                raise ValueError("Response exceeds 2 MiB.")
-        chunks, total = [], 0
-        while True:
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                raise ValueError("Response exceeded the 15-second read budget.")
-            if connection.sock is not None:
-                connection.sock.settimeout(remaining)
-            chunk = response.read1(min(65536, MAX_BYTES + 1 - total))
-            if not chunk:
-                break
-            total += len(chunk)
-            if total > MAX_BYTES:
-                raise ValueError("Response exceeds 2 MiB.")
-            chunks.append(chunk)
-        if length is not None and total != length:
-            raise IncompleteCoverage("Response ended before the declared length.")
-        rows = json.loads(b"".join(chunks))
+        rows = json.loads(read_body(connection, response, deadline, MAX_BYTES))
         if not isinstance(rows, list) or len(rows) > PAGE_LIMIT:
             raise IncompleteCoverage("Expected one bounded flat page.")
         # This request is ungrouped, with offset zero. When present, both
@@ -271,6 +325,9 @@ def main():
             )
         )
         return 0
+    except RequestRefused as exc:
+        print(exc, file=sys.stderr)
+        return 1
     except (IncompleteCoverage, http.client.IncompleteRead):
         print("Incomplete or unconfirmed response. No coverage counts available.", file=sys.stderr)
         return 1

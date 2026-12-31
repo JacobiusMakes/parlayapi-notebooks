@@ -6,7 +6,7 @@ FanDuel and DraftKings pre-match delivery was verified on September 9, 2026. Nov
 
 ## Try the code without an account
 
-[Download the Python recipe](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/ufc-methods-reader-v2/ufc_methods.py). Open a terminal in the folder containing `ufc_methods.py`. The file runs with Python 3.10 or newer and uses only the standard library.
+[Download the Python recipe](https://github.com/JacobiusMakes/parlayapi-notebooks/releases/download/ufc-methods-reader-v3/ufc_methods.py). Open a terminal in the folder containing `ufc_methods.py`. The file runs with Python 3.10 or newer and uses only the standard library.
 
 ```sh
 python3 ufc_methods.py --demo
@@ -48,6 +48,14 @@ python3 ufc_methods.py --prompt-key
 ```
 
 Enter your own key at the hidden prompt. To narrow the report, add `--player "Your Exact Fighter Name"` or `--date YYYY-MM-DD` to that command. The date is the UTC event date. Both filters run on the response already received. For existing private automation, the default invocation continues to read `PARLAY_API_KEY` from its environment.
+
+### If your check stops before showing any fights
+
+The reader makes no automatic retries. Replace earlier downloads to see the new messages.
+
+- **HTTP 429** means slow down. Pause scheduled runs and respect `Retry-After` when provided.
+- **HTTP 403 with `detail.error` of `CREDIT_LIMIT_REACHED` or `OUT_OF_USAGE_CREDITS`** means the request needs more credits than are available. Even two credits left would be short of the three needed here. Check your [balance](https://parlay-api.com/dashboard), wait for the reset or [review your existing plan](https://parlay-api.com/upgrade).
+- **Payment issue**? Check [billing](https://parlay-api.com/dashboard/billing) on the same account first. For an unexplained refusal, check key permissions before changing plans.
 
 ## Keep different settlement rules separate
 

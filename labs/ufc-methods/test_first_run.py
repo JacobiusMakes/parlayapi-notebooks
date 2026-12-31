@@ -129,3 +129,49 @@ class FirstRunTests(unittest.TestCase):
             self.read_response(b"[{}]", b"X-Result-Degraded: draftkings\r\n")
         with self.assertRaises(recipe.IncompleteCoverage):
             self.read_response(b"[" + b",".join([b"{}"] * 501) + b"]", b"")
+
+    def test_private_refusals_give_only_the_matching_next_step(self):
+        credit = b'{"detail":{"error":"CREDIT_LIMIT_REACHED","message":"secret"}}'
+        for status, body, adjustment, hint in [
+            (403, credit, 0, "https://parlay-api.com/upgrade"),
+            (403, b'{"detail":{"error":"OUT_OF_USAGE_CREDITS"}}', 0, "https://parlay-api.com/upgrade"),
+            (429, credit, 0, "Retry-After"),
+            (403, b'{"detail":{"error":"HISTORICAL_LIMIT"}}', 0, "403"),
+            (403, b'{"detail":{"error":"credit_limit_exceeded"}}', 0, "403"),
+            (403, b'{"detail":"secret"}', 0, "403"),
+            (403, b'{"detail":{"error":[]}}', 0, "403"),
+            (403, b'{"detail":{"error":"OTHER","error":"CREDIT_LIMIT_REACHED"}}', 0, "403"),
+            (403, b'{secret', 0, "403"),
+            (403, b'{"detail":{"error":"CREDIT_LIMIT_REACHED","payment_failed":NaN}}', 0, "403"),
+            (403, credit, 23, "403"),
+            (403, credit + b" " * 17000, 0, "403"),
+            (403, b'{"detail":{"error":"CREDIT_LIMIT_REACHED","payment_failed":true}}', 0, "/dashboard/billing"),
+            (403, b'{"detail":{"error":"BILLING_PAST_DUE_SUSPENDED","limit_error":"CREDIT_LIMIT_REACHED","invoice_url":"secret"}}', 0, "/dashboard/billing"),
+            (302, credit, 0, "failed"),
+        ]:
+            with self.subTest(status=status, length=len(body), hint=hint):
+                sock = Mock()
+                sock.makefile.return_value = io.BytesIO(
+                    f"HTTP/1.1 {status} secret\r\nContent-Type: application/json\r\n"
+                    f"Content-Length: {len(body)+adjustment}\r\n\r\n".encode() + body
+                )
+                response = http.client.HTTPResponse(sock)
+                response.begin()
+                self.addCleanup(response.close)
+                connection = Mock(sock=None)
+                connection.getresponse.return_value = response
+                with (
+                    patch.object(recipe.http.client, "HTTPSConnection", return_value=connection),
+                    patch.object(sys, "argv", ["recipe"]),
+                    patch.dict(os.environ, {"PARLAY_API_KEY": "secret"}),
+                    contextlib.redirect_stdout(io.StringIO()) as output,
+                    contextlib.redirect_stderr(io.StringIO()) as errors,
+                ):
+                    self.assertEqual(recipe.main(), 1)
+                connection.request.assert_called_once()
+                connection.close.assert_called_once()
+                self.assertEqual(output.getvalue(), "")
+                msg = errors.getvalue()
+                self.assertIn(hint, msg)
+                self.assertNotIn("secret", msg)
+                self.assertEqual("/upgrade" in msg, "/upgrade" in hint)
