@@ -7,9 +7,12 @@ metadata. No model provider, API key or paid service is needed for the default r
 
 ## Run the synthetic example
 
-Use Node.js 22.13 or newer. From this directory:
+Use Node.js 22.13 or newer. If a saved recipe stops at the dependency audit,
+use this directory from the current repository with its matching lockfile.
+Run the audit first. If it reports a problem, stop and review it before installing.
 
 ```sh
+npm audit --package-lock-only --audit-level=moderate
 npm ci --ignore-scripts
 npm run demo
 npm test
@@ -20,6 +23,20 @@ fictional fixture contains only presence metadata, not invented betting prices.
 It reports two complete and two incomplete sets across two synthetic books,
 `synthetic: true`, `decision: review_incomplete_groups` and
 `shapeCheckPassed: false`. These counts teach the workflow, not current coverage.
+
+## Before using your own account
+
+The three names below are request filters. Check the [source status](https://parlay-api.com/v1/pinnacle-coverage)
+before relying on the first one. A delayed feed cannot establish live availability.
+If any requested book is absent, shapeCheckPassed stays false. Buying a larger allowance
+will not make a missing quote appear.
+
+A billed check uses one credit for the one market and three named books together.
+Suppose your internal EPL monitor checks once a minute during 20 three-hour
+match windows. That is 3,600 credits before retries or other usage. If the
+sources fit, [review monthly Starter](https://parlay-api.com/signup?tier=starter&utm_source=mastra&utm_medium=community_recipe&utm_campaign=epl_shape_window&utm_content=one_minute)
+or [adjust the schedule](https://parlay-api.com/cost?sports=1&markets=1&regions=1&hours=3&days=20&every=60).
+The example itself runs once. You can repeat the fictional test without a key.
 
 ## Make one explicit private account request
 
@@ -89,7 +106,7 @@ The repository's MIT license covers code. API use follows the
 [applicable terms](https://parlay-api.com/terms); this recipe grants no public
 redisplay, redistribution or white-label data rights.
 
-Validated locally with **@mastra/core 1.66.0 and Node.js 22.22.0**, using the
+Validated locally with **@mastra/core 1.91.0 and Node.js 22.22.0**, using the
 actual workflow runtime in synthetic mode and with a mocked live transport.
 Focused tests cover missing Draw, null/invalid prices, duplicate outcomes and
 markets, absent requested books, response bounds, redacted failures and private
