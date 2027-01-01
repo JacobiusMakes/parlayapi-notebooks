@@ -2,7 +2,8 @@
 layout: guia-pt
 lang: pt-BR
 title: "Saldo de gols no fantasy do Brasileirão 2026 | ParlayAPI"
-description: "Em 56 partidas com um grande favorito em casa, 41 mandantes venceram e só 25 não sofreram gol. Confira como testar o bônus de SG na sua liga."
+description: "Em 56 partidas com um grande favorito em casa, 41 mandantes venceram e só 25 não sofreram gol. Rode o exemplo em Python e descubra como recuperar 52 jogos que somem ao ler só score.ft no JSON."
+field_note_updated: "2027-01-01T07:21:17Z"
 permalink: /pt-br/brasileirao-sg/
 ---
 <article>
@@ -10,6 +11,7 @@ permalink: /pt-br/brasileirao-sg/
   <h1>O Palmeiras fez seis. E quem escalou a defesa perdeu o SG.</h1>
   <p>O 6 a 1 sobre o Remo valeu três pontos na tabela. Já na liga de fantasy, aquele gol do Remo podia tirar o bônus de todos os defensores do Palmeiras que você escalou.</p>
   <p>Com as <a href="https://www.capitaocartoleiro.com.br/sugestoes">regras de 2027 em discussão</a>, vale perguntar quem ganha se o bônus por sair de campo sem sofrer gol (SG) subir um ponto. Será que basta escolher a defesa do favorito?</p>
+  <p><a href="#placares">Usa o JSON do OpenFootball? Veja como recuperar 52 jogos sem sofrer gol.</a></p>
   <h2>Os 56 grandes favoritos em casa</h2>
   <p>Separamos as partidas em que a cotação decimal média de fechamento para a vitória do mandante era de até 1,50. Em <strong>18 das 41 vitórias</strong>, o favorito sofreu gol. Em dois empates por 0 a 0, a defesa fez a sua parte e o ataque ficou devendo.</p>
   <table>
@@ -45,7 +47,49 @@ for grupo in (True, False):
     sg = sum(int(j["AG"]) == 0 for j in recorte)
     print(sg, "de", len(recorte))</pre>
   <p>Na edição de 30/12/2026, o código imprime <strong>25 de 56</strong> e <strong>91 de 324</strong>.</p>
-  <p>Conferimos os placares com o <a href="https://github.com/adaoduque/Brasileirao_Dataset">Brasileirão Dataset de Adaoduque</a> e a <a href="https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026">classificação da CBF</a>. Também enviamos <a href="https://github.com/openfootball/south-america/pull/11">103 resultados que faltavam no OpenFootball</a>. As cotações deste estudo vêm do Football-Data.</p>
+  <p>Conferimos os placares com o <a href="https://github.com/adaoduque/Brasileirao_Dataset">Brasileirão Dataset de Adaoduque</a> e a <a href="https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026">classificação da CBF</a>.</p>
+  <section id="placares" aria-labelledby="placar-titulo">
+    <h2 id="placar-titulo">Cadê os outros 52 jogos sem sofrer gol?</h2>
+    <p>O arquivo tem 380 partidas, mas o seu código só achou 64 jogos em que a defesa da casa saiu sem levar gol. O que aconteceu com os outros 52?</p>
+    <p>Veja o jogo do Palmeiras contra o Remo. No JSON, o placar está em <code>score</code> como <code>[6, 1]</code>. Já no 2 a 2 entre Atlético Mineiro e Palmeiras, está em <code>score.ft</code>. Se você ler só o segundo formato, perde 119 jogos, inclusive 52 em que o visitante ficou no zero.</p>
+    <p>O OpenFootball <a href="https://github.com/openfootball/south-america/pull/11">incorporou os 103 placares que enviamos</a> à base em texto. Para reproduzir a conta, use a <a href="https://github.com/openfootball/football.json/pull/62">versão do JSON que propusemos</a>. Ela já inclui os 380 resultados. As cotações usadas acima vêm do Football-Data.</p>
+    <details>
+      <summary>Conferir os dois formatos em Python, sem chave</summary>
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere;padding:1em;background:#102424;color:#fff;font-size:.88rem;line-height:1.55" tabindex="0" aria-label="Conferir os placares em Python">import json
+from itertools import permutations
+from urllib.request import urlopen
+
+url = (
+    "https://raw.githubusercontent.com/"
+    "JacobiusMakes/football.json/"
+    "30373a43e524f843a1669b57189e644b73f5765b/"
+    "2026/br.1.json"
+)
+with urlopen(url, timeout=12) as r:
+    jogos = json.load(r)["matches"]
+
+pares = {(j["team1"], j["team2"]) for j in jogos}
+times = {c for par in pares for c in par}
+if (len(times) != 20 or len(jogos) != 380
+        or pares != set(permutations(times, 2))):
+    raise ValueError("Confira os confrontos")
+
+sg = {"score.ft": 0, "score": 0}
+for j in jogos:
+    s = j["score"]
+    campo = "score.ft" if isinstance(s, dict) else "score"
+    gols = s["ft"] if campo == "score.ft" else s
+    if (not isinstance(gols, list) or len(gols) != 2
+            or any(type(g) is not int or g &lt; 0 for g in gols)):
+        raise ValueError("Placar inválido")
+    if gols[1] == 0:
+        sg[campo] += 1
+
+print(sg, sum(sg.values()))</pre>
+    </details>
+    <p>O resultado é <strong>64 + 52 = 116</strong>. Bate com os 25 + 91 do CSV. A contagem vale para a defesa do mandante. Para dar o bônus a um jogador, ainda falta conferir se ele cumpriu a regra de minutos da sua liga.</p>
+    <p>O mesmo tipo de erro aparece quando alguém lê só duas das três cotações de futebol. <a href="https://parlay-api.com/tools/odds-futebol-1x2?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=br_placar_2026&amp;utm_content=confira_empate">Confira o empate em Python e estime o custo de acompanhar 20 rodadas</a>. O exemplo de odds usa a Premier League, enquanto os placares deste estudo são do Brasileirão.</p>
+  </section>
   <h2>Como testar antes de fechar as escalações</h2>
   <p>A cotação de fechamento pode ter saído depois do prazo da sua liga. Para a próxima rodada, salve a cotação disponível antes do prazo, com horário, partida, casa e as três opções do mercado 1X2. Se faltar o empate, separe o registro. A chance de vitória sozinha não mede a chance de terminar sem sofrer gol.</p>
   <p><a href="https://parlay-api.com/tools/odds-futebol-1x2?utm_source=github_pages&amp;utm_medium=research&amp;utm_campaign=br_sg_ensaio">Teste o formato 1X2 em português</a> com uma amostra da Premier League. Confira primeiro se os jogos e mercados de que você precisa estão disponíveis no Brasileirão.</p>
