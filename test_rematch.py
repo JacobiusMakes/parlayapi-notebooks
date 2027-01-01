@@ -93,3 +93,38 @@ class MoneylineTest(unittest.TestCase):
         self.assertIn("zero events", run([])[1])
         self.first["bookmakers"].pop()
         self.assertIn("None passed", run([self.first])[1])
+
+
+class DecimalEntry(unittest.TestCase):
+    def setUp(self):
+        self.math = {}
+        with contextlib.redirect_stdout(io.StringIO()):
+            for key in ("561e0607", "d82975c3", "e0ddbb20"):
+                exec(CELLS[key], self.math)
+
+    def test_empty_market_cannot_mean_negative_100_percent_margin(self):
+        for method in ("devig_proportional", "devig_additive"):
+            for market in ([], [150], [110, float("nan")], [150, float("inf")]):
+                with self.assertRaises(ValueError):
+                    self.math[method](market)
+
+    def test_decimal_inputs_are_not_rounded_to_american_first(self):
+        devig = self.math["devig_proportional"]
+        p = devig([1.81, 1.93], odds_format="decimal")["fair_probs"][0]
+        self.assertAlmostEqual(p, 193 / 374)
+        self.assertGreater(p * 1.94, 1)
+        rounded = [self.math["decimal_to_american"](d) for d in (1.81, 1.93)]
+        self.assertLess(devig(rounded)["fair_probs"][0] * 1.94, 1)
+        with self.assertRaises(ValueError):
+            devig([1.81, 1.93])
+
+    def test_require_named_format_and_valid_return(self):
+        for method in ("devig_proportional", "devig_additive"):
+            fn = self.math[method]
+            with self.assertRaises(ValueError):
+                fn([150, 160], odds_format="guess")
+            for d in (0, 1, -110, float("nan"), float("inf"), True, None):
+                with self.assertRaises(ValueError):
+                    fn([d, 1.93], odds_format="decimal")
+            fair = fn([2.4, 3.1, 3.2], odds_format="decimal")["fair_probs"]
+            self.assertAlmostEqual(sum(fair), 1)
