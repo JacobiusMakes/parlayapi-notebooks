@@ -48,6 +48,7 @@ description: Aprende a leer cuotas de la NBA en pandas. Ejecuta un ejemplo sin c
   <p>Las dos filas comparten la hora del mercado. La casa omitió su propia hora de actualización, así que la columna <code>hora_casa</code> queda vacía.</p>
 
   <p><a href="#dos-casas">Probar qué pasa si falta una cuota</a></p>
+  <p><a href="#archivo">Buscar fechas en el archivo de la NBA y revisar los permisos de uso</a></p>
   <h2>Consultar la muestra pública</h2>
   <p>Cambia el modo a <code>"muestra"</code> y ejecuta el cuaderno desde el principio. Hará una consulta de hasta cinco partidos y identificará cada fila por partido, casa, mercado y equipo. También puedes <a href="https://parlay-api.com/v1/try/basketball_nba/odds">abrir la respuesta JSON</a> para contrastar una fila.</p>
   <p>Comprueba por separado cuántos partidos llegaron y cuántas filas tienen un equipo identificado. Una respuesta vacía puede ser válida. Si recibes HTTP 429, la muestra alcanzó su límite de consultas. El cuaderno muestra el error y te deja decidir cuándo volver a intentarlo.</p>
@@ -77,6 +78,45 @@ print(comparar_casas(prueba))</code></pre>
     <p>Si ya tienes cuenta, <a href="https://parlay-api.com/dashboard/billing">revisa tu plan y tu consumo</a> antes de cambiar de frecuencia.</p>
   </section>
 
+  <section id="archivo" aria-labelledby="archivo-titulo">
+    <h2 id="archivo-titulo">El viernes quieres revisar las cuotas del lunes. ¿Puedes?</h2>
+    <p>Imagina que estás probando un modelo con las cuotas de cierre de DraftKings en la NBA. Antes de preparar el análisis de toda la temporada, comprueba qué fechas aparecen para esa casa. Ejecuta esta celda de Python sin clave o <a href="https://parlay-api.com/v1/historical/coverage?sport_key=basketball_nba&amp;source=draftkings">abre la respuesta en el navegador</a>.</p>
+    <details>
+      <summary>Ver el código para consultar el archivo de la NBA</summary>
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
+
+filtros = dict(sport_key="basketball_nba", source="draftkings")
+url = "https://parlay-api.com/v1/historical/coverage"
+with urlopen(url + "?" + urlencode(filtros), timeout=10) as r:
+    datos = json.load(r)
+
+if datos["coverage_scope"]["counts_and_dates"] != "sport_source_intersection":
+    raise ValueError("El resumen no cruza liga y casa")
+if any(datos["filters_applied"][k] != v for k, v in filtros.items()):
+    raise ValueError("Los filtros no coinciden")
+
+resumen = datos["summary"]
+filas = resumen["total_rows"]
+if type(filas) is not int or filas &lt; 0:
+    raise ValueError("Recuento desconocido")
+print("Filas:", filas)
+if filas:
+    print("Primera fecha:", resumen.get("earliest_date") or "sin fecha")
+    print("Última fecha:", resumen.get("latest_date") or "sin fecha")</code></pre>
+    </details>
+    <p>El 1 de enero de 2027 esta consulta devolvió <strong>1.783 filas</strong> con fechas entre el 10 de mayo y el 31 de diciembre de 2026. Puede haber huecos o filas con solo el resultado. Para tu modelo, verifica en una muestra que coincidan el partido, la casa, el mercado y la cuota de cierre. Puedes <a href="https://parlay-api.com/historical-coverage">probar otra casa</a> antes de gastar créditos.</p>
+    <p>Ahora mira <a href="https://parlay-api.com/docs#historical-window">hasta dónde te permite retroceder tu plan</a>. Si comparas la misma hora UTC de cada día y solo necesitas consultar un partido del lunes, tienes dos casos.</p>
+    <ul>
+      <li>El martes han pasado 24 horas. <a href="https://parlay-api.com/signup?utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nba_historial_es&amp;utm_content=un_dia">Free cubre hasta 48 horas</a>.</li>
+      <li>El viernes han pasado 96 horas. Si haces la revisión semanal y te bastan 168 horas, puedes <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=github_pages&amp;utm_medium=field_guide&amp;utm_campaign=nba_historial_es&amp;utm_content=cuatro_dias">elegir Starter por 5 USD al mes</a>.</li>
+    </ul>
+    <p>Las consultas de cuotas históricas consumen créditos. Comprueba los <a href="https://parlay-api.com/pricing">límites vigentes</a> según el volumen que necesites.</p>
+    <p><strong>¿Puedes guardar el CSV para siempre?</strong> El plazo de consulta no te da ese permiso. Antes de guardar datos reales, revisa las <a href="https://parlay-api.com/legal/terms">condiciones de uso</a> y las <a href="https://parlay-api.com/legal/aup">reglas de caché</a>. Si el archivo es esencial para tu proyecto, <a href="https://parlay-api.com/support">pregunta por escrito antes de contratar</a>. Puedes enviar esta pregunta.</p>
+    <blockquote>Quiero conservar las cuotas de cierre de la NBA durante dos temporadas para evaluar un modelo de uso interno. ¿Qué puedo guardar y qué tendría que borrar al cancelar la suscripción?</blockquote>
+  </section>
+
   <h2>Ver el recorrido completo</h2>
   <p>En el minuto 0:20 del vídeo aparecen dos filas. El <a href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/01-quickstart.ipynb">cuaderno en inglés</a> ahora usa otro partido ficticio, Comets contra Owls, con cuatro filas y cuotas de −115 y −110 para los Comets. En el cuaderno en español el rival es Waves.</p>
   <video controls playsinline preload="metadata" width="1280" height="720" poster="{{ '/first-request-assets/first-request-preview.jpg' | relative_url }}" aria-label="Primera consulta de la NBA con Python, con subtítulos en español">
@@ -104,7 +144,7 @@ print(comparar_casas(prueba))</code></pre>
     <p>El transporte de prueba devuelve el mismo partido ficticio. Así puedes revisar la consulta privada sin usar una cuenta real ni exponer datos de clientes. Una evaluación real puede devolver otros datos o ninguna fila. Anota el deporte, el mercado, el alcance solicitado y la hora de observación.</p>
     <h3>4:00 · Interpretar y guardar los resultados</h3>
     <p>En ambas pruebas la tabla queda vacía. Solo la respuesta HTTP 200 confirma que la muestra solicitada devolvió cero partidos. Un 403 indica acceso denegado. Comprueba los permisos y los créditos disponibles de tu cuenta antes de decidir si repites la consulta.</p>
-    <p>La exportación CSV está desactivada al principio. En tu copia privada, revisa las filas y los campos necesarios antes de activarla. Si hay observaciones, la celda de exportación crea un archivo temporal. Guarda los datos privados fuera de cuadernos públicos y repositorios.</p>
+    <p>La exportación CSV está desactivada al principio. En tu copia privada, revisa las filas y los campos necesarios antes de activarla. Si hay observaciones, la celda de exportación crea un archivo temporal. Guarda los datos privados fuera de cuadernos públicos y repositorios. <a href="#archivo">Revisa los permisos antes de exportar.</a></p>
     <p>Empieza con el ejemplo ficticio, haz una consulta pública y explica una fila con tus propias palabras. ¿Qué hora de la fuente puedes ver? Si la muestra encaja con tu proyecto, usa la documentación y la guía de cuenta para probar una consulta privada. Anota su alcance y resultado para tu equipo.</p>
   </details>
   <p>Si falta una cuota en tu informe, <a href="{{ '/es/depurar-cuotas/' | relative_url }}">practica con un error 403, una unión en SQLite y una cuota antigua</a>.</p>
