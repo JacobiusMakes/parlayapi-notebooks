@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "The hockey line was −105 both times. What did the tracker miss?"
-description: "Replay five hockey moneyline checks in Python. Measure a move through even money, leave a hole for a missing price and compare three monthly NHL schedules."
+description: "Replay five hockey moneyline checks in Python, then see how a 21st night changes the monthly plan. English and French examples for NHL trackers."
 permalink: /nhl-line-movement/
-field_note_updated: "2026-12-29T13:35:00Z"
+field_note_updated: "2027-01-02T04:20:57Z"
 ---
 
 # The hockey line was −105 both times. What did the tracker miss?
@@ -34,7 +34,11 @@ For four hours on each of 20 nights, you have 288,000 seconds to cover. A schedu
 - [Every minute · 4,800 credits · Starter](https://parlay-api.com/signup?tier=starter&utm_source=field_notes&utm_medium=hockey&utm_campaign=nhl_gap_en&utm_content=starter_60s)
 - [Every 12 seconds · 24,000 credits · Pro](https://parlay-api.com/signup?tier=pro&utm_source=field_notes&utm_medium=hockey&utm_campaign=nhl_gap_en&utm_content=pro_12s)
 
-Check the timestamps a book actually supplies. Faster polling can return the same quote. [Change the schedule](https://parlay-api.com/cost) or [review your existing plan](https://parlay-api.com/upgrade).
+### One more night of hockey
+
+Open the [five-minute schedule](https://parlay-api.com/cost?sports=1&markets=1&regions=1&live=0&every=300&hours=4&days=20&utm_source=field_notes&utm_medium=lesson&utm_campaign=nhl_nights_en&utm_content=baseline) and change **Days a month** from 20 to 21. Four extra hours add 48 requests. You go from 960 to **1,008 credits**, eight over the Free allowance. If you need that whole night, Starter covers it. If you only follow the first three hours on night 21, that adds 36 checks and brings the total to 996.
+
+[Compare the one-minute schedule](https://parlay-api.com/cost?sports=1&markets=1&regions=1&live=0&every=60&hours=4&days=20&utm_source=field_notes&utm_medium=lesson&utm_campaign=nhl_nights_en&utm_content=every_minute) or [review your existing plan](https://parlay-api.com/upgrade). For a fixed 12-second schedule, divide 288,000 seconds by 12 to get 24,000 checks. The calculator skips that interval. Check the timestamps a book actually supplies. Faster polling can return the same quote.
 
 <h2 id="fr" lang="fr-CA">La cote est revenue à −105. Qu’est-ce qui a changé entre les deux relevés?</h2>
 
@@ -49,5 +53,11 @@ Pour suivre le marché gagnant de la LNH dans une seule région américaine pend
 - [Toutes les 5 minutes · 960 crédits · Free](https://parlay-api.com/signup?utm_source=field_notes&utm_medium=hockey&utm_campaign=lnh_gap_fr&utm_content=free_300s)
 - [Chaque minute · 4 800 crédits · Starter](https://parlay-api.com/signup?tier=starter&utm_source=field_notes&utm_medium=hockey&utm_campaign=lnh_gap_fr&utm_content=starter_60s)
 - [Toutes les 12 secondes · 24 000 crédits · Pro](https://parlay-api.com/signup?tier=pro&utm_source=field_notes&utm_medium=hockey&utm_campaign=lnh_gap_fr&utm_content=pro_12s)
+
+### Une soirée de hockey de plus
+
+Ouvrez le [calcul pour un relevé toutes les cinq minutes](https://parlay-api.com/cost?sports=1&markets=1&regions=1&live=0&every=300&hours=4&days=20&utm_source=field_notes&utm_medium=lesson&utm_campaign=lnh_soirs_fr&utm_content=baseline). Dans **Days a month** (jours par mois), remplacez 20 par 21. Quatre heures de plus ajoutent 48 requêtes. Vous passez de 960 à **1 008 crédits**, soit huit de plus que le forfait gratuit. Le forfait Starter couvre la soirée au complet. Si vous suivez seulement les trois premières heures de cette dernière soirée, vous ajoutez 36 requêtes, pour un total de 996.
+
+[Comparez avec un relevé par minute](https://parlay-api.com/cost?sports=1&markets=1&regions=1&live=0&every=60&hours=4&days=20&utm_source=field_notes&utm_medium=lesson&utm_campaign=lnh_soirs_fr&utm_content=every_minute). Pour un intervalle fixe de 12 secondes, divisez 288 000 secondes par 12 pour obtenir 24 000 relevés. Le calculateur ne propose pas cet intervalle. Une requête de plus peut renvoyer la même cote.
 
 [Vous avez déjà un compte? Vérifiez votre forfait.](https://parlay-api.com/upgrade)
