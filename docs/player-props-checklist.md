@@ -2,8 +2,8 @@
 layout: default
 title: Can your application use this player prop?
 permalink: /player-props-checklist/
-description: Two sportsbooks agree on 25 points but disagree on 35. Replay alternate player lines in SQLite, test what arrived in time and compare the exact line at close.
-field_note_updated: "2026-12-31T18:09:23Z"
+description: Two sportsbooks agree on 25 points but disagree on 35. Replay alternate player lines in SQLite, check what arrived before the close and budget for three NBA games in Colab.
+field_note_updated: "2027-01-02T11:41:35Z"
 ---
 
 # Can your application use this player prop?
@@ -11,6 +11,8 @@ field_note_updated: "2026-12-31T18:09:23Z"
 [Download the six-page buyer checklist (PDF)]({{ "/downloads/player-props-buyer-checklist.pdf" | relative_url }}). Use it with the analyst, engineer and editor who will sign off on the same report.
 
 [Play the last two free throws]({{ "/last-two-shots/" | relative_url }}). A guard finishes with 26 points. See why two Overs win while the highest price loses.
+
+[Compare three NBA games in Python](#nba-game-budget). See how an extra night changes the monthly budget. Français · Español · Português.
 
 <section id="alternate-lines" style="overflow-wrap:anywhere">
 <h2>Both books say 50% for 25 points. What about 35?</h2>
@@ -35,6 +37,25 @@ field_note_updated: "2026-12-31T18:09:23Z"
 <p>Compare with a <a href="https://github.com/JacobiusMakes/parlay-api-python/tree/main/examples/historical-export#did-all-the-player-prop-rows-arrive">closing export</a> only when you can confirm the same selection and a pregame observation. A closing record alone cannot reconstruct the earlier ladder. Some books may never quote both sides. The example assumes resolved local identifiers and one observation per book and threshold in each pull.</p>
 </details>
 <p><strong>Budget for ten games a month.</strong> Track one game at a time for four hours each. Assuming one three-credit props page per check, every ten minutes takes 720 credits (<a href="https://parlay-api.com/signup?utm_source=field_guide&amp;utm_medium=checklist&amp;utm_campaign=nba_ladder_10m">Free, 1,000 monthly</a>). Every five minutes takes 1,440 (<a href="https://parlay-api.com/signup?tier=starter&amp;utm_source=field_guide&amp;utm_medium=checklist&amp;utm_campaign=nba_ladder_5m">Starter, $5 monthly for 20,000</a>). This covers forward collection only. Allow extra for pagination, retries and archive requests. Check <a href="https://parlay-api.com/pricing">plan access</a> and actual availability for your game first.</p>
+</section>
+
+<section id="nba-game-budget" style="overflow-wrap:anywhere">
+<h2>When do three games cost as much as four pages?</h2>
+<p><a href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/06-player-line-gaps.ipynb">Run the player comparison in Google Colab</a>. Choose <strong>Run all</strong> for fictional NBA lines without a key. The example groups identical player names. Verify the player and game before acting on any gap.</p>
+<p>For your own data, the notebook lists upcoming events for free and checks up to three distinct games. Each game requests points and rebounds in two US regions. At full cost, that’s 3 games × 2 markets × 2 regions = <strong>12 credits</strong>. The separate sport-wide <code>/props</code> request costs 3 credits per page. Four pages also cost 12, but the two requests can return different selections.</p>
+<p>Try four runs a night. With both markets and three fully billed games every time, 20 nights use <a href="https://parlay-api.com/signup?utm_source=field_guide&amp;utm_medium=checklist&amp;utm_campaign=nba_event_guide&amp;utm_content=twenty_free">960 of 1,000 Free credits</a>. Night 21 takes the total to 1,008. <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_guide&amp;utm_medium=checklist&amp;utm_campaign=nba_event_guide&amp;utm_content=twenty_one_starter">Choose Starter for both markets</a> (US$5 per month, 20,000 credits). These examples assume a full monthly allowance, no retries and no other usage. Check the debit shown for each game.</p>
+<details lang="fr-CA">
+<summary>Canada · Un seul match de la NBA par soir</summary>
+<p>Dans <a href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/06-player-line-gaps.ipynb">le carnet Python</a>, réglez <code>MAX_GAMES = 1</code> en mode compte. Vous suivrez le prochain match au moment de la requête. Vérifiez son identifiant, car la sélection peut changer. Pour les points et les rebonds dans les deux régions américaines, prévoyez 4 crédits par relevé. Quatre relevés par soir pendant 21 soirs donnent 336 crédits. Avec trois matchs par relevé, prévoyez 1 008 crédits. <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_guide&amp;utm_medium=checklist&amp;utm_campaign=nba_event_ca_fr&amp;utm_content=three_games">Choisir Starter pour trois matchs</a> (5 $ US par mois).</p>
+</details>
+<details lang="es">
+<summary>España · Comparar puntos y rebotes de la NBA</summary>
+<p>En el <a href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/06-player-line-gaps.ipynb">cuaderno de Python</a>, usa <code>MARKETS = "player_points"</code> en modo cuenta para consultar solo los puntos. Con tres partidos, dos regiones de EE. UU. y cuatro consultas por partido cada noche, calcula 504 créditos para 21 noches. Si añades los rebotes, la cifra sube a 1.008 créditos. <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_guide&amp;utm_medium=checklist&amp;utm_campaign=nba_event_es&amp;utm_content=two_markets">Elegir Starter para ambos mercados</a> (5 USD al mes).</p>
+</details>
+<details lang="pt-BR">
+<summary>Brasil · Acompanhar a NBA por 20 ou 21 noites</summary>
+<p>No <a href="https://colab.research.google.com/github/JacobiusMakes/parlayapi-notebooks/blob/main/06-player-line-gaps.ipynb">notebook em Python</a>, cada rodada completa consulta pontos e rebotes em três jogos e duas regiões dos EUA. Reserve 12 créditos por rodada. Com quatro rodadas por noite, você usa 960 créditos em 20 noites e 1.008 em 21 noites. Confira o consumo informado por jogo. <a href="https://parlay-api.com/signup?tier=starter&amp;billing_interval=month&amp;utm_source=field_guide&amp;utm_medium=checklist&amp;utm_campaign=nba_event_br&amp;utm_content=extra_night">Escolher o Starter para 21 noites</a> (US$ 5 por mês).</p>
+</details>
 </section>
 
 ## Which price belongs to Friday?
@@ -150,7 +171,7 @@ The [NBA props sandbox](https://parlay-api.com/v1/sandbox/sports/basketball_nba/
 
 Use a server-side environment variable for your account key. An empty HTTP 200 returned no matching observation. For a 401, check the credential. For a 429, respect the supplied wait and your deadline. If the example says to wait 12 seconds but the report expires in five, end that run.
 
-The documented props request costs 3 credits per page. The default limit is 5,000 rows and the maximum page limit is 10,000. Four pages per refresh cost 12 credits in this example. Two such refreshes cost 24 before retries. Use the [workload calculator](https://parlay-api.com/tools/api-workload?utm_source=field_guide&utm_medium=checklist&utm_campaign=props_buyer_checklist) with your own schedule, and check the [API reference](https://parlay-api.com/docs?utm_source=field_guide&utm_medium=checklist&utm_campaign=props_buyer_checklist) for the current rules.
+The sport-wide `/props` request costs 3 credits per page. The default limit is 5,000 rows and the maximum page limit is 10,000. Four pages per refresh cost 12 credits in this example. Two such refreshes cost 24 before retries. Use the [workload calculator](https://parlay-api.com/tools/api-workload?utm_source=field_guide&utm_medium=checklist&utm_campaign=props_buyer_checklist) with your own schedule, and check the [API reference](https://parlay-api.com/docs?utm_source=field_guide&utm_medium=checklist&utm_campaign=props_buyer_checklist) for the current rules.
 
 ## Check time and permission
 
