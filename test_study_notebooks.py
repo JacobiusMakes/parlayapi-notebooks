@@ -119,6 +119,90 @@ class StudyNotebookTests(unittest.TestCase):
         self.assertEqual(api.calls[1][1]['markets'], 'player_points,player_rebounds')
         self.assertEqual(namespace['spread'].gap.tolist(), [0.0])
 
+    def test_player_game_cap_before_prompt(self):
+        for limit in ('-1', '0', '4', 'True', '1.5'):
+            with self.subTest(limit=limit), patch.object(requests, 'request') as send, \
+                    patch.object(getpass, 'getpass', return_value=CANARY) as prompt:
+                with self.assertRaisesRegex(ValueError, 'MAX_GAMES'):
+                    run(NAMES[0], edit=lambda s: s.replace('MODE = "offline"', 'MODE = "account"')
+                        .replace('MAX_GAMES = 3', 'MAX_GAMES = ' + limit))
+                prompt.assert_not_called()
+                send.assert_not_called()
+
+    def test_player_schedule_and_reported_credits(self):
+        for cap, markets, bound in [(3, 'player_points,player_rebounds', 12), (1, 'player_points', 2)]:
+            api = FakeApi()
+
+            def games(method, url, **kwargs):
+                response = api(method, url, **kwargs)
+                if url.endswith('/events'):
+                    game = response.payload[0]
+                    response.payload = [dict(game, id=k) for k in ('g2', 'g2', 'g3', 'g4', 'g5')]
+                else:
+                    key = url.split('/')[-2]
+                    response.payload['id'] = key
+                    response.headers = {'X-Requests-Last': {'g2': '2', 'g3': '0', 'g4': '4'}[key]}
+                return response
+
+            with patch.object(requests, 'request', side_effect=games), patch.object(getpass, 'getpass', return_value=CANARY):
+                state, output = run(NAMES[0], edit=lambda s: s.replace('MODE = "offline"', 'MODE = "account"')
+                                    .replace('MAX_GAMES = 3', f'MAX_GAMES = {cap}')
+                                    .replace('player_points,player_rebounds', markets))
+            self.assertEqual([u.split('/')[-2] for u, _ in api.calls[1:]], ['g2', 'g3', 'g4'][:cap])
+            self.assertIn(f'Budget up to {bound} credits', output)
+            self.assertIn(f'Reported event credits: {6 if cap == 3 else 2}', output)
+            self.assertNotIn(CANARY, output)
+            self.assertIsNone(state['_runtime_key'])
+
+    def test_player_missing_charge_and_failed_rerun(self):
+        setup, load = code_cells(NAMES[0])[:2]
+        state = {}
+        exec(setup, state)
+        api = FakeApi()
+
+        def missing(method, url, **kwargs):
+            response = api(method, url, **kwargs)
+            response.headers = {}
+            return response
+
+        state['MODE'] = 'account'
+        output = io.StringIO()
+        with patch.object(requests, 'request', side_effect=missing), patch.object(getpass, 'getpass', return_value=CANARY), \
+                contextlib.redirect_stdout(output):
+            exec(load, state)
+        self.assertIn('Reported event credits: unknown', output.getvalue())
+        self.assertIsNone(state['_runtime_key'])
+        self.assertFalse(state['rows'].empty)
+        with patch.object(requests, 'request', return_value=type('Denied', (), {'status_code': 403})()) as send, \
+                patch.object(getpass, 'getpass', return_value=CANARY):
+            with self.assertRaisesRegex(RuntimeError, 'HTTP 403'):
+                exec(load, state)
+        self.assertEqual(send.call_count, 1)
+        self.assertIsNone(state['_runtime_key'])
+        self.assertNotIn('rows', state)
+
+    def test_player_wrong_event_stops_further_calls(self):
+        setup, load = code_cells(NAMES[0])[:2]
+        state = {}
+        exec(setup, state)
+        state['MODE'] = 'account'
+        api = FakeApi()
+
+        def wrong_game(method, url, **kwargs):
+            response = api(method, url, **kwargs)
+            if url.endswith('/events'):
+                response.payload.append(dict(response.payload[0], id='g3'))
+            else:
+                response.payload['id'] = 'different-game'
+            return response
+
+        with patch.object(requests, 'request', side_effect=wrong_game), patch.object(getpass, 'getpass', return_value=CANARY):
+            with self.assertRaisesRegex(RuntimeError, 'Event ID'):
+                exec(load, state)
+        self.assertEqual(len(api.calls), 2)
+        self.assertNotIn('events', state)
+        self.assertIsNone(state['_runtime_key'])
+
     def test_last_three_hours_from_the_made_up_sample(self):
         namespace, output = self.offline(NAMES[1])
         self.assertGreater(len(namespace['games']), 20)
